@@ -1,0 +1,607 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: proposalTestcases\Hana_T1649.spec.ts >> Hana_T1649 | Proposal Settings | Wedding | Include Delivery Fee In Tax Calculation
+- Location: tests\proposalTestcases\Hana_T1649.spec.ts:48:1
+
+# Error details
+
+```
+Error: ❌ Visibility Verification Failed
+Field Name : 'Add proposal items' section heading
+Expected   : Element should be visible
+Attempts   : 3 (each 10s)
+Max Wait   : 30s
+URL        : https://hanafloralpos3.com/Proposal/AddEditProposal?ID=259853&Shop_ID=2061&StatusID=1&ProposalType=Wedding&IsNew=1
+ReadyState : complete
+Matches    : 1
+Visible    : false
+Error Type : Timeout - Element not visible
+Details    : expect(locator).toBeVisible() failed
+
+Locator:  locator('#divAddItemsToProposal div.add-item-title')
+Expected: visible
+Received: hidden
+Timeout:  4512ms
+
+Call log:
+  - Expect "toBeVisible" locator('#divAddItemsToProposal div.add-item-title') with timeout 4512ms
+  - waiting for locator('#divAddItemsToProposal div.add-item-title')
+    12 × locator resolved to <div class="add-item-title">…</div>
+       - unexpected value "hidden"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f58e1]:
+  - generic [ref=f58e2]:
+    - generic [ref=f58e3]:
+      - generic [ref=f58e4] [cursor=pointer]:
+        - generic [ref=f58e5]: 
+        - generic [ref=f58e6]: hana
+      - list [ref=f58e8]:
+        - listitem [ref=f58e9] [cursor=pointer]:
+          - link "Orders" [ref=f58e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f58e13] [cursor=pointer]:
+          - link "Customers" [ref=f58e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f58e17] [cursor=pointer]:
+          - link "Marketing" [ref=f58e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f58e21] [cursor=pointer]:
+          - link "Configuration" [ref=f58e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f58e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f58e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f58e28]: Proposals
+            - generic [ref=f58e29]: (5)
+        - listitem [ref=f58e30] [cursor=pointer]:
+          - link "Procurement" [ref=f58e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f58e34] [cursor=pointer]:
+          - generic [ref=f58e35]: Reports
+        - listitem [ref=f58e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f58e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f58e43]:
+        - listitem [ref=f58e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f58e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f58e46]: 
+            - generic [ref=f58e47]: Punch Clock
+    - generic [ref=f58e48]:
+      - navigation [ref=f58e50]:
+        - generic [ref=f58e51]:
+          - generic [ref=f58e52]:
+            - text:   
+            - link " 13" [ref=f58e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f58e54]: 
+              - generic [ref=f58e55]: "13"
+            - link " 46" [ref=f58e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f58e58]: 
+              - generic [ref=f58e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f58e61]:
+          - list [ref=f58e62]:
+            - listitem [ref=f58e63]:
+              - button "New Order" [expanded] [ref=f58e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f58e67]: 
+                - text: New Order
+            - listitem [ref=f58e69]:
+              - button "Dispatch" [expanded] [ref=f58e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f58e73]: 
+                - text: Dispatch
+            - listitem [ref=f58e75]:
+              - button [expanded] [ref=f58e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f58e77]: 
+          - list [ref=f58e78]:
+            - listitem
+            - listitem [ref=f58e79]:
+              - generic [ref=f58e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f58e81]
+            - listitem [ref=f58e82]:
+              - link "" [ref=f58e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f58e85]:
+              - generic [ref=f58e87]:
+                - button "Notifications" [ref=f58e89] [cursor=pointer]:
+                  - generic [ref=f58e94]: "30"
+                - text:                                 
+            - listitem [ref=f58e95]:
+              - button [ref=f58e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f58e97]: 
+              - text:    
+            - listitem [ref=f58e98]:
+              - button [expanded] [ref=f58e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f58e100]: 
+            - listitem [ref=f58e101]:
+              - button [expanded] [ref=f58e102] [cursor=pointer]
+            - listitem [ref=f58e104]:
+              - button "" [ref=f58e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f58e107]:
+        - generic [ref=f58e111]:
+          - generic [ref=f58e113]:
+            - generic [ref=f58e114]: Shop
+            - combobox [disabled] [ref=f58e115]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+          - generic [ref=f58e117]:
+            - link "Add Proposal" [ref=f58e119] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [aria-hidden] [ref=f58e120]: 
+              - text: Add Proposal
+            - link "View Proposals" [ref=f58e122] [cursor=pointer]:
+              - /url: /Proposal/Index
+            - link "View Packages" [ref=f58e124] [cursor=pointer]:
+              - /url: /Proposal/ViewPackages
+          - link [ref=f58e127] [cursor=pointer]:
+            - /url: /Proposal/ProposalSetting
+            - generic [aria-hidden] [ref=f58e128]: 
+        - text:   
+        - generic [ref=f58e131]:
+          - generic [ref=f58e132]:
+            - generic [ref=f58e133]:
+              - generic [ref=f58e135]:
+                - link [ref=f58e137] [cursor=pointer]:
+                  - /url: /Proposal/Index
+                  - generic [aria-hidden] [ref=f58e138]: 
+                - text: 
+                - generic [ref=f58e139]: Add Proposal
+                - generic [ref=f58e140]: Missing Info
+              - generic [ref=f58e142]:
+                - generic [ref=f58e144]:
+                  - text: "Groom:"
+                  - generic [ref=f58e145]: Abish David
+                - generic [ref=f58e147]:
+                  - text: "Bride:"
+                  - generic [ref=f58e148]: O'Brien John
+                - generic [ref=f58e150]:
+                  - text: "Phone:"
+                  - generic [ref=f58e151]: "9566550756"
+                - generic [ref=f58e153]:
+                  - text: "Location:"
+                  - generic [ref=f58e154]: The Ritz-Carlton, Lake Tahoe
+                - generic [ref=f58e156]:
+                  - text: "Date:"
+                  - generic [ref=f58e157]: 12/30/2026
+                - generic [ref=f58e159]:
+                  - text: "Created on:"
+                  - generic [ref=f58e160]: Dec 10, 2026 03:52PM
+                - generic [ref=f58e162]:
+                  - generic [ref=f58e163]: "Total:"
+                  - generic [ref=f58e164]: $20.19
+            - generic [ref=f58e165]:
+              - generic [ref=f58e166]:
+                - generic [ref=f58e167]:
+                  - generic [ref=f58e168]: "Proposal ID:"
+                  - generic [ref=f58e169]: "259853"
+                - generic [ref=f58e170]: "Proposal type:"
+                - combobox [disabled] [ref=f58e173]:
+                  - option "Event"
+                  - option "Wedding" [selected]
+                - combobox [ref=f58e175]:
+                  - option "References" [selected]
+                  - option "QA Wedding Automation"
+                  - option "QA-EDIT Probe"
+              - generic [ref=f58e176]:
+                - generic [ref=f58e178] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f58e179]: 
+                  - text: Overview
+                - generic [ref=f58e180]:
+                  - generic [aria-hidden] [ref=f58e181]: 
+                  - link "Florist View" [ref=f58e182] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - generic [ref=f58e183]:
+                  - generic [aria-hidden] [ref=f58e184]: 
+                  - link "E-mail Conversation" [ref=f58e185] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - generic [ref=f58e186]:
+                  - generic [aria-hidden] [ref=f58e187]: 
+                  - link "Print" [ref=f58e188] [cursor=pointer]:
+                    - /url: javascript:void(0)
+                - generic [ref=f58e192]:
+                  - link "" [ref=f58e193] [cursor=pointer]:
+                    - /url: ""
+                  - text:  
+            - text: 
+          - generic [ref=f58e195]:
+            - generic [ref=f58e196]:
+              - list [ref=f58e198]:
+                - listitem [ref=f58e199]:
+                  - link "Couple Info" [ref=f58e200] [cursor=pointer]:
+                    - /url: "#divCoupleInfo"
+                - listitem [ref=f58e201]:
+                  - link "Documents and images" [ref=f58e202] [cursor=pointer]:
+                    - /url: "#divDocumentImages"
+                - listitem [ref=f58e203]:
+                  - link "Inspiration board" [ref=f58e204] [cursor=pointer]:
+                    - /url: "#divInspirationBoard"
+                - listitem [ref=f58e205]:
+                  - link "Items & products" [ref=f58e206] [cursor=pointer]:
+                    - /url: "#divItemsProducts"
+                - listitem [ref=f58e207]:
+                  - link "Notes and instructions" [ref=f58e208] [cursor=pointer]:
+                    - /url: "#divNotes"
+                - listitem [ref=f58e209]:
+                  - link "Timeline" [ref=f58e210] [cursor=pointer]:
+                    - /url: "#divTimeline"
+                - listitem [ref=f58e211]:
+                  - link "Contract" [ref=f58e212] [cursor=pointer]:
+                    - /url: "#divContractSummary"
+                - listitem
+              - generic [ref=f58e213]:
+                - generic [ref=f58e214]:
+                  - generic [ref=f58e215]:
+                    - generic [ref=f58e216]:
+                      - generic [ref=f58e217]: Line one title
+                      - textbox "Line One Title" [ref=f58e218]: Abish David And O'Brien John
+                    - generic [ref=f58e219]:
+                      - generic [ref=f58e220]: Line two title
+                      - textbox "Line Two Title" [ref=f58e221]
+                    - generic [ref=f58e222]:
+                      - generic [ref=f58e223]: Select theme
+                      - combobox [ref=f58e224]:
+                        - option "Conceptual Design1" [selected]
+                        - option "Conceptual Design2"
+                        - option "Portrait With Out Item Description"
+                        - option "Conceptual Design"
+                        - option "Conceptual Design With Out Item Image"
+                        - option "Image Next to Item"
+                        - option "Portrait"
+                    - generic [ref=f58e225]:
+                      - generic [ref=f58e226]: Event / Wedding Consultant
+                      - combobox [ref=f58e227]:
+                        - option "--Select Event/Wedding Consultant--" [selected]
+                        - option "Liam Jack"
+                        - option "Abish"
+                        - option "Liam"
+                        - option "swathi"
+                        - option "Test"
+                        - option "QA1"
+                  - generic [ref=f58e228]:
+                    - list [ref=f58e230]:
+                      - listitem [ref=f58e231]:
+                        - link "Couple details" [ref=f58e232] [cursor=pointer]:
+                          - /url: "#divCoupleDetails"
+                      - listitem [ref=f58e233]:
+                        - link "Wedding details" [expanded] [ref=f58e234] [cursor=pointer]:
+                          - /url: "#divEventDetails"
+                    - generic [ref=f58e236]:
+                      - text:   
+                      - generic [ref=f58e238]:
+                        - generic [ref=f58e239]:
+                          - generic [ref=f58e240]: Ceremony details
+                          - generic [ref=f58e242]:
+                            - generic [ref=f58e243]:
+                              - generic [ref=f58e244]: Ceremony location
+                              - textbox "Ceremony location" [ref=f58e245]: The Ritz-Carlton, Lake Tahoe
+                            - generic [ref=f58e246]:
+                              - generic [ref=f58e247]:
+                                - text: Date
+                                - generic [ref=f58e248]: 
+                              - generic [ref=f58e249]:
+                                - textbox "Ceremony date" [ref=f58e250] [cursor=pointer]: 12/30/2026
+                                - generic [ref=f58e251]: 
+                            - generic [ref=f58e253]:
+                              - generic [ref=f58e254]: Time
+                              - generic [ref=f58e255]:
+                                - textbox "Time" [ref=f58e256] [cursor=pointer]: 11:00 PM
+                                - generic [ref=f58e257] [cursor=pointer]: 
+                            - generic [ref=f58e259]:
+                              - generic [ref=f58e260]: Address
+                              - textbox "Address" [ref=f58e261]: 13031 Ritz Carlton Highlands Court
+                            - generic [ref=f58e262]:
+                              - generic [ref=f58e263]: ZIP / Postal code
+                              - textbox "ZIP / Postal code" [ref=f58e264]: "96161"
+                            - generic [ref=f58e265]:
+                              - generic [ref=f58e266]: City
+                              - textbox "City" [ref=f58e267]: NORTHSTAR
+                            - generic [ref=f58e268]:
+                              - generic [ref=f58e269]: Province / State
+                              - textbox "Province / State" [ref=f58e270]: CA
+                        - generic [ref=f58e271]:
+                          - generic [ref=f58e272]: Reception details
+                          - generic [ref=f58e274]:
+                            - generic [ref=f58e275]:
+                              - generic [ref=f58e276]: Reception location
+                              - textbox "Reception location" [ref=f58e277]: Rutherford Wedding Venue
+                            - generic [ref=f58e278]:
+                              - generic [ref=f58e279]:
+                                - text: Date
+                                - generic [ref=f58e280]: 
+                              - generic [ref=f58e281]:
+                                - textbox "Reception date" [ref=f58e282] [cursor=pointer]: 12/30/2026
+                                - generic [ref=f58e283]: 
+                            - generic [ref=f58e285]:
+                              - generic [ref=f58e286]: Time
+                              - generic [ref=f58e287]:
+                                - textbox "Time" [ref=f58e288] [cursor=pointer]: 5:30 PM
+                                - generic [ref=f58e289] [cursor=pointer]: 
+                            - generic [ref=f58e291]:
+                              - generic [ref=f58e292]: Address
+                              - textbox "Address" [ref=f58e293]: 180 Rutherford Hill Rd, Rutherford
+                            - generic [ref=f58e294]:
+                              - generic [ref=f58e295]: ZIP / Postal code
+                              - textbox "ZIP / Postal code" [ref=f58e296]: "94573"
+                            - generic [ref=f58e297]:
+                              - generic [ref=f58e298]: City
+                              - textbox "City" [ref=f58e299]: Rutherford
+                            - generic [ref=f58e300]:
+                              - generic [ref=f58e301]: Province / State
+                              - textbox "Province / State" [ref=f58e302]: CA
+                        - generic [ref=f58e303]:
+                          - generic [ref=f58e304]: Wedding coordinator
+                          - generic [ref=f58e306]:
+                            - generic [ref=f58e307]:
+                              - generic [ref=f58e308]: First name
+                              - textbox "First name" [ref=f58e309]: Daniel
+                            - generic [ref=f58e310]:
+                              - generic [ref=f58e311]: Last name
+                              - textbox "Last name" [ref=f58e312]: Wilton
+                            - generic [ref=f58e313]:
+                              - generic [ref=f58e314]: Phone
+                              - textbox "Phone" [ref=f58e315]: 604-685-5761
+                            - generic [ref=f58e316]:
+                              - generic [ref=f58e317]: E-mail
+                              - textbox "E-mail" [ref=f58e318]: hanaposqateam@gmail.com
+                            - generic [ref=f58e319]:
+                              - generic [ref=f58e320]: Address
+                              - textbox "Address" [ref=f58e321]: 1433 Pemberton Ave
+                            - generic [ref=f58e322]:
+                              - generic [ref=f58e323]: ZIP / Postal code
+                              - textbox "ZIP / Postal code" [ref=f58e324]: V7P 2R8
+                            - generic [ref=f58e325]:
+                              - generic [ref=f58e326]: City
+                              - textbox "City" [ref=f58e327]: North Vancouver
+                            - generic [ref=f58e328]:
+                              - generic [ref=f58e329]: Province / State
+                              - textbox "Province / State" [active] [ref=f58e330]: BC
+                - text:                                                   
+            - text: 
+        - text:    OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:     
+  - generic [ref=f58e332]:
+    - generic [ref=f58e333]:
+      - strong [ref=f58e334]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f58e335]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f58e336]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF OFF  OFF OFF  OFF  OFF  OFF OFF  OFF OFF  OFF  OFF       
+  - iframe [aria-hidden] [ref=f58e337]
+  - status [ref=f58e338]
+  - status [ref=f58e339]
+  - status [ref=f58e340]
+  - iframe [ref=f58e342]:
+    - button "Open chat" [ref=f75e1] [cursor=pointer]
+  - text:  
+```
+
+# Test source
+
+```ts
+  1256 | 
+  1257 |   async verifyVisibility(
+  1258 |     locator: Locator,
+  1259 |     fieldName: string,
+  1260 |     retryAttempts: number = 2,
+  1261 |     timeout: number = 10000,
+  1262 |   ): Promise<void> {
+  1263 |     // Validate locator
+  1264 |     if (!locator || typeof locator.waitFor !== "function") {
+  1265 |       throw new Error(
+  1266 |         `❌ Invalid locator provided\n` +
+  1267 |           `Field Name : ${fieldName}\n` +
+  1268 |           `Locator    : ${locator}`,
+  1269 |       );
+  1270 |     }
+  1271 | 
+  1272 |     const maxAttempts = 3;
+  1273 |     const attempts = Math.max(1, Math.min(retryAttempts + 1, maxAttempts));
+  1274 |     const timeoutPerAttemptMs = Math.max(1000, Math.min(timeout, 10000));
+  1275 |     const totalTimeoutMs = attempts * timeoutPerAttemptMs;
+  1276 |     const deadline = Date.now() + totalTimeoutMs;
+  1277 | 
+  1278 |     let lastError: any;
+  1279 | 
+  1280 |     for (let attempt = 1; attempt <= attempts; attempt++) {
+  1281 |       try {
+  1282 |         const remainingMs = Math.max(0, deadline - Date.now());
+  1283 |         if (remainingMs <= 0) {
+  1284 |           throw new Error(
+  1285 |             `Overall visibility deadline exceeded (${totalTimeoutMs / 1000}s).`,
+  1286 |           );
+  1287 |         }
+  1288 | 
+  1289 |         const attemptTimeout = Math.min(timeoutPerAttemptMs, remainingMs);
+  1290 | 
+  1291 |         // Small stabilization wait (handles animation / DOM update)
+  1292 |         await this.page.waitForTimeout(200);
+  1293 | 
+  1294 |         await expect(locator).toBeVisible({ timeout: attemptTimeout });
+  1295 |         return; // SUCCESS
+  1296 |       } catch (error: any) {
+  1297 |         lastError = error;
+  1298 | 
+  1299 |         console.warn(
+  1300 |           `⚠️ Visibility retry ${attempt}/${attempts} failed\n` +
+  1301 |             `Field Name : ${fieldName}\n` +
+  1302 |             `Reason     : ${humanizeError(error)}`,
+  1303 |         );
+  1304 | 
+  1305 |         // Retry if attempts remaining
+  1306 |         if (attempt < attempts) {
+  1307 |           try {
+  1308 |             await locator.scrollIntoViewIfNeeded({
+  1309 |               timeout: Math.min(2000, Math.max(1, deadline - Date.now())),
+  1310 |             });
+  1311 |           } catch {
+  1312 |             // ignore scroll failures
+  1313 |           }
+  1314 | 
+  1315 |           await this.page.waitForTimeout(500);
+  1316 |         }
+  1317 |       }
+  1318 |     }
+  1319 | 
+  1320 |     // Final failure classification
+  1321 |     const errorMessage = lastError?.message || "Unknown error";
+  1322 | 
+  1323 |     let errorType = "Visibility Failure";
+  1324 | 
+  1325 |     if (/strict mode violation/i.test(errorMessage)) {
+  1326 |       errorType = "Locator Ambiguous (Multiple Matches)";
+  1327 |     } else if (/resolved to 0 elements|No node found|not found/i.test(errorMessage)) {
+  1328 |       errorType = "Locator Not Found / Incorrect Locator";
+  1329 |     } else if (errorMessage.includes("Timeout"))
+  1330 |       errorType = "Timeout - Element not visible";
+  1331 |     else if (errorMessage.includes("detached"))
+  1332 |       errorType = "DOM Detached / Stale Locator";
+  1333 |     else if (
+  1334 |       /intercepts pointer events|another element would receive|overlay|obscures|outside of the viewport/i.test(
+  1335 |         errorMessage,
+  1336 |       )
+  1337 |     )
+  1338 |       errorType = "Element Overlapped / Not Interactable";
+  1339 |     else if (errorMessage.includes("not visible"))
+  1340 |       errorType = "Element Not Visible";
+  1341 | 
+  1342 |     const [readyState, locatorCount, isVisible] = await Promise.all([
+  1343 |       this.page.evaluate(() => document.readyState).catch(() => "unknown") as Promise<string>,
+  1344 |       locator.count().catch(() => -1),
+  1345 |       locator.isVisible().catch(() => false),
+  1346 |     ]);
+  1347 | 
+  1348 |     // Highlight element before failing (optional but useful)
+  1349 |     try {
+  1350 |       await this.highlightElement(locator);
+  1351 |     } catch {
+  1352 |       // ignore highlight failures
+  1353 |     }
+  1354 | 
+  1355 |     // Structured final error
+> 1356 |     throw new Error(
+       |           ^ Error: ❌ Visibility Verification Failed
+  1357 |       `❌ Visibility Verification Failed\n` +
+  1358 |         `Field Name : ${fieldName}\n` +
+  1359 |         `Expected   : Element should be visible\n` +
+  1360 |         `Attempts   : ${attempts} (each ${timeoutPerAttemptMs / 1000}s)\n` +
+  1361 |         `Max Wait   : ${totalTimeoutMs / 1000}s\n` +
+  1362 |         `URL        : ${this.page.url()}\n` +
+  1363 |         `ReadyState : ${readyState}\n` +
+  1364 |         `Matches    : ${locatorCount}\n` +
+  1365 |         `Visible    : ${isVisible}\n` +
+  1366 |         `Error Type : ${errorType}\n` +
+  1367 |         `Details    : ${errorMessage}`,
+  1368 |     );
+  1369 |   }
+  1370 | 
+  1371 |   /**
+  1372 |    * Captures a full-page screenshot immediately and attaches it to the Allure
+  1373 |    * report as its own step. Invoked automatically by every soft verification
+  1374 |    * helper so that a visual snapshot of the page state at the moment of the
+  1375 |    * (possibly failing) soft assertion is always preserved in the report —
+  1376 |    * soft assertions don't throw, so this is the only reliable point of capture.
+  1377 |    *
+  1378 |    * Never throws — screenshot/attach failures are swallowed and logged so they
+  1379 |    * can never mask the underlying soft-assertion result.
+  1380 |    *
+  1381 |    * @param fieldName Human label used to name the Allure step + attachment.
+  1382 |    */
+  1383 |   private async attachSoftAssertionScreenshot(
+  1384 |     fieldName: string,
+  1385 |   ): Promise<void> {
+  1386 |     try {
+  1387 |       await test.step(`📸 Screenshot: ${fieldName}`, async () => {
+  1388 |         const screenshot = await this.page.screenshot({ fullPage: true });
+  1389 |         await allure.attachment(
+  1390 |           `${fieldName} - soft verification screenshot`,
+  1391 |           screenshot,
+  1392 |           "image/png",
+  1393 |         );
+  1394 |       });
+  1395 |     } catch (error) {
+  1396 |       console.warn(
+  1397 |         `⚠️ Could not capture/attach soft-verification screenshot for "${fieldName}": ${humanizeError(
+  1398 |           error,
+  1399 |         )}`,
+  1400 |       );
+  1401 |     }
+  1402 |   }
+  1403 | 
+  1404 |   /**
+  1405 |    * Number of soft-assertion failures recorded on the current test so far.
+  1406 |    * `expect.soft` never throws — it pushes the failure onto `testInfo.errors` —
+  1407 |    * so comparing this count before and after a soft assertion is how the soft
+  1408 |    * verifiers below tell PASS from FAIL and capture a screenshot ONLY on FAIL.
+  1409 |    * Returns 0 when called outside a running test (defensive).
+  1410 |    */
+  1411 |   private currentSoftErrorCount(): number {
+  1412 |     try {
+  1413 |       return test.info().errors.length;
+  1414 |     } catch {
+  1415 |       return 0;
+  1416 |     }
+  1417 |   }
+  1418 | 
+  1419 |   /**
+  1420 |    * Attaches a soft-verification screenshot only if a new soft-assertion
+  1421 |    * failure was recorded since `errorsBefore` was captured. Keeps passing
+  1422 |    * steps out of the Allure report.
+  1423 |    */
+  1424 |   private async attachScreenshotIfSoftFailed(
+  1425 |     errorsBefore: number,
+  1426 |     fieldName: string,
+  1427 |   ): Promise<void> {
+  1428 |     if (this.currentSoftErrorCount() > errorsBefore) {
+  1429 |       await this.attachSoftAssertionScreenshot(fieldName);
+  1430 |     }
+  1431 |   }
+  1432 | 
+  1433 |   /**
+  1434 |    * Waits for a locator to reach the given DOM/visibility state and, on timeout,
+  1435 |    * replaces Playwright's cryptic `TimeoutError: locator.waitFor: Timeout ...`
+  1436 |    * with a clear, human-readable message that names the field, the state we
+  1437 |    * were waiting for, the wait budget, and the current URL. A screenshot is
+  1438 |    * attached to Allure before rethrowing so the failed page state is captured.
+  1439 |    *
+  1440 |    * @param locator   Target element.
+  1441 |    * @param state     "attached" | "detached" | "visible" | "hidden".
+  1442 |    * @param fieldName Human label for the element (used in the message + report).
+  1443 |    * @param timeoutMs Wait budget; capped at 60s per framework fail-fast rule.
+  1444 |    */
+  1445 |   private async waitForStateWithClearError(
+  1446 |     locator: Locator,
+  1447 |     state: "attached" | "detached" | "visible" | "hidden",
+  1448 |     fieldName: string,
+  1449 |     timeoutMs = 30000,
+  1450 |   ): Promise<void> {
+  1451 |     try {
+  1452 |       await locator.waitFor({ state, timeout: timeoutMs });
+  1453 |     } catch {
+  1454 |       await this.attachSoftAssertionScreenshot(fieldName);
+  1455 |       throw new Error(
+  1456 |         `❌ Verification could not run for "${fieldName}"\n` +
+```

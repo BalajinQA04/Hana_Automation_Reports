@@ -1,0 +1,708 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: paymentReviewTestcases\cancelPaymentTestcases\Hana_T_PaymentReview_Cancel_Payment_Cash_Functionality.spec.ts >> Payments Review - Cancel Payment - Cash - Functionality
+- Location: tests\paymentReviewTestcases\cancelPaymentTestcases\Hana_T_PaymentReview_Cancel_Payment_Cash_Functionality.spec.ts:53:1
+
+# Error details
+
+```
+Error: Cancel Order Details table should list invoice 2061029235
+
+expect(locator).toBeVisible() failed
+
+Locator: locator('table#tblCancelOrderDetails').locator('tbody tr td:nth-child(2)').filter({ hasText: '2061029235' }).first()
+Expected: visible
+Timeout: 15000ms
+Error: element(s) not found
+
+Call log:
+  - Cancel Order Details table should list invoice 2061029235 locator('table#tblCancelOrderDetails').locator('tbody tr td:nth-child(2)').filter({ hasText: '2061029235' }).first() with timeout 15000ms
+  - waiting for locator('table#tblCancelOrderDetails').locator('tbody tr td:nth-child(2)').filter({ hasText: '2061029235' }).first()
+
+```
+
+```yaml
+- text:  hana
+- list:
+  - listitem:
+    - link "Orders":
+      - /url: javascript:void(0)
+  - listitem:
+    - link "Customers":
+      - /url: /Dashboard/CustomerNew
+  - listitem:
+    - link "Marketing":
+      - /url: javascript:void(0);
+  - listitem:
+    - link "Configuration":
+      - /url: javascript:void(0);
+  - listitem:
+    - link "Proposals (5)":
+      - /url: /Proposal/Index
+  - listitem:
+    - link "Procurement":
+      - /url: javascript:void(0);
+  - listitem: Reports
+  - listitem:
+    - link "Hana Users":
+      - /url: https://www.facebook.com/groups/845049833221837/
+- list:
+  - listitem:
+    - link " Punch Clock":
+      - /url: /Dashboard/punch_clock
+- navigation:
+  - link " 6":
+    - /url: javascript:void(0);
+  - link " 46":
+    - /url: javascript:void(0);
+  - list:
+    - listitem:
+      - button "New Order" [expanded]
+    - listitem:
+      - button "Dispatch" [expanded]
+    - listitem:
+      - button [expanded]
+  - list:
+    - listitem
+    - listitem:
+      - text: 
+      - textbox "Search for any order..."
+    - listitem:
+      - link "":
+        - /url: javascript:void(0);
+    - listitem:
+      - button "Notifications":
+        - img
+        - text: "30"
+    - listitem:
+      - button
+    - listitem:
+      - button [expanded]
+    - listitem:
+      - button [expanded]:
+        - img
+    - listitem:
+      - button ""
+- heading "Payments Review" [level=2]
+- text: Shop
+- combobox:
+  - option "All"
+  - option "Automation Shop" [selected]
+  - option "Canada Shop Automation"
+  - option "Manual hanapos Canada"
+  - option "sisterchicks flowers and gifts"
+- grid:
+  - rowgroup:
+    - row "Action Payment Id Customer Id Total Amount Customer Name MOP Company Name Created On Pay Date House Ac Payment Reference":
+      - columnheader "Action"
+      - columnheader "Payment Id"
+      - columnheader "Customer Id"
+      - columnheader "Total Amount"
+      - columnheader "Customer Name"
+      - columnheader "MOP"
+      - columnheader "Company Name"
+      - columnheader "Created On"
+      - columnheader "Pay Date"
+      - columnheader "House Ac"
+      - columnheader "Payment Reference"
+    - row "select select":
+      - columnheader
+      - columnheader:
+        - textbox
+      - columnheader:
+        - textbox
+      - columnheader:
+        - textbox
+      - columnheader:
+        - textbox
+      - columnheader:
+        - textbox
+      - columnheader:
+        - textbox
+      - columnheader "select":
+        - combobox
+        - button "select": 
+      - columnheader "select":
+        - combobox
+        - button "select": 
+      - columnheader:
+        - textbox
+      - columnheader:
+        - textbox
+- grid:
+  - rowgroup:
+    - row " 2277455901 15047561 $289.10 Abish David Check Hana_Sisterchicks 12/10/2026 12/10/2026 Yes 8965650908":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455901"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Check"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell "8965650908"
+    - row " 2277455882 15047561 $269.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455882"
+      - gridcell "15047561"
+      - gridcell "$269.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455870 15047561 $289.10 Abish David Check Hana_Sisterchicks 12/10/2026 12/10/2026 Yes 8965650908":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455870"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Check"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell "8965650908"
+    - row " 2277455867 15047561 $289.10 Abish David Check Hana_Sisterchicks 12/10/2026 12/10/2026 Yes 8965650908":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455867"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Check"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell "8965650908"
+    - row " 2277455839 15047561 $289.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455839"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455827 15047561 $289.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455827"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455450 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455450"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455441 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455441"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455435 15047561 $269.10 Abish David Gift Card Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455435"
+      - gridcell "15047561"
+      - gridcell "$269.10"
+      - gridcell "Abish David"
+      - gridcell "Gift Card"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455423 15047561 $605.00 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455423"
+      - gridcell "15047561"
+      - gridcell "$605.00"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455412 15047561 $288.48 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455412"
+      - gridcell "15047561"
+      - gridcell "$288.48"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455411 15047561 $269.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455411"
+      - gridcell "15047561"
+      - gridcell "$269.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455410 15047561 $271.79 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455410"
+      - gridcell "15047561"
+      - gridcell "$271.79"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455395 15047561 $289.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455395"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455159 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455159"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455158 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455158"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455141 15047561 ($269.10) Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455141"
+      - gridcell "15047561"
+      - gridcell "($269.10)"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455139 15047561 $269.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455139"
+      - gridcell "15047561"
+      - gridcell "$269.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455123 15047561 $289.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455123"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455114 15047561 $289.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455114"
+      - gridcell "15047561"
+      - gridcell "$289.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455113 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455113"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455112 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455112"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455105 15047561 $269.10 Abish David Cash Hana_Sisterchicks 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455105"
+      - gridcell "15047561"
+      - gridcell "$269.10"
+      - gridcell "Abish David"
+      - gridcell "Cash"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455103 18629242 $571.90 Wellington Zulauf COD - Cash On Delivery Monahan, Cassin And Schneider 12/10/2026 12/10/2026 Yes":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455103"
+      - gridcell "18629242"
+      - gridcell "$571.90"
+      - gridcell "Wellington Zulauf"
+      - gridcell "COD - Cash On Delivery"
+      - gridcell "Monahan, Cassin And Schneider"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell
+    - row " 2277455101 15047561 $305.10 Abish David Check Hana_Sisterchicks 12/10/2026 12/10/2026 Yes 1844020000000010":
+      - gridcell "":
+        - link "":
+          - /url: ""
+      - gridcell "2277455101"
+      - gridcell "15047561"
+      - gridcell "$305.10"
+      - gridcell "Abish David"
+      - gridcell "Check"
+      - gridcell "Hana_Sisterchicks"
+      - gridcell "12/10/2026"
+      - gridcell "12/10/2026"
+      - gridcell "Yes"
+      - gridcell "1844020000000010"
+- link "Go to the first page":
+  - /url: "#"
+  - text: 
+- link "Go to the previous page":
+  - /url: "#"
+  - text: 
+- list:
+  - listitem: "1"
+  - listitem:
+    - link "2":
+      - /url: "#"
+  - listitem:
+    - link "3":
+      - /url: "#"
+  - listitem:
+    - link "4":
+      - /url: "#"
+  - listitem:
+    - link "5":
+      - /url: "#"
+  - listitem:
+    - link "6":
+      - /url: "#"
+  - listitem:
+    - link "7":
+      - /url: "#"
+  - listitem:
+    - link "8":
+      - /url: "#"
+  - listitem:
+    - link "9":
+      - /url: "#"
+  - listitem:
+    - link "10":
+      - /url: "#"
+  - listitem:
+    - link "...":
+      - /url: "#"
+- link "Go to the next page":
+  - /url: "#"
+  - text: 
+- link "Go to the last page":
+  - /url: "#"
+  - text: 
+- listbox: 25 
+- link "":
+  - /url: "#"
+- text: 1 - 25 of 15100 items
+- strong: Copyright
+- text: Hana © 2026
+- list
+- status
+- iframe
+```
+
+# Test source
+
+```ts
+  122 |       if (grid) {
+  123 |         grid.dataSource.sort({ field: "PaymentID", dir: "desc" });
+  124 |         grid.dataSource.filter([]);
+  125 |         grid.dataSource.read();
+  126 |       }
+  127 |     }, shopName);
+  128 |     await this.waitForKendoLoadingMaskToClear(
+  129 |       `Payments Review grid reload (shop = ${shopName})`,
+  130 |     );
+  131 |     await this.page.waitForTimeout(1500);
+  132 |   }
+  133 | 
+  134 |   /**
+  135 |    * Opens the Cancel Order Details popup for the newest cancellable payment
+  136 |    * (the first grid row exposing `a.CancelPaymentReview`). The click target is
+  137 |    * a document-delegated handler, so a DOM-event click fires it reliably even
+  138 |    * while the Bootstrap dropdown menu is collapsed.
+  139 |    */
+  140 |   async openCancelPaymentForNewestCancellableRow(): Promise<void> {
+  141 |     await this.newestCancellableRow.waitFor({ state: "attached", timeout: 30000 });
+  142 |     // Open the row's Bootstrap Action dropdown, then click the (now visible)
+  143 |     // Cancel Payment item.
+  144 |     const toggle = this.newestCancellableRow.locator("a.dropdown-toggle");
+  145 |     await this.clickElement(
+  146 |       this.page,
+  147 |       toggle,
+  148 |       "Action menu toggle on the newest cancellable Payments Review row",
+  149 |     );
+  150 |     const cancelLink = this.newestCancellableRow.locator("a.CancelPaymentReview");
+  151 |     await cancelLink.waitFor({ state: "visible", timeout: 10000 });
+  152 |     await this.clickElement(
+  153 |       this.page,
+  154 |       cancelLink,
+  155 |       "Cancel Payment link on the newest cancellable Payments Review row",
+  156 |     );
+  157 |   }
+  158 | 
+  159 |   /**
+  160 |    * Verifies the Cancel Order Details popup is displayed with its title.
+  161 |    */
+  162 |   async verifyCancelOrderDetailsPopupDisplayed(): Promise<void> {
+  163 |     await this.verifyVisibility(
+  164 |       this.cancelOrderModal,
+  165 |       "Cancel Order Details popup (#ModalCancelOrderOfPaymentReview)",
+  166 |     );
+  167 |     await this.verifyText(
+  168 |       this.cancelOrderModalTitle,
+  169 |       "Cancel Order Details",
+  170 |       "Cancel Order Details popup title",
+  171 |     );
+  172 |   }
+  173 | 
+  174 |   /**
+  175 |    * Verifies the popup header labels are populated (non-empty) and match the
+  176 |    * expected customer/MOP for the payment under cancellation.
+  177 |    * @param expected - { customerName, mop } to assert; PaymentID / CustomerID /
+  178 |    *   TotalAmount are asserted as simply present (non-empty) since they are
+  179 |    *   server-generated.
+  180 |    */
+  181 |   async verifyCancelOrderDetailsPopupFields(expected: {
+  182 |     customerName: string;
+  183 |     mop: string;
+  184 |   }): Promise<void> {
+  185 |     await this.verifyText(this.lblCustomerName, expected.customerName, "Customer Name on Cancel Order Details popup");
+  186 |     await this.verifyText(this.lblMOP, expected.mop, "MOP on Cancel Order Details popup");
+  187 |     await expect(this.lblPaymentID, "Payment ID label should be populated").not.toHaveText("");
+  188 |     await expect(this.lblCustomerID, "Customer ID label should be populated").not.toHaveText("");
+  189 |     await expect(this.lblTotalAmount, "Total Amount label should be populated").not.toHaveText("");
+  190 |   }
+  191 | 
+  192 |   /**
+  193 |    * Verifies the Cancel Order Details table renders its full column set.
+  194 |    */
+  195 |   async verifyCancelOrderDetailsColumns(): Promise<void> {
+  196 |     const expectedColumns = [
+  197 |       "Sr.No.",
+  198 |       "Invoice",
+  199 |       "Recipient Name",
+  200 |       "Delivery Date",
+  201 |       "Order Total",
+  202 |       "Pay Amount",
+  203 |     ];
+  204 |     await this.detailsTable.waitFor({ state: "visible", timeout: 15000 });
+  205 |     const actual = (await this.detailsTableHeaderCells.allInnerTexts()).map((t) => t.trim());
+  206 |     expect(
+  207 |       actual,
+  208 |       `Cancel Order Details table should render columns ${expectedColumns.join(" | ")} (actual: ${actual.join(" | ")})`,
+  209 |     ).toEqual(expectedColumns);
+  210 |   }
+  211 | 
+  212 |   /**
+  213 |    * Asserts the Cancel Order Details table lists the given invoice — the
+  214 |    * correlation check that the popup opened for the just-placed order.
+  215 |    * @param invoiceNumber - Invoice captured at order placement.
+  216 |    */
+  217 |   async verifyInvoiceInCancelOrderDetails(invoiceNumber: string): Promise<void> {
+  218 |     const invoiceCell = this.detailsInvoiceCells.filter({ hasText: invoiceNumber }).first();
+  219 |     await expect(
+  220 |       invoiceCell,
+  221 |       `Cancel Order Details table should list invoice ${invoiceNumber}`,
+> 222 |     ).toBeVisible({ timeout: 15000 });
+      |       ^ Error: Cancel Order Details table should list invoice 2061029235
+  223 |   }
+  224 | 
+  225 |   /**
+  226 |    * Clicks "Confirm Cancel" and captures the `Dashboard/CanelOrderNew`
+  227 |    * payment-cancellation API call, returning its HTTP status and parsed
+  228 |    * `{ IsSuccess, Message }`. The fleeting toast is not a reliable oracle — the
+  229 |    * API body is asserted instead (the toast text equals `result.Message`).
+  230 |    */
+  231 |   async clickConfirmCancelAndCaptureApiResponse(): Promise<{
+  232 |     status: number;
+  233 |     isSuccess: boolean;
+  234 |     message: string;
+  235 |   }> {
+  236 |     const calls = await this.captureApiCallsAndAttachToAllure(
+  237 |       "Cancel Payment (CanelOrderNew)",
+  238 |       async () => {
+  239 |         await this.clickElement(
+  240 |           this.page,
+  241 |           this.confirmCancelButton,
+  242 |           "Confirm Cancel button on Cancel Order Details popup",
+  243 |         );
+  244 |       },
+  245 |       { anchorMethod: "POST", settleMs: 2000 },
+  246 |     );
+  247 |     const call = calls.find(
+  248 |       (c) => c.method === "POST" && /Dashboard\/CanelOrderNew/i.test(c.url),
+  249 |     );
+  250 |     if (!call) {
+  251 |       throw new Error(
+  252 |         "❌ Cancel Payment API call POST Dashboard/CanelOrderNew was not captured after clicking Confirm Cancel.",
+  253 |       );
+  254 |     }
+  255 |     let isSuccess = false;
+  256 |     let message = "";
+  257 |     try {
+  258 |       const body = JSON.parse(call.responseBody);
+  259 |       isSuccess = body.IsSuccess === true;
+  260 |       message = (body.Message ?? "").toString();
+  261 |     } catch {
+  262 |       message = call.responseBody;
+  263 |     }
+  264 |     return { status: call.status, isSuccess, message };
+  265 |   }
+  266 | 
+  267 |   /**
+  268 |    * Verifies the success toast surfaced after a payment cancellation
+  269 |    * ("Order Canceled Successfully"). Union locator matches the toastr toast.
+  270 |    * @param expectedMessage - Expected toast text.
+  271 |    */
+  272 |   async verifyCancelPaymentToaster(expectedMessage: string): Promise<void> {
+  273 |     const toast = this.page
+  274 |       .locator("#toast-container .toast-success, .toast-message, div.toast-success")
+  275 |       .filter({ hasText: expectedMessage })
+  276 |       .first();
+  277 |     await this.verifyVisibilitySoft(toast, `Cancel Payment success toast "${expectedMessage}"`);
+  278 |   }
+  279 | }
+  280 | 
+```

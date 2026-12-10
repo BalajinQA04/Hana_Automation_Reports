@@ -1,0 +1,243 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3332_Recent_Orders_Filter_Status_Functionality.spec.ts >> Hana_T3332 | HANA-TC-3332 | Recent Orders -> Filter -> Status - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3332_Recent_Orders_Filter_Status_Functionality.spec.ts:50:1
+
+# Error details
+
+```
+Error: Row 14 status cell should be "New"
+
+expect(locator).toHaveText(expected) failed
+
+Locator: locator('div#DivDashBoard').locator('td.order-status-col').nth(13)
+Expected pattern: /^\s*New\s*$/i
+Received string:  " Confirm Pickup Pending"
+Timeout: 5000ms
+
+Call log:
+  - Row 14 status cell should be "New" locator('div#DivDashBoard').locator('td.order-status-col').nth(13) with timeout 5000ms
+  - waiting for locator('div#DivDashBoard').locator('td.order-status-col').nth(13)
+    13 × locator resolved to <td role="gridcell" class="hana-grid-row-fullview order-status-col overflowVisible">…</td>
+       - unexpected value " Confirm Pickup Pending"
+
+```
+
+```yaml
+- gridcell " Confirm Pickup Pending":
+  - button " Confirm Pickup"
+  - text: Pending
+```
+
+# Test source
+
+```ts
+  12219 |       startDate,
+  12220 |       "Delivery Date custom-range start picker (#dlvdate1)"
+  12221 |     );
+  12222 |     await this.setDateFilterValueViaEvents(
+  12223 |       this.deliverydateendfilterinput,
+  12224 |       endDate,
+  12225 |       "Delivery Date custom-range end picker (#dlvdate2)"
+  12226 |     );
+  12227 |     await this.verifyValue(
+  12228 |       this.deliverydateendfilterinput,
+  12229 |       endDate,
+  12230 |       "Delivery Date custom-range end picker (#dlvdate2)"
+  12231 |     );
+  12232 |   }
+  12233 | 
+  12234 |   /**
+  12235 |    * Sets a Webdatepicker text input's value and fires `input`/`change`/`blur`
+  12236 |    * without touching keyboard focus — sidesteps the calendar-overlay focus-trap
+  12237 |    * so the value commits to the filter query. Element-scoped `locator.evaluate`
+  12238 |    * (same mechanism as the base-class `jsClearAndType`).
+  12239 |    */
+  12240 |   private async setDateFilterValueViaEvents(
+  12241 |     input: Locator,
+  12242 |     value: string,
+  12243 |     fieldName: string
+  12244 |   ) {
+  12245 |     await input.evaluate((el, v) => {
+  12246 |       const node = el as HTMLInputElement;
+  12247 |       node.value = v;
+  12248 |       node.dispatchEvent(new Event("input", { bubbles: true }));
+  12249 |       node.dispatchEvent(new Event("change", { bubbles: true }));
+  12250 |       node.dispatchEvent(new Event("blur", { bubbles: true }));
+  12251 |     }, value);
+  12252 |     console.log(`✅ Set '${value}' in '${fieldName}' via input/change/blur events`);
+  12253 |   }
+  12254 | 
+  12255 |   /**
+  12256 |    * Builds the "first of the current month" date in EST as MM/DD/YYYY —
+  12257 |    * used as the custom Delivery-Date range start for HANA-TC-3328. Reuses the
+  12258 |    * base-class EST clock (`getFutureDateESTasString(0)`) so no raw `new Date()`
+  12259 |    * leaks into the timezone-sensitive flow.
+  12260 |    */
+  12261 |   async getFirstOfCurrentMonthEST(): Promise<string> {
+  12262 |     const today = await this.getFutureDateESTasString(0); // MM/DD/YYYY
+  12263 |     const [mm, , yyyy] = today.split("/");
+  12264 |     return `${mm}/01/${yyyy}`;
+  12265 |   }
+  12266 | 
+  12267 |   /**
+  12268 |    * Verifies every visible grid row's Sender/Customer cell
+  12269 |    * (`td.order-sender-customer-col`) contains the given fragment — proving the
+  12270 |    * grid was narrowed to only matching customers after Apply (used by the
+  12271 |    * Customer / Customer Address / Customer City State Zip filter cases,
+  12272 |    * AIO-37615 / 37623 / 37631 result #1). The cell text concatenates the
+  12273 |    * customer company, name, address, city, state and zip, so a single-word
+  12274 |    * token from any of those fields is a valid match.
+  12275 |    * @param value - Fragment the customer-family filter was applied with.
+  12276 |    */
+  12277 |   async verifyAllGridRowsSenderContains(value: string) {
+  12278 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  12279 |     await this.waitForPageToBeStable();
+  12280 |     const senderCells = this.recentorderstablegrid.locator(
+  12281 |       "td.order-sender-customer-col"
+  12282 |     );
+  12283 |     const count = await senderCells.count();
+  12284 |     expect(
+  12285 |       count,
+  12286 |       `At least one order row should match customer value "${value}"`
+  12287 |     ).toBeGreaterThan(0);
+  12288 |     for (let i = 0; i < count; i++) {
+  12289 |       await expect(
+  12290 |         senderCells.nth(i),
+  12291 |         `Row ${i + 1} sender/customer cell should contain "${value}"`
+  12292 |       ).toContainText(value, { ignoreCase: true });
+  12293 |     }
+  12294 |   }
+  12295 | 
+  12296 |   /**
+  12297 |    * Verifies every visible grid row's Status cell (`td.order-status-col`)
+  12298 |    * equals the given status — the deterministic proof of the AIO Status-filter
+  12299 |    * pass criterion "only orders matching the selected status are listed"
+  12300 |    * (HANA-TC-3332). @param status - Expected status text (e.g. "New").
+  12301 |    */
+  12302 |   async verifyAllGridRowsStatusEquals(status: string) {
+  12303 |     await this.waitForKendoLoadingMaskToClear(
+  12304 |       "Recent Orders grid (status filter)"
+  12305 |     );
+  12306 |     await this.waitForPageToBeStable();
+  12307 |     const statusCells = this.recentorderstablegrid.locator(
+  12308 |       "td.order-status-col"
+  12309 |     );
+  12310 |     const count = await statusCells.count();
+  12311 |     expect(
+  12312 |       count,
+  12313 |       `At least one order row should match status "${status}"`
+  12314 |     ).toBeGreaterThan(0);
+  12315 |     for (let i = 0; i < count; i++) {
+  12316 |       await expect(
+  12317 |         statusCells.nth(i),
+  12318 |         `Row ${i + 1} status cell should be "${status}"`
+> 12319 |       ).toHaveText(new RegExp(`^\\s*${status}\\s*$`, "i"));
+        |         ^ Error: Row 14 status cell should be "New"
+  12320 |     }
+  12321 |   }
+  12322 | 
+  12323 |   /**
+  12324 |    * Verifies every visible grid row's Order Details cell
+  12325 |    * (`td.order-orderdetail-col`) contains the given fragment — used to prove
+  12326 |    * the Delivery Type ("Delivery Type: Delivery") and Order Type
+  12327 |    * ("Type: Phone Order") filters narrowed the grid to only matching orders
+  12328 |    * (HANA-TC-3333 / 3334). The cell concatenates Type / Delivery Type / MOP, so
+  12329 |    * pass a distinctive labelled fragment.
+  12330 |    * @param fragment - Labelled fragment (e.g. "Delivery Type: Delivery").
+  12331 |    * @param fieldName - Human label for error messages.
+  12332 |    */
+  12333 |   async verifyAllGridRowsOrderDetailContains(
+  12334 |     fragment: string,
+  12335 |     fieldName: string
+  12336 |   ) {
+  12337 |     await this.waitForKendoLoadingMaskToClear(
+  12338 |       `Recent Orders grid (${fieldName} filter)`
+  12339 |     );
+  12340 |     await this.waitForPageToBeStable();
+  12341 |     const detailCells = this.recentorderstablegrid.locator(
+  12342 |       "td.order-orderdetail-col"
+  12343 |     );
+  12344 |     const count = await detailCells.count();
+  12345 |     expect(
+  12346 |       count,
+  12347 |       `At least one order row should match ${fieldName} "${fragment}"`
+  12348 |     ).toBeGreaterThan(0);
+  12349 |     for (let i = 0; i < count; i++) {
+  12350 |       await expect(
+  12351 |         detailCells.nth(i),
+  12352 |         `Row ${i + 1} order-details cell should contain "${fragment}"`
+  12353 |       ).toContainText(fragment, { ignoreCase: true });
+  12354 |     }
+  12355 |   }
+  12356 | 
+  12357 |   /**
+  12358 |    * HANA-TC-3343 — verifies the first order row's "Order Details" cell
+  12359 |    * (`td.order-orderdetail-col`) shows all three structured lines: the order
+  12360 |    * Type, the Delivery Type and the MOP (mode of payment). MCP-verified on
+  12361 |    * live: the cell renders "Type: Phone Order", "Delivery Type: Delivery" and
+  12362 |    * "MOP: COD - Cash On Delivery" on separate lines. The order-Type label is
+  12363 |    * anchored on a line boundary so it is not satisfied by the "Delivery Type:"
+  12364 |    * substring.
+  12365 |    * @param labels - `{ type, deliveryType, mop }` label strings from testData.
+  12366 |    */
+  12367 |   async verifyFirstRowOrderDetailsCellStructure(labels: {
+  12368 |     type: string;
+  12369 |     deliveryType: string;
+  12370 |     mop: string;
+  12371 |   }) {
+  12372 |     await this.waitForKendoLoadingMaskToClear(
+  12373 |       "Recent Orders grid (order details cell)"
+  12374 |     );
+  12375 |     await this.waitForPageToBeStable();
+  12376 |     const cell = this.recentorderstablegrid
+  12377 |       .locator("td.order-orderdetail-col")
+  12378 |       .first();
+  12379 |     await this.verifyVisibility(
+  12380 |       cell,
+  12381 |       "Order Details cell of the first order row"
+  12382 |     );
+  12383 |     const text = (await cell.innerText()).replace(/\t/g, " ");
+  12384 |     expect(
+  12385 |       text,
+  12386 |       `Order Details cell should show "${labels.type}: <value>"`
+  12387 |     ).toMatch(new RegExp(`(^|\\n)\\s*${labels.type}:\\s*\\S+`));
+  12388 |     expect(
+  12389 |       text,
+  12390 |       `Order Details cell should show "${labels.deliveryType}: <value>"`
+  12391 |     ).toMatch(new RegExp(`${labels.deliveryType}:\\s*\\S+`));
+  12392 |     expect(
+  12393 |       text,
+  12394 |       `Order Details cell should show "${labels.mop}: <value>"`
+  12395 |     ).toMatch(new RegExp(`${labels.mop}:\\s*\\S+`));
+  12396 |   }
+  12397 | 
+  12398 |   /**
+  12399 |    * HANA-TC-3344 — verifies the first order row's "Recipient" cell
+  12400 |    * (`td.order-recipient-col`) shows the recipient name, address and phone.
+  12401 |    * Assertion is structural (deterministic across tenants regardless of the
+  12402 |    * runtime recipient): the cell carries a US phone-number pattern and at
+  12403 |    * least three non-empty lines (name, address, city/state/zip, phone).
+  12404 |    * MCP-verified on live.
+  12405 |    */
+  12406 |   async verifyFirstRowRecipientCellStructure() {
+  12407 |     await this.waitForKendoLoadingMaskToClear(
+  12408 |       "Recent Orders grid (recipient cell)"
+  12409 |     );
+  12410 |     await this.waitForPageToBeStable();
+  12411 |     const cell = this.recentorderstablegrid
+  12412 |       .locator("td.order-recipient-col")
+  12413 |       .first();
+  12414 |     await this.verifyVisibility(cell, "Recipient cell of the first order row");
+  12415 |     const lines = (await cell.innerText())
+  12416 |       .split("\n")
+  12417 |       .map((l) => l.trim())
+  12418 |       .filter(Boolean);
+  12419 |     // Name — the first non-empty line must carry an alphabetic recipient name.
+```

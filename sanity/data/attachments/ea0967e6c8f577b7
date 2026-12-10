@@ -1,0 +1,273 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3325_Recent_Orders_Filter_Card_Message_Functionality.spec.ts >> Hana_T3325 | HANA-TC-3325 | Recent Orders -> Filter -> Card Message - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3325_Recent_Orders_Filter_Card_Message_Functionality.spec.ts:50:1
+
+# Error details
+
+```
+Error: ❌ Failed to search and select recipient address1 in phone order page
+Address : 600 Blue Jay Drive, Washington, MO
+Reason  : Autosuggestion not displayed after 3 attempts
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f40e1]:
+  - generic [ref=f40e3]:
+    - generic [ref=f40e4]:
+      - link [ref=f40e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f40e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f40e10]:
+      - generic [ref=f40e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f40e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f40e16]
+        - generic [ref=f40e18]:
+          - textbox "Username" [ref=f40e20]
+          - textbox "Password" [ref=f40e22]
+          - generic [ref=f40e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f40e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f40e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f40e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f40e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f40e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f40e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f40e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f40e32]:
+        - img "Hana Software" [ref=f40e33]
+        - generic [ref=f40e34]:
+          - text: Need Help?
+          - paragraph [ref=f40e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f40e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f40e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+  - iframe [ref=f40e39]:
+    - button "Open chat" [ref=f42e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  3336 |     await target.waitFor({ state: "visible", timeout: 10000 });
+  3337 |     await this.clickElement(
+  3338 |       this.page,
+  3339 |       target,
+  3340 |       suggestionText
+  3341 |         ? `Recipient attention autosuggestion '${suggestionText}'`
+  3342 |         : "First recipient attention autosuggestion",
+  3343 |     );
+  3344 |   }
+  3345 | 
+  3346 |   /**
+  3347 |    * Verifies key recipient fields are populated with non-empty values.
+  3348 |    */
+  3349 |   async verifyRecipientCoreFieldsArePopulated(): Promise<void> {
+  3350 |     await expect(this.recipientaddress1Input).toHaveValue(/.+/, { timeout: 10000 });
+  3351 |     await expect(this.recipientzipCodeInput).toHaveValue(/.+/, { timeout: 10000 });
+  3352 |     await expect(this.recipientcityInput).toHaveValue(/.+/, { timeout: 10000 });
+  3353 |     await expect(this.recipientstateInput).toHaveValue(/.+/, { timeout: 10000 });
+  3354 |     await expect(this.recipientphone1Input).toHaveValue(/.+/, { timeout: 10000 });
+  3355 |   }
+  3356 | 
+  3357 |   /**
+  3358 |    * Verifies recipient attention field is populated with a non-empty value.
+  3359 |    */
+  3360 |   async verifyRecipientAttentionFieldPopulated(): Promise<void> {
+  3361 |     await expect(this.recipientattentionInput).toHaveValue(/.+/, { timeout: 10000 });
+  3362 |   }
+  3363 | 
+  3364 |   /**
+  3365 |    * Verifies the Recipient Attention input is rendered and visible on the page.
+  3366 |    */
+  3367 |   async verifyRecipientAttentionFieldDisplayed(): Promise<void> {
+  3368 |     await this.verifyVisibility(
+  3369 |       this.recipientattentionInput,
+  3370 |       "Recipient Attention textbox field on Phone order page",
+  3371 |     );
+  3372 |   }
+  3373 | 
+  3374 |   /**
+  3375 |    * Searches Recipient Address1 And Select Autosuggestion on the page.
+  3376 |    * @param fulladdress - Address value used for this action.
+  3377 |    */
+  3378 |   async searchRecipientAddress1AndSelectAutosuggestion(
+  3379 |     fulladdress: string,
+  3380 |   ): Promise<void> {
+  3381 |     const addressSuggestion = this.page.locator(
+  3382 |       `//input[@id='reciAddress1']/following-sibling::ul//li[contains(text(),'${fulladdress}')]`,
+  3383 |     );
+  3384 | 
+  3385 |     let selected = false;
+  3386 | 
+  3387 |     // Capture the Google autosuggestion API traffic (server proxy
+  3388 |     // /GoogleAutoCompleteAddress + /AddressVerfication and/or the Google Places
+  3389 |     // SDK on maps.googleapis.com) and attach request/response/status to Allure.
+  3390 |     // A 4xx/5xx additionally attaches the payload sent + response received.
+  3391 |     // Self-completing action (waits for suggestion, then clicks) — no POST
+  3392 |     // anchor; a short settle catches the selection-triggered verify call.
+  3393 |     await this.captureApiCallsAndAttachToAllure(
+  3394 |       "Recipient Address1 Google Autosuggestion",
+  3395 |       async () => {
+  3396 |         // The Google Places autosuggestion can be slow or render empty on the
+  3397 |         // first keystrokes (external API). Retry the clear + type to re-trigger
+  3398 |         // the dropdown and wait longer before giving up.
+  3399 |         for (let attempt = 1; attempt <= 3; attempt++) {
+  3400 |           try {
+  3401 |             await this.recipientaddress1Input.fill("");
+  3402 |             await this.typeSequentially(
+  3403 |               this.recipientaddress1Input,
+  3404 |               fulladdress,
+  3405 |               `Recipient address1 textbox field (attempt ${attempt})`,
+  3406 |             );
+  3407 | 
+  3408 |             await addressSuggestion
+  3409 |               .first()
+  3410 |               .waitFor({ state: "visible", timeout: 10000 })
+  3411 |               .catch(() => {});
+  3412 | 
+  3413 |             if (
+  3414 |               await addressSuggestion
+  3415 |                 .first()
+  3416 |                 .isVisible()
+  3417 |                 .catch(() => false)
+  3418 |             ) {
+  3419 |               await this.clickElement(
+  3420 |                 this.page,
+  3421 |                 addressSuggestion.first(),
+  3422 |                 "First Match recipient address1 from autosuggestion",
+  3423 |               );
+  3424 |               selected = true;
+  3425 |               return;
+  3426 |             }
+  3427 |           } catch {
+  3428 |             // Swallow and retry — final failure is thrown below.
+  3429 |           }
+  3430 |         }
+  3431 |       },
+  3432 |       { urlContains: ["googleapis", "address"], settleMs: 1500 },
+  3433 |     );
+  3434 | 
+  3435 |     if (!selected) {
+> 3436 |       throw new Error(
+       |             ^ Error: ❌ Failed to search and select recipient address1 in phone order page
+  3437 |         `❌ Failed to search and select recipient address1 in phone order page\n` +
+  3438 |           `Address : ${fulladdress}\n` +
+  3439 |           `Reason  : Autosuggestion not displayed after 3 attempts`,
+  3440 |       );
+  3441 |     }
+  3442 |   }
+  3443 | 
+  3444 |   /**
+  3445 |    * Types a full recipient address and selects the FIRST returned
+  3446 |    * autosuggestion, regardless of how Google formats the dropdown text.
+  3447 |    *
+  3448 |    * Unlike {@link searchRecipientAddress1AndSelectAutosuggestion}, which
+  3449 |    * requires the dropdown `<li>` to literally contain the typed string, this
+  3450 |    * variant tolerates Google's own normalization (e.g. "US Hwy 50" → "US-50",
+  3451 |    * "E 5th St" → "East 5th Street", "Main Street" → "Main St"). For a fully
+  3452 |    * typed street+city+state query the first suggestion IS the intended
+  3453 |    * address, so this is the robust choice for flows (payment-section specs)
+  3454 |    * that only need a valid geocoded delivery address and do not re-verify the
+  3455 |    * recipient address text downstream. Use the strict variant when a spec must
+  3456 |    * assert an exact address/city/zip match.
+  3457 |    * @param fulladdress - Full "street, city, state" search string to type.
+  3458 |    */
+  3459 |   async searchRecipientAddress1AndSelectFirstAutosuggestion(
+  3460 |     fulladdress: string,
+  3461 |   ): Promise<void> {
+  3462 |     const anySuggestion = this.page.locator(
+  3463 |       `//input[@id='reciAddress1']/following-sibling::ul//li`,
+  3464 |     );
+  3465 | 
+  3466 |     let selected = false;
+  3467 | 
+  3468 |     await this.captureApiCallsAndAttachToAllure(
+  3469 |       "Recipient Address1 Google Autosuggestion (first match)",
+  3470 |       async () => {
+  3471 |         // The Google Places autosuggestion can be slow or render empty on the
+  3472 |         // first keystrokes (external API). Retry the clear + type to re-trigger
+  3473 |         // the dropdown and wait longer before giving up.
+  3474 |         for (let attempt = 1; attempt <= 3; attempt++) {
+  3475 |           try {
+  3476 |             await this.recipientaddress1Input.fill("");
+  3477 |             await this.typeSequentially(
+  3478 |               this.recipientaddress1Input,
+  3479 |               fulladdress,
+  3480 |               `Recipient address1 textbox field (attempt ${attempt})`,
+  3481 |             );
+  3482 | 
+  3483 |             await anySuggestion
+  3484 |               .first()
+  3485 |               .waitFor({ state: "visible", timeout: 10000 })
+  3486 |               .catch(() => {});
+  3487 | 
+  3488 |             if (
+  3489 |               await anySuggestion
+  3490 |                 .first()
+  3491 |                 .isVisible()
+  3492 |                 .catch(() => false)
+  3493 |             ) {
+  3494 |               await this.clickElement(
+  3495 |                 this.page,
+  3496 |                 anySuggestion.first(),
+  3497 |                 "First recipient address1 autosuggestion",
+  3498 |               );
+  3499 |               selected = true;
+  3500 |               return;
+  3501 |             }
+  3502 |           } catch {
+  3503 |             // Swallow and retry — final failure is thrown below.
+  3504 |           }
+  3505 |         }
+  3506 |       },
+  3507 |       { urlContains: ["googleapis", "address"], settleMs: 1500 },
+  3508 |     );
+  3509 | 
+  3510 |     if (!selected) {
+  3511 |       throw new Error(
+  3512 |         `❌ Failed to search and select recipient address1 in phone order page\n` +
+  3513 |           `Address : ${fulladdress}\n` +
+  3514 |           `Reason  : No autosuggestion returned after 3 attempts`,
+  3515 |       );
+  3516 |     }
+  3517 |   }
+  3518 | 
+  3519 |   /**
+  3520 |    * Searches Recipient Address1 And Select Autosuggestion on the page.
+  3521 |    * @param fulladdress - Address value used for this action.
+  3522 |    */
+  3523 |   async search_RecipientAddress1_And_SelectAutosuggestion(
+  3524 |     fulladdress: string,
+  3525 |   ): Promise<void> {
+  3526 |     // ⚡ Fast typing
+  3527 |     await this.recipientaddress1Input.fill(fulladdress);
+  3528 | 
+  3529 |     // autosuggestion locator (faster CSS locator)
+  3530 |     const addressSuggestion = this.page
+  3531 |       .locator("#reciAddress1 + ul li", { hasText: fulladdress })
+  3532 |       .first();
+  3533 | 
+  3534 |     // wait only until suggestion appears
+  3535 |     await addressSuggestion.waitFor({ state: "visible", timeout: 3000 });
+  3536 | 
+```

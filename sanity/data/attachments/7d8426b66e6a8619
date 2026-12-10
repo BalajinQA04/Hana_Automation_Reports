@@ -1,0 +1,2023 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3328_Recent_Orders_Filter_Delivery_Date_Custom_Range_Functionality.spec.ts >> Hana_T3328 | HANA-TC-3328 | Recent Orders -> Filter -> Delivery Date custom range - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3328_Recent_Orders_Filter_Delivery_Date_Custom_Range_Functionality.spec.ts:50:1
+
+# Error details
+
+```
+Error: ❌ Visibility Verification Failed
+Field Name : Filtered grid should list the created order invoice "2061029450"
+Expected   : Element should be visible
+Attempts   : 3 (each 10s)
+Max Wait   : 30s
+URL        : https://hanafloralpos3.com/Dashboard/Order
+ReadyState : complete
+Matches    : 0
+Visible    : false
+Error Type : Locator Not Found / Incorrect Locator
+Details    : expect(locator).toBeVisible() failed
+
+Locator: locator('div#DivDashBoard').locator('span.set-invoice-number').filter({ hasText: '2061029450' }).first()
+Expected: visible
+Timeout: 4510ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('div#DivDashBoard').locator('span.set-invoice-number').filter({ hasText: '2061029450' }).first() with timeout 4510ms
+  - waiting for locator('div#DivDashBoard').locator('span.set-invoice-number').filter({ hasText: '2061029450' }).first()
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f60e1]:
+  - generic [ref=f60e2]:
+    - generic [ref=f60e3]:
+      - generic [ref=f60e4] [cursor=pointer]:
+        - generic [ref=f60e5]: 
+        - generic [ref=f60e6]: hana
+      - list [ref=f60e8]:
+        - listitem [ref=f60e9] [cursor=pointer]:
+          - link "Orders" [ref=f60e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f60e13] [cursor=pointer]:
+          - link "Customers" [ref=f60e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f60e17] [cursor=pointer]:
+          - link "Marketing" [ref=f60e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f60e21] [cursor=pointer]:
+          - link "Configuration" [ref=f60e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f60e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f60e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f60e28]: Proposals
+            - generic [ref=f60e29]: (5)
+        - listitem [ref=f60e30] [cursor=pointer]:
+          - link "Procurement" [ref=f60e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f60e34] [cursor=pointer]:
+          - generic [ref=f60e35]: Reports
+        - listitem [ref=f60e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f60e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f60e43]:
+        - listitem [ref=f60e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f60e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f60e46]: 
+            - generic [ref=f60e47]: Punch Clock
+    - generic [ref=f60e48]:
+      - navigation [ref=f60e50]:
+        - generic [ref=f60e51]:
+          - generic [ref=f60e52]:
+            - text:   
+            - link " 13" [ref=f60e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f60e54]: 
+              - generic [ref=f60e55]: "13"
+            - link " 46" [ref=f60e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f60e58]: 
+              - generic [ref=f60e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f60e61]:
+          - list [ref=f60e62]:
+            - listitem [ref=f60e63]:
+              - button "New Order" [expanded] [ref=f60e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f60e67]: 
+                - text: New Order
+            - listitem [ref=f60e69]:
+              - button "Dispatch" [expanded] [ref=f60e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f60e73]: 
+                - text: Dispatch
+            - listitem [ref=f60e75]:
+              - button [expanded] [ref=f60e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f60e77]: 
+          - list [ref=f60e78]:
+            - listitem
+            - listitem [ref=f60e79]:
+              - generic [ref=f60e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f60e81]
+            - listitem [ref=f60e82]:
+              - link "" [ref=f60e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f60e85]:
+              - generic [ref=f60e87]:
+                - button "Notifications" [ref=f60e89] [cursor=pointer]:
+                  - generic [ref=f60e94]: "30"
+                - text:                                 
+            - listitem [ref=f60e95]:
+              - button [ref=f60e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f60e97]: 
+              - text:    
+            - listitem [ref=f60e98]:
+              - button [expanded] [ref=f60e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f60e100]: 
+            - listitem [ref=f60e101]:
+              - button [expanded] [ref=f60e102] [cursor=pointer]
+            - listitem [ref=f60e104]:
+              - button "" [ref=f60e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f60e107]:
+        - generic [ref=f60e112]:
+          - generic [ref=f60e113]:
+            - generic [ref=f60e116] [cursor=pointer]:
+              - generic [ref=f60e117]: 
+              - combobox [ref=f60e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f60e127]:
+              - generic [ref=f60e128]: Date Selection
+              - textbox [ref=f60e130] [cursor=pointer]: 12/11/2026
+          - generic [ref=f60e131]:
+            - generic [ref=f60e133] [cursor=pointer]:
+              - generic [ref=f60e134]: Pending Pickups
+              - generic [ref=f60e136]: "13"
+            - generic [ref=f60e139] [cursor=pointer]:
+              - generic [ref=f60e140]: Pending Deliveries
+              - generic [ref=f60e142]: "27"
+            - generic [ref=f60e145] [cursor=pointer]:
+              - generic [ref=f60e146]: Pending Confirmations
+              - generic [ref=f60e148]: "1"
+        - generic [ref=f60e154]:
+          - generic [ref=f60e155]:
+            - generic [ref=f60e157]:
+              - button "Last 7 days" [ref=f60e160] [cursor=pointer]
+              - generic [ref=f60e164]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f60e165]
+              - generic [ref=f60e166]:
+                - generic [ref=f60e167]:
+                  - text:   
+                  - generic [ref=f60e168]:
+                    - generic [ref=f60e169] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f60e170]: 
+                      - text: ..
+                    - link [ref=f60e171] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f60e172]: 
+                - generic [ref=f60e173] [cursor=pointer]:
+                  - button [ref=f60e175]
+                  - generic [ref=f60e177]: Filters
+                  - text: "|"
+                - generic [ref=f60e178]:
+                  - generic [ref=f60e179]:
+                    - generic [aria-hidden] [ref=f60e181] [cursor=pointer]
+                    - generic [ref=f60e183]: "Sort by :"
+                  - combobox [ref=f60e184]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f60e186]:
+              - grid [ref=f60e189]:
+                - rowgroup [ref=f60e200]:
+                  - row [ref=f60e201]:
+                    - columnheader [ref=f60e202]:
+                      - checkbox [ref=f60e203] [cursor=pointer]
+                    - columnheader "Action" [ref=f60e204]
+                    - columnheader "Invoice" [ref=f60e205]
+                    - columnheader "Status" [ref=f60e206]
+                    - columnheader "Order Details" [ref=f60e207]
+                    - columnheader "Recipient" [ref=f60e208]
+                    - columnheader "Sender/Customer" [ref=f60e209]
+                    - columnheader "Date" [ref=f60e210]
+                    - columnheader "Value" [ref=f60e211]
+              - grid [ref=f60e213]:
+                - rowgroup [ref=f60e224]:
+                  - row [ref=f60e225]:
+                    - gridcell [ref=f60e226]:
+                      - checkbox [ref=f60e227] [cursor=pointer]
+                    - gridcell "   " [ref=f60e228]:
+                      - link "" [ref=f60e232] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e236]:
+                        - link "" [ref=f60e237] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e239] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f60e240]: 
+                    - gridcell "2061029436" [ref=f60e241]
+                    - gridcell "Cancelled" [ref=f60e242]
+                    - gridcell [ref=f60e243]:
+                      - table [ref=f60e244]:
+                        - rowgroup [ref=f60e245]:
+                          - row [ref=f60e246]:
+                            - cell "Type:" [ref=f60e247]
+                            - cell "Walkin Sales" [ref=f60e248]
+                          - row [ref=f60e249]:
+                            - cell "Delivery Type:" [ref=f60e250]
+                            - cell "Pick Up" [ref=f60e251]
+                          - row [ref=f60e252]:
+                            - cell "MOP:" [ref=f60e253]
+                            - cell "Invoice/House Account" [ref=f60e254]
+                    - gridcell [ref=f60e255]
+                    - gridcell [ref=f60e256]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e257] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e260]:
+                      - table [ref=f60e261]:
+                        - rowgroup [ref=f60e262]:
+                          - row [ref=f60e263]:
+                            - cell "Thursday" [ref=f60e264]
+                          - row [ref=f60e265]:
+                            - cell [ref=f60e266]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e267]: 12/10/2026
+                          - row [ref=f60e268]:
+                            - 'cell "Order Date: 12/10/2026 04:54:55 PM" [ref=f60e269]'
+                          - row [ref=f60e270]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e271]'
+                    - gridcell "$269.10" [ref=f60e272]
+                  - row [ref=f60e273]:
+                    - gridcell [ref=f60e274]:
+                      - checkbox [ref=f60e275] [cursor=pointer]
+                    - gridcell "   " [ref=f60e276]:
+                      - link "" [ref=f60e280] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e284]:
+                        - link "" [ref=f60e285] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e287] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f60e288]: 
+                    - gridcell "2061029435" [ref=f60e289]
+                    - gridcell "Cancelled" [ref=f60e290]
+                    - gridcell [ref=f60e291]:
+                      - table [ref=f60e292]:
+                        - rowgroup [ref=f60e293]:
+                          - row [ref=f60e294]:
+                            - cell "Type:" [ref=f60e295]
+                            - cell "Walkin Sales" [ref=f60e296]
+                          - row [ref=f60e297]:
+                            - cell "Delivery Type:" [ref=f60e298]
+                            - cell "Pick Up" [ref=f60e299]
+                          - row [ref=f60e300]:
+                            - cell "MOP:" [ref=f60e301]
+                            - cell "Gift Card" [ref=f60e302]
+                    - gridcell [ref=f60e303]
+                    - gridcell [ref=f60e304]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e305] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e308]:
+                      - table [ref=f60e309]:
+                        - rowgroup [ref=f60e310]:
+                          - row [ref=f60e311]:
+                            - cell "Thursday" [ref=f60e312]
+                          - row [ref=f60e313]:
+                            - cell [ref=f60e314]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e315]: 12/10/2026
+                          - row [ref=f60e316]:
+                            - 'cell "Order Date: 12/10/2026 04:54:26 PM" [ref=f60e317]'
+                          - row [ref=f60e318]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e319]'
+                    - gridcell "$269.10" [ref=f60e320]
+                  - row [ref=f60e321]:
+                    - gridcell [ref=f60e322]:
+                      - checkbox [ref=f60e323] [cursor=pointer]
+                    - gridcell "   " [ref=f60e324]:
+                      - link "" [ref=f60e328] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e332]:
+                        - link "" [ref=f60e333] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e335] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f60e336]: 
+                    - gridcell "2061029434" [ref=f60e337]
+                    - gridcell "Cancelled" [ref=f60e338]
+                    - gridcell [ref=f60e339]:
+                      - table [ref=f60e340]:
+                        - rowgroup [ref=f60e341]:
+                          - row [ref=f60e342]:
+                            - cell "Type:" [ref=f60e343]
+                            - cell "Walkin Sales" [ref=f60e344]
+                          - row [ref=f60e345]:
+                            - cell "Delivery Type:" [ref=f60e346]
+                            - cell "Pick Up" [ref=f60e347]
+                          - row [ref=f60e348]:
+                            - cell "MOP:" [ref=f60e349]
+                            - cell "Donation" [ref=f60e350]
+                    - gridcell [ref=f60e351]
+                    - gridcell [ref=f60e352]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e353] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e356]:
+                      - table [ref=f60e357]:
+                        - rowgroup [ref=f60e358]:
+                          - row [ref=f60e359]:
+                            - cell "Thursday" [ref=f60e360]
+                          - row [ref=f60e361]:
+                            - cell [ref=f60e362]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e363]: 12/10/2026
+                          - row [ref=f60e364]:
+                            - 'cell "Order Date: 12/10/2026 04:53:01 PM" [ref=f60e365]'
+                          - row [ref=f60e366]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e367]'
+                    - gridcell "$269.10" [ref=f60e368]
+                  - row [ref=f60e369]:
+                    - gridcell [ref=f60e370]:
+                      - checkbox [ref=f60e371] [cursor=pointer]
+                    - gridcell "   " [ref=f60e372]:
+                      - link "" [ref=f60e376] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e380]:
+                        - link "" [ref=f60e381] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e383] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f60e384]: 
+                    - 'gridcell "2061029433  Bal Amt: $269.10" [ref=f60e385]':
+                      - text: "2061029433"
+                      - generic [ref=f60e386]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e389]: $269.10
+                    - gridcell "Delivered" [ref=f60e390]
+                    - gridcell [ref=f60e391]:
+                      - table [ref=f60e392]:
+                        - rowgroup [ref=f60e393]:
+                          - row [ref=f60e394]:
+                            - cell "Type:" [ref=f60e395]
+                            - cell "Walkin Sales" [ref=f60e396]
+                          - row [ref=f60e397]:
+                            - cell "Delivery Type:" [ref=f60e398]
+                            - cell "Pick Up" [ref=f60e399]
+                          - row [ref=f60e400]:
+                            - cell "MOP:" [ref=f60e401]
+                            - cell "Check" [ref=f60e402]
+                    - gridcell [ref=f60e403]
+                    - gridcell [ref=f60e404]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e405] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e408]:
+                      - table [ref=f60e409]:
+                        - rowgroup [ref=f60e410]:
+                          - row [ref=f60e411]:
+                            - cell "Thursday" [ref=f60e412]
+                          - row [ref=f60e413]:
+                            - cell [ref=f60e414]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e415]: 12/10/2026
+                          - row [ref=f60e416]:
+                            - 'cell "Order Date: 12/10/2026 04:50:20 PM" [ref=f60e417]'
+                          - row [ref=f60e418]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e419]'
+                    - gridcell "$269.10" [ref=f60e420]
+                  - row [ref=f60e421]:
+                    - gridcell [ref=f60e422]:
+                      - checkbox [ref=f60e423] [cursor=pointer]
+                    - gridcell "    " [ref=f60e424]:
+                      - link "" [ref=f60e428] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e431]:
+                        - link "" [ref=f60e433] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e436]:
+                          - link "" [ref=f60e437] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e439] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e440]: 
+                    - 'gridcell "2061029410  Bal Amt: $146.40 Exactly At 5:30 PM Church" [ref=f60e441]':
+                      - text: "2061029410"
+                      - generic [ref=f60e442]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e445]: $146.40
+                      - generic [ref=f60e446]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e447]
+                    - gridcell [ref=f60e448]:
+                      - table [ref=f60e449]:
+                        - rowgroup [ref=f60e450]:
+                          - row [ref=f60e451]:
+                            - cell "Type:" [ref=f60e452]
+                            - cell "Phone Order" [ref=f60e453]
+                          - row [ref=f60e454]:
+                            - cell "Delivery Type:" [ref=f60e455]
+                            - cell "Delivery" [ref=f60e456]
+                          - row [ref=f60e457]:
+                            - cell "MOP:" [ref=f60e458]
+                            - cell "Invoice/House Account" [ref=f60e459]
+                    - gridcell [ref=f60e460]:
+                      - text: Lilly O'Keefe600 Blue Jay Dr 6395 School Street Washington MO 63090
+                      - link "910-237-1331" [ref=f60e461] [cursor=pointer]:
+                        - /url: tel:910-237-1331
+                    - gridcell [ref=f60e464]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e465] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e468]:
+                      - table [ref=f60e469]:
+                        - rowgroup [ref=f60e470]:
+                          - row [ref=f60e471]:
+                            - cell "Thursday" [ref=f60e472]
+                          - row [ref=f60e473]:
+                            - cell [ref=f60e474]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e475]: 12/10/2026
+                          - row [ref=f60e476]:
+                            - 'cell "Order Date: 12/10/2026 02:07:17 PM" [ref=f60e477]'
+                          - row [ref=f60e478]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e479]'
+                    - gridcell "$289.10" [ref=f60e480]
+                  - row [ref=f60e481]:
+                    - gridcell [ref=f60e482]:
+                      - checkbox [ref=f60e483] [cursor=pointer]
+                    - gridcell "    " [ref=f60e484]:
+                      - link "" [ref=f60e488] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e491]:
+                        - link "" [ref=f60e493] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e496]:
+                          - link "" [ref=f60e497] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e499] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e500]: 
+                    - 'gridcell "2061029409  Bal Amt: $146.40 Exactly At 5:30 PM Church" [ref=f60e501]':
+                      - text: "2061029409"
+                      - generic [ref=f60e502]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e505]: $146.40
+                      - generic [ref=f60e506]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e507]
+                    - gridcell [ref=f60e508]:
+                      - table [ref=f60e509]:
+                        - rowgroup [ref=f60e510]:
+                          - row [ref=f60e511]:
+                            - cell "Type:" [ref=f60e512]
+                            - cell "Phone Order" [ref=f60e513]
+                          - row [ref=f60e514]:
+                            - cell "Delivery Type:" [ref=f60e515]
+                            - cell "Delivery" [ref=f60e516]
+                          - row [ref=f60e517]:
+                            - cell "MOP:" [ref=f60e518]
+                            - cell "Invoice/House Account" [ref=f60e519]
+                    - gridcell [ref=f60e520]:
+                      - text: Isabell Leannon600 Blue Jay Dr 8447 The Laurels Washington MO 63090
+                      - link "912-190-4046" [ref=f60e521] [cursor=pointer]:
+                        - /url: tel:912-190-4046
+                    - gridcell [ref=f60e524]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e525] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e528]:
+                      - table [ref=f60e529]:
+                        - rowgroup [ref=f60e530]:
+                          - row [ref=f60e531]:
+                            - cell "Thursday" [ref=f60e532]
+                          - row [ref=f60e533]:
+                            - cell [ref=f60e534]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e535]: 12/10/2026
+                          - row [ref=f60e536]:
+                            - 'cell "Order Date: 12/10/2026 02:07:06 PM" [ref=f60e537]'
+                          - row [ref=f60e538]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e539]'
+                    - gridcell "$289.10" [ref=f60e540]
+                  - row [ref=f60e541]:
+                    - gridcell [ref=f60e542]:
+                      - checkbox [ref=f60e543] [cursor=pointer]
+                    - gridcell "    " [ref=f60e544]:
+                      - link "" [ref=f60e548] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e551]:
+                        - link "" [ref=f60e553] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e556]:
+                          - link "" [ref=f60e557] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e559] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e560]: 
+                    - gridcell "2061029408  Around 3:20 PM Church" [ref=f60e561]:
+                      - text: "2061029408"
+                      - generic [ref=f60e562]: 
+                      - generic [ref=f60e565]: Around 3:20 PM Church
+                    - gridcell "New" [ref=f60e566]
+                    - gridcell [ref=f60e567]:
+                      - table [ref=f60e568]:
+                        - rowgroup [ref=f60e569]:
+                          - row [ref=f60e570]:
+                            - cell "Type:" [ref=f60e571]
+                            - cell "Phone Order" [ref=f60e572]
+                          - row [ref=f60e573]:
+                            - cell "Delivery Type:" [ref=f60e574]
+                            - cell "Delivery" [ref=f60e575]
+                          - row [ref=f60e576]:
+                            - cell "MOP:" [ref=f60e577]
+                            - cell "Cash" [ref=f60e578]
+                    - gridcell [ref=f60e579]:
+                      - text: Zara Friesen207 Depot St 301 West Front St 3845Marthasville MO 63357
+                      - link "975-783-5750" [ref=f60e580] [cursor=pointer]:
+                        - /url: tel:975-783-5750
+                    - gridcell [ref=f60e583]:
+                      - text: Pemberton Petals Floral (QA) | Dahlia Pemberton742 Magnolia Ave Saint Louis MO 63110
+                      - link "636-555-0174" [ref=f60e584] [cursor=pointer]:
+                        - /url: tel:636-555-0174
+                    - gridcell [ref=f60e587]:
+                      - table [ref=f60e588]:
+                        - rowgroup [ref=f60e589]:
+                          - row [ref=f60e590]:
+                            - cell "Thursday" [ref=f60e591]
+                          - row [ref=f60e592]:
+                            - cell [ref=f60e593]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e594]: 12/10/2026
+                          - row [ref=f60e595]:
+                            - 'cell "Order Date: 12/10/2026 02:05:10 PM" [ref=f60e596]'
+                          - row [ref=f60e597]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e598]'
+                    - gridcell "$289.10" [ref=f60e599]
+                  - row [ref=f60e600]:
+                    - gridcell [ref=f60e601]:
+                      - checkbox [ref=f60e602] [cursor=pointer]
+                    - gridcell "    " [ref=f60e603]:
+                      - link "" [ref=f60e607] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e610]:
+                        - link "" [ref=f60e612] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e615]:
+                          - link "" [ref=f60e616] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e618] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e619]: 
+                    - gridcell "2061029407  Exactly At 5:30 PM Church" [ref=f60e620]:
+                      - text: "2061029407"
+                      - generic [ref=f60e621]: 
+                      - generic [ref=f60e624]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e625]
+                    - gridcell [ref=f60e626]:
+                      - table [ref=f60e627]:
+                        - rowgroup [ref=f60e628]:
+                          - row [ref=f60e629]:
+                            - cell "Type:" [ref=f60e630]
+                            - cell "Phone Order" [ref=f60e631]
+                          - row [ref=f60e632]:
+                            - cell "Delivery Type:" [ref=f60e633]
+                            - cell "Delivery" [ref=f60e634]
+                          - row [ref=f60e635]:
+                            - cell "MOP:" [ref=f60e636]
+                            - cell "Credit On File" [ref=f60e637]
+                    - gridcell [ref=f60e638]:
+                      - text: Stephanie Gislason600 Blue Jay Dr 80490 Robel Drives Washington MO 63090
+                      - link "919-041-2421" [ref=f60e639] [cursor=pointer]:
+                        - /url: tel:919-041-2421
+                    - gridcell [ref=f60e642]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e643] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e646]:
+                      - table [ref=f60e647]:
+                        - rowgroup [ref=f60e648]:
+                          - row [ref=f60e649]:
+                            - cell "Thursday" [ref=f60e650]
+                          - row [ref=f60e651]:
+                            - cell [ref=f60e652]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e653]: 12/10/2026
+                          - row [ref=f60e654]:
+                            - 'cell "Order Date: 12/10/2026 02:03:34 PM" [ref=f60e655]'
+                          - row [ref=f60e656]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e657]'
+                    - gridcell "$289.10" [ref=f60e658]
+                  - row [ref=f60e659]:
+                    - gridcell [ref=f60e660]:
+                      - checkbox [ref=f60e661] [cursor=pointer]
+                    - gridcell "    " [ref=f60e662]:
+                      - link "" [ref=f60e666] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e669]:
+                        - link "" [ref=f60e671] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e674]:
+                          - link "" [ref=f60e675] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e677] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e678]: 
+                    - gridcell "2061029406  Exactly At 5:30 PM Church" [ref=f60e679]:
+                      - text: "2061029406"
+                      - generic [ref=f60e680]: 
+                      - generic [ref=f60e683]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e684]
+                    - gridcell [ref=f60e685]:
+                      - table [ref=f60e686]:
+                        - rowgroup [ref=f60e687]:
+                          - row [ref=f60e688]:
+                            - cell "Type:" [ref=f60e689]
+                            - cell "Phone Order" [ref=f60e690]
+                          - row [ref=f60e691]:
+                            - cell "Delivery Type:" [ref=f60e692]
+                            - cell "Delivery" [ref=f60e693]
+                          - row [ref=f60e694]:
+                            - cell "MOP:" [ref=f60e695]
+                            - cell "Credit On File" [ref=f60e696]
+                    - gridcell [ref=f60e697]:
+                      - text: Fern Auer600 Blue Jay Dr 506 Bramble Close Washington MO 63090
+                      - link "841-832-9799" [ref=f60e698] [cursor=pointer]:
+                        - /url: tel:841-832-9799
+                    - gridcell [ref=f60e701]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e702] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e705]:
+                      - table [ref=f60e706]:
+                        - rowgroup [ref=f60e707]:
+                          - row [ref=f60e708]:
+                            - cell "Thursday" [ref=f60e709]
+                          - row [ref=f60e710]:
+                            - cell [ref=f60e711]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e712]: 12/10/2026
+                          - row [ref=f60e713]:
+                            - 'cell "Order Date: 12/10/2026 02:03:34 PM" [ref=f60e714]'
+                          - row [ref=f60e715]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e716]'
+                    - gridcell "$289.10" [ref=f60e717]
+                  - row [ref=f60e718]:
+                    - gridcell [ref=f60e719]:
+                      - checkbox [ref=f60e720] [cursor=pointer]
+                    - gridcell "    " [ref=f60e721]:
+                      - link "" [ref=f60e725] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e728]:
+                        - link "" [ref=f60e730] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e733]:
+                          - link "" [ref=f60e734] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e736] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e737]: 
+                    - gridcell "2061029405  Exactly At 5:30 PM Church" [ref=f60e738]:
+                      - text: "2061029405"
+                      - generic [ref=f60e739]: 
+                      - generic [ref=f60e742]: Exactly At 5:30 PM Church
+                    - gridcell [ref=f60e743]:
+                      - text: New
+                      - generic "Test Automation" [ref=f60e744]: "Designer : Test Automation"
+                    - gridcell [ref=f60e746]:
+                      - table [ref=f60e747]:
+                        - rowgroup [ref=f60e748]:
+                          - row [ref=f60e749]:
+                            - cell "Type:" [ref=f60e750]
+                            - cell "Phone Order" [ref=f60e751]
+                          - row [ref=f60e752]:
+                            - cell "Delivery Type:" [ref=f60e753]
+                            - cell "Delivery" [ref=f60e754]
+                          - row [ref=f60e755]:
+                            - cell "MOP:" [ref=f60e756]
+                            - cell "Invoice/House Account" [ref=f60e757]
+                    - gridcell [ref=f60e758]:
+                      - text: Freeda Haag600 Blue Jay Dr 1789 Lemke Glen Washington MO 63090
+                      - link "979-865-0879" [ref=f60e759] [cursor=pointer]:
+                        - /url: tel:979-865-0879
+                    - gridcell [ref=f60e762]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e763] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e766]:
+                      - table [ref=f60e767]:
+                        - rowgroup [ref=f60e768]:
+                          - row [ref=f60e769]:
+                            - cell "Thursday" [ref=f60e770]
+                          - row [ref=f60e771]:
+                            - cell [ref=f60e772]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e773]: 12/10/2026
+                          - row [ref=f60e774]:
+                            - 'cell "Order Date: 12/10/2026 01:58:49 PM" [ref=f60e775]'
+                          - row [ref=f60e776]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e777]'
+                    - gridcell "$289.10" [ref=f60e778]
+                  - row [ref=f60e779]:
+                    - gridcell [ref=f60e780]:
+                      - checkbox [ref=f60e781] [cursor=pointer]
+                    - gridcell "   " [ref=f60e782]:
+                      - link "" [ref=f60e786] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e790]:
+                        - link "" [ref=f60e791] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e793] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f60e794]: 
+                    - 'gridcell "2061029404  Bal Amt: $269.10 Church" [ref=f60e795]':
+                      - text: "2061029404"
+                      - generic [ref=f60e796]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e799]: $269.10
+                      - text: Church
+                    - gridcell "Delivered" [ref=f60e801]
+                    - gridcell [ref=f60e802]:
+                      - table [ref=f60e803]:
+                        - rowgroup [ref=f60e804]:
+                          - row [ref=f60e805]:
+                            - cell "Type:" [ref=f60e806]
+                            - cell "Phone Order" [ref=f60e807]
+                          - row [ref=f60e808]:
+                            - cell "Delivery Type:" [ref=f60e809]
+                            - cell "Pick Up" [ref=f60e810]
+                          - row [ref=f60e811]:
+                            - cell "MOP:" [ref=f60e812]
+                            - cell "Invoice/House Account" [ref=f60e813]
+                    - gridcell "Abish David 114 N CHURCH ST PICK UP Union MO 63084" [ref=f60e814]: Abish David114 N CHURCH ST PICK UP Union MO 63084
+                    - gridcell [ref=f60e815]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e816] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e819]:
+                      - table [ref=f60e820]:
+                        - rowgroup [ref=f60e821]:
+                          - row [ref=f60e822]:
+                            - cell "Thursday" [ref=f60e823]
+                          - row [ref=f60e824]:
+                            - cell [ref=f60e825]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e826]: 12/10/2026
+                          - row [ref=f60e827]:
+                            - 'cell "Order Date: 12/10/2026 01:58:34 PM" [ref=f60e828]'
+                          - row [ref=f60e829]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e830]'
+                    - gridcell "$269.10" [ref=f60e831]
+                  - row [ref=f60e832]:
+                    - gridcell [ref=f60e833]:
+                      - checkbox [ref=f60e834] [cursor=pointer]
+                    - gridcell "   " [ref=f60e835]:
+                      - link "" [ref=f60e839] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e843]:
+                        - link "" [ref=f60e844] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e846] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f60e847]: 
+                    - 'gridcell "2061029403  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e848]':
+                      - text: "2061029403"
+                      - generic [ref=f60e849]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e852]: $289.10
+                      - generic [ref=f60e853]: Exactly At 5:30 PM Church
+                    - 'gridcell "Not Delivered Delivery Attempted Driver: Liam Jack Benjamin" [ref=f60e854]': "Not Delivered Delivery AttemptedDriver: Liam Jack Benjamin"
+                    - gridcell [ref=f60e855]:
+                      - table [ref=f60e856]:
+                        - rowgroup [ref=f60e857]:
+                          - row [ref=f60e858]:
+                            - cell "Type:" [ref=f60e859]
+                            - cell "Phone Order" [ref=f60e860]
+                          - row [ref=f60e861]:
+                            - cell "Delivery Type:" [ref=f60e862]
+                            - cell "Delivery" [ref=f60e863]
+                          - row [ref=f60e864]:
+                            - cell "MOP:" [ref=f60e865]
+                            - cell "Invoice/House Account" [ref=f60e866]
+                    - gridcell [ref=f60e867]:
+                      - text: Andy Willms600 Blue Jay Dr 57724 Leannon Valleys Washington MO 63090
+                      - link "979-087-1993" [ref=f60e868] [cursor=pointer]:
+                        - /url: tel:979-087-1993
+                    - gridcell [ref=f60e871]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e872] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e875]:
+                      - table [ref=f60e876]:
+                        - rowgroup [ref=f60e877]:
+                          - row [ref=f60e878]:
+                            - cell "Thursday" [ref=f60e879]
+                          - row [ref=f60e880]:
+                            - cell [ref=f60e881]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e882]: 12/10/2026
+                          - row [ref=f60e883]:
+                            - 'cell "Order Date: 12/10/2026 01:57:25 PM" [ref=f60e884]'
+                          - row [ref=f60e885]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e886]'
+                    - gridcell "$289.10" [ref=f60e887]
+                  - row [ref=f60e888]:
+                    - gridcell [ref=f60e889]:
+                      - checkbox [ref=f60e890] [cursor=pointer]
+                    - gridcell "    " [ref=f60e891]:
+                      - link "" [ref=f60e895] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e898]:
+                        - link "" [ref=f60e900] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e903]:
+                          - link "" [ref=f60e904] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e906] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e907]: 
+                    - 'gridcell "2061029402  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e908]':
+                      - text: "2061029402"
+                      - generic [ref=f60e909]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e912]: $289.10
+                      - generic [ref=f60e913]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e914]
+                    - gridcell [ref=f60e915]:
+                      - table [ref=f60e916]:
+                        - rowgroup [ref=f60e917]:
+                          - row [ref=f60e918]:
+                            - cell "Type:" [ref=f60e919]
+                            - cell "Phone Order" [ref=f60e920]
+                          - row [ref=f60e921]:
+                            - cell "Delivery Type:" [ref=f60e922]
+                            - cell "Delivery" [ref=f60e923]
+                          - row [ref=f60e924]:
+                            - cell "MOP:" [ref=f60e925]
+                            - cell "Invoice/House Account" [ref=f60e926]
+                    - gridcell [ref=f60e927]:
+                      - text: Carroll Stokes600 Blue Jay Dr 31446 O'Kon Knolls Washington MO 63090
+                      - link "974-363-6320" [ref=f60e928] [cursor=pointer]:
+                        - /url: tel:974-363-6320
+                    - gridcell [ref=f60e931]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e932] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e935]:
+                      - table [ref=f60e936]:
+                        - rowgroup [ref=f60e937]:
+                          - row [ref=f60e938]:
+                            - cell "Thursday" [ref=f60e939]
+                          - row [ref=f60e940]:
+                            - cell [ref=f60e941]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e942]: 12/10/2026
+                          - row [ref=f60e943]:
+                            - 'cell "Order Date: 12/10/2026 01:55:32 PM" [ref=f60e944]'
+                          - row [ref=f60e945]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e946]'
+                    - gridcell "$289.10" [ref=f60e947]
+                  - row [ref=f60e948]:
+                    - gridcell [ref=f60e949]:
+                      - checkbox [ref=f60e950] [cursor=pointer]
+                    - gridcell "    " [ref=f60e951]:
+                      - link "" [ref=f60e955] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e958]:
+                        - link "" [ref=f60e960] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e963]:
+                          - link "" [ref=f60e964] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e966] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e967]: 
+                    - 'gridcell "2061029401  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e968]':
+                      - text: "2061029401"
+                      - generic [ref=f60e969]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e972]: $289.10
+                      - generic [ref=f60e973]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e974]
+                    - gridcell [ref=f60e975]:
+                      - table [ref=f60e976]:
+                        - rowgroup [ref=f60e977]:
+                          - row [ref=f60e978]:
+                            - cell "Type:" [ref=f60e979]
+                            - cell "Phone Order" [ref=f60e980]
+                          - row [ref=f60e981]:
+                            - cell "Delivery Type:" [ref=f60e982]
+                            - cell "Delivery" [ref=f60e983]
+                          - row [ref=f60e984]:
+                            - cell "MOP:" [ref=f60e985]
+                            - cell "Invoice/House Account" [ref=f60e986]
+                    - gridcell [ref=f60e987]:
+                      - text: Vaughn Hoppe600 Blue Jay Dr 789 Main Street E Washington MO 63090
+                      - link "773-141-6063" [ref=f60e988] [cursor=pointer]:
+                        - /url: tel:773-141-6063
+                    - gridcell [ref=f60e991]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e992] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e995]:
+                      - table [ref=f60e996]:
+                        - rowgroup [ref=f60e997]:
+                          - row [ref=f60e998]:
+                            - cell "Thursday" [ref=f60e999]
+                          - row [ref=f60e1000]:
+                            - cell [ref=f60e1001]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1002]: 12/10/2026
+                          - row [ref=f60e1003]:
+                            - 'cell "Order Date: 12/10/2026 01:54:36 PM" [ref=f60e1004]'
+                          - row [ref=f60e1005]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1006]'
+                    - gridcell "$289.10" [ref=f60e1007]
+                  - row [ref=f60e1008]:
+                    - gridcell [ref=f60e1009]:
+                      - checkbox [ref=f60e1010] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1011]:
+                      - link "" [ref=f60e1015] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1018]:
+                        - link "" [ref=f60e1020] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1023]:
+                          - link "" [ref=f60e1024] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1026] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1027]: 
+                    - 'gridcell "2061029400  Bal Amt: $189.10 Exactly At 5:30 PM Church" [ref=f60e1028]':
+                      - text: "2061029400"
+                      - generic [ref=f60e1029]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1032]: $189.10
+                      - generic [ref=f60e1033]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1034]
+                    - gridcell [ref=f60e1035]:
+                      - table [ref=f60e1036]:
+                        - rowgroup [ref=f60e1037]:
+                          - row [ref=f60e1038]:
+                            - cell "Type:" [ref=f60e1039]
+                            - cell "Phone Order" [ref=f60e1040]
+                          - row [ref=f60e1041]:
+                            - cell "Delivery Type:" [ref=f60e1042]
+                            - cell "Delivery" [ref=f60e1043]
+                          - row [ref=f60e1044]:
+                            - cell "MOP:" [ref=f60e1045]
+                            - cell "Invoice/House Account" [ref=f60e1046]
+                    - gridcell [ref=f60e1047]:
+                      - text: Caesar Lubowitz600 Blue Jay Dr 304 Moor Lane Washington MO 63090
+                      - link "972-771-3150" [ref=f60e1048] [cursor=pointer]:
+                        - /url: tel:972-771-3150
+                    - gridcell [ref=f60e1051]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1052] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1055]:
+                      - table [ref=f60e1056]:
+                        - rowgroup [ref=f60e1057]:
+                          - row [ref=f60e1058]:
+                            - cell "Thursday" [ref=f60e1059]
+                          - row [ref=f60e1060]:
+                            - cell [ref=f60e1061]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1062]: 12/10/2026
+                          - row [ref=f60e1063]:
+                            - 'cell "Order Date: 12/10/2026 01:53:43 PM" [ref=f60e1064]'
+                          - row [ref=f60e1065]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1066]'
+                    - gridcell "$289.10" [ref=f60e1067]
+                  - row [ref=f60e1068]:
+                    - gridcell [ref=f60e1069]:
+                      - checkbox [ref=f60e1070] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1071]:
+                      - link "" [ref=f60e1075] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1078]:
+                        - link "" [ref=f60e1080] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1083]:
+                          - link "" [ref=f60e1084] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1086] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1087]: 
+                    - 'gridcell "2061029399  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e1088]':
+                      - text: "2061029399"
+                      - generic [ref=f60e1089]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1092]: $289.10
+                      - generic [ref=f60e1093]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1094]
+                    - gridcell [ref=f60e1095]:
+                      - table [ref=f60e1096]:
+                        - rowgroup [ref=f60e1097]:
+                          - row [ref=f60e1098]:
+                            - cell "Type:" [ref=f60e1099]
+                            - cell "Phone Order" [ref=f60e1100]
+                          - row [ref=f60e1101]:
+                            - cell "Delivery Type:" [ref=f60e1102]
+                            - cell "Delivery" [ref=f60e1103]
+                          - row [ref=f60e1104]:
+                            - cell "MOP:" [ref=f60e1105]
+                            - cell "Invoice/House Account" [ref=f60e1106]
+                    - gridcell [ref=f60e1107]:
+                      - text: Russ Cronin600 Blue Jay Dr 6060 Orn Courts Washington MO 63090
+                      - link "983-558-3180" [ref=f60e1108] [cursor=pointer]:
+                        - /url: tel:983-558-3180
+                    - gridcell [ref=f60e1111]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1112] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1115]:
+                      - table [ref=f60e1116]:
+                        - rowgroup [ref=f60e1117]:
+                          - row [ref=f60e1118]:
+                            - cell "Thursday" [ref=f60e1119]
+                          - row [ref=f60e1120]:
+                            - cell [ref=f60e1121]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1122]: 12/10/2026
+                          - row [ref=f60e1123]:
+                            - 'cell "Order Date: 12/10/2026 01:52:07 PM" [ref=f60e1124]'
+                          - row [ref=f60e1125]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1126]'
+                    - gridcell "$289.10" [ref=f60e1127]
+                  - row [ref=f60e1128]:
+                    - gridcell [ref=f60e1129]:
+                      - checkbox [ref=f60e1130] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1131]:
+                      - link "" [ref=f60e1135] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1138]:
+                        - link "" [ref=f60e1140] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1143]:
+                          - link "" [ref=f60e1144] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1146] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1147]: 
+                    - gridcell "2061029398  Exactly At 5:30 PM Church" [ref=f60e1148]:
+                      - text: "2061029398"
+                      - generic [ref=f60e1149]: 
+                      - generic [ref=f60e1152]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1153]
+                    - gridcell [ref=f60e1154]:
+                      - table [ref=f60e1155]:
+                        - rowgroup [ref=f60e1156]:
+                          - row [ref=f60e1157]:
+                            - cell "Type:" [ref=f60e1158]
+                            - cell "Phone Order" [ref=f60e1159]
+                          - row [ref=f60e1160]:
+                            - cell "Delivery Type:" [ref=f60e1161]
+                            - cell "Delivery" [ref=f60e1162]
+                          - row [ref=f60e1163]:
+                            - cell "MOP:" [ref=f60e1164]
+                            - cell "Invoice/House Account" [ref=f60e1165]
+                    - gridcell [ref=f60e1166]:
+                      - text: Billie Hettinger600 Blue Jay Dr 252 Daniel Lane Washington MO 63090
+                      - link "988-860-7117" [ref=f60e1167] [cursor=pointer]:
+                        - /url: tel:988-860-7117
+                    - gridcell [ref=f60e1170]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1171] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1174]:
+                      - table [ref=f60e1175]:
+                        - rowgroup [ref=f60e1176]:
+                          - row [ref=f60e1177]:
+                            - cell "Thursday" [ref=f60e1178]
+                          - row [ref=f60e1179]:
+                            - cell [ref=f60e1180]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1181]: 12/10/2026
+                          - row [ref=f60e1182]:
+                            - 'cell "Order Date: 12/10/2026 01:51:38 PM" [ref=f60e1183]'
+                          - row [ref=f60e1184]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1185]'
+                    - gridcell "$289.10" [ref=f60e1186]
+                  - row [ref=f60e1187]:
+                    - gridcell [ref=f60e1188]:
+                      - checkbox [ref=f60e1189] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1190]:
+                      - link "" [ref=f60e1194] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1197]:
+                        - link "" [ref=f60e1199] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1202]:
+                          - link "" [ref=f60e1203] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1205] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1206]: 
+                    - 'gridcell "2061029397  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e1207]':
+                      - text: "2061029397"
+                      - generic [ref=f60e1208]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1211]: $289.10
+                      - generic [ref=f60e1212]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1213]
+                    - gridcell [ref=f60e1214]:
+                      - table [ref=f60e1215]:
+                        - rowgroup [ref=f60e1216]:
+                          - row [ref=f60e1217]:
+                            - cell "Type:" [ref=f60e1218]
+                            - cell "Phone Order" [ref=f60e1219]
+                          - row [ref=f60e1220]:
+                            - cell "Delivery Type:" [ref=f60e1221]
+                            - cell "Delivery" [ref=f60e1222]
+                          - row [ref=f60e1223]:
+                            - cell "MOP:" [ref=f60e1224]
+                            - cell "Invoice/House Account" [ref=f60e1225]
+                    - gridcell [ref=f60e1226]:
+                      - text: Bella Kohler600 Blue Jay Dr 9826 Rippin Inlet Washington MO 63090
+                      - link "772-004-9156" [ref=f60e1227] [cursor=pointer]:
+                        - /url: tel:772-004-9156
+                    - gridcell [ref=f60e1230]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1231] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1234]:
+                      - table [ref=f60e1235]:
+                        - rowgroup [ref=f60e1236]:
+                          - row [ref=f60e1237]:
+                            - cell "Thursday" [ref=f60e1238]
+                          - row [ref=f60e1239]:
+                            - cell [ref=f60e1240]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1241]: 12/10/2026
+                          - row [ref=f60e1242]:
+                            - 'cell "Order Date: 12/10/2026 01:51:11 PM" [ref=f60e1243]'
+                          - row [ref=f60e1244]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1245]'
+                    - gridcell "$289.10" [ref=f60e1246]
+                  - row [ref=f60e1247]:
+                    - gridcell [ref=f60e1248]:
+                      - checkbox [ref=f60e1249] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1250]:
+                      - link "" [ref=f60e1254] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1257]:
+                        - link "" [ref=f60e1259] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1262]:
+                          - link "" [ref=f60e1263] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1265] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1266]: 
+                    - 'gridcell "2061029396  Bal Amt: $474.50 Exactly At 5:30 PM Church" [ref=f60e1267]':
+                      - text: "2061029396"
+                      - generic [ref=f60e1268]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1271]: $474.50
+                      - generic [ref=f60e1272]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1273]
+                    - gridcell [ref=f60e1274]:
+                      - table [ref=f60e1275]:
+                        - rowgroup [ref=f60e1276]:
+                          - row [ref=f60e1277]:
+                            - cell "Type:" [ref=f60e1278]
+                            - cell "Phone Order" [ref=f60e1279]
+                          - row [ref=f60e1280]:
+                            - cell "Delivery Type:" [ref=f60e1281]
+                            - cell "Delivery" [ref=f60e1282]
+                          - row [ref=f60e1283]:
+                            - cell "MOP:" [ref=f60e1284]
+                            - cell "Invoice/House Account" [ref=f60e1285]
+                    - gridcell [ref=f60e1286]:
+                      - text: Billie Hettinger600 Blue Jay Dr 48662 Lulu Valley Washington MO 63090
+                      - link "988-860-7117" [ref=f60e1287] [cursor=pointer]:
+                        - /url: tel:988-860-7117
+                    - gridcell [ref=f60e1290]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1291] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1294]:
+                      - table [ref=f60e1295]:
+                        - rowgroup [ref=f60e1296]:
+                          - row [ref=f60e1297]:
+                            - cell "Thursday" [ref=f60e1298]
+                          - row [ref=f60e1299]:
+                            - cell [ref=f60e1300]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1301]: 12/10/2026
+                          - row [ref=f60e1302]:
+                            - 'cell "Order Date: 12/10/2026 01:50:43 PM" [ref=f60e1303]'
+                          - row [ref=f60e1304]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1305]'
+                    - gridcell "$474.50" [ref=f60e1306]
+                  - row [ref=f60e1307]:
+                    - gridcell [ref=f60e1308]:
+                      - checkbox [ref=f60e1309] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1310]:
+                      - link "" [ref=f60e1314] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1317]:
+                        - link "" [ref=f60e1319] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1322]:
+                          - link "" [ref=f60e1323] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1325] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1326]: 
+                    - 'gridcell "2061029395  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e1327]':
+                      - text: "2061029395"
+                      - generic [ref=f60e1328]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1331]: $289.10
+                      - generic [ref=f60e1332]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1333]
+                    - gridcell [ref=f60e1334]:
+                      - table [ref=f60e1335]:
+                        - rowgroup [ref=f60e1336]:
+                          - row [ref=f60e1337]:
+                            - cell "Type:" [ref=f60e1338]
+                            - cell "Phone Order" [ref=f60e1339]
+                          - row [ref=f60e1340]:
+                            - cell "Delivery Type:" [ref=f60e1341]
+                            - cell "Delivery" [ref=f60e1342]
+                          - row [ref=f60e1343]:
+                            - cell "MOP:" [ref=f60e1344]
+                            - cell "Invoice/House Account" [ref=f60e1345]
+                    - gridcell [ref=f60e1346]:
+                      - text: Cristobal Rosenbaum600 Blue Jay Dr 1444 Olen Overpass Washington MO 63090
+                      - link "775-445-7782" [ref=f60e1347] [cursor=pointer]:
+                        - /url: tel:775-445-7782
+                    - gridcell [ref=f60e1350]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1351] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1354]:
+                      - table [ref=f60e1355]:
+                        - rowgroup [ref=f60e1356]:
+                          - row [ref=f60e1357]:
+                            - cell "Thursday" [ref=f60e1358]
+                          - row [ref=f60e1359]:
+                            - cell [ref=f60e1360]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1361]: 12/10/2026
+                          - row [ref=f60e1362]:
+                            - 'cell "Order Date: 12/10/2026 01:48:32 PM" [ref=f60e1363]'
+                          - row [ref=f60e1364]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1365]'
+                    - gridcell "$289.10" [ref=f60e1366]
+                  - row [ref=f60e1367]:
+                    - gridcell [ref=f60e1368]:
+                      - checkbox [ref=f60e1369] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1370]:
+                      - link "" [ref=f60e1374] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1377]:
+                        - link "" [ref=f60e1379] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1382]:
+                          - link "" [ref=f60e1383] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1385] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1386]: 
+                    - 'gridcell "2061029394  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f60e1387]':
+                      - text: "2061029394"
+                      - generic [ref=f60e1388]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1391]: $289.10
+                      - generic [ref=f60e1392]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1393]
+                    - gridcell [ref=f60e1394]:
+                      - table [ref=f60e1395]:
+                        - rowgroup [ref=f60e1396]:
+                          - row [ref=f60e1397]:
+                            - cell "Type:" [ref=f60e1398]
+                            - cell "Phone Order" [ref=f60e1399]
+                          - row [ref=f60e1400]:
+                            - cell "Delivery Type:" [ref=f60e1401]
+                            - cell "Delivery" [ref=f60e1402]
+                          - row [ref=f60e1403]:
+                            - cell "MOP:" [ref=f60e1404]
+                            - cell "Invoice/House Account" [ref=f60e1405]
+                    - gridcell [ref=f60e1406]:
+                      - text: Amelie Grady600 Blue Jay Dr 574 N Monroe Street Washington MO 63090
+                      - link "914-816-8898" [ref=f60e1407] [cursor=pointer]:
+                        - /url: tel:914-816-8898
+                    - gridcell [ref=f60e1410]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1411] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1414]:
+                      - table [ref=f60e1415]:
+                        - rowgroup [ref=f60e1416]:
+                          - row [ref=f60e1417]:
+                            - cell "Thursday" [ref=f60e1418]
+                          - row [ref=f60e1419]:
+                            - cell [ref=f60e1420]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1421]: 12/10/2026
+                          - row [ref=f60e1422]:
+                            - 'cell "Order Date: 12/10/2026 01:48:32 PM" [ref=f60e1423]'
+                          - row [ref=f60e1424]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1425]'
+                    - gridcell "$289.10" [ref=f60e1426]
+                  - row [ref=f60e1427]:
+                    - gridcell [ref=f60e1428]:
+                      - checkbox [ref=f60e1429] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1430]:
+                      - link "" [ref=f60e1434] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1437]:
+                        - link "" [ref=f60e1439] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1442]:
+                          - link "" [ref=f60e1443] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1445] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1446]: 
+                    - 'gridcell "2061029392  Bal Amt: $335.00 Exactly At 5:30 PM Church" [ref=f60e1447]':
+                      - text: "2061029392"
+                      - generic [ref=f60e1448]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1451]: $335.00
+                      - generic [ref=f60e1452]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1453]
+                    - gridcell [ref=f60e1454]:
+                      - table [ref=f60e1455]:
+                        - rowgroup [ref=f60e1456]:
+                          - row [ref=f60e1457]:
+                            - cell "Type:" [ref=f60e1458]
+                            - cell "Phone Order" [ref=f60e1459]
+                          - row [ref=f60e1460]:
+                            - cell "Delivery Type:" [ref=f60e1461]
+                            - cell "Delivery" [ref=f60e1462]
+                          - row [ref=f60e1463]:
+                            - cell "MOP:" [ref=f60e1464]
+                            - cell "Invoice/House Account" [ref=f60e1465]
+                    - gridcell [ref=f60e1466]:
+                      - text: Micaela Satterfield600 Blue Jay Dr 96645 Nikko Isle Washington MO 63090
+                      - link "846-864-8007" [ref=f60e1467] [cursor=pointer]:
+                        - /url: tel:846-864-8007
+                    - gridcell [ref=f60e1470]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1471] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1474]:
+                      - table [ref=f60e1475]:
+                        - rowgroup [ref=f60e1476]:
+                          - row [ref=f60e1477]:
+                            - cell "Thursday" [ref=f60e1478]
+                          - row [ref=f60e1479]:
+                            - cell [ref=f60e1480]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1481]: 12/10/2026
+                          - row [ref=f60e1482]:
+                            - 'cell "Order Date: 12/10/2026 01:45:46 PM" [ref=f60e1483]'
+                          - row [ref=f60e1484]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1485]'
+                    - gridcell "$335.00" [ref=f60e1486]
+                  - row [ref=f60e1487]:
+                    - gridcell [ref=f60e1488]:
+                      - checkbox [ref=f60e1489] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1490]:
+                      - link "" [ref=f60e1494] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1497]:
+                        - link "" [ref=f60e1499] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1502]:
+                          - link "" [ref=f60e1503] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1505] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1506]: 
+                    - 'gridcell "2061029391  Bal Amt: $259.20 Exactly At 5:30 PM Church" [ref=f60e1507]':
+                      - text: "2061029391"
+                      - generic [ref=f60e1508]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1511]: $259.20
+                      - generic [ref=f60e1512]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1513]
+                    - gridcell [ref=f60e1514]:
+                      - table [ref=f60e1515]:
+                        - rowgroup [ref=f60e1516]:
+                          - row [ref=f60e1517]:
+                            - cell "Type:" [ref=f60e1518]
+                            - cell "Phone Order" [ref=f60e1519]
+                          - row [ref=f60e1520]:
+                            - cell "Delivery Type:" [ref=f60e1521]
+                            - cell "Delivery" [ref=f60e1522]
+                          - row [ref=f60e1523]:
+                            - cell "MOP:" [ref=f60e1524]
+                            - cell "Invoice/House Account" [ref=f60e1525]
+                    - gridcell [ref=f60e1526]:
+                      - text: Minerva Kuphal600 Blue Jay Dr 468 Domingo Manor Washington MO 63090
+                      - link "775-090-1927" [ref=f60e1527] [cursor=pointer]:
+                        - /url: tel:775-090-1927
+                    - gridcell [ref=f60e1530]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1531] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1534]:
+                      - table [ref=f60e1535]:
+                        - rowgroup [ref=f60e1536]:
+                          - row [ref=f60e1537]:
+                            - cell "Thursday" [ref=f60e1538]
+                          - row [ref=f60e1539]:
+                            - cell [ref=f60e1540]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1541]: 12/10/2026
+                          - row [ref=f60e1542]:
+                            - 'cell "Order Date: 12/10/2026 01:45:39 PM" [ref=f60e1543]'
+                          - row [ref=f60e1544]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1545]'
+                    - gridcell "$259.20" [ref=f60e1546]
+                  - row [ref=f60e1547]:
+                    - gridcell [ref=f60e1548]:
+                      - checkbox [ref=f60e1549] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1550]:
+                      - link "" [ref=f60e1554] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1557]:
+                        - link "" [ref=f60e1559] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1562]:
+                          - link "" [ref=f60e1563] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1565] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1566]: 
+                    - 'gridcell "2061029390  Bal Amt: $558.20 Exactly At 5:30 PM Church" [ref=f60e1567]':
+                      - text: "2061029390"
+                      - generic [ref=f60e1568]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1571]: $558.20
+                      - generic [ref=f60e1572]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1573]
+                    - gridcell [ref=f60e1574]:
+                      - table [ref=f60e1575]:
+                        - rowgroup [ref=f60e1576]:
+                          - row [ref=f60e1577]:
+                            - cell "Type:" [ref=f60e1578]
+                            - cell "Phone Order" [ref=f60e1579]
+                          - row [ref=f60e1580]:
+                            - cell "Delivery Type:" [ref=f60e1581]
+                            - cell "Delivery" [ref=f60e1582]
+                          - row [ref=f60e1583]:
+                            - cell "MOP:" [ref=f60e1584]
+                            - cell "Invoice/House Account" [ref=f60e1585]
+                    - gridcell [ref=f60e1586]:
+                      - text: Beulah Abernathy600 Blue Jay Dr 52136 Eve Meadows Washington MO 63090
+                      - link "970-574-9441" [ref=f60e1587] [cursor=pointer]:
+                        - /url: tel:970-574-9441
+                    - gridcell [ref=f60e1590]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1591] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1594]:
+                      - table [ref=f60e1595]:
+                        - rowgroup [ref=f60e1596]:
+                          - row [ref=f60e1597]:
+                            - cell "Thursday" [ref=f60e1598]
+                          - row [ref=f60e1599]:
+                            - cell [ref=f60e1600]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1601]: 12/10/2026
+                          - row [ref=f60e1602]:
+                            - 'cell "Order Date: 12/10/2026 01:45:06 PM" [ref=f60e1603]'
+                          - row [ref=f60e1604]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1605]'
+                    - gridcell "$558.20" [ref=f60e1606]
+                  - row [ref=f60e1607]:
+                    - gridcell [ref=f60e1608]:
+                      - checkbox [ref=f60e1609] [cursor=pointer]
+                    - gridcell "    " [ref=f60e1610]:
+                      - link "" [ref=f60e1614] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f60e1617]:
+                        - link "" [ref=f60e1619] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f60e1622]:
+                          - link "" [ref=f60e1623] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f60e1625] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f60e1626]: 
+                    - 'gridcell "2061029389  Bal Amt: $558.20 Exactly At 5:30 PM Church" [ref=f60e1627]':
+                      - text: "2061029389"
+                      - generic [ref=f60e1628]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f60e1631]: $558.20
+                      - generic [ref=f60e1632]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f60e1633]
+                    - gridcell [ref=f60e1634]:
+                      - table [ref=f60e1635]:
+                        - rowgroup [ref=f60e1636]:
+                          - row [ref=f60e1637]:
+                            - cell "Type:" [ref=f60e1638]
+                            - cell "Phone Order" [ref=f60e1639]
+                          - row [ref=f60e1640]:
+                            - cell "Delivery Type:" [ref=f60e1641]
+                            - cell "Delivery" [ref=f60e1642]
+                          - row [ref=f60e1643]:
+                            - cell "MOP:" [ref=f60e1644]
+                            - cell "Invoice/House Account" [ref=f60e1645]
+                    - gridcell [ref=f60e1646]:
+                      - text: Devon Gulgowski600 Blue Jay Dr 13947 Crystal Heights Washington MO 63090
+                      - link "843-526-9950" [ref=f60e1647] [cursor=pointer]:
+                        - /url: tel:843-526-9950
+                    - gridcell [ref=f60e1650]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f60e1651] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f60e1654]:
+                      - table [ref=f60e1655]:
+                        - rowgroup [ref=f60e1656]:
+                          - row [ref=f60e1657]:
+                            - cell "Thursday" [ref=f60e1658]
+                          - row [ref=f60e1659]:
+                            - cell [ref=f60e1660]:
+                              - text: "Delivery:"
+                              - generic [ref=f60e1661]: 12/10/2026
+                          - row [ref=f60e1662]:
+                            - 'cell "Order Date: 12/10/2026 01:42:49 PM" [ref=f60e1663]'
+                          - row [ref=f60e1664]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f60e1665]'
+                    - gridcell "$558.20" [ref=f60e1666]
+              - generic [ref=f60e1667]:
+                - link "Go to the first page" [ref=f60e1668]:
+                  - /url: "#"
+                  - generic [ref=f60e1669]: 
+                - link "Go to the previous page" [ref=f60e1670]:
+                  - /url: "#"
+                  - generic [ref=f60e1671]: 
+                - list [ref=f60e1672]:
+                  - listitem [ref=f60e1673]:
+                    - generic [ref=f60e1674] [cursor=pointer]: "1"
+                  - listitem [ref=f60e1675]:
+                    - link "2" [ref=f60e1676] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1677]:
+                    - link "3" [ref=f60e1678] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1679]:
+                    - link "4" [ref=f60e1680] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1681]:
+                    - link "5" [ref=f60e1682] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1683]:
+                    - link "6" [ref=f60e1684] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1685]:
+                    - link "7" [ref=f60e1686] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1687]:
+                    - link "8" [ref=f60e1688] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1689]:
+                    - link "9" [ref=f60e1690] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1691]:
+                    - link "10" [ref=f60e1692] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f60e1693]:
+                    - link "..." [ref=f60e1694] [cursor=pointer]:
+                      - /url: "#"
+                - link "Go to the next page" [ref=f60e1695] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f60e1696]: 
+                - link "Go to the last page" [ref=f60e1697] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f60e1698]: 
+                - listbox [ref=f60e1700] [cursor=pointer]:
+                  - generic [ref=f60e1701]:
+                    - generic [ref=f60e1702]: "25"
+                    - generic "select" [ref=f60e1703]: 
+                - link "" [ref=f60e1705] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f60e1707]: 1 - 25 of 448 items
+          - text: "OFF"
+        - text:     OFF OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f60e1710]:
+          - text: 
+          - generic [ref=f60e1711]:
+            - generic [ref=f60e1712]:
+              - heading "Filters" [level=2] [ref=f60e1714]
+              - link [ref=f60e1716] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f60e1717]: 
+            - generic [ref=f60e1718]:
+              - button "Apply" [active] [ref=f60e1720] [cursor=pointer]
+              - button "Cancel" [ref=f60e1722] [cursor=pointer]
+          - generic [ref=f60e1723]:
+            - generic [ref=f60e1724]:
+              - generic [ref=f60e1725]: Invoice
+              - spinbutton [ref=f60e1727]
+            - generic [ref=f60e1728]:
+              - generic [ref=f60e1729]: Customer
+              - textbox [ref=f60e1731]
+            - generic [ref=f60e1732]:
+              - generic [ref=f60e1733]: Customer Address
+              - textbox [ref=f60e1735]
+            - generic [ref=f60e1736]:
+              - generic [ref=f60e1737]: Customer City State Zip
+              - textbox [ref=f60e1739]
+            - generic [ref=f60e1740]:
+              - generic [ref=f60e1741]: Customer Phone
+              - textbox [ref=f60e1743]
+            - generic [ref=f60e1744]:
+              - generic [ref=f60e1745]: Recipient
+              - textbox [ref=f60e1747]
+            - generic [ref=f60e1748]:
+              - generic [ref=f60e1749]: Recipient Address
+              - textbox [ref=f60e1751]
+            - generic [ref=f60e1752]:
+              - generic [ref=f60e1753]: Recipient City State Zip
+              - textbox [ref=f60e1755]
+            - generic [ref=f60e1756]:
+              - generic [ref=f60e1757]: Recipient Phone
+              - textbox [ref=f60e1759]
+            - generic [ref=f60e1760]:
+              - generic [ref=f60e1761]: Delivery Date
+              - generic [ref=f60e1762]:
+                - generic [ref=f60e1763]:
+                  - generic [ref=f60e1764]:
+                    - generic [ref=f60e1765]: 
+                    - textbox [ref=f60e1767]: 12/01/2026
+                  - generic [ref=f60e1768]:
+                    - generic [ref=f60e1769]: 
+                    - textbox [ref=f60e1771]: 12/10/2026
+                - combobox [ref=f60e1772]:
+                  - option "Select Range"
+                  - option "Yesterday"
+                  - option "Today"
+                  - option "Tomorrow"
+                  - option "Last 7 days"
+                  - option "Last Week"
+                  - option "This Week"
+                  - option "Next 7 Days"
+                  - option "Next Week"
+                  - option "Last Month"
+                  - option "This Month"
+                  - option "Next Month"
+                  - option "Custom" [selected]
+            - generic [ref=f60e1773]:
+              - generic [ref=f60e1774]: Timed Delivery
+              - combobox [ref=f60e1776]:
+                - option "Select" [selected]
+                - option "Yes"
+                - option "No"
+            - generic [ref=f60e1777]:
+              - generic [ref=f60e1778]: Zone
+              - generic [ref=f60e1780]:
+                - list [ref=f60e1781]:
+                  - listitem [ref=f60e1782]:
+                    - textbox [ref=f60e1783]: Select...
+                - generic [ref=f60e1784]:
+                  - list
+            - generic [ref=f60e1785]:
+              - generic [ref=f60e1786]: Order Date
+              - generic [ref=f60e1787]:
+                - text:  
+                - combobox [ref=f60e1788]:
+                  - option "Select Range"
+                  - option "Today"
+                  - option "Yesterday"
+                  - option "Last 7 days" [selected]
+                  - option "Last Week"
+                  - option "This Month"
+                  - option "Last 30 Days"
+                  - option "Last 60 Days"
+                  - option "Last 90 Days"
+                  - option "Last 120 Days"
+                  - option "Custom"
+            - generic [ref=f60e1789]:
+              - generic [ref=f60e1790]: Status
+              - generic [ref=f60e1792]:
+                - list [ref=f60e1793]:
+                  - listitem [ref=f60e1794]:
+                    - textbox [ref=f60e1795]: Select...
+                - generic [ref=f60e1796]:
+                  - list
+            - generic [ref=f60e1797]:
+              - generic [ref=f60e1798]: Delivery Type
+              - generic [ref=f60e1800]:
+                - list [ref=f60e1801]:
+                  - listitem [ref=f60e1802]:
+                    - textbox [ref=f60e1803]: Select...
+                - generic [ref=f60e1804]:
+                  - list
+            - generic [ref=f60e1805]:
+              - generic [ref=f60e1806]: Order Type
+              - generic [ref=f60e1808]:
+                - list [ref=f60e1809]:
+                  - listitem [ref=f60e1810]:
+                    - textbox [ref=f60e1811]: Select...
+                - generic [ref=f60e1812]:
+                  - list
+            - generic [ref=f60e1813]:
+              - generic [ref=f60e1814]: MOP
+              - generic [ref=f60e1816]:
+                - list [ref=f60e1817]:
+                  - listitem [ref=f60e1818]:
+                    - textbox [ref=f60e1819]: Select...
+                - generic [ref=f60e1820]:
+                  - list
+            - generic [ref=f60e1821]:
+              - generic [ref=f60e1822]: Design Completed
+              - generic [ref=f60e1824]:
+                - list [ref=f60e1825]:
+                  - listitem [ref=f60e1826]:
+                    - textbox [ref=f60e1827]: Select...
+                - generic [ref=f60e1828]:
+                  - list
+            - generic [ref=f60e1829]:
+              - generic [ref=f60e1830]: Source Code
+              - generic [ref=f60e1832]:
+                - list [ref=f60e1833]:
+                  - listitem [ref=f60e1834]:
+                    - textbox [ref=f60e1835]: Select...
+                - generic [ref=f60e1836]:
+                  - list
+            - generic [ref=f60e1837]:
+              - generic [ref=f60e1838]: Wait Status
+              - generic [ref=f60e1840]:
+                - list [ref=f60e1841]:
+                  - listitem [ref=f60e1842]:
+                    - textbox [ref=f60e1843]: Select...
+                - generic [ref=f60e1844]:
+                  - list
+            - generic [ref=f60e1845]:
+              - generic [ref=f60e1846]: Reject Status
+              - generic [ref=f60e1848]:
+                - list [ref=f60e1849]:
+                  - listitem [ref=f60e1850]:
+                    - textbox [ref=f60e1851]: Select...
+                - generic [ref=f60e1852]:
+                  - list
+            - generic [ref=f60e1853]:
+              - generic [ref=f60e1854]: Card Type
+              - generic [ref=f60e1856]:
+                - list [ref=f60e1857]:
+                  - listitem [ref=f60e1858]:
+                    - textbox [ref=f60e1859]: Select...
+                - generic [ref=f60e1860]:
+                  - list
+            - generic [ref=f60e1861]:
+              - generic [ref=f60e1862]: Designed By
+              - generic [ref=f60e1864]:
+                - list [ref=f60e1865]:
+                  - listitem [ref=f60e1866]:
+                    - textbox [ref=f60e1867]: Select...
+                - generic [ref=f60e1868]:
+                  - list
+            - generic [ref=f60e1869]:
+              - generic [ref=f60e1870]: Delivered By
+              - generic [ref=f60e1872]:
+                - list [ref=f60e1873]:
+                  - listitem [ref=f60e1874]:
+                    - textbox [ref=f60e1875]: Select...
+                - generic [ref=f60e1876]:
+                  - list
+            - generic [ref=f60e1877]:
+              - generic [ref=f60e1878]: Product Code
+              - textbox [ref=f60e1880]
+            - generic [ref=f60e1881]:
+              - generic [ref=f60e1882]: Description
+              - textbox [ref=f60e1884]
+            - generic [ref=f60e1885]:
+              - generic [ref=f60e1886]: Card Message
+              - textbox [ref=f60e1888]
+            - generic [ref=f60e1889]:
+              - generic [ref=f60e1890]: Last 4 digits of CC
+              - textbox [ref=f60e1892]
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f60e1893]:
+    - generic [ref=f60e1894]:
+      - strong [ref=f60e1895]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f60e1896]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f60e1897]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF OFF     
+  - iframe [aria-hidden] [ref=f60e1898]
+  - status [ref=f60e1899]
+  - status [ref=f60e1900]
+  - iframe [ref=f60e1902]:
+    - button "Open chat" [ref=f82e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1256 | 
+  1257 |   async verifyVisibility(
+  1258 |     locator: Locator,
+  1259 |     fieldName: string,
+  1260 |     retryAttempts: number = 2,
+  1261 |     timeout: number = 10000,
+  1262 |   ): Promise<void> {
+  1263 |     // Validate locator
+  1264 |     if (!locator || typeof locator.waitFor !== "function") {
+  1265 |       throw new Error(
+  1266 |         `❌ Invalid locator provided\n` +
+  1267 |           `Field Name : ${fieldName}\n` +
+  1268 |           `Locator    : ${locator}`,
+  1269 |       );
+  1270 |     }
+  1271 | 
+  1272 |     const maxAttempts = 3;
+  1273 |     const attempts = Math.max(1, Math.min(retryAttempts + 1, maxAttempts));
+  1274 |     const timeoutPerAttemptMs = Math.max(1000, Math.min(timeout, 10000));
+  1275 |     const totalTimeoutMs = attempts * timeoutPerAttemptMs;
+  1276 |     const deadline = Date.now() + totalTimeoutMs;
+  1277 | 
+  1278 |     let lastError: any;
+  1279 | 
+  1280 |     for (let attempt = 1; attempt <= attempts; attempt++) {
+  1281 |       try {
+  1282 |         const remainingMs = Math.max(0, deadline - Date.now());
+  1283 |         if (remainingMs <= 0) {
+  1284 |           throw new Error(
+  1285 |             `Overall visibility deadline exceeded (${totalTimeoutMs / 1000}s).`,
+  1286 |           );
+  1287 |         }
+  1288 | 
+  1289 |         const attemptTimeout = Math.min(timeoutPerAttemptMs, remainingMs);
+  1290 | 
+  1291 |         // Small stabilization wait (handles animation / DOM update)
+  1292 |         await this.page.waitForTimeout(200);
+  1293 | 
+  1294 |         await expect(locator).toBeVisible({ timeout: attemptTimeout });
+  1295 |         return; // SUCCESS
+  1296 |       } catch (error: any) {
+  1297 |         lastError = error;
+  1298 | 
+  1299 |         console.warn(
+  1300 |           `⚠️ Visibility retry ${attempt}/${attempts} failed\n` +
+  1301 |             `Field Name : ${fieldName}\n` +
+  1302 |             `Reason     : ${humanizeError(error)}`,
+  1303 |         );
+  1304 | 
+  1305 |         // Retry if attempts remaining
+  1306 |         if (attempt < attempts) {
+  1307 |           try {
+  1308 |             await locator.scrollIntoViewIfNeeded({
+  1309 |               timeout: Math.min(2000, Math.max(1, deadline - Date.now())),
+  1310 |             });
+  1311 |           } catch {
+  1312 |             // ignore scroll failures
+  1313 |           }
+  1314 | 
+  1315 |           await this.page.waitForTimeout(500);
+  1316 |         }
+  1317 |       }
+  1318 |     }
+  1319 | 
+  1320 |     // Final failure classification
+  1321 |     const errorMessage = lastError?.message || "Unknown error";
+  1322 | 
+  1323 |     let errorType = "Visibility Failure";
+  1324 | 
+  1325 |     if (/strict mode violation/i.test(errorMessage)) {
+  1326 |       errorType = "Locator Ambiguous (Multiple Matches)";
+  1327 |     } else if (/resolved to 0 elements|No node found|not found/i.test(errorMessage)) {
+  1328 |       errorType = "Locator Not Found / Incorrect Locator";
+  1329 |     } else if (errorMessage.includes("Timeout"))
+  1330 |       errorType = "Timeout - Element not visible";
+  1331 |     else if (errorMessage.includes("detached"))
+  1332 |       errorType = "DOM Detached / Stale Locator";
+  1333 |     else if (
+  1334 |       /intercepts pointer events|another element would receive|overlay|obscures|outside of the viewport/i.test(
+  1335 |         errorMessage,
+  1336 |       )
+  1337 |     )
+  1338 |       errorType = "Element Overlapped / Not Interactable";
+  1339 |     else if (errorMessage.includes("not visible"))
+  1340 |       errorType = "Element Not Visible";
+  1341 | 
+  1342 |     const [readyState, locatorCount, isVisible] = await Promise.all([
+  1343 |       this.page.evaluate(() => document.readyState).catch(() => "unknown") as Promise<string>,
+  1344 |       locator.count().catch(() => -1),
+  1345 |       locator.isVisible().catch(() => false),
+  1346 |     ]);
+  1347 | 
+  1348 |     // Highlight element before failing (optional but useful)
+  1349 |     try {
+  1350 |       await this.highlightElement(locator);
+  1351 |     } catch {
+  1352 |       // ignore highlight failures
+  1353 |     }
+  1354 | 
+  1355 |     // Structured final error
+> 1356 |     throw new Error(
+       |           ^ Error: ❌ Visibility Verification Failed
+  1357 |       `❌ Visibility Verification Failed\n` +
+  1358 |         `Field Name : ${fieldName}\n` +
+  1359 |         `Expected   : Element should be visible\n` +
+  1360 |         `Attempts   : ${attempts} (each ${timeoutPerAttemptMs / 1000}s)\n` +
+  1361 |         `Max Wait   : ${totalTimeoutMs / 1000}s\n` +
+  1362 |         `URL        : ${this.page.url()}\n` +
+  1363 |         `ReadyState : ${readyState}\n` +
+  1364 |         `Matches    : ${locatorCount}\n` +
+  1365 |         `Visible    : ${isVisible}\n` +
+  1366 |         `Error Type : ${errorType}\n` +
+  1367 |         `Details    : ${errorMessage}`,
+  1368 |     );
+  1369 |   }
+  1370 | 
+  1371 |   /**
+  1372 |    * Captures a full-page screenshot immediately and attaches it to the Allure
+  1373 |    * report as its own step. Invoked automatically by every soft verification
+  1374 |    * helper so that a visual snapshot of the page state at the moment of the
+  1375 |    * (possibly failing) soft assertion is always preserved in the report —
+  1376 |    * soft assertions don't throw, so this is the only reliable point of capture.
+  1377 |    *
+  1378 |    * Never throws — screenshot/attach failures are swallowed and logged so they
+  1379 |    * can never mask the underlying soft-assertion result.
+  1380 |    *
+  1381 |    * @param fieldName Human label used to name the Allure step + attachment.
+  1382 |    */
+  1383 |   private async attachSoftAssertionScreenshot(
+  1384 |     fieldName: string,
+  1385 |   ): Promise<void> {
+  1386 |     try {
+  1387 |       await test.step(`📸 Screenshot: ${fieldName}`, async () => {
+  1388 |         const screenshot = await this.page.screenshot({ fullPage: true });
+  1389 |         await allure.attachment(
+  1390 |           `${fieldName} - soft verification screenshot`,
+  1391 |           screenshot,
+  1392 |           "image/png",
+  1393 |         );
+  1394 |       });
+  1395 |     } catch (error) {
+  1396 |       console.warn(
+  1397 |         `⚠️ Could not capture/attach soft-verification screenshot for "${fieldName}": ${humanizeError(
+  1398 |           error,
+  1399 |         )}`,
+  1400 |       );
+  1401 |     }
+  1402 |   }
+  1403 | 
+  1404 |   /**
+  1405 |    * Number of soft-assertion failures recorded on the current test so far.
+  1406 |    * `expect.soft` never throws — it pushes the failure onto `testInfo.errors` —
+  1407 |    * so comparing this count before and after a soft assertion is how the soft
+  1408 |    * verifiers below tell PASS from FAIL and capture a screenshot ONLY on FAIL.
+  1409 |    * Returns 0 when called outside a running test (defensive).
+  1410 |    */
+  1411 |   private currentSoftErrorCount(): number {
+  1412 |     try {
+  1413 |       return test.info().errors.length;
+  1414 |     } catch {
+  1415 |       return 0;
+  1416 |     }
+  1417 |   }
+  1418 | 
+  1419 |   /**
+  1420 |    * Attaches a soft-verification screenshot only if a new soft-assertion
+  1421 |    * failure was recorded since `errorsBefore` was captured. Keeps passing
+  1422 |    * steps out of the Allure report.
+  1423 |    */
+  1424 |   private async attachScreenshotIfSoftFailed(
+  1425 |     errorsBefore: number,
+  1426 |     fieldName: string,
+  1427 |   ): Promise<void> {
+  1428 |     if (this.currentSoftErrorCount() > errorsBefore) {
+  1429 |       await this.attachSoftAssertionScreenshot(fieldName);
+  1430 |     }
+  1431 |   }
+  1432 | 
+  1433 |   /**
+  1434 |    * Waits for a locator to reach the given DOM/visibility state and, on timeout,
+  1435 |    * replaces Playwright's cryptic `TimeoutError: locator.waitFor: Timeout ...`
+  1436 |    * with a clear, human-readable message that names the field, the state we
+  1437 |    * were waiting for, the wait budget, and the current URL. A screenshot is
+  1438 |    * attached to Allure before rethrowing so the failed page state is captured.
+  1439 |    *
+  1440 |    * @param locator   Target element.
+  1441 |    * @param state     "attached" | "detached" | "visible" | "hidden".
+  1442 |    * @param fieldName Human label for the element (used in the message + report).
+  1443 |    * @param timeoutMs Wait budget; capped at 60s per framework fail-fast rule.
+  1444 |    */
+  1445 |   private async waitForStateWithClearError(
+  1446 |     locator: Locator,
+  1447 |     state: "attached" | "detached" | "visible" | "hidden",
+  1448 |     fieldName: string,
+  1449 |     timeoutMs = 30000,
+  1450 |   ): Promise<void> {
+  1451 |     try {
+  1452 |       await locator.waitFor({ state, timeout: timeoutMs });
+  1453 |     } catch {
+  1454 |       await this.attachSoftAssertionScreenshot(fieldName);
+  1455 |       throw new Error(
+  1456 |         `❌ Verification could not run for "${fieldName}"\n` +
+```

@@ -1,0 +1,615 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3148_WebAdmin_Products_EditProduct_SalesCategoryAssignment_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Sales Category Assignment - Functionality >> Hana_T3148 | HANA-TC-3148 | Assigning a Sales Category auto-saves, persists after re-opening the product, and restores to the original value
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3148_WebAdmin_Products_EditProduct_SalesCategoryAssignment_Functionality_Test.spec.ts:33:3
+
+# Error details
+
+```
+Error: Locator:
+  locator('select#ddlSalesCategory')
+Expected Behavior:
+  "Arrangement" should be selected in Sales Category dropdown on Basic Details tab.
+Actual Behavior:
+  Selected option did not match expected.
+Assertion Error Message:
+  Failed to verify selected option in Sales Category dropdown on Basic Details tab.
+  Root cause: ❌ Dropdown Verification Failed
+Field Name : Sales Category dropdown on Basic Details tab
+Expected   : Arrangement
+Actual     : Web Sales Category
+Reason     : expect(locator).toHaveText(expected) failed
+
+Locator:  locator('select#ddlSalesCategory').locator('option:checked')
+Expected: "Arrangement"
+Received: "Web Sales Category"
+Timeout:  15000ms
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f74e1]:
+  - generic [ref=f74e2]:
+    - generic [ref=f74e3]:
+      - generic [ref=f74e4] [cursor=pointer]:
+        - generic [ref=f74e5]: 
+        - generic [ref=f74e6]: hana
+      - list [ref=f74e8]:
+        - listitem [ref=f74e9] [cursor=pointer]:
+          - link "Orders" [ref=f74e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f74e13] [cursor=pointer]:
+          - link "Customers" [ref=f74e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f74e17] [cursor=pointer]:
+          - link "Marketing" [ref=f74e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f74e21] [cursor=pointer]:
+          - link "Configuration" [ref=f74e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f74e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f74e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f74e28]: Proposals
+            - generic [ref=f74e29]: (5)
+        - listitem [ref=f74e30] [cursor=pointer]:
+          - link "Procurement" [ref=f74e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f74e34] [cursor=pointer]:
+          - generic [ref=f74e35]: Reports
+        - listitem [ref=f74e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f74e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f74e43]:
+        - listitem [ref=f74e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f74e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f74e46]: 
+            - generic [ref=f74e47]: Punch Clock
+    - generic [ref=f74e48]:
+      - navigation [ref=f74e50]:
+        - generic [ref=f74e51]:
+          - generic [ref=f74e52]:
+            - text:   
+            - link " 11" [ref=f74e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f74e54]: 
+              - generic [ref=f74e55]: "11"
+            - link " 46" [ref=f74e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f74e58]: 
+              - generic [ref=f74e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f74e61]:
+          - list [ref=f74e62]:
+            - listitem [ref=f74e63]:
+              - button "New Order" [expanded] [ref=f74e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e67]: 
+                - text: New Order
+            - listitem [ref=f74e69]:
+              - button "Dispatch" [expanded] [ref=f74e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e73]: 
+                - text: Dispatch
+            - listitem [ref=f74e75]:
+              - button [expanded] [ref=f74e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e77]: 
+          - list [ref=f74e78]:
+            - listitem
+            - listitem [ref=f74e79]:
+              - generic [ref=f74e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f74e81]
+            - listitem [ref=f74e82]:
+              - link "" [ref=f74e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f74e85]:
+              - generic [ref=f74e87]:
+                - button "Notifications" [ref=f74e89] [cursor=pointer]:
+                  - generic [ref=f74e94]: "30"
+                - text:                                 
+            - listitem [ref=f74e95]:
+              - button [ref=f74e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e97]: 
+              - text:    
+            - listitem [ref=f74e98]:
+              - button [expanded] [ref=f74e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e100]: 
+            - listitem [ref=f74e101]:
+              - button [expanded] [ref=f74e102] [cursor=pointer]
+            - listitem [ref=f74e104]:
+              - button "" [ref=f74e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f74e107]:
+        - generic [ref=f74e110]:
+          - heading "Products" [level=2] [ref=f74e113]
+          - list [ref=f74e114]:
+            - listitem [ref=f74e115]:
+              - link "Home" [ref=f74e116] [cursor=pointer]:
+                - /url: /Admin/OrderDashBoard
+            - listitem [ref=f74e117]:
+              - link "Categories" [ref=f74e118] [cursor=pointer]:
+                - /url: /Admin/categorymanagement
+            - listitem [ref=f74e119]:
+              - link "Products" [ref=f74e120] [cursor=pointer]:
+                - /url: /Admin/ItemManagement
+            - listitem [ref=f74e121]:
+              - link "Merchandise" [ref=f74e122] [cursor=pointer]:
+                - /url: /Admin/AssignProduct
+            - listitem [ref=f74e123]:
+              - link "Add-Ons" [ref=f74e124] [cursor=pointer]:
+                - /url: /Admin/AddOnsManagement
+            - listitem [ref=f74e125]:
+              - link "Settings" [ref=f74e126] [cursor=pointer]:
+                - /url: /Admin/Settings
+        - generic [ref=f74e128]:
+          - button "Select Shop" [ref=f74e129] [cursor=pointer]
+          - button "Automation Shop" [ref=f74e130] [cursor=pointer]:
+            - combobox [ref=f74e131]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+        - generic:  
+        - text:             Active        Active        Active        Active        Active        Active        Active     
+        - generic [ref=f74e132]:
+          - generic [ref=f74e133]:
+            - button "Back" [ref=f74e135] [cursor=pointer]
+            - button "Update" [ref=f74e137] [cursor=pointer]
+          - list [ref=f74e139]:
+            - listitem [ref=f74e140]:
+              - link "Basic Details" [expanded] [ref=f74e141]:
+                - /url: "#tab-ProductDetails"
+            - listitem [ref=f74e142]:
+              - link "Pricing" [ref=f74e143] [cursor=pointer]:
+                - /url: "#tab-ProductVariants"
+            - listitem [ref=f74e144]:
+              - link "Availability" [ref=f74e145] [cursor=pointer]:
+                - /url: "#tab-Availability"
+            - listitem [ref=f74e146]:
+              - link "Options" [ref=f74e147] [cursor=pointer]:
+                - /url: "#tab-ProductOptions"
+            - listitem [ref=f74e148]:
+              - link "Inventory" [ref=f74e149] [cursor=pointer]:
+                - /url: "#tab-InventorySetting"
+            - listitem [ref=f74e150]:
+              - link "Filters" [ref=f74e151] [cursor=pointer]:
+                - /url: "#tab-ProductFilters"
+            - listitem [ref=f74e152]:
+              - link "Delivery Methods" [ref=f74e153] [cursor=pointer]:
+                - /url: "#tab-ShippingSetting"
+            - listitem [ref=f74e154]:
+              - link "Holiday Pricing" [ref=f74e155] [cursor=pointer]:
+                - /url: "#tab-HolidayPricingControl"
+            - listitem [ref=f74e156]:
+              - link "SEO" [ref=f74e157] [cursor=pointer]:
+                - /url: "#tab-SEO"
+            - listitem [ref=f74e158]:
+              - link "Gallery (future use only)" [ref=f74e159] [cursor=pointer]:
+                - /url: "#tab-GalleryImages"
+                - text: Gallery(future use only)
+          - generic [ref=f74e160]:
+            - generic [ref=f74e163]:
+              - generic [ref=f74e164]:
+                - generic [ref=f74e166]:
+                  - text: Item Code
+                  - generic [ref=f74e168]: 
+                - textbox [ref=f74e170]: Hana134
+                - generic [ref=f74e172]:
+                  - text: Item Name
+                  - generic [ref=f74e174]: 
+                - textbox [ref=f74e176]: Purple Mokara Orchids
+              - generic [ref=f74e177]:
+                - generic [ref=f74e178]:
+                  - generic [ref=f74e179]:
+                    - text: Web Categories
+                    - generic [ref=f74e181]: 
+                  - link "Manage Web Catogeries" [ref=f74e183] [cursor=pointer]:
+                    - /url: /admin/categorymanagement
+                - generic [ref=f74e187]:
+                  - listbox:
+                    - listitem [ref=f74e188] [cursor=pointer]:
+                      - text: Father's Day
+                      - generic "delete" [ref=f74e189]: 
+                    - listitem [ref=f74e191] [cursor=pointer]:
+                      - text: Orchids
+                      - generic "delete" [ref=f74e192]: 
+                    - listitem [ref=f74e194] [cursor=pointer]:
+                      - text: New Baby
+                      - generic "delete" [ref=f74e195]: 
+                    - listitem [ref=f74e197] [cursor=pointer]:
+                      - text: Valentine's Day
+                      - generic "delete" [ref=f74e198]: 
+                    - listitem [ref=f74e200] [cursor=pointer]:
+                      - text: Shop All
+                      - generic "delete" [ref=f74e201]: 
+                    - listitem [ref=f74e203] [cursor=pointer]:
+                      - text: Birthday
+                      - generic "delete" [ref=f74e204]: 
+                  - listbox [ref=f74e206]
+                  - text: 
+                - generic [ref=f74e208]:
+                  - text: Display On Home Page
+                  - generic [ref=f74e210]: 
+                - generic [ref=f74e212]:
+                  - text: 
+                  - generic [ref=f74e213] [cursor=pointer]: "ON"
+              - generic [ref=f74e214]:
+                - generic [ref=f74e216]:
+                  - text: Color
+                  - generic [ref=f74e218]: 
+                - generic [ref=f74e219]:
+                  - listbox [aria-hidden] [ref=f74e220]:
+                    - option [ref=f74e221]: Yellow
+                    - option [ref=f74e222]: Blue
+                    - option [ref=f74e223]: Red
+                    - option [ref=f74e224]: White
+                    - option [ref=f74e225]: Black
+                    - option [ref=f74e226]: Green
+                    - option [ref=f74e227]: Orange
+                    - option [ref=f74e228]: Brown
+                    - option [ref=f74e229]: Silver
+                    - option [ref=f74e230]: Purple
+                    - option [ref=f74e231]: Charcoal
+                    - option [ref=f74e232]: Piggy Pink
+                    - option [ref=f74e233]: Hot Pink
+                    - option [ref=f74e234]: Pink Lace
+                    - option [ref=f74e235]: Light Yellow
+                    - option [ref=f74e236]: Pink
+                    - option [ref=f74e237]: Aquamarine
+                    - option [ref=f74e238]: Blush
+                    - option [ref=f74e239]: Chartreuse
+                    - option [ref=f74e240]: Grey
+                    - option [ref=f74e241]: Ink Blue
+                    - option [ref=f74e242]: Lilac
+                    - option [ref=f74e243]: Mauve
+                    - option [ref=f74e244]: Mustard
+                    - option [ref=f74e245]: Navy Blue
+                    - option [ref=f74e246]: Ocean Blue
+                    - option [ref=f74e247]: Rust
+                    - option [ref=f74e248]: Split White/Cream
+                    - option [ref=f74e249]: Split Black/Cream
+                    - option [ref=f74e250]: Split Mustard/Cream
+                    - option [ref=f74e251]: Almond
+                    - option [ref=f74e252]: Midnight
+                    - option [ref=f74e253]: Sangria
+                    - option [ref=f74e254]: Rocky Road
+                    - option [ref=f74e255]: Dusty Rose
+                    - option [ref=f74e256]: Teal
+                    - option [ref=f74e257]: Butter
+                    - option [ref=f74e258]: Pastel
+                    - option [ref=f74e259]: Bright
+                    - option [ref=f74e260]: Light Blue
+                    - option [ref=f74e261]: Lavender
+                    - option [ref=f74e262]: Ivory
+                    - option [ref=f74e263]: Copper
+                    - option [ref=f74e264]: Light
+                    - option [ref=f74e265]: Gold
+                    - option [ref=f74e266]: Black + Silver
+                    - option [ref=f74e267]: White + Gold
+                    - option [ref=f74e268]: Navy
+                    - option [ref=f74e269]: Iridescent
+                    - option [ref=f74e270]: Peach
+                    - option [ref=f74e271]: Soft Pink
+                    - option [ref=f74e272]: Bright Blooms
+                    - option [ref=f74e273]: Fashion Pink
+                  - combobox [ref=f74e276]:
+                    - list
+                    - searchbox "Search" [ref=f74e278]
+                - generic [ref=f74e279]:
+                  - generic [ref=f74e280]:
+                    - text: Add-Ons
+                    - generic [ref=f74e282]: 
+                  - link "Manage Add-Ons" [ref=f74e284] [cursor=pointer]:
+                    - /url: /admin/AddOnsManagement
+                - button "None selected" [ref=f74e287] [cursor=pointer]
+              - generic [ref=f74e290]:
+                - generic [ref=f74e291]:
+                  - generic [ref=f74e292]:
+                    - text: Sales Category
+                    - generic [ref=f74e294]: 
+                  - link "Manage Sales Categories" [ref=f74e296] [cursor=pointer]:
+                    - /url: /ShopDetailsPage/index/17
+                - combobox [ref=f74e298]:
+                  - option "Select Sales Category"
+                  - option "Arrangement"
+                  - option "Automation Web Sales Category"
+                  - option "Automotive"
+                  - option "Birthday"
+                  - option "Body Care"
+                  - option "Candles"
+                  - option "Clothing & Tools"
+                  - option "Electronics & Tools"
+                  - option "Expedited"
+                  - option "Flowers"
+                  - option "Games"
+                  - option "Garden"
+                  - option "Garden, Grocery & Toys"
+                  - option "Hard Goods"
+                  - option "Miscellaneous"
+                  - option "Mother's Day"
+                  - option "Movies"
+                  - option "Plants"
+                  - option "Rentals"
+                  - option "Roses"
+                  - option "System"
+                  - option "Test Automation Sales Category"
+                  - option "Tip"
+                  - option "vase"
+                  - option "Web Sales Category" [selected]
+                - generic [ref=f74e300]:
+                  - text: Product Source
+                  - generic [ref=f74e302]: 
+                - combobox [ref=f74e304]:
+                  - option "All Product Source"
+                  - option
+                  - option "Hana" [selected]
+              - generic [ref=f74e305]:
+                - generic [ref=f74e307]:
+                  - text: Search Keywords
+                  - generic [ref=f74e309]: 
+                - textbox [ref=f74e311]
+              - generic [ref=f74e312]:
+                - generic [ref=f74e314]:
+                  - text: Description
+                  - generic [ref=f74e316]: 
+                - textbox [ref=f74e318]: Mokara Orchids are very beautiful and also rare. This pretty plant of Mokara Orchids will make any occasion special and bring a smile to the face of the receiver. The Purple Mokara Orchids bouquet contains premium quality Purple Mokara Orchids decorated with Ti leaves or other assorted greens in a prime glass vase. Purple is the color of courage, loyalty, and patriotism. This is why purple flowers are traditionally gifted to war veterans to show respect and gratitude. But that’s not all. An attractive bouquet of Mokara orchid can be gifted on many occasions like Birthdays, Anniversaries, Valentine’s Days or other romantic occasions, and also as sympathy flowers on funerals and memorial services. However, it will look just as stunning when you gift it to yourself! This Purple bouquet will brighten up any room that you put it in. Since we place the utmost importance on using only fresh and the best quality flowers in all our flower bouquets and floral arrangements, based on availability, the actual product design, colors, varieties, and container may slightly vary from the picture shown above.
+              - generic [ref=f74e319]:
+                - generic [ref=f74e321]:
+                  - text: Recipe
+                  - generic [ref=f74e323]: 
+                - textbox [ref=f74e325]: 10 purple mokara orchids
+              - generic [ref=f74e326]:
+                - generic [ref=f74e328]:
+                  - text: Thumbnail
+                  - generic [ref=f74e330]: 
+                - generic [ref=f74e331]:
+                  - generic [ref=f74e336]:
+                    - button "Remove" [disabled] [ref=f74e337]
+                    - button "Change" [ref=f74e338] [cursor=pointer]
+                  - paragraph [ref=f74e339]: "Note: For web-enabled products, the thumbnail image is automatically generated if the thumbnail is not uploaded above."
+            - text: × write some tags      ON  Active    OFF OFF OFF  ON   ON  OFF          ON  OFF  OFF  OFF  OFF  OFF   OFF  OFF  OFF                ON   ON  OFF         
+          - generic [ref=f74e340]:
+            - button "Back" [ref=f74e342] [cursor=pointer]
+            - button "Update" [active] [ref=f74e344] [cursor=pointer]
+        - generic:  OFF
+        - generic: 
+        - generic:   
+        - text: OFF OFF OFF   ON     OFF     OFF     write some tags    OFF  OFF  OFF 
+        - generic [ref=f74e345]: Saving your product..
+        - text:       OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f74e348]:
+    - generic [ref=f74e349]:
+      - strong [ref=f74e350]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f74e351]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f74e352]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f74e353]
+  - status [ref=f74e354]
+  - status [ref=f74e355]
+  - iframe [ref=f74e357]:
+    - button "Open chat" [ref=f91e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  2215 |   }
+  2216 | 
+  2217 |   /**
+  2218 |    * Verifies Web Category Is Selected On Basic Details Tab on the page.
+  2219 |    * @param expectedCategoryName - Name value used for this action.
+  2220 |    */
+  2221 |   async verifyWebCategoryIsSelectedOnBasicDetailsTab(
+  2222 |     expectedCategoryName: string,
+  2223 |   ) {
+  2224 |     const locatorName = `Selected Web Category option on Basic Details tab`;
+  2225 |     const locator = this.webcategoryoptiononbasicdetailstab;
+  2226 |     try {
+  2227 |       await this.page.waitForTimeout(4000);
+  2228 |       await this.verifyText(locator, expectedCategoryName, locatorName);
+  2229 |     } catch (error: any) {
+  2230 |       const friendlyMessage = `
+  2231 | Locator:
+  2232 |   ${locator}
+  2233 | Expected Behavior:
+  2234 |   "${expectedCategoryName}" should be selected in ${locatorName}.
+  2235 | Actual Behavior:
+  2236 |   Selected option did not match expected.
+  2237 | Assertion Error Message:
+  2238 |   Failed to verify selected option in ${locatorName}.
+  2239 |   Root cause: ${error?.message || error}
+  2240 |     `.trim();
+  2241 |       throw new Error(friendlyMessage);
+  2242 |     }
+  2243 |   }
+  2244 | 
+  2245 |   /**
+  2246 |    * Returns the currently-selected Web Category chip labels (from the Kendo
+  2247 |    * multi-select taglist ul#ddlCategories_taglist). HANA-TC-3150 uses this to
+  2248 |    * snapshot the baseline and to assert both categories are present after a
+  2249 |    * second is added.
+  2250 |    */
+  2251 |   async getSelectedWebCategoriesOnBasicDetailsTab(): Promise<string[]> {
+  2252 |     const count = await this.webcategorytaglist.count();
+  2253 |     const out: string[] = [];
+  2254 |     for (let i = 0; i < count; i++) {
+  2255 |       const t = (await this.webcategorytaglist.nth(i).textContent())?.trim();
+  2256 |       if (t) out.push(t);
+  2257 |     }
+  2258 |     return out;
+  2259 |   }
+  2260 | 
+  2261 |   // NOTE: removeWebCategoryChipOnBasicDetailsTab + verifyWebCategoryChip
+  2262 |   // Present/AbsentOnBasicDetailsTab already exist further down this class
+  2263 |   // (see the "EDIT PRODUCT — channels…" region) and are reused by HANA-TC-3150.
+  2264 | 
+  2265 |   /**
+  2266 |    * Selects Sales Category On Basic Details Tab on the page.
+  2267 |    * @param categoryName - Name value used for this action.
+  2268 |    */
+  2269 |   async selectSalesCategoryOnBasicDetailsTab(categoryName: string) {
+  2270 |     const locatorName = `Sales Category dropdown on Basic Details tab`;
+  2271 |     const locator = this.salescategorydropdownonbasicdetailstab;
+  2272 |     try {
+  2273 |       await this.selectDropdownByText(locator, categoryName, locatorName);
+  2274 |     } catch (error: any) {
+  2275 |       const friendlyMessage = `
+  2276 | Locator:
+  2277 |   ${locator}
+  2278 | Expected Behavior:
+  2279 |   Should be able to select "${categoryName}" in ${locatorName}.
+  2280 | Actual Behavior:
+  2281 |   Selection failed OR dropdown not responsive.
+  2282 | Assertion Error Message:
+  2283 |   Failed to select option in ${locatorName}.
+  2284 |   Root cause: ${error?.message || error}
+  2285 |     `.trim();
+  2286 |       throw new Error(friendlyMessage);
+  2287 |     }
+  2288 |   }
+  2289 | 
+  2290 |   /**
+  2291 |    * Verifies Sales Category On Basic Details Tab on the page.
+  2292 |    * @param expectedCategoryName - Name value used for this action.
+  2293 |    */
+  2294 |   async verifySalesCategoryOnBasicDetailsTab(expectedCategoryName: string) {
+  2295 |     const locatorName = `Sales Category dropdown on Basic Details tab`;
+  2296 |     const locator = this.salescategorydropdownonbasicdetailstab;
+  2297 |     try {
+  2298 |       await this.verifyDropdownValue(
+  2299 |         locator,
+  2300 |         expectedCategoryName,
+  2301 |         locatorName,
+  2302 |       );
+  2303 |     } catch (error: any) {
+  2304 |       const friendlyMessage = `
+  2305 | Locator:
+  2306 |   ${locator}
+  2307 | Expected Behavior:
+  2308 |   "${expectedCategoryName}" should be selected in ${locatorName}.
+  2309 | Actual Behavior:
+  2310 |   Selected option did not match expected.
+  2311 | Assertion Error Message:
+  2312 |   Failed to verify selected option in ${locatorName}.
+  2313 |   Root cause: ${error?.message || error}
+  2314 |     `.trim();
+> 2315 |       throw new Error(friendlyMessage);
+       |             ^ Error: Locator:
+  2316 |     }
+  2317 |   }
+  2318 | 
+  2319 |   /**
+  2320 |    * Returns the currently-selected Sales Category option text on the Basic
+  2321 |    * Details tab (e.g. "Select Sales Category" when unassigned). Used by
+  2322 |    * HANA-TC-3148 to snapshot the baseline for restoration.
+  2323 |    */
+  2324 |   async getSalesCategoryOnBasicDetailsTab(): Promise<string> {
+  2325 |     return (
+  2326 |       await this.salescategorydropdownonbasicdetailstab
+  2327 |         .locator("option:checked")
+  2328 |         .textContent()
+  2329 |     )?.trim() ?? "";
+  2330 |   }
+  2331 | 
+  2332 |   /**
+  2333 |    * Hard-asserts the Sales Category dropdown (#ddlSalesCategory) on the Basic
+  2334 |    * Details tab lists the given category as a selectable option — i.e. an
+  2335 |    * Order-Entry Product Category created in Configuration ▸ Order Entry ▸ Product
+  2336 |    * Categories has mapped through to the product's Sales-Category picker.
+  2337 |    */
+  2338 |   async verifySalesCategoryDropdownContainsOption(categoryName: string) {
+  2339 |     const options = (
+  2340 |       await this.salescategorydropdownonbasicdetailstab
+  2341 |         .locator("option")
+  2342 |         .allInnerTexts()
+  2343 |     ).map((t) => t.trim());
+  2344 |     expect(
+  2345 |       options,
+  2346 |       `Sales Category dropdown should list the created category '${categoryName}' (found: ${options.join(", ")})`,
+  2347 |     ).toContain(categoryName);
+  2348 |   }
+  2349 | 
+  2350 |   /**
+  2351 |    * Selects a Product Source (#ddlProductSourceType, Basic Details) by its
+  2352 |    * visible option text. HANA-TC-3149. The control is `.mainProdAutoSave`, so
+  2353 |    * the change persists on Update.
+  2354 |    */
+  2355 |   async selectProductSourceOnBasicDetailsTab(sourceName: string) {
+  2356 |     await this.selectDropdownByText(
+  2357 |       this.productsourcedropdownonbasicdetailstab,
+  2358 |       sourceName,
+  2359 |       "Product Source dropdown on Basic Details tab",
+  2360 |     );
+  2361 |   }
+  2362 | 
+  2363 |   /** Asserts the Product Source (#ddlProductSourceType) shows `expected`. */
+  2364 |   async verifyProductSourceOnBasicDetailsTab(expected: string) {
+  2365 |     await this.verifyDropdownValue(
+  2366 |       this.productsourcedropdownonbasicdetailstab,
+  2367 |       expected,
+  2368 |       "Product Source dropdown on Basic Details tab",
+  2369 |     );
+  2370 |   }
+  2371 | 
+  2372 |   /** Returns the currently-selected Product Source option text (trimmed). */
+  2373 |   async getProductSourceOnBasicDetailsTab(): Promise<string> {
+  2374 |     return (
+  2375 |       await this.productsourcedropdownonbasicdetailstab
+  2376 |         .locator("option:checked")
+  2377 |         .textContent()
+  2378 |     )?.trim() ?? "";
+  2379 |   }
+  2380 | 
+  2381 |   /**
+  2382 |    * Returns the non-empty Product Source option texts (excludes the "All
+  2383 |    * Product Source" placeholder and blank entries). HANA-TC-3149 asserts the
+  2384 |    * configured sources present on the shop.
+  2385 |    */
+  2386 |   async getProductSourceOptionsOnBasicDetailsTab(): Promise<string[]> {
+  2387 |     const texts = await this.productsourcedropdownonbasicdetailstab
+  2388 |       .locator("option")
+  2389 |       .allTextContents();
+  2390 |     return texts
+  2391 |       .map((t) => t.trim())
+  2392 |       .filter((t) => t.length > 0 && t !== "All Product Source");
+  2393 |   }
+  2394 | 
+  2395 |   /**
+  2396 |    * Clicks On Update Button On Basic Details Tab on the page.
+  2397 |    */
+  2398 |   async clickOnUpdateButtonOnBasicDetailsTab() {
+  2399 |     const locatorName = "Update button on Basic Details tab";
+  2400 |     const locator = this.updatebuttononbasicdetailstab;
+  2401 |     try {
+  2402 |       await this.clickElement(this.page, locator, locatorName);
+  2403 |     } catch (error: any) {
+  2404 |       const friendlyMessage = `
+  2405 | Locator:
+  2406 |   ${locator}
+  2407 | Expected Behavior:
+  2408 |   Should be able to click "${locatorName}" successfully.
+  2409 | Actual Behavior:
+  2410 |   Click failed OR page did not respond.
+  2411 | Assertion Error Message:
+  2412 |   Failed to click ${locatorName}.
+  2413 |   Root cause: ${error?.message || error}
+  2414 |     `.trim();
+  2415 |       throw new Error(friendlyMessage);
+```

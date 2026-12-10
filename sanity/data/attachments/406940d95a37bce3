@@ -1,0 +1,634 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3322_Recent_Orders_Filter_Recipient_Phone_Functionality.spec.ts >> Hana_T3322 | HANA-TC-3322 | Recent Orders -> Filter -> Recipient Phone - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3322_Recent_Orders_Filter_Recipient_Phone_Functionality.spec.ts:52:1
+
+# Error details
+
+```
+Error: At least one order row should match recipient "912-908-7916"
+
+expect(received).toBeGreaterThan(expected)
+
+Expected: > 0
+Received:   0
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f59e1]:
+  - generic [ref=f59e2]:
+    - generic [ref=f59e3]:
+      - generic [ref=f59e4] [cursor=pointer]:
+        - generic [ref=f59e5]: 
+        - generic [ref=f59e6]: hana
+      - list [ref=f59e8]:
+        - listitem [ref=f59e9] [cursor=pointer]:
+          - link "Orders" [ref=f59e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f59e13] [cursor=pointer]:
+          - link "Customers" [ref=f59e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f59e17] [cursor=pointer]:
+          - link "Marketing" [ref=f59e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e21] [cursor=pointer]:
+          - link "Configuration" [ref=f59e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f59e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f59e28]: Proposals
+            - generic [ref=f59e29]: (5)
+        - listitem [ref=f59e30] [cursor=pointer]:
+          - link "Procurement" [ref=f59e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e34] [cursor=pointer]:
+          - generic [ref=f59e35]: Reports
+        - listitem [ref=f59e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f59e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f59e43]:
+        - listitem [ref=f59e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f59e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f59e46]: 
+            - generic [ref=f59e47]: Punch Clock
+    - generic [ref=f59e48]:
+      - navigation [ref=f59e50]:
+        - generic [ref=f59e51]:
+          - generic [ref=f59e52]:
+            - text:   
+            - link " 11" [ref=f59e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e54]: 
+              - generic [ref=f59e55]: "11"
+            - link " 46" [ref=f59e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e58]: 
+              - generic [ref=f59e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f59e61]:
+          - list [ref=f59e62]:
+            - listitem [ref=f59e63]:
+              - button "New Order" [expanded] [ref=f59e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e67]: 
+                - text: New Order
+            - listitem [ref=f59e69]:
+              - button "Dispatch" [expanded] [ref=f59e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e73]: 
+                - text: Dispatch
+            - listitem [ref=f59e75]:
+              - button [expanded] [ref=f59e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e77]: 
+          - list [ref=f59e78]:
+            - listitem
+            - listitem [ref=f59e79]:
+              - generic [ref=f59e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f59e81]
+            - listitem [ref=f59e82]:
+              - link "" [ref=f59e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f59e85]:
+              - generic [ref=f59e87]:
+                - button "Notifications" [ref=f59e89] [cursor=pointer]:
+                  - generic [ref=f59e94]: "30"
+                - text:                                 
+            - listitem [ref=f59e95]:
+              - button [ref=f59e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e97]: 
+              - text:    
+            - listitem [ref=f59e98]:
+              - button [expanded] [ref=f59e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e100]: 
+            - listitem [ref=f59e101]:
+              - button [expanded] [ref=f59e102] [cursor=pointer]
+            - listitem [ref=f59e104]:
+              - button "" [ref=f59e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f59e107]:
+        - generic [ref=f59e112]:
+          - generic [ref=f59e113]:
+            - generic [ref=f59e116] [cursor=pointer]:
+              - generic [ref=f59e117]: 
+              - combobox [ref=f59e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f59e127]:
+              - generic [ref=f59e128]: Date Selection
+              - textbox [ref=f59e130] [cursor=pointer]: 12/10/2026
+          - generic [ref=f59e131]:
+            - generic [ref=f59e133] [cursor=pointer]:
+              - generic [ref=f59e134]: Pending Pickups
+              - generic [ref=f59e136]: "11"
+            - generic [ref=f59e139] [cursor=pointer]:
+              - generic [ref=f59e140]: Pending Deliveries
+              - generic [ref=f59e142]: "176"
+            - generic [ref=f59e145] [cursor=pointer]:
+              - generic [ref=f59e146]: Pending Confirmations
+              - generic [ref=f59e148]: "26"
+            - generic [ref=f59e151] [cursor=pointer]:
+              - generic [ref=f59e152]: Non Deliveries
+              - generic [ref=f59e154]: "2"
+        - generic [ref=f59e160]:
+          - generic [ref=f59e161]:
+            - generic [ref=f59e163]:
+              - button "Last 7 days" [ref=f59e166] [cursor=pointer]
+              - generic [ref=f59e170]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f59e171]
+              - generic [ref=f59e172]:
+                - generic [ref=f59e173]:
+                  - text:   
+                  - generic [ref=f59e174]:
+                    - generic [ref=f59e175] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f59e176]: 
+                      - text: ..
+                    - link [ref=f59e177] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f59e178]: 
+                - generic [ref=f59e179] [cursor=pointer]:
+                  - button [ref=f59e181]
+                  - generic [ref=f59e183]: Filters
+                  - text: "|"
+                - generic [ref=f59e184]:
+                  - generic [ref=f59e185]:
+                    - generic [aria-hidden] [ref=f59e187] [cursor=pointer]
+                    - generic [ref=f59e189]: "Sort by :"
+                  - combobox [ref=f59e190]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f59e192]:
+              - grid [ref=f59e195]:
+                - rowgroup [ref=f59e206]:
+                  - row [ref=f59e207]:
+                    - columnheader [ref=f59e208]:
+                      - checkbox [ref=f59e209] [cursor=pointer]
+                    - columnheader "Action" [ref=f59e210]
+                    - columnheader "Invoice" [ref=f59e211]
+                    - columnheader "Status" [ref=f59e212]
+                    - columnheader "Order Details" [ref=f59e213]
+                    - columnheader "Recipient" [ref=f59e214]
+                    - columnheader "Sender/Customer" [ref=f59e215]
+                    - columnheader "Date" [ref=f59e216]
+                    - columnheader "Value" [ref=f59e217]
+              - generic [ref=f59e218]:
+                - grid:
+                  - rowgroup
+                - generic [ref=f59e219]: No Recent Orders Found.
+              - generic [ref=f59e220]:
+                - link "Go to the first page" [ref=f59e221]:
+                  - /url: "#"
+                  - generic [ref=f59e222]: 
+                - link "Go to the previous page" [ref=f59e223]:
+                  - /url: "#"
+                  - generic [ref=f59e224]: 
+                - list [ref=f59e225]:
+                  - listitem [ref=f59e226]:
+                    - generic [ref=f59e227] [cursor=pointer]: "0"
+                - link "Go to the next page" [ref=f59e228]:
+                  - /url: "#"
+                  - generic [ref=f59e229]: 
+                - link "Go to the last page" [ref=f59e230]:
+                  - /url: "#"
+                  - generic [ref=f59e231]: 
+                - listbox [ref=f59e233] [cursor=pointer]:
+                  - generic [ref=f59e234]:
+                    - generic [ref=f59e235]: "100"
+                    - generic "select" [ref=f59e236]: 
+                - link "" [ref=f59e238] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f59e240]: No items to display
+          - text: "OFF"
+        - text:     OFF OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f59e243]:
+          - text: 
+          - generic [ref=f59e244]:
+            - generic [ref=f59e245]:
+              - heading "Filters" [level=2] [ref=f59e247]
+              - link [ref=f59e249] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f59e250]: 
+            - generic [ref=f59e251]:
+              - button "Apply" [active] [ref=f59e253] [cursor=pointer]
+              - button "Cancel" [ref=f59e255] [cursor=pointer]
+          - generic [ref=f59e256]:
+            - generic [ref=f59e257]:
+              - generic [ref=f59e258]: Invoice
+              - spinbutton [ref=f59e260]
+            - generic [ref=f59e261]:
+              - generic [ref=f59e262]: Customer
+              - textbox [ref=f59e264]
+            - generic [ref=f59e265]:
+              - generic [ref=f59e266]: Customer Address
+              - textbox [ref=f59e268]
+            - generic [ref=f59e269]:
+              - generic [ref=f59e270]: Customer City State Zip
+              - textbox [ref=f59e272]
+            - generic [ref=f59e273]:
+              - generic [ref=f59e274]: Customer Phone
+              - textbox [ref=f59e276]
+            - generic [ref=f59e277]:
+              - generic [ref=f59e278]: Recipient
+              - textbox [ref=f59e280]
+            - generic [ref=f59e281]:
+              - generic [ref=f59e282]: Recipient Address
+              - textbox [ref=f59e284]
+            - generic [ref=f59e285]:
+              - generic [ref=f59e286]: Recipient City State Zip
+              - textbox [ref=f59e288]
+            - generic [ref=f59e289]:
+              - generic [ref=f59e290]: Recipient Phone
+              - textbox [ref=f59e292]: 912-908-7916
+            - generic [ref=f59e293]:
+              - generic [ref=f59e294]: Delivery Date
+              - generic [ref=f59e295]:
+                - text:  
+                - combobox [ref=f59e296]:
+                  - option "Select Range"
+                  - option "Yesterday"
+                  - option "Today"
+                  - option "Tomorrow"
+                  - option "Last 7 days"
+                  - option "Last Week"
+                  - option "This Week"
+                  - option "Next 7 Days"
+                  - option "Next Week"
+                  - option "Last Month"
+                  - option "This Month"
+                  - option "Next Month"
+                  - option "Custom"
+            - generic [ref=f59e297]:
+              - generic [ref=f59e298]: Timed Delivery
+              - combobox [ref=f59e300]:
+                - option "Select" [selected]
+                - option "Yes"
+                - option "No"
+            - generic [ref=f59e301]:
+              - generic [ref=f59e302]: Zone
+              - generic [ref=f59e304]:
+                - list [ref=f59e305]:
+                  - listitem [ref=f59e306]:
+                    - textbox [ref=f59e307]: Select...
+                - generic [ref=f59e308]:
+                  - list
+            - generic [ref=f59e309]:
+              - generic [ref=f59e310]: Order Date
+              - generic [ref=f59e311]:
+                - text:  
+                - combobox [ref=f59e312]:
+                  - option "Select Range"
+                  - option "Today"
+                  - option "Yesterday"
+                  - option "Last 7 days" [selected]
+                  - option "Last Week"
+                  - option "This Month"
+                  - option "Last 30 Days"
+                  - option "Last 60 Days"
+                  - option "Last 90 Days"
+                  - option "Last 120 Days"
+                  - option "Custom"
+            - generic [ref=f59e313]:
+              - generic [ref=f59e314]: Status
+              - generic [ref=f59e316]:
+                - list [ref=f59e317]:
+                  - listitem [ref=f59e318]:
+                    - textbox [ref=f59e319]: Select...
+                - generic [ref=f59e320]:
+                  - list
+            - generic [ref=f59e321]:
+              - generic [ref=f59e322]: Delivery Type
+              - generic [ref=f59e324]:
+                - list [ref=f59e325]:
+                  - listitem [ref=f59e326]:
+                    - textbox [ref=f59e327]: Select...
+                - generic [ref=f59e328]:
+                  - list
+            - generic [ref=f59e329]:
+              - generic [ref=f59e330]: Order Type
+              - generic [ref=f59e332]:
+                - list [ref=f59e333]:
+                  - listitem [ref=f59e334]:
+                    - textbox [ref=f59e335]: Select...
+                - generic [ref=f59e336]:
+                  - list
+            - generic [ref=f59e337]:
+              - generic [ref=f59e338]: MOP
+              - generic [ref=f59e340]:
+                - list [ref=f59e341]:
+                  - listitem [ref=f59e342]:
+                    - textbox [ref=f59e343]: Select...
+                - generic [ref=f59e344]:
+                  - list
+            - generic [ref=f59e345]:
+              - generic [ref=f59e346]: Design Completed
+              - generic [ref=f59e348]:
+                - list [ref=f59e349]:
+                  - listitem [ref=f59e350]:
+                    - textbox [ref=f59e351]: Select...
+                - generic [ref=f59e352]:
+                  - list
+            - generic [ref=f59e353]:
+              - generic [ref=f59e354]: Source Code
+              - generic [ref=f59e356]:
+                - list [ref=f59e357]:
+                  - listitem [ref=f59e358]:
+                    - textbox [ref=f59e359]: Select...
+                - generic [ref=f59e360]:
+                  - list
+            - generic [ref=f59e361]:
+              - generic [ref=f59e362]: Wait Status
+              - generic [ref=f59e364]:
+                - list [ref=f59e365]:
+                  - listitem [ref=f59e366]:
+                    - textbox [ref=f59e367]: Select...
+                - generic [ref=f59e368]:
+                  - list
+            - generic [ref=f59e369]:
+              - generic [ref=f59e370]: Reject Status
+              - generic [ref=f59e372]:
+                - list [ref=f59e373]:
+                  - listitem [ref=f59e374]:
+                    - textbox [ref=f59e375]: Select...
+                - generic [ref=f59e376]:
+                  - list
+            - generic [ref=f59e377]:
+              - generic [ref=f59e378]: Card Type
+              - generic [ref=f59e380]:
+                - list [ref=f59e381]:
+                  - listitem [ref=f59e382]:
+                    - textbox [ref=f59e383]: Select...
+                - generic [ref=f59e384]:
+                  - list
+            - generic [ref=f59e385]:
+              - generic [ref=f59e386]: Designed By
+              - generic [ref=f59e388]:
+                - list [ref=f59e389]:
+                  - listitem [ref=f59e390]:
+                    - textbox [ref=f59e391]: Select...
+                - generic [ref=f59e392]:
+                  - list
+            - generic [ref=f59e393]:
+              - generic [ref=f59e394]: Delivered By
+              - generic [ref=f59e396]:
+                - list [ref=f59e397]:
+                  - listitem [ref=f59e398]:
+                    - textbox [ref=f59e399]: Select...
+                - generic [ref=f59e400]:
+                  - list
+            - generic [ref=f59e401]:
+              - generic [ref=f59e402]: Product Code
+              - textbox [ref=f59e404]
+            - generic [ref=f59e405]:
+              - generic [ref=f59e406]: Description
+              - textbox [ref=f59e408]
+            - generic [ref=f59e409]:
+              - generic [ref=f59e410]: Card Message
+              - textbox [ref=f59e412]
+            - generic [ref=f59e413]:
+              - generic [ref=f59e414]: Last 4 digits of CC
+              - textbox [ref=f59e416]
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f59e417]:
+    - generic [ref=f59e418]:
+      - strong [ref=f59e419]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f59e420]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f59e421]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF OFF     
+  - iframe [aria-hidden] [ref=f59e422]
+  - status [ref=f59e423]
+  - status [ref=f59e424]
+  - iframe [ref=f59e426]:
+    - button "Open chat" [ref=f81e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  12648 |     await this.waitForPageToBeStable();
+  12649 |   }
+  12650 | 
+  12651 |   /**
+  12652 |    * Verifies the Filter sidebar is closed — the inner `#divAllOrdersFilters`
+  12653 |    * panel is no longer visible (AIO-37592 result #1).
+  12654 |    */
+  12655 |   async verifyFilterSidebarClosed() {
+  12656 |     // The filter sidebar slides shut by flipping the container's data-status to
+  12657 |     // "closed" — the inner #divAllOrdersFilters stays in the DOM (still
+  12658 |     // "visible" to Playwright), so assert the container state, not visibility.
+  12659 |     await expect
+  12660 |       .poll(
+  12661 |         async () =>
+  12662 |           await this.dashboardgridfilterstatusroot.getAttribute("data-status"),
+  12663 |         {
+  12664 |           message:
+  12665 |             "Filter sidebar container (#DashBoardGridFilter) should be data-status='closed'",
+  12666 |           timeout: 15000,
+  12667 |           intervals: [400, 800, 1500],
+  12668 |         }
+  12669 |       )
+  12670 |       .toBe("closed");
+  12671 |   }
+  12672 | 
+  12673 |   /**
+  12674 |    * Clicks the grid-toolbar "X" clear-filters control (`#btnClearFilters`,
+  12675 |    * onclick `ClearFilter()`) to remove all applied filter criteria and reload
+  12676 |    * the full, unfiltered order list (AIO-37580 / AIO-37600).
+  12677 |    */
+  12678 |   async clickClearAllFiltersOnGridToolbar() {
+  12679 |     // #btnReset1 ("Reset Filters") is the functional clear-all control, but the
+  12680 |     // app renders it as a 0x0 icon-anchor (visibility:visible yet zero-size), so
+  12681 |     // Playwright's actionable click rejects it. Trigger its bound click handler
+  12682 |     // via a scoped JS click — confirmed on live to clear every applied filter
+  12683 |     // and reload the full order list. (Same class of problem the existing
+  12684 |     // closeFilterSidebarOnAllOrdersPage helper solves with a JS click.)
+  12685 |     await this.clearfiltersgridtoolbarbutton.waitFor({
+  12686 |       state: "attached",
+  12687 |       timeout: 15000,
+  12688 |     });
+  12689 |     await this.clearfiltersgridtoolbarbutton.evaluate((el) =>
+  12690 |       (el as HTMLElement).click()
+  12691 |     );
+  12692 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  12693 |     await this.waitForPageToBeStable();
+  12694 |   }
+  12695 | 
+  12696 |   /**
+  12697 |    * Reads the grid pager info (`.k-pager-info`, e.g. "1 - 3 of 3 items") and
+  12698 |    * returns the TOTAL item count (the number after "of"). Used to assert the
+  12699 |    * result count narrows on Apply and returns to the unfiltered total on Clear.
+  12700 |    */
+  12701 |   async getGridTotalItemsCount(): Promise<number> {
+  12702 |     // The pager transiently shows "No items to display" while the grid reloads
+  12703 |     // after a shop-select / filter-apply / clear. Poll until it settles on an
+  12704 |     // "... of N items" string before parsing so we never read the empty state.
+  12705 |     await expect
+  12706 |       .poll(
+  12707 |         async () =>
+  12708 |           ((await this.gridpagerinfo.textContent()) ?? "").trim(),
+  12709 |         {
+  12710 |           message:
+  12711 |             "Grid pager (.k-pager-info) should settle on an 'of N items' count",
+  12712 |           timeout: 30000,
+  12713 |           intervals: [500, 1000, 2000],
+  12714 |         }
+  12715 |       )
+  12716 |       .toMatch(/of\s+[\d,]+\s+items/i);
+  12717 |     const pagerText = await this.extractLabelText(
+  12718 |       this.gridpagerinfo,
+  12719 |       "Grid pager info (.k-pager-info)"
+  12720 |     );
+  12721 |     const match = pagerText.match(/of\s+([\d,]+)\s+items/i);
+  12722 |     if (!match) {
+  12723 |       throw new Error(
+  12724 |         `❌ Could not parse total item count from grid pager text: "${pagerText}"`
+  12725 |       );
+  12726 |     }
+  12727 |     return parseInt(match[1].replace(/,/g, ""), 10);
+  12728 |   }
+  12729 | 
+  12730 |   /**
+  12731 |    * Verifies every visible row's Recipient cell (`td.order-recipient-col`)
+  12732 |    * contains the given recipient fragment — proving the grid was narrowed to
+  12733 |    * only matching recipients after Apply (AIO-37579 result #1).
+  12734 |    * @param recipient - Recipient fragment the filter was applied with.
+  12735 |    */
+  12736 |   async verifyAllGridRowsRecipientContains(recipient: string) {
+  12737 |     // The grid reloads asynchronously after Apply — let the Kendo overlay clear
+  12738 |     // so we count the filtered rows, not the pre-filter set.
+  12739 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  12740 |     await this.waitForPageToBeStable();
+  12741 |     const recipientCells = this.recentorderstablegrid.locator(
+  12742 |       "tbody tr td.order-recipient-col"
+  12743 |     );
+  12744 |     const count = await recipientCells.count();
+  12745 |     expect(
+  12746 |       count,
+  12747 |       `At least one order row should match recipient "${recipient}"`
+> 12748 |     ).toBeGreaterThan(0);
+        |       ^ Error: At least one order row should match recipient "912-908-7916"
+  12749 |     for (let i = 0; i < count; i++) {
+  12750 |       await expect(
+  12751 |         recipientCells.nth(i),
+  12752 |         `Row ${i + 1} recipient cell should contain "${recipient}"`
+  12753 |       ).toContainText(recipient, { ignoreCase: true });
+  12754 |     }
+  12755 |   }
+  12756 | 
+  12757 |   /**
+  12758 |    * Enters a value into the Invoice filter textbox in the Filter sidebar.
+  12759 |    *
+  12760 |    * Precondition pattern (T1689):
+  12761 |    *   1. typeSequentially fires real keystrokes (jsClearAndType bypasses
+  12762 |    *      the jQuery `input`/`change` handler that enables the Apply button).
+  12763 |    *   2. verifyValue confirms the keystrokes actually landed.
+  12764 |    *   3. dispatchChangeEvent + pressTab fire `change`/`blur` so handlers
+  12765 |    *      bound on those events also wake — the downstream
+  12766 |    *      `clickApplyFilterButtonOnAllOrdersPage` then asserts the Apply
+  12767 |    *      button reaches the enabled state within 60 s.
+  12768 |    *
+  12769 |    * @param invoiceNumber - Runtime invoice number to type.
+  12770 |    */
+  12771 |   async enterInvoiceFilterValue(invoiceNumber: string) {
+  12772 |     await this.waitUntilStableAndVisible(
+  12773 |       this.invoicefiltertextbox,
+  12774 |       "Invoice filter textbox on Filter sidebar"
+  12775 |     );
+  12776 |     await this.typeSequentially(
+  12777 |       this.invoicefiltertextbox,
+  12778 |       invoiceNumber,
+  12779 |       "Invoice filter textbox on Filter sidebar"
+  12780 |     );
+  12781 |     await this.verifyValue(
+  12782 |       this.invoicefiltertextbox,
+  12783 |       invoiceNumber,
+  12784 |       "Invoice filter textbox on Filter sidebar"
+  12785 |     );
+  12786 |     await this.dispatchChangeEvent(
+  12787 |       this.invoicefiltertextbox,
+  12788 |       "Invoice filter textbox on Filter sidebar"
+  12789 |     );
+  12790 |     await this.pressTab(
+  12791 |       this.invoicefiltertextbox,
+  12792 |       "Invoice filter textbox on Filter sidebar"
+  12793 |     );
+  12794 |   }
+  12795 | 
+  12796 |   /**
+  12797 |    * Enters a value into the Customer filter textbox in the Filter sidebar.
+  12798 |    *
+  12799 |    * Uses the same precondition pattern as `enterInvoiceFilterValue` so the
+  12800 |    * jQuery `input` / `change` handler that gates `#btnFilter1` actually
+  12801 |    * fires (typeSequentially → verifyValue → dispatchChangeEvent → Tab).
+  12802 |    *
+  12803 |    * Per HANA-TC-1690 AIO-20645 the value may be the customer's first,
+  12804 |    * middle, or last name — caller chooses the substring.
+  12805 |    *
+  12806 |    * @param customerName - Runtime customer-name fragment to type.
+  12807 |    */
+  12808 |   async enterCustomerFilterValue(customerName: string) {
+  12809 |     await this.waitUntilStableAndVisible(
+  12810 |       this.customerfiltertextbox,
+  12811 |       "Customer filter textbox on Filter sidebar"
+  12812 |     );
+  12813 |     await this.typeSequentially(
+  12814 |       this.customerfiltertextbox,
+  12815 |       customerName,
+  12816 |       "Customer filter textbox on Filter sidebar"
+  12817 |     );
+  12818 |     await this.verifyValue(
+  12819 |       this.customerfiltertextbox,
+  12820 |       customerName,
+  12821 |       "Customer filter textbox on Filter sidebar"
+  12822 |     );
+  12823 |     await this.dispatchChangeEvent(
+  12824 |       this.customerfiltertextbox,
+  12825 |       "Customer filter textbox on Filter sidebar"
+  12826 |     );
+  12827 |     await this.pressTab(
+  12828 |       this.customerfiltertextbox,
+  12829 |       "Customer filter textbox on Filter sidebar"
+  12830 |     );
+  12831 |   }
+  12832 | 
+  12833 |   /**
+  12834 |    * Verifies the row's Sender / Customer cell contains the expected
+  12835 |    * customer name fragment after the Customer filter has been applied
+  12836 |    * (HANA-TC-1690 AIO-20645 expected result).
+  12837 |    *
+  12838 |    * @param invoiceNumber - Invoice number captured at order creation.
+  12839 |    * @param customerNameFragment - Substring expected in the row's
+  12840 |    *   sender/customer cell (first, middle, or last name).
+  12841 |    */
+  12842 |   async verifyCustomerNameOnRecentOrdersRow(
+  12843 |     invoiceNumber: string,
+  12844 |     customerNameFragment: string
+  12845 |   ) {
+  12846 |     const row = this.recentorderstablegrid
+  12847 |       .locator("tbody tr")
+  12848 |       .filter({ hasText: invoiceNumber })
+```

@@ -1,0 +1,649 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3326_Recent_Orders_Filter_Last_4_Digits_Of_CC_Functionality.spec.ts >> Hana_T3326 | HANA-TC-3326 | Recent Orders -> Filter -> Last 4 digits of CC - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3326_Recent_Orders_Filter_Last_4_Digits_Of_CC_Functionality.spec.ts:50:1
+
+# Error details
+
+```
+Error: ❌ Visibility Verification Failed
+Field Name : Filtered grid should list the created order invoice "2061029370"
+Expected   : Element should be visible
+Attempts   : 3 (each 10s)
+Max Wait   : 30s
+URL        : https://hanafloralpos3.com/Dashboard/Order
+ReadyState : complete
+Matches    : 0
+Visible    : false
+Error Type : Locator Not Found / Incorrect Locator
+Details    : expect(locator).toBeVisible() failed
+
+Locator: locator('div#DivDashBoard').locator('span.set-invoice-number').filter({ hasText: '2061029370' }).first()
+Expected: visible
+Timeout: 4482ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('div#DivDashBoard').locator('span.set-invoice-number').filter({ hasText: '2061029370' }).first() with timeout 4482ms
+  - waiting for locator('div#DivDashBoard').locator('span.set-invoice-number').filter({ hasText: '2061029370' }).first()
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f59e1]:
+  - generic [ref=f59e2]:
+    - generic [ref=f59e3]:
+      - generic [ref=f59e4] [cursor=pointer]:
+        - generic [ref=f59e5]: 
+        - generic [ref=f59e6]: hana
+      - list [ref=f59e8]:
+        - listitem [ref=f59e9] [cursor=pointer]:
+          - link "Orders" [ref=f59e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f59e13] [cursor=pointer]:
+          - link "Customers" [ref=f59e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f59e17] [cursor=pointer]:
+          - link "Marketing" [ref=f59e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e21] [cursor=pointer]:
+          - link "Configuration" [ref=f59e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f59e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f59e28]: Proposals
+            - generic [ref=f59e29]: (5)
+        - listitem [ref=f59e30] [cursor=pointer]:
+          - link "Procurement" [ref=f59e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e34] [cursor=pointer]:
+          - generic [ref=f59e35]: Reports
+        - listitem [ref=f59e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f59e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f59e43]:
+        - listitem [ref=f59e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f59e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f59e46]: 
+            - generic [ref=f59e47]: Punch Clock
+    - generic [ref=f59e48]:
+      - navigation [ref=f59e50]:
+        - generic [ref=f59e51]:
+          - generic [ref=f59e52]:
+            - text:   
+            - link " 11" [ref=f59e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e54]: 
+              - generic [ref=f59e55]: "11"
+            - link " 46" [ref=f59e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e58]: 
+              - generic [ref=f59e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f59e61]:
+          - list [ref=f59e62]:
+            - listitem [ref=f59e63]:
+              - button "New Order" [expanded] [ref=f59e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e67]: 
+                - text: New Order
+            - listitem [ref=f59e69]:
+              - button "Dispatch" [expanded] [ref=f59e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e73]: 
+                - text: Dispatch
+            - listitem [ref=f59e75]:
+              - button [expanded] [ref=f59e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e77]: 
+          - list [ref=f59e78]:
+            - listitem
+            - listitem [ref=f59e79]:
+              - generic [ref=f59e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f59e81]
+            - listitem [ref=f59e82]:
+              - link "" [ref=f59e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f59e85]:
+              - generic [ref=f59e87]:
+                - button "Notifications" [ref=f59e89] [cursor=pointer]:
+                  - generic [ref=f59e94]: "30"
+                - text:                                 
+            - listitem [ref=f59e95]:
+              - button [ref=f59e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e97]: 
+              - text:    
+            - listitem [ref=f59e98]:
+              - button [expanded] [ref=f59e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e100]: 
+            - listitem [ref=f59e101]:
+              - button [expanded] [ref=f59e102] [cursor=pointer]
+            - listitem [ref=f59e104]:
+              - button "" [ref=f59e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f59e107]:
+        - generic [ref=f59e112]:
+          - generic [ref=f59e113]:
+            - generic [ref=f59e116] [cursor=pointer]:
+              - generic [ref=f59e117]: 
+              - combobox [ref=f59e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f59e127]:
+              - generic [ref=f59e128]: Date Selection
+              - textbox [ref=f59e130] [cursor=pointer]: 12/10/2026
+          - generic [ref=f59e131]:
+            - generic [ref=f59e133] [cursor=pointer]:
+              - generic [ref=f59e134]: Pending Pickups
+              - generic [ref=f59e136]: "11"
+            - generic [ref=f59e139] [cursor=pointer]:
+              - generic [ref=f59e140]: Pending Deliveries
+              - generic [ref=f59e142]: "180"
+            - generic [ref=f59e145] [cursor=pointer]:
+              - generic [ref=f59e146]: Pending Confirmations
+              - generic [ref=f59e148]: "26"
+            - generic [ref=f59e151] [cursor=pointer]:
+              - generic [ref=f59e152]: Non Deliveries
+              - generic [ref=f59e154]: "2"
+        - generic [ref=f59e160]:
+          - generic [ref=f59e161]:
+            - generic [ref=f59e163]:
+              - button "Last 7 days" [ref=f59e166] [cursor=pointer]
+              - generic [ref=f59e170]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f59e171]
+              - generic [ref=f59e172]:
+                - generic [ref=f59e173]:
+                  - text:   
+                  - generic [ref=f59e174]:
+                    - generic [ref=f59e175] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f59e176]: 
+                      - text: ..
+                    - link [ref=f59e177] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f59e178]: 
+                - generic [ref=f59e179] [cursor=pointer]:
+                  - button [ref=f59e181]
+                  - generic [ref=f59e183]: Filters
+                  - text: "|"
+                - generic [ref=f59e184]:
+                  - generic [ref=f59e185]:
+                    - generic [aria-hidden] [ref=f59e187] [cursor=pointer]
+                    - generic [ref=f59e189]: "Sort by :"
+                  - combobox [ref=f59e190]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f59e192]:
+              - grid [ref=f59e195]:
+                - rowgroup [ref=f59e206]:
+                  - row [ref=f59e207]:
+                    - columnheader [ref=f59e208]:
+                      - checkbox [ref=f59e209] [cursor=pointer]
+                    - columnheader "Action" [ref=f59e210]
+                    - columnheader "Invoice" [ref=f59e211]
+                    - columnheader "Status" [ref=f59e212]
+                    - columnheader "Order Details" [ref=f59e213]
+                    - columnheader "Recipient" [ref=f59e214]
+                    - columnheader "Sender/Customer" [ref=f59e215]
+                    - columnheader "Date" [ref=f59e216]
+                    - columnheader "Value" [ref=f59e217]
+              - generic [ref=f59e218]:
+                - grid:
+                  - rowgroup
+                - generic [ref=f59e219]: No Recent Orders Found.
+              - generic [ref=f59e220]:
+                - link "Go to the first page" [ref=f59e221]:
+                  - /url: "#"
+                  - generic [ref=f59e222]: 
+                - link "Go to the previous page" [ref=f59e223]:
+                  - /url: "#"
+                  - generic [ref=f59e224]: 
+                - list [ref=f59e225]:
+                  - listitem [ref=f59e226]:
+                    - generic [ref=f59e227] [cursor=pointer]: "0"
+                - link "Go to the next page" [ref=f59e228]:
+                  - /url: "#"
+                  - generic [ref=f59e229]: 
+                - link "Go to the last page" [ref=f59e230]:
+                  - /url: "#"
+                  - generic [ref=f59e231]: 
+                - listbox [ref=f59e233] [cursor=pointer]:
+                  - generic [ref=f59e234]:
+                    - generic [ref=f59e235]: "100"
+                    - generic "select" [ref=f59e236]: 
+                - link "" [ref=f59e238] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f59e240]: No items to display
+          - text: "OFF"
+        - text:     OFF OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f59e243]:
+          - text: 
+          - generic [ref=f59e244]:
+            - generic [ref=f59e245]:
+              - heading "Filters" [level=2] [ref=f59e247]
+              - link [ref=f59e249] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f59e250]: 
+            - generic [ref=f59e251]:
+              - button "Apply" [active] [ref=f59e253] [cursor=pointer]
+              - button "Cancel" [ref=f59e255] [cursor=pointer]
+          - generic [ref=f59e256]:
+            - generic [ref=f59e257]:
+              - generic [ref=f59e258]: Invoice
+              - spinbutton [ref=f59e260]
+            - generic [ref=f59e261]:
+              - generic [ref=f59e262]: Customer
+              - textbox [ref=f59e264]
+            - generic [ref=f59e265]:
+              - generic [ref=f59e266]: Customer Address
+              - textbox [ref=f59e268]
+            - generic [ref=f59e269]:
+              - generic [ref=f59e270]: Customer City State Zip
+              - textbox [ref=f59e272]
+            - generic [ref=f59e273]:
+              - generic [ref=f59e274]: Customer Phone
+              - textbox [ref=f59e276]
+            - generic [ref=f59e277]:
+              - generic [ref=f59e278]: Recipient
+              - textbox [ref=f59e280]
+            - generic [ref=f59e281]:
+              - generic [ref=f59e282]: Recipient Address
+              - textbox [ref=f59e284]
+            - generic [ref=f59e285]:
+              - generic [ref=f59e286]: Recipient City State Zip
+              - textbox [ref=f59e288]
+            - generic [ref=f59e289]:
+              - generic [ref=f59e290]: Recipient Phone
+              - textbox [ref=f59e292]
+            - generic [ref=f59e293]:
+              - generic [ref=f59e294]: Delivery Date
+              - generic [ref=f59e295]:
+                - text:  
+                - combobox [ref=f59e296]:
+                  - option "Select Range"
+                  - option "Yesterday"
+                  - option "Today"
+                  - option "Tomorrow"
+                  - option "Last 7 days"
+                  - option "Last Week"
+                  - option "This Week"
+                  - option "Next 7 Days"
+                  - option "Next Week"
+                  - option "Last Month"
+                  - option "This Month"
+                  - option "Next Month"
+                  - option "Custom"
+            - generic [ref=f59e297]:
+              - generic [ref=f59e298]: Timed Delivery
+              - combobox [ref=f59e300]:
+                - option "Select" [selected]
+                - option "Yes"
+                - option "No"
+            - generic [ref=f59e301]:
+              - generic [ref=f59e302]: Zone
+              - generic [ref=f59e304]:
+                - list [ref=f59e305]:
+                  - listitem [ref=f59e306]:
+                    - textbox [ref=f59e307]: Select...
+                - generic [ref=f59e308]:
+                  - list
+            - generic [ref=f59e309]:
+              - generic [ref=f59e310]: Order Date
+              - generic [ref=f59e311]:
+                - text:  
+                - combobox [ref=f59e312]:
+                  - option "Select Range"
+                  - option "Today"
+                  - option "Yesterday"
+                  - option "Last 7 days" [selected]
+                  - option "Last Week"
+                  - option "This Month"
+                  - option "Last 30 Days"
+                  - option "Last 60 Days"
+                  - option "Last 90 Days"
+                  - option "Last 120 Days"
+                  - option "Custom"
+            - generic [ref=f59e313]:
+              - generic [ref=f59e314]: Status
+              - generic [ref=f59e316]:
+                - list [ref=f59e317]:
+                  - listitem [ref=f59e318]:
+                    - textbox [ref=f59e319]: Select...
+                - generic [ref=f59e320]:
+                  - list
+            - generic [ref=f59e321]:
+              - generic [ref=f59e322]: Delivery Type
+              - generic [ref=f59e324]:
+                - list [ref=f59e325]:
+                  - listitem [ref=f59e326]:
+                    - textbox [ref=f59e327]: Select...
+                - generic [ref=f59e328]:
+                  - list
+            - generic [ref=f59e329]:
+              - generic [ref=f59e330]: Order Type
+              - generic [ref=f59e332]:
+                - list [ref=f59e333]:
+                  - listitem [ref=f59e334]:
+                    - textbox [ref=f59e335]: Select...
+                - generic [ref=f59e336]:
+                  - list
+            - generic [ref=f59e337]:
+              - generic [ref=f59e338]: MOP
+              - generic [ref=f59e340]:
+                - list [ref=f59e341]:
+                  - listitem [ref=f59e342]:
+                    - textbox [ref=f59e343]: Select...
+                - generic [ref=f59e344]:
+                  - list
+            - generic [ref=f59e345]:
+              - generic [ref=f59e346]: Design Completed
+              - generic [ref=f59e348]:
+                - list [ref=f59e349]:
+                  - listitem [ref=f59e350]:
+                    - textbox [ref=f59e351]: Select...
+                - generic [ref=f59e352]:
+                  - list
+            - generic [ref=f59e353]:
+              - generic [ref=f59e354]: Source Code
+              - generic [ref=f59e356]:
+                - list [ref=f59e357]:
+                  - listitem [ref=f59e358]:
+                    - textbox [ref=f59e359]: Select...
+                - generic [ref=f59e360]:
+                  - list
+            - generic [ref=f59e361]:
+              - generic [ref=f59e362]: Wait Status
+              - generic [ref=f59e364]:
+                - list [ref=f59e365]:
+                  - listitem [ref=f59e366]:
+                    - textbox [ref=f59e367]: Select...
+                - generic [ref=f59e368]:
+                  - list
+            - generic [ref=f59e369]:
+              - generic [ref=f59e370]: Reject Status
+              - generic [ref=f59e372]:
+                - list [ref=f59e373]:
+                  - listitem [ref=f59e374]:
+                    - textbox [ref=f59e375]: Select...
+                - generic [ref=f59e376]:
+                  - list
+            - generic [ref=f59e377]:
+              - generic [ref=f59e378]: Card Type
+              - generic [ref=f59e380]:
+                - list [ref=f59e381]:
+                  - listitem [ref=f59e382]:
+                    - textbox [ref=f59e383]: Select...
+                - generic [ref=f59e384]:
+                  - list
+            - generic [ref=f59e385]:
+              - generic [ref=f59e386]: Designed By
+              - generic [ref=f59e388]:
+                - list [ref=f59e389]:
+                  - listitem [ref=f59e390]:
+                    - textbox [ref=f59e391]: Select...
+                - generic [ref=f59e392]:
+                  - list
+            - generic [ref=f59e393]:
+              - generic [ref=f59e394]: Delivered By
+              - generic [ref=f59e396]:
+                - list [ref=f59e397]:
+                  - listitem [ref=f59e398]:
+                    - textbox [ref=f59e399]: Select...
+                - generic [ref=f59e400]:
+                  - list
+            - generic [ref=f59e401]:
+              - generic [ref=f59e402]: Product Code
+              - textbox [ref=f59e404]
+            - generic [ref=f59e405]:
+              - generic [ref=f59e406]: Description
+              - textbox [ref=f59e408]
+            - generic [ref=f59e409]:
+              - generic [ref=f59e410]: Card Message
+              - textbox [ref=f59e412]
+            - generic [ref=f59e413]:
+              - generic [ref=f59e414]: Last 4 digits of CC
+              - textbox [ref=f59e416]: "1111"
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f59e417]:
+    - generic [ref=f59e418]:
+      - strong [ref=f59e419]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f59e420]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f59e421]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF OFF     
+  - iframe [aria-hidden] [ref=f59e422]
+  - status [ref=f59e423]
+  - status [ref=f59e424]
+  - iframe [ref=f59e426]:
+    - button "Open chat" [ref=f81e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1256 | 
+  1257 |   async verifyVisibility(
+  1258 |     locator: Locator,
+  1259 |     fieldName: string,
+  1260 |     retryAttempts: number = 2,
+  1261 |     timeout: number = 10000,
+  1262 |   ): Promise<void> {
+  1263 |     // Validate locator
+  1264 |     if (!locator || typeof locator.waitFor !== "function") {
+  1265 |       throw new Error(
+  1266 |         `❌ Invalid locator provided\n` +
+  1267 |           `Field Name : ${fieldName}\n` +
+  1268 |           `Locator    : ${locator}`,
+  1269 |       );
+  1270 |     }
+  1271 | 
+  1272 |     const maxAttempts = 3;
+  1273 |     const attempts = Math.max(1, Math.min(retryAttempts + 1, maxAttempts));
+  1274 |     const timeoutPerAttemptMs = Math.max(1000, Math.min(timeout, 10000));
+  1275 |     const totalTimeoutMs = attempts * timeoutPerAttemptMs;
+  1276 |     const deadline = Date.now() + totalTimeoutMs;
+  1277 | 
+  1278 |     let lastError: any;
+  1279 | 
+  1280 |     for (let attempt = 1; attempt <= attempts; attempt++) {
+  1281 |       try {
+  1282 |         const remainingMs = Math.max(0, deadline - Date.now());
+  1283 |         if (remainingMs <= 0) {
+  1284 |           throw new Error(
+  1285 |             `Overall visibility deadline exceeded (${totalTimeoutMs / 1000}s).`,
+  1286 |           );
+  1287 |         }
+  1288 | 
+  1289 |         const attemptTimeout = Math.min(timeoutPerAttemptMs, remainingMs);
+  1290 | 
+  1291 |         // Small stabilization wait (handles animation / DOM update)
+  1292 |         await this.page.waitForTimeout(200);
+  1293 | 
+  1294 |         await expect(locator).toBeVisible({ timeout: attemptTimeout });
+  1295 |         return; // SUCCESS
+  1296 |       } catch (error: any) {
+  1297 |         lastError = error;
+  1298 | 
+  1299 |         console.warn(
+  1300 |           `⚠️ Visibility retry ${attempt}/${attempts} failed\n` +
+  1301 |             `Field Name : ${fieldName}\n` +
+  1302 |             `Reason     : ${humanizeError(error)}`,
+  1303 |         );
+  1304 | 
+  1305 |         // Retry if attempts remaining
+  1306 |         if (attempt < attempts) {
+  1307 |           try {
+  1308 |             await locator.scrollIntoViewIfNeeded({
+  1309 |               timeout: Math.min(2000, Math.max(1, deadline - Date.now())),
+  1310 |             });
+  1311 |           } catch {
+  1312 |             // ignore scroll failures
+  1313 |           }
+  1314 | 
+  1315 |           await this.page.waitForTimeout(500);
+  1316 |         }
+  1317 |       }
+  1318 |     }
+  1319 | 
+  1320 |     // Final failure classification
+  1321 |     const errorMessage = lastError?.message || "Unknown error";
+  1322 | 
+  1323 |     let errorType = "Visibility Failure";
+  1324 | 
+  1325 |     if (/strict mode violation/i.test(errorMessage)) {
+  1326 |       errorType = "Locator Ambiguous (Multiple Matches)";
+  1327 |     } else if (/resolved to 0 elements|No node found|not found/i.test(errorMessage)) {
+  1328 |       errorType = "Locator Not Found / Incorrect Locator";
+  1329 |     } else if (errorMessage.includes("Timeout"))
+  1330 |       errorType = "Timeout - Element not visible";
+  1331 |     else if (errorMessage.includes("detached"))
+  1332 |       errorType = "DOM Detached / Stale Locator";
+  1333 |     else if (
+  1334 |       /intercepts pointer events|another element would receive|overlay|obscures|outside of the viewport/i.test(
+  1335 |         errorMessage,
+  1336 |       )
+  1337 |     )
+  1338 |       errorType = "Element Overlapped / Not Interactable";
+  1339 |     else if (errorMessage.includes("not visible"))
+  1340 |       errorType = "Element Not Visible";
+  1341 | 
+  1342 |     const [readyState, locatorCount, isVisible] = await Promise.all([
+  1343 |       this.page.evaluate(() => document.readyState).catch(() => "unknown") as Promise<string>,
+  1344 |       locator.count().catch(() => -1),
+  1345 |       locator.isVisible().catch(() => false),
+  1346 |     ]);
+  1347 | 
+  1348 |     // Highlight element before failing (optional but useful)
+  1349 |     try {
+  1350 |       await this.highlightElement(locator);
+  1351 |     } catch {
+  1352 |       // ignore highlight failures
+  1353 |     }
+  1354 | 
+  1355 |     // Structured final error
+> 1356 |     throw new Error(
+       |           ^ Error: ❌ Visibility Verification Failed
+  1357 |       `❌ Visibility Verification Failed\n` +
+  1358 |         `Field Name : ${fieldName}\n` +
+  1359 |         `Expected   : Element should be visible\n` +
+  1360 |         `Attempts   : ${attempts} (each ${timeoutPerAttemptMs / 1000}s)\n` +
+  1361 |         `Max Wait   : ${totalTimeoutMs / 1000}s\n` +
+  1362 |         `URL        : ${this.page.url()}\n` +
+  1363 |         `ReadyState : ${readyState}\n` +
+  1364 |         `Matches    : ${locatorCount}\n` +
+  1365 |         `Visible    : ${isVisible}\n` +
+  1366 |         `Error Type : ${errorType}\n` +
+  1367 |         `Details    : ${errorMessage}`,
+  1368 |     );
+  1369 |   }
+  1370 | 
+  1371 |   /**
+  1372 |    * Captures a full-page screenshot immediately and attaches it to the Allure
+  1373 |    * report as its own step. Invoked automatically by every soft verification
+  1374 |    * helper so that a visual snapshot of the page state at the moment of the
+  1375 |    * (possibly failing) soft assertion is always preserved in the report —
+  1376 |    * soft assertions don't throw, so this is the only reliable point of capture.
+  1377 |    *
+  1378 |    * Never throws — screenshot/attach failures are swallowed and logged so they
+  1379 |    * can never mask the underlying soft-assertion result.
+  1380 |    *
+  1381 |    * @param fieldName Human label used to name the Allure step + attachment.
+  1382 |    */
+  1383 |   private async attachSoftAssertionScreenshot(
+  1384 |     fieldName: string,
+  1385 |   ): Promise<void> {
+  1386 |     try {
+  1387 |       await test.step(`📸 Screenshot: ${fieldName}`, async () => {
+  1388 |         const screenshot = await this.page.screenshot({ fullPage: true });
+  1389 |         await allure.attachment(
+  1390 |           `${fieldName} - soft verification screenshot`,
+  1391 |           screenshot,
+  1392 |           "image/png",
+  1393 |         );
+  1394 |       });
+  1395 |     } catch (error) {
+  1396 |       console.warn(
+  1397 |         `⚠️ Could not capture/attach soft-verification screenshot for "${fieldName}": ${humanizeError(
+  1398 |           error,
+  1399 |         )}`,
+  1400 |       );
+  1401 |     }
+  1402 |   }
+  1403 | 
+  1404 |   /**
+  1405 |    * Number of soft-assertion failures recorded on the current test so far.
+  1406 |    * `expect.soft` never throws — it pushes the failure onto `testInfo.errors` —
+  1407 |    * so comparing this count before and after a soft assertion is how the soft
+  1408 |    * verifiers below tell PASS from FAIL and capture a screenshot ONLY on FAIL.
+  1409 |    * Returns 0 when called outside a running test (defensive).
+  1410 |    */
+  1411 |   private currentSoftErrorCount(): number {
+  1412 |     try {
+  1413 |       return test.info().errors.length;
+  1414 |     } catch {
+  1415 |       return 0;
+  1416 |     }
+  1417 |   }
+  1418 | 
+  1419 |   /**
+  1420 |    * Attaches a soft-verification screenshot only if a new soft-assertion
+  1421 |    * failure was recorded since `errorsBefore` was captured. Keeps passing
+  1422 |    * steps out of the Allure report.
+  1423 |    */
+  1424 |   private async attachScreenshotIfSoftFailed(
+  1425 |     errorsBefore: number,
+  1426 |     fieldName: string,
+  1427 |   ): Promise<void> {
+  1428 |     if (this.currentSoftErrorCount() > errorsBefore) {
+  1429 |       await this.attachSoftAssertionScreenshot(fieldName);
+  1430 |     }
+  1431 |   }
+  1432 | 
+  1433 |   /**
+  1434 |    * Waits for a locator to reach the given DOM/visibility state and, on timeout,
+  1435 |    * replaces Playwright's cryptic `TimeoutError: locator.waitFor: Timeout ...`
+  1436 |    * with a clear, human-readable message that names the field, the state we
+  1437 |    * were waiting for, the wait budget, and the current URL. A screenshot is
+  1438 |    * attached to Allure before rethrowing so the failed page state is captured.
+  1439 |    *
+  1440 |    * @param locator   Target element.
+  1441 |    * @param state     "attached" | "detached" | "visible" | "hidden".
+  1442 |    * @param fieldName Human label for the element (used in the message + report).
+  1443 |    * @param timeoutMs Wait budget; capped at 60s per framework fail-fast rule.
+  1444 |    */
+  1445 |   private async waitForStateWithClearError(
+  1446 |     locator: Locator,
+  1447 |     state: "attached" | "detached" | "visible" | "hidden",
+  1448 |     fieldName: string,
+  1449 |     timeoutMs = 30000,
+  1450 |   ): Promise<void> {
+  1451 |     try {
+  1452 |       await locator.waitFor({ state, timeout: timeoutMs });
+  1453 |     } catch {
+  1454 |       await this.attachSoftAssertionScreenshot(fieldName);
+  1455 |       throw new Error(
+  1456 |         `❌ Verification could not run for "${fieldName}"\n` +
+```

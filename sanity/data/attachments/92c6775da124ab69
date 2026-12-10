@@ -1,0 +1,467 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3106_WebAdmin_Products_EditProduct_InventoryTab_ProductLevelInventory_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Inventory Tab - Product Level Inventory - Functionality >> Hana_T3106 | HANA-TC-3106 | Product Level Inventory change persists across a tab round-trip and restores to the original (via the New/Damaged delta path)
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3106_WebAdmin_Products_EditProduct_InventoryTab_ProductLevelInventory_Functionality_Test.spec.ts:42:3
+
+# Error details
+
+```
+Error: Locator:
+  locator('input#txtNewOrDamagedStock')
+Expected Behavior:
+  Should be able to enter a signed delta ("+42") and click Apply to commit
+  the stock adjustment on a product that is already stock-tracked.
+Actual Behavior:
+  Either the row was hidden (product not yet stock-tracked) OR Apply click failed.
+Assertion Error Message:
+  Failed to adjust New / Damaged Stock on Inventory tab by "+42".
+  Root cause: locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('input#txtNewOrDamagedStock') to be visible
+    19 × locator resolved to hidden <input type="text" maxlength="9" class="form-control" id="txtNewOrDamagedStock" onkeyup="return isAmountKey(this)" onblur="return isValidNumber(this)" onkeypress="return isAmountKey(this)"/>
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f38e1]:
+  - generic [ref=f38e2]:
+    - generic [ref=f38e3]:
+      - generic [ref=f38e4] [cursor=pointer]:
+        - generic [ref=f38e5]: 
+        - generic [ref=f38e6]: hana
+      - list [ref=f38e8]:
+        - listitem [ref=f38e9] [cursor=pointer]:
+          - link "Orders" [ref=f38e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f38e13] [cursor=pointer]:
+          - link "Customers" [ref=f38e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f38e17] [cursor=pointer]:
+          - link "Marketing" [ref=f38e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f38e21] [cursor=pointer]:
+          - link "Configuration" [ref=f38e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f38e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f38e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f38e28]: Proposals
+            - generic [ref=f38e29]: (5)
+        - listitem [ref=f38e30] [cursor=pointer]:
+          - link "Procurement" [ref=f38e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f38e34] [cursor=pointer]:
+          - generic [ref=f38e35]: Reports
+        - listitem [ref=f38e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f38e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f38e43]:
+        - listitem [ref=f38e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f38e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f38e46]: 
+            - generic [ref=f38e47]: Punch Clock
+    - generic [ref=f38e48]:
+      - navigation [ref=f38e50]:
+        - generic [ref=f38e51]:
+          - generic [ref=f38e52]:
+            - text:   
+            - link " 13" [ref=f38e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f38e54]: 
+              - generic [ref=f38e55]: "13"
+            - link " 46" [ref=f38e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f38e58]: 
+              - generic [ref=f38e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f38e61]:
+          - list [ref=f38e62]:
+            - listitem [ref=f38e63]:
+              - button "New Order" [expanded] [ref=f38e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e67]: 
+                - text: New Order
+            - listitem [ref=f38e69]:
+              - button "Dispatch" [expanded] [ref=f38e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e73]: 
+                - text: Dispatch
+            - listitem [ref=f38e75]:
+              - button [expanded] [ref=f38e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e77]: 
+          - list [ref=f38e78]:
+            - listitem
+            - listitem [ref=f38e79]:
+              - generic [ref=f38e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f38e81]
+            - listitem [ref=f38e82]:
+              - link "" [ref=f38e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f38e85]:
+              - generic [ref=f38e87]:
+                - button "Notifications" [ref=f38e89] [cursor=pointer]:
+                  - generic [ref=f38e94]: "30"
+                - text:                                 
+            - listitem [ref=f38e95]:
+              - button [ref=f38e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e97]: 
+              - text:    
+            - listitem [ref=f38e98]:
+              - button [expanded] [ref=f38e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e100]: 
+            - listitem [ref=f38e101]:
+              - button [expanded] [ref=f38e102] [cursor=pointer]
+            - listitem [ref=f38e104]:
+              - button "" [ref=f38e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f38e107]:
+        - generic [ref=f38e110]:
+          - heading "Products" [level=2] [ref=f38e113]
+          - list [ref=f38e114]:
+            - listitem [ref=f38e115]:
+              - link "Home" [ref=f38e116] [cursor=pointer]:
+                - /url: /Admin/OrderDashBoard
+            - listitem [ref=f38e117]:
+              - link "Categories" [ref=f38e118] [cursor=pointer]:
+                - /url: /Admin/categorymanagement
+            - listitem [ref=f38e119]:
+              - link "Products" [ref=f38e120] [cursor=pointer]:
+                - /url: /Admin/ItemManagement
+            - listitem [ref=f38e121]:
+              - link "Merchandise" [ref=f38e122] [cursor=pointer]:
+                - /url: /Admin/AssignProduct
+            - listitem [ref=f38e123]:
+              - link "Add-Ons" [ref=f38e124] [cursor=pointer]:
+                - /url: /Admin/AddOnsManagement
+            - listitem [ref=f38e125]:
+              - link "Settings" [ref=f38e126] [cursor=pointer]:
+                - /url: /Admin/Settings
+        - generic [ref=f38e128]:
+          - button "Select Shop" [ref=f38e129] [cursor=pointer]
+          - button "Automation Shop" [ref=f38e130] [cursor=pointer]:
+            - combobox [ref=f38e131]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+        - generic:  
+        - text:             Active        Active        Active        Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active         Active        Active        Active        Active     
+        - generic [ref=f38e132]:
+          - generic [ref=f38e133]:
+            - button "Back" [ref=f38e135] [cursor=pointer]
+            - button "Update" [ref=f38e137] [cursor=pointer]
+          - list [ref=f38e139]:
+            - listitem [ref=f38e140]:
+              - link "Basic Details" [ref=f38e141] [cursor=pointer]:
+                - /url: "#tab-ProductDetails"
+            - listitem [ref=f38e142]:
+              - link "Pricing" [ref=f38e143] [cursor=pointer]:
+                - /url: "#tab-ProductVariants"
+            - listitem [ref=f38e144]:
+              - link "Availability" [ref=f38e145] [cursor=pointer]:
+                - /url: "#tab-Availability"
+            - listitem [ref=f38e146]:
+              - link "Options" [ref=f38e147] [cursor=pointer]:
+                - /url: "#tab-ProductOptions"
+            - listitem [ref=f38e148]:
+              - link "Inventory" [expanded] [active] [ref=f38e149]:
+                - /url: "#tab-InventorySetting"
+            - listitem [ref=f38e150]:
+              - link "Filters" [ref=f38e151] [cursor=pointer]:
+                - /url: "#tab-ProductFilters"
+            - listitem [ref=f38e152]:
+              - link "Delivery Methods" [ref=f38e153] [cursor=pointer]:
+                - /url: "#tab-ShippingSetting"
+            - listitem [ref=f38e154]:
+              - link "Holiday Pricing" [ref=f38e155] [cursor=pointer]:
+                - /url: "#tab-HolidayPricingControl"
+            - listitem [ref=f38e156]:
+              - link "SEO" [ref=f38e157] [cursor=pointer]:
+                - /url: "#tab-SEO"
+            - listitem [ref=f38e158]:
+              - link "Gallery (future use only)" [ref=f38e159] [cursor=pointer]:
+                - /url: "#tab-GalleryImages"
+                - text: Gallery(future use only)
+          - generic [ref=f38e160]:
+            - text:       OFF         × write some tags      ON  Active    OFF OFF OFF  ON   ON  OFF          ON  OFF  OFF  OFF  OFF  OFF 
+            - generic [ref=f38e163]:
+              - generic [ref=f38e166]:
+                - link "Shop Inventory Settings" [ref=f38e168] [cursor=pointer]:
+                  - /url: /ShopDetailsPage/index/178
+                - generic [aria-hidden] [ref=f38e169]: 
+              - generic [ref=f38e170]:
+                - text: OFF  OFF  OFF 
+                - generic [ref=f38e171]:
+                  - generic [ref=f38e172]:
+                    - generic [ref=f38e173]:
+                      - text: Product Level Inventory
+                      - generic [ref=f38e175]: 
+                    - generic [ref=f38e176]:
+                      - textbox [ref=f38e177]
+                      - text:  
+                  - text:   
+                  - generic [ref=f38e178]:
+                    - generic [ref=f38e179]:
+                      - text: Low Stock Threshold
+                      - generic [ref=f38e181]: 
+                    - generic [ref=f38e182]:
+                      - button "Decrease" [ref=f38e183] [cursor=pointer]: −
+                      - textbox [ref=f38e184]: "10"
+                      - button "Increase" [ref=f38e185] [cursor=pointer]: +
+              - generic [ref=f38e187]:
+                - paragraph [ref=f38e188]: "Note: Please ensure some margin of error in inputting your inventory quantities. We recommend keeping at least 5 extra stems + wastage in mind while inputting the inventory amounts."
+                - paragraph [ref=f38e189]: For example, if you have 25 teddy bears, input only 21-23 as inventory count. The remaining teddy bears will account for potential wastage and probable margin of error in inventory management.
+                - paragraph [ref=f38e190]: Hana's inventory management is not able to stop orders for up to 1 minute after a stem or item is out of stock.
+              - generic [ref=f38e191]:
+                - generic [ref=f38e192]:
+                  - generic [ref=f38e193]: "Vendor Name:"
+                  - link "Vendors Set Up" [ref=f38e195] [cursor=pointer]:
+                    - /url: /ShopDetailsPage/index/62
+                - combobox [ref=f38e197]:
+                  - option "All Vendor" [selected]
+                  - option "Automation Vendor"
+                  - option "Sakrateesh Vendor"
+            - text:        ON   ON  OFF         
+          - generic [ref=f38e198]:
+            - button "Back" [ref=f38e200] [cursor=pointer]
+            - button "Update" [ref=f38e202] [cursor=pointer]
+        - generic:  OFF
+        - generic: 
+        - generic:   
+        - text: OFF OFF OFF   ON     OFF     OFF     write some tags    OFF  OFF  OFF        OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f38e203]:
+    - generic [ref=f38e204]:
+      - strong [ref=f38e205]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f38e206]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f38e207]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f38e208]
+  - status [ref=f38e209]
+  - status [ref=f38e210]
+  - iframe [ref=f38e212]:
+    - button "Open chat" [ref=f55e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  3702 |    * a real `input` event fires — using Playwright `.fill()` triggers it.
+  3703 |    *
+  3704 |    * After Apply the product becomes stock-tracked; subsequent edits should
+  3705 |    * instead go through {@link setNewOrDamagedStockDeltaOnInventoryTab}.
+  3706 |    *
+  3707 |    * @param qty - integer stock count (string form, e.g. "7"). Max 9 digits
+  3708 |    *              per the maxlength="9" attribute on the input.
+  3709 |    */
+  3710 |   async setInitialProductLevelInventoryOnInventoryTab(
+  3711 |     qty: string,
+  3712 |   ): Promise<void> {
+  3713 |     const locatorName = "Product Level Inventory (initial) on Inventory tab";
+  3714 |     try {
+  3715 |       await this.productlevelinventorytextboxoninventorytab.click({
+  3716 |         clickCount: 3,
+  3717 |       });
+  3718 |       await this.productlevelinventorytextboxoninventorytab.fill(qty);
+  3719 |       // Trigger blur so the on-blur isValidNumber + the input handlers fire.
+  3720 |       await this.productlevelinventorytextboxoninventorytab.blur();
+  3721 |       await this.applyinitstockbuttononinventorytab.waitFor({
+  3722 |         state: "visible",
+  3723 |         timeout: 8000,
+  3724 |       });
+  3725 |       await this.clickElement(
+  3726 |         this.page,
+  3727 |         this.applyinitstockbuttononinventorytab,
+  3728 |         "Apply (✓) button next to Product Level Inventory",
+  3729 |       );
+  3730 |       // Some saves surface a SweetAlert confirmation — accept it if present.
+  3731 |       await this.acceptInventorySweetAlertIfPresent();
+  3732 |       // Settle: wait for the New/Damaged Stock row (which is `d-none` until
+  3733 |       // initial stock is committed) OR for the Apply button to hide again.
+  3734 |       await this.page.waitForTimeout(1500);
+  3735 |     } catch (error: any) {
+  3736 |       const friendlyMessage = `
+  3737 | Locator:
+  3738 |   ${this.productlevelinventorytextboxoninventorytab}
+  3739 | Expected Behavior:
+  3740 |   Should be able to fill the initial stock quantity ("${qty}") and click Apply
+  3741 |   to commit. Apply button must un-hide after an input event fires.
+  3742 | Actual Behavior:
+  3743 |   Fill / Apply click sequence failed.
+  3744 | Assertion Error Message:
+  3745 |   Failed to set ${locatorName} to "${qty}".
+  3746 |   Root cause: ${error?.message || error}
+  3747 |     `.trim();
+  3748 |       throw new Error(friendlyMessage);
+  3749 |     }
+  3750 |   }
+  3751 | 
+  3752 |   /**
+  3753 |    * Adjusts an existing stock-tracked product's quantity by a signed delta
+  3754 |    * via the "New / Damaged Stock" row (#txtNewOrDamagedStock + #btnApplyNewStock).
+  3755 |    * Positive delta = received new stock; negative delta = damaged stock.
+  3756 |    *
+  3757 |    * Use this AFTER {@link setInitialProductLevelInventoryOnInventoryTab}
+  3758 |    * has been called at least once on the product.
+  3759 |    *
+  3760 |    * @param delta - signed integer string, e.g. "+5", "-3", "10".
+  3761 |    */
+  3762 |   async setNewOrDamagedStockDeltaOnInventoryTab(delta: string): Promise<void> {
+  3763 |     const locatorName = "New / Damaged Stock on Inventory tab";
+  3764 |     try {
+  3765 |       await this.newordamagedstocktextboxoninventorytab.waitFor({
+  3766 |         state: "visible",
+  3767 |         timeout: 8000,
+  3768 |       });
+  3769 |       await this.newordamagedstocktextboxoninventorytab.click({ clickCount: 3 });
+  3770 |       await this.newordamagedstocktextboxoninventorytab.fill(delta);
+  3771 |       await this.newordamagedstocktextboxoninventorytab.blur();
+  3772 |       await this.applynewstockbuttononinventorytab.waitFor({
+  3773 |         state: "visible",
+  3774 |         timeout: 8000,
+  3775 |       });
+  3776 |       await this.clickElement(
+  3777 |         this.page,
+  3778 |         this.applynewstockbuttononinventorytab,
+  3779 |         "Apply (✓) button next to New / Damaged Stock",
+  3780 |       );
+  3781 |       // Applying a New/Damaged adjustment pops a "Are you sure? You are
+  3782 |       // increasing available stock … from X to Y — Type <code> to confirm"
+  3783 |       // SweetAlert. The change is ONLY committed when the code is typed +
+  3784 |       // confirmed; a plain OK click leaves it "Not valid!" and the stock
+  3785 |       // unchanged (MCP-verified live 2026-09-18). Reuse the code-extracting
+  3786 |       // confirmation used by Mass/Global updates.
+  3787 |       await this.acceptMassUpdateConfirmationCodePopup();
+  3788 |       await this.page.waitForTimeout(1500);
+  3789 |     } catch (error: any) {
+  3790 |       const friendlyMessage = `
+  3791 | Locator:
+  3792 |   ${this.newordamagedstocktextboxoninventorytab}
+  3793 | Expected Behavior:
+  3794 |   Should be able to enter a signed delta ("${delta}") and click Apply to commit
+  3795 |   the stock adjustment on a product that is already stock-tracked.
+  3796 | Actual Behavior:
+  3797 |   Either the row was hidden (product not yet stock-tracked) OR Apply click failed.
+  3798 | Assertion Error Message:
+  3799 |   Failed to adjust ${locatorName} by "${delta}".
+  3800 |   Root cause: ${error?.message || error}
+  3801 |     `.trim();
+> 3802 |       throw new Error(friendlyMessage);
+       |             ^ Error: Locator:
+  3803 |     }
+  3804 |   }
+  3805 | 
+  3806 |   /**
+  3807 |    * Drives the Product Level Inventory to an absolute `target` value on a
+  3808 |    * stock-tracked product by applying the signed delta through the New/Damaged
+  3809 |    * Stock row (the initial #txtInventory input is DISABLED once a product is
+  3810 |    * stock-tracked, so it cannot be typed into directly). Reads the current
+  3811 |    * value, computes `target - current`, applies it via
+  3812 |    * {@link setNewOrDamagedStockDeltaOnInventoryTab} (which handles the
+  3813 |    * "Type <code> to confirm" SweetAlert), and asserts the field now reads
+  3814 |    * `target`. No-op delta when already at target. Returns the delta applied so a
+  3815 |    * caller can reason about the mutation. HANA-TC-3106.
+  3816 |    */
+  3817 |   async setProductLevelInventoryViaDelta(target: string): Promise<number> {
+  3818 |     const currentRaw = await this.waitForProductLevelInventoryValueOnInventoryTab();
+  3819 |     const current = parseFloat(String(currentRaw).replace(/[^\d.-]/g, "")) || 0;
+  3820 |     const t = parseFloat(String(target).replace(/[^\d.-]/g, ""));
+  3821 |     const delta = Math.round(t - current);
+  3822 |     if (delta !== 0) {
+  3823 |       await this.setNewOrDamagedStockDeltaOnInventoryTab(
+  3824 |         (delta > 0 ? "+" : "") + String(delta),
+  3825 |       );
+  3826 |     } else {
+  3827 |       console.log(
+  3828 |         `ℹ️ Product Level Inventory already at ${target} — no delta applied.`,
+  3829 |       );
+  3830 |     }
+  3831 |     await this.verifyProductLevelInventoryOnInventoryTab(target);
+  3832 |     return delta;
+  3833 |   }
+  3834 | 
+  3835 |   /**
+  3836 |    * Best-effort click on the top-of-page Update button (#BtnSaveProductTop).
+  3837 |    * On the Inventory tab, the inline mini-Apply (#btnApplyInitStock /
+  3838 |    * #btnApplyNewStock) is the actual commit; the top Update button is meant
+  3839 |    * for Basic Details edits and is frequently overlaid by a SweetAlert or
+  3840 |    * scrolled out of view after an inventory Apply. We try a short visible
+  3841 |    * click first, then fall back to a JS click that bypasses Playwright's
+  3842 |    * visibility gate. If both fail we log and continue — the stock change
+  3843 |    * has already been committed by the inline Apply.
+  3844 |    */
+  3845 |   private async clickTopUpdateButtonBestEffort(): Promise<void> {
+  3846 |     try {
+  3847 |       await this.updatebuttontoponproductpage.scrollIntoViewIfNeeded({
+  3848 |         timeout: 3000,
+  3849 |       });
+  3850 |     } catch {
+  3851 |       /* ignore — element may be in viewport already or hidden */
+  3852 |     }
+  3853 |     try {
+  3854 |       await this.updatebuttontoponproductpage.click({
+  3855 |         timeout: 5000,
+  3856 |         force: false,
+  3857 |       });
+  3858 |       console.log("✅ Top Update button clicked (best-effort).");
+  3859 |       return;
+  3860 |     } catch (firstErr: any) {
+  3861 |       // Fallback: bypass visibility via JS click on the underlying input.
+  3862 |       try {
+  3863 |         const jsClickResult = await this.page.evaluate(() => {
+  3864 |           const btn = document.getElementById(
+  3865 |             "BtnSaveProductTop",
+  3866 |           ) as HTMLInputElement | null;
+  3867 |           if (!btn) return "not-found";
+  3868 |           btn.click();
+  3869 |           return "clicked";
+  3870 |         });
+  3871 |         if (jsClickResult === "clicked") {
+  3872 |           console.log(
+  3873 |             "✅ Top Update button JS-clicked (visibility-bypass fallback).",
+  3874 |           );
+  3875 |           return;
+  3876 |         }
+  3877 |       } catch (jsErr: any) {
+  3878 |         console.log(
+  3879 |           `⚠️ JS-click fallback on top Update also failed: ${jsErr?.message || jsErr}`,
+  3880 |         );
+  3881 |       }
+  3882 |       console.log(
+  3883 |         `⚠️ Top Update button not actionable (${firstErr?.message?.split("\n")[0] || firstErr}); continuing because inline Apply already committed the stock change.`,
+  3884 |       );
+  3885 |     }
+  3886 |   }
+  3887 | 
+  3888 |   /**
+  3889 |    * If a SweetAlert / Bootstrap confirmation dialog surfaces after applying
+  3890 |    * an inventory change, click its confirm/OK button. No-op otherwise.
+  3891 |    * Inventory apply often surfaces "Are you sure?" or "Stock updated" alerts
+  3892 |    * with a `button.confirm` element (same class used elsewhere in the app).
+  3893 |    */
+  3894 |   private async acceptInventorySweetAlertIfPresent(): Promise<void> {
+  3895 |     try {
+  3896 |       const confirmBtn = this.page.locator(
+  3897 |         "div.sweet-alert.showSweetAlert button.confirm:visible, div.swal-modal button.swal-button--confirm:visible",
+  3898 |       );
+  3899 |       if (await confirmBtn.first().isVisible({ timeout: 2500 }).catch(() => false)) {
+  3900 |         await confirmBtn.first().click({ timeout: 5000 });
+  3901 |         await this.page.waitForTimeout(500);
+  3902 |       }
+```
