@@ -1,0 +1,219 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\pickup_PhoneOrderTestcases\Hana_T270_pickup_functionality_with_existing_customer_functionality_test.spec.ts >> Hana_TC270 - Phone Order Pickup Type with Existing Customer Functionality Test
+- Location: tests\phoneOrderTestcases\pickup_PhoneOrderTestcases\Hana_T270_pickup_functionality_with_existing_customer_functionality_test.spec.ts:58:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: ’s DNS address could not be found. Diagnosing the problem.
+    - generic [ref=e10]:
+      - paragraph
+      - list [ref=e11]:
+        - listitem [ref=e12]:
+          - link "Try running Windows Network Diagnostics" [ref=e13] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+          - text: .
+    - generic [ref=e14]: DNS_PROBE_STARTED
+  - button "Reload" [ref=e17] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { customerPage } from "../../../pageObjects_HanaPOS/customerPage";
+  8   | import { TestConfig } from "../../../testConfig";
+  9   | import { DataProvider } from "../../../utilities/dataprovider";
+  10  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  11  | import { faker } from "@faker-js/faker";
+  12  | import { generateRandomTestData } from "../../../utilities/generateRandomTestData";
+  13  | import { allure } from "allure-playwright";
+  14  | 
+  15  | let testData: any;
+  16  | let config: TestConfig;
+  17  | let loginPage: LoginPage;
+  18  | let hanadashboardpage: HanaDashboardPage;
+  19  | let phoneorderpage: phoneOrderPage;
+  20  | let orderconfirmationpage: orderConfirmationPage;
+  21  | let RecentOrdersPage: recentOrdersPage;
+  22  | let playwrightbase: playwrightBaseClass;
+  23  | 
+  24  | // Testdata:
+  25  | let deliverydate: string;
+  26  | let invoicenumber: string;
+  27  | let salestaxamount: string;
+  28  | let deliveryfeeamount: string;
+  29  | let relayfeeamount: string;
+  30  | let discountamount: string;
+  31  | let customerprivatenote: string;
+  32  | 
+  33  | test.beforeAll(() => {
+  34  |   testData = DataProvider.getTestDataFromJson(
+  35  |     "testData/phoneOrderPickupTestData.json"
+  36  |   );
+  37  | });
+  38  | 
+  39  | 
+  40  | 
+  41  | test.beforeEach(async ({ page }) => {
+  42  |   config = new TestConfig();
+  43  |   loginPage = new LoginPage(page);
+  44  |   hanadashboardpage = new HanaDashboardPage(page);
+  45  |   RecentOrdersPage = new recentOrdersPage(page);
+  46  |   phoneorderpage = new phoneOrderPage(page);
+  47  |   phoneorderpage.startApiResponseRecording();
+  48  |   orderconfirmationpage = new orderConfirmationPage(page);
+  49  |   playwrightbase = new playwrightBaseClass(page);
+  50  |   await allure.feature("Phone Order Module - Pickup Type");
+  51  | });
+  52  | 
+  53  | test.afterEach(async ({ page, context }, testInfo) => {
+  54  |   await phoneorderpage.attachApiResponses(testInfo);
+  55  |   await context.close();
+  56  | });
+  57  | 
+  58  | test("Hana_TC270 - Phone Order Pickup Type with Existing Customer Functionality Test",{ tag: ["@sanity","@regression", "@smoke", "@phoneorder", "@phoneorder_pickup"]}, async ({
+  59  |   page,
+  60  | }) => {
+  61  |   test.info().annotations.push(
+  62  |     {
+  63  |       type: "manual-case",
+  64  |       description: "AIO: Hana_T081 | Legacy Zephyr Key: OLD-TC-270",
+  65  |     },
+  66  |     {
+  67  |       type: "traceability",
+  68  |       description: "Manual Step IDs: 3881-3896 (AIO Steps Export)",
+  69  |     }
+  70  |   );
+  71  | 
+  72  |   // Manual Step IDs 3881-3882: Launch application and login
+  73  |   await test.step("AIO-3881/3882 | Launch Hana-POS and login", async () => {
+> 74  |     await page.goto(config.appUrl);
+      |                ^ Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://hanafloralpos3.com/Account/Login
+  75  |     await loginPage.loginToHanaDashboard(
+  76  |       config.username,
+  77  |       config.password,
+  78  |       config.environment,
+  79  |       config.dashboardUrl
+  80  |     );
+  81  |     await hanadashboardpage.verifyHomeIconIsDisplayed();
+  82  |   });
+  83  | 
+  84  |   // Automation extension for environment/shop context stabilization
+  85  |   await test.step("AUTO-EXT-01 | Select and verify active shop on dashboard", async () => {
+  86  |     await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  87  |     await hanadashboardpage.verifySelectedShop(config.shopname);
+  88  |   });
+  89  | 
+  90  |   // Manual Step IDs 3883-3884: Hover +New Order and open Order Entry
+  91  |   await test.step("AIO-3883/3884 | Hover +New Order and open Order Entry", async () => {
+  92  |     await hanadashboardpage.mouseHover_NewOrderButton();
+  93  |     await hanadashboardpage.clickOnOrderEntryButton();
+  94  |     await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  95  |   });
+  96  | 
+  97  |   // Automation extension for data consistency at order-entry level
+  98  |   await test.step("AUTO-EXT-02 | Verify shop dropdown on Order Entry", async () => {
+  99  |     await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  100 |     await phoneorderpage.verifySelectedShopname(testData.shopname);
+  101 |   });
+  102 | 
+  103 |   // Automation extension for mandatory salesperson context validation
+  104 |   await test.step("AUTO-EXT-03 | Select and verify salesperson", async () => {
+  105 |     await phoneorderpage.selectSalesPerson(testData.salesperson);
+  106 |     await phoneorderpage.verifySelectedSalesPerson(testData.salesperson);
+  107 |   });
+  108 | 
+  109 |   // Manual Step ID 3885: Click pickup icon
+  110 |   await test.step("AIO-3885 | Click Pickup icon", async () => {
+  111 |     await phoneorderpage.clickOnPickupTab();
+  112 |   });
+  113 | 
+  114 |   // Manual Step ID 3886: Select existing customer and verify auto-populated values
+  115 |   await test.step("AIO-3886 | Search/select customer and verify auto-populated fields", async () => {
+  116 |     await phoneorderpage.searchAndSelectCustomer(testData.customername);
+  117 |     await phoneorderpage.verifyCustomerFirstnameTextboxValue(
+  118 |       testData.customerfirstname
+  119 |     );
+  120 |     await phoneorderpage.verifyCustomerLastnameTextboxValue(
+  121 |       testData.customerlastname
+  122 |     );
+  123 |     await phoneorderpage.verifyCustomerCompanynameTextboxValue(
+  124 |       testData.customercompanyname
+  125 |     );
+  126 |     await phoneorderpage.verifyCustomerEmailTextboxValue(
+  127 |       testData.customeremailid
+  128 |     );
+  129 |     await phoneorderpage.verifyCustomerAddress1TextboxValue(
+  130 |       testData.customeraddress1
+  131 |     );
+  132 |     await phoneorderpage.verifyCustomerAddress2TextboxValue(
+  133 |       testData.customeraddress2
+  134 |     );
+  135 |     await phoneorderpage.verifyCustomerZipcodeTextboxValue(
+  136 |       testData.customerzipcode
+  137 |     );
+  138 |     await phoneorderpage.verifyCustomerCityTextboxValue(testData.customercity);
+  139 |     await phoneorderpage.verifyCustomerStateTextboxValue(
+  140 |       testData.customerstate
+  141 |     );
+  142 |     await phoneorderpage.verifyCustomerPhoneNumber1TextboxValue(
+  143 |       testData.customerphonenumber1
+  144 |     );
+  145 |     await phoneorderpage.verifyCustomerPhoneNumber1ExtensionTextboxValue(
+  146 |       testData.customerphonenumber1ext
+  147 |     );
+  148 |     await phoneorderpage.verifyCustomerPhoneNumber2TextboxValue(
+  149 |       testData.customerphonenumber2
+  150 |     );
+  151 |     await phoneorderpage.verifyCustomerPhoneNumber2ExtensionTextboxValue(
+  152 |       testData.customerphonenumber2ext
+  153 |     );
+  154 |   });
+  155 | 
+  156 |   // Manual Step ID 3887: Fill mandatory fields under Recipient section
+  157 |   await test.step("AIO-3887 | Enter/verify mandatory Recipient details", async () => {
+  158 |     await phoneorderpage.clickOnPickupTab();
+  159 |     await phoneorderpage.verifyRecipientFirstNameTextboxValue(
+  160 |       testData.recipientfirstname
+  161 |     );
+  162 |     await phoneorderpage.verifyRecipientLastNameTextboxValue(
+  163 |       testData.recipientlastname
+  164 |     );
+  165 |     await phoneorderpage.verifyRecipientAddress1TextboxValue(
+  166 |       testData.recipientaddress1
+  167 |     );
+  168 |     await phoneorderpage.verifyRecipientAddress2TextboxValue(
+  169 |       testData.recipientaddress2
+  170 |     );
+  171 |     await phoneorderpage.verifyRecipientAptFloorTextboxValue(
+  172 |       testData.recipientaptfloor
+  173 |     );
+  174 |     await phoneorderpage.verifyRecipientZipCodeTextboxValue(
+```

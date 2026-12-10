@@ -1,0 +1,555 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: deliveryConfirmationTestcases\Hana_T1476_Delivery_Confirmation_Functionality_SmokeTest.spec.ts >> Hana_T1476 - Delivery Confirmation with Existing Customer Functionality Test
+- Location: tests\deliveryConfirmationTestcases\Hana_T1476_Delivery_Confirmation_Functionality_SmokeTest.spec.ts:77:1
+
+# Error details
+
+```
+Error: Error entering recipient in search textbox: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('input#txtGridRecipient') to be visible
+    58 × locator resolved to hidden <input readonly type="text" id="txtGridRecipient" class="form-control ddlCustom cst_dropdown" onfocus="this.removeAttribute('readonly');"/>
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f108e1]:
+  - generic [ref=f108e2]:
+    - generic [ref=f108e3]:
+      - generic [ref=f108e4] [cursor=pointer]:
+        - generic [ref=f108e5]: 
+        - generic [ref=f108e6]: hana
+      - list [ref=f108e8]:
+        - listitem [ref=f108e9] [cursor=pointer]:
+          - link "Orders" [ref=f108e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f108e13] [cursor=pointer]:
+          - link "Customers" [ref=f108e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f108e17] [cursor=pointer]:
+          - link "Marketing" [ref=f108e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f108e21] [cursor=pointer]:
+          - link "Configuration" [ref=f108e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f108e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f108e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f108e28]: Proposals
+            - generic [ref=f108e29]: (5)
+        - listitem [ref=f108e30] [cursor=pointer]:
+          - link "Procurement" [ref=f108e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f108e34] [cursor=pointer]:
+          - generic [ref=f108e35]: Reports
+        - listitem [ref=f108e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f108e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f108e43]:
+        - listitem [ref=f108e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f108e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f108e46]: 
+            - generic [ref=f108e47]: Punch Clock
+    - generic [ref=f108e48]:
+      - navigation [ref=f108e50]:
+        - generic [ref=f108e51]:
+          - generic [ref=f108e52]:
+            - text:   
+            - link " 3" [ref=f108e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f108e54]: 
+              - generic [ref=f108e55]: "3"
+            - link " 46" [ref=f108e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f108e58]: 
+              - generic [ref=f108e59]: "46"
+            - text: 
+          - text: 
+        - generic [ref=f108e61]:
+          - list [ref=f108e62]:
+            - listitem [ref=f108e63]:
+              - button "New Order" [expanded] [ref=f108e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f108e67]: 
+                - text: New Order
+            - listitem [ref=f108e69]:
+              - button "Dispatch" [expanded] [ref=f108e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f108e73]: 
+                - text: Dispatch
+            - listitem [ref=f108e75]:
+              - button [expanded] [ref=f108e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f108e77]: 
+          - list [ref=f108e78]:
+            - listitem
+            - listitem [ref=f108e79]:
+              - generic [ref=f108e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f108e81]
+            - listitem [ref=f108e82]:
+              - link "" [ref=f108e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f108e85]:
+              - generic [ref=f108e87]:
+                - button "Notifications" [ref=f108e89] [cursor=pointer]:
+                  - generic [ref=f108e94]: "30"
+                - text:                                 
+            - listitem [ref=f108e95]:
+              - button [ref=f108e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f108e97]: 
+              - text:    
+            - listitem [ref=f108e98]:
+              - button [expanded] [ref=f108e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f108e100]: 
+            - listitem [ref=f108e101]:
+              - button [expanded] [ref=f108e102] [cursor=pointer]
+            - listitem [ref=f108e104]:
+              - button "" [ref=f108e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f108e107]:
+        - generic [ref=f108e112]:
+          - generic [ref=f108e113]:
+            - generic [ref=f108e116] [cursor=pointer]:
+              - generic [ref=f108e117]: 
+              - combobox [ref=f108e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual - hanapos - Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f108e127]:
+              - generic [ref=f108e128]: Date Selection
+              - textbox [ref=f108e130] [cursor=pointer]: 12/10/2026
+          - generic [ref=f108e131]:
+            - generic [ref=f108e133] [cursor=pointer]:
+              - generic [ref=f108e134]: Pending Pickups
+              - generic [ref=f108e136]: "3"
+            - generic [ref=f108e139] [cursor=pointer]:
+              - generic [ref=f108e140]: Pending Deliveries
+              - generic [ref=f108e142]: "10"
+            - generic [ref=f108e145] [cursor=pointer]:
+              - generic [ref=f108e146]: Pending Confirmations
+              - generic [ref=f108e148]: "6"
+        - generic [ref=f108e154]:
+          - generic [ref=f108e155]:
+            - generic [ref=f108e157]:
+              - button "Pending Deliveries" [ref=f108e160] [cursor=pointer]
+              - generic [ref=f108e164]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f108e165]
+              - generic [ref=f108e166]:
+                - generic [ref=f108e167]:
+                  - text:   
+                  - generic [ref=f108e168]:
+                    - generic [ref=f108e169] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f108e170]: 
+                      - text: ..
+                    - link [ref=f108e171] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f108e172]: 
+                - generic [ref=f108e173] [cursor=pointer]:
+                  - button [ref=f108e175]
+                  - generic [ref=f108e177]: Filters
+                  - text: "|"
+                - generic [ref=f108e178]:
+                  - generic [ref=f108e179]:
+                    - generic [aria-hidden] [ref=f108e181] [cursor=pointer]
+                    - generic [ref=f108e183]: "Sort by :"
+                  - combobox [ref=f108e184]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f108e186]:
+              - grid [ref=f108e189]:
+                - rowgroup [ref=f108e200]:
+                  - row [ref=f108e201]:
+                    - columnheader [ref=f108e202]:
+                      - checkbox [ref=f108e203] [cursor=pointer]
+                    - columnheader "Action" [ref=f108e204]
+                    - columnheader "Invoice" [ref=f108e205]
+                    - columnheader "Status" [ref=f108e206]
+                    - columnheader "Order Details" [ref=f108e207]
+                    - columnheader "Recipient" [ref=f108e208]
+                    - columnheader "Sender/Customer" [ref=f108e209]
+                    - columnheader "Date" [ref=f108e210]
+                    - columnheader "Value" [ref=f108e211]
+              - grid [ref=f108e213]:
+                - rowgroup [ref=f108e224]:
+                  - row [ref=f108e225]:
+                    - gridcell [ref=f108e226]:
+                      - checkbox [ref=f108e227] [cursor=pointer]
+                    - gridcell "   " [ref=f108e228]:
+                      - link "" [ref=f108e232] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f108e236]:
+                        - link "" [ref=f108e237] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f108e239] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f108e240]: 
+                    - 'gridcell "2061028979  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f108e241]':
+                      - text: "2061028979"
+                      - generic [ref=f108e242]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f108e245]: $289.10
+                      - generic [ref=f108e246]: Exactly At 5:30 PM Church
+                    - 'gridcell "Dispatched Driver: Liam Jack Benjamin" [ref=f108e247]': "DispatchedDriver: Liam Jack Benjamin"
+                    - gridcell [ref=f108e248]:
+                      - table [ref=f108e249]:
+                        - rowgroup [ref=f108e250]:
+                          - row [ref=f108e251]:
+                            - cell "Type:" [ref=f108e252]
+                            - cell "Phone Order" [ref=f108e253]
+                          - row [ref=f108e254]:
+                            - cell "Delivery Type:" [ref=f108e255]
+                            - cell "Delivery" [ref=f108e256]
+                          - row [ref=f108e257]:
+                            - cell "MOP:" [ref=f108e258]
+                            - cell "Invoice/House Account" [ref=f108e259]
+                    - gridcell [ref=f108e260]:
+                      - text: Michale Gutkowski600 Blue Jay Dr 503 Farrell Locks Washington MO 63090
+                      - link "910-682-8730" [ref=f108e261] [cursor=pointer]:
+                        - /url: tel:910-682-8730
+                    - gridcell [ref=f108e264]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f108e265] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f108e268]:
+                      - table [ref=f108e269]:
+                        - rowgroup [ref=f108e270]:
+                          - row [ref=f108e271]:
+                            - cell "Thursday" [ref=f108e272]
+                          - row [ref=f108e273]:
+                            - cell [ref=f108e274]:
+                              - text: "Delivery:"
+                              - generic [ref=f108e275]: 12/10/2026
+                          - row [ref=f108e276]:
+                            - 'cell "Order Date: 12/10/2026 12:30:14 AM" [ref=f108e277]'
+                          - row [ref=f108e278]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f108e279]'
+                    - gridcell "$289.10" [ref=f108e280]
+              - generic [ref=f108e281]:
+                - link "Go to the first page" [ref=f108e282]:
+                  - /url: "#"
+                  - generic [ref=f108e283]: 
+                - link "Go to the previous page" [ref=f108e284]:
+                  - /url: "#"
+                  - generic [ref=f108e285]: 
+                - list [ref=f108e286]:
+                  - listitem [ref=f108e287]:
+                    - generic [ref=f108e288] [cursor=pointer]: "1"
+                - link "Go to the next page" [ref=f108e289]:
+                  - /url: "#"
+                  - generic [ref=f108e290]: 
+                - link "Go to the last page" [ref=f108e291]:
+                  - /url: "#"
+                  - generic [ref=f108e292]: 
+                - listbox [ref=f108e294] [cursor=pointer]:
+                  - generic [ref=f108e295]:
+                    - generic [ref=f108e296]: "20"
+                    - generic "select" [ref=f108e297]: 
+                - link "" [ref=f108e299] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f108e301]: 1 - 1 of 1 items
+          - text: "OFF"
+        - text:     OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f108e304]:
+          - text: 
+          - generic [ref=f108e305]:
+            - generic [ref=f108e306]:
+              - heading "Filters" [level=2] [ref=f108e308]
+              - link [ref=f108e310] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f108e311]: 
+            - generic [ref=f108e312]:
+              - button "Apply" [disabled] [ref=f108e314]
+              - button "Cancel" [ref=f108e316] [cursor=pointer]
+          - text:    
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f108e317]:
+    - generic [ref=f108e318]:
+      - strong [ref=f108e319]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f108e320]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f108e321]
+  - text:                          
+  - dialog [aria-hidden] [ref=f108e322]:
+    - generic [ref=f108e324]:
+      - generic [ref=f108e325]:
+        - generic [ref=f108e326]: 
+        - heading [level=4] [ref=f108e327]: Delivery Confirmation Details
+      - generic [ref=f108e328]:
+        - generic [ref=f108e329]:
+          - generic [ref=f108e330]:
+            - generic [ref=f108e332]:
+              - generic [ref=f108e333]: Shop
+              - combobox [ref=f108e334]
+            - generic [ref=f108e336]:
+              - generic [ref=f108e337]: Status
+              - combobox [ref=f108e338]
+            - generic [ref=f108e340]:
+              - generic [ref=f108e341]: Delivery From
+              - generic [ref=f108e342]:
+                - generic [ref=f108e343]: 
+                - textbox [ref=f108e345]: 12/10/2026
+            - generic [ref=f108e347]:
+              - generic [ref=f108e348]: Delivery To
+              - generic [ref=f108e349]:
+                - generic [ref=f108e350]: 
+                - textbox [ref=f108e352]: 12/10/2026
+            - generic [ref=f108e354]:
+              - generic [ref=f108e355]: Driver
+              - combobox [ref=f108e356]
+            - generic [ref=f108e358]:
+              - generic [ref=f108e359]: Filter by
+              - combobox [ref=f108e360]
+            - generic [ref=f108e362]:
+              - generic [ref=f108e363]: Contains
+              - textbox [ref=f108e364]
+            - button [active] [ref=f108e367] [cursor=pointer]: Search
+          - generic [ref=f108e368]:
+            - generic [ref=f108e370]:
+              - generic [ref=f108e371]: Sort
+              - generic [ref=f108e372]:
+                - combobox [ref=f108e373]
+                - generic [aria-hidden] [ref=f108e375] [cursor=pointer]: 
+            - generic [ref=f108e379]:
+              - button [ref=f108e381] [cursor=pointer]:
+                - generic [ref=f108e382]: 
+                - text: Manually add Deliveries
+              - text:   OFF 
+        - generic [ref=f108e385]:
+          - text:        
+          - button [ref=f108e389] [cursor=pointer]: Confirm Selected Deliveries
+  - text:              OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF     
+  - iframe [aria-hidden] [ref=f108e390]
+  - status [ref=f108e391]
+  - status [ref=f108e392]
+  - iframe [ref=f108e394]:
+    - button "Open chat" [ref=f130e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  448 |   /**
+  449 |    * Verifies Confirmation Code Popup Closed on the page.
+  450 |    */
+  451 |   async verifyConfirmationCodePopupClosed() {
+  452 |     try {
+  453 |       await this.verifyHidden(
+  454 |         this.confirmationcodepopup,
+  455 |         "Confirmation Code Popup",
+  456 |       );
+  457 |     } catch (error) {
+  458 |       console.error(
+  459 |         "Error verifying confirmation code popup is not closed: ",
+  460 |         error,
+  461 |       );
+  462 |     }
+  463 |   }
+  464 | 
+  465 |   /**
+  466 |    * Gets Confirmation Message Text on the page.
+  467 |    * @returns Returns the extracted value as a string.
+  468 |    */
+  469 |   async getConfirmationMessageText(): Promise<string> {
+  470 |     try {
+  471 |       const messageText = await this.confirmationmessage.textContent();
+  472 | 
+  473 |       if (!messageText) {
+  474 |         throw new Error("Confirmation message text is empty or null.");
+  475 |       }
+  476 | 
+  477 |       // Use RegExp to extract only the numeric code (e.g. 8505)
+  478 |       const match = messageText.match(/\b\d+\b/);
+  479 | 
+  480 |       if (match && match[0]) {
+  481 |         const code = match[0];
+  482 |         console.log(`✅ Extracted confirmation code: ${code}`);
+  483 |         return code;
+  484 |       } else {
+  485 |         throw new Error(
+  486 |           `No numeric confirmation code found in message: "${messageText}"`,
+  487 |         );
+  488 |       }
+  489 |     } catch (error: any) {
+  490 |       throw new Error(
+  491 |         `❌ Error extracting confirmation code: ${error.message}`,
+  492 |       );
+  493 |     }
+  494 |   }
+  495 | 
+  496 |   /**
+  497 |    * Performs Enter Confirmation Code on the page.
+  498 |    * @param code - Input value used by this operation.
+  499 |    */
+  500 |   async enterConfirmationCode(code: string): Promise<void> {
+  501 |     try {
+  502 |       await this.clickAndType(
+  503 |         this.confirmationcodetextbox,
+  504 |         code,
+  505 |         "Confirmation Code Textbox on Confirmation Code Popup",
+  506 |       );
+  507 |     } catch (error) {
+  508 |       throw new Error(`Error entering confirmation code: ${error}`);
+  509 |     }
+  510 |   }
+  511 | 
+  512 |   /**
+  513 |    * Clicks Yes Button On Confirmation Popup on the page.
+  514 |    */
+  515 |   async clickYesButtonOnConfirmationPopup(): Promise<void> {
+  516 |     try {
+  517 |       await this.clickElement(
+  518 |         this.page,
+  519 |         this.yesbuttononconfirmationpopup,
+  520 |         "Yes Button on Confirmation Code Popup",
+  521 |       );
+  522 |     } catch (error) {
+  523 |       throw new Error(
+  524 |         `Error clicking Yes button on confirmation popup: ${error}`,
+  525 |       );
+  526 |     }
+  527 |   }
+  528 | 
+  529 |   /**
+  530 |    * Performs Enter Recipient In Search Textbox on the page.
+  531 |    * @param recipientName - Name value used for this action.
+  532 |    */
+  533 |   async enterRecipientInSearchTextbox(recipientName: string) {
+  534 |     try {
+  535 |       await this.recipientsearchtextbox.waitFor();
+  536 |       await this.recipientsearchtextbox.click();
+  537 |       await this.recipientsearchtextbox.pressSequentially(recipientName, {
+  538 |         delay: 100,
+  539 |       });
+  540 |       // await this.typeSequentially(
+  541 |       //   this.recipientsearchtextbox,
+  542 |       //   recipientName,
+  543 |       //   "Recipient Search Textbox on Delivery Confirmation Popup"
+  544 |       // );
+  545 | 
+  546 |       await this.recipientsearchtextbox.press("Enter");
+  547 |     } catch (error) {
+> 548 |       throw new Error(`Error entering recipient in search textbox: ${error}`);
+      |             ^ Error: Error entering recipient in search textbox: TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+  549 |     }
+  550 |   }
+  551 | 
+  552 |   /**
+  553 |    * Verifies Recipient Name And Invoice In Delivery Confirmation Table Grid on the page.
+  554 |    * @param recipientName - Name value used for this action.
+  555 |    */
+  556 |   async verifyRecipientNameAndInvoiceInDeliveryConfirmationTableGrid(
+  557 |     recipientName: string,
+  558 |   ) {
+  559 |     try {
+  560 |       await this.verifyLabelText(
+  561 |         this.deliveryconfirmationtablegridrecipientrow1,
+  562 |         recipientName,
+  563 |         "Recipient Name Row1 in Delivery Confirmation Table Grid",
+  564 |       );
+  565 |     } catch (error) {
+  566 |       throw new Error(
+  567 |         `Error verifying recipient in delivery confirmation table grid: ${error}`,
+  568 |       );
+  569 |     }
+  570 |   }
+  571 | 
+  572 |   /**
+  573 |    * Selects Delivery Code From Dropdown on the page.
+  574 |    * @param deliveryCode - Input value used by this operation.
+  575 |    */
+  576 |   async selectDeliveryCodeFromDropdown(deliveryCode: string) {
+  577 |     try {
+  578 |       await this.selectDropdownByText(
+  579 |         this.deliverycodedropdown,
+  580 |         deliveryCode,
+  581 |         "Delivery Code Dropdown in Delivery Confirmation Popup",
+  582 |       );
+  583 |     } catch (error) {
+  584 |       throw new Error(`Error selecting delivery code from dropdown: ${error}`);
+  585 |     }
+  586 |   }
+  587 | 
+  588 |   /**
+  589 |    * Verifies Delivery Code Dropdown Value on the page.
+  590 |    * @param deliveryCode - Input value used by this operation.
+  591 |    */
+  592 |   async verifyDeliveryCodeDropdownValue(deliveryCode: string) {
+  593 |     try {
+  594 |       await this.verifyDropdownValue(
+  595 |         this.deliverycodedropdown,
+  596 |         deliveryCode,
+  597 |         "Delivery Code Dropdown in Delivery Confirmation Popup",
+  598 |       );
+  599 |     } catch (error) {
+  600 |       throw new Error(`Error verifying delivery code dropdown value: ${error}`);
+  601 |     }
+  602 |   }
+  603 | 
+  604 |   /**
+  605 |    * Selects Driver Name From Dropdown on the page.
+  606 |    * @param driverName - Name value used for this action.
+  607 |    */
+  608 |   async selectDriverNameFromDropdown(driverName: string) {
+  609 |     try {
+  610 |       await this.selectDropdownByText(
+  611 |         this.drivernamedropdown,
+  612 |         driverName,
+  613 |         "Driver Name Dropdown in Delivery Confirmation Popup",
+  614 |       );
+  615 |     } catch (error) {
+  616 |       throw new Error(`Error selecting driver name from dropdown: ${error}`);
+  617 |     }
+  618 |   }
+  619 | 
+  620 |   /**
+  621 |    * Verifies Driver Name Dropdown Value on the page.
+  622 |    * @param driverName - Name value used for this action.
+  623 |    */
+  624 |   async verifyDriverNameDropdownValue(driverName: string) {
+  625 |     try {
+  626 |       await this.verifyDropdownValue(
+  627 |         this.drivernamedropdown,
+  628 |         driverName,
+  629 |         "Driver Name Dropdown in Delivery Confirmation Popup",
+  630 |       );
+  631 |     } catch (error) {
+  632 |       throw new Error(`Error verifying driver name dropdown value: ${error}`);
+  633 |     }
+  634 |   }
+  635 | 
+  636 |   /**
+  637 |    * Performs Extract Delivery Date Time Value on the page.
+  638 |    * @returns Returns a string result.
+  639 |    */
+  640 |   async extractDeliveryDateTimeValue(): Promise<string> {
+  641 |     try {
+  642 |       const dateTimeValue = await this.deliverydatetimepicker.inputValue();
+  643 |       // Example input: "11/03/2025 04:00 PM"
+  644 | 
+  645 |       // Split into date and time parts
+  646 |       const [datePart, timePart, meridian] = dateTimeValue.split(/[\s]+/); // ["11/03/2025", "04:00", "PM"]
+  647 | 
+  648 |       const [month, day, year] = datePart.split("/").map(Number);
+```
