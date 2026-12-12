@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts:78:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Dashboard/Hana", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  1022 |         .filter({ hasText: "Settings" })
+  1023 |         .first();
+  1024 | 
+  1025 |       await expect(visibleSettingsOption).toBeVisible({ timeout: 10000 });
+  1026 | 
+  1027 |       const newPagePromise = context.waitForEvent("page", { timeout: 15000 }).catch(() => undefined);
+  1028 | 
+  1029 |       await this.clickElement(this.page, visibleSettingsOption, "Configuration Settings option on configuration menu");
+  1030 | 
+  1031 |       const createdPage = await newPagePromise;
+  1032 |       const pagesAfter = context.pages();
+  1033 | 
+  1034 |       const settingsPage: Page =
+  1035 |         createdPage ??
+  1036 |         (pagesAfter.length > pagesBefore.length
+  1037 |           ? pagesAfter[pagesAfter.length - 1]
+  1038 |           : this.page);
+  1039 | 
+  1040 |       await settingsPage.waitForLoadState("domcontentloaded", { timeout: 30000 }).catch(() => {});
+  1041 |       await settingsPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+  1042 |       await settingsPage
+  1043 |         .waitForURL(/\/ShopDetailsPage\/(Configuration|index\/\d+)/, {
+  1044 |           timeout: 15000,
+  1045 |         })
+  1046 |         .catch(() => {});
+  1047 |       await settingsPage.bringToFront().catch(() => {});
+  1048 | 
+  1049 |       console.log("✅ Configuration Settings page opened in new tab");
+  1050 | 
+  1051 |       return settingsPage;
+  1052 |     } catch (error: any) {
+  1053 |       throw new Error(
+  1054 |         `❌ Unable to open Configuration Settings page.
+  1055 | 
+  1056 | Expected:
+  1057 |   Settings page should open in a new tab.
+  1058 | 
+  1059 | Technical Details:
+  1060 |   ${error?.message || error}`
+  1061 |       );
+  1062 |     }
+  1063 |   }
+  1064 | 
+  1065 |   /**
+  1066 |    * Clicks On Customer Menu On Left Side on the page.
+  1067 |    */
+  1068 |   async clicksOnCustomerMenuOnLeftSide() {
+  1069 |     try {
+  1070 |       await this.clickElement(
+  1071 |         this.page,
+  1072 |         this.customermenu,
+  1073 |         "Customer Menu on left side"
+  1074 |       );
+  1075 |     } catch (error: any) {
+  1076 |       throw new Error(
+  1077 |         `Unable to click the Customer menu on the left side of Hana Dashboard. Please ensure the menu is visible and enabled. Details: ${error.message}`
+  1078 |       );
+  1079 |     }
+  1080 |   }
+  1081 | 
+  1082 |   /**
+  1083 |    * Clicks On Proposal Menu on the page.
+  1084 |    */
+  1085 |   async clickOnProposalMenu(): Promise<void> {
+  1086 |     try {
+  1087 |       await this.clickElement(
+  1088 |         this.page,
+  1089 |         this.proposalmenu,
+  1090 |         "Proposal Menu on Hana Dashboard Page"
+  1091 |       );
+  1092 |     } catch (error: any) {
+  1093 |       throw new Error(
+  1094 |         `Failed to click on Proposal Menu on Hana Dashboard. Error: ${error.message}`
+  1095 |       );
+  1096 |     }
+  1097 |   }
+  1098 | 
+  1099 |   async clickOnRemaindersSubmenu(): Promise<void> {
+  1100 |     try {
+  1101 |       await this.clickElement(
+  1102 |         this.page,
+  1103 |         this.remainderssubmenu,
+  1104 |         "Remainders submenu under Marketing menu on Hana Dashboard"
+  1105 |       );
+  1106 |     } catch (error: any) {
+  1107 |       throw new Error(
+  1108 |         `Failed to click on Remainders submenu under Marketing menu on Hana Dashboard. Error: ${error.message}`
+  1109 |       );
+  1110 |     }
+  1111 |   }
+  1112 | 
+  1113 |   /**
+  1114 |    * Navigates straight to the Hana Dashboard home (`/Dashboard/Hana`) — the page
+  1115 |    * that hosts the summary "sub-box" tiles (Pending Deliveries / Pending
+  1116 |    * Confirmations). Flows that drill into Recent Orders / Advance Dispatch /
+  1117 |    * Delivery Confirmation and then need to re-read the dashboard counts use this
+  1118 |    * to return deterministically, mirroring {@link navigateToRecentOrdersPage}.
+  1119 |    */
+  1120 |   async navigateToDashboardHome(): Promise<void> {
+  1121 |     const origin = new URL(this.page.url()).origin;
+> 1122 |     await this.page.goto(`${origin}/Dashboard/Hana`);
+       |                     ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  1123 |     await this.page.waitForLoadState("domcontentloaded");
+  1124 |     await this.waitForBlockUIOverlayToClear("Hana Dashboard home");
+  1125 |   }
+  1126 | 
+  1127 |   /**
+  1128 |    * Reports whether the "Pending Deliveries" summary tile (and therefore its
+  1129 |    * live count) is present on the dashboard. MCP-verified on live: the tile is
+  1130 |    * `#clsAwaitingDispatch`, rendered with its label + trailing count. Used by
+  1131 |    * the pending-count spec to gate the whole flow ("…if the pending deliveries
+  1132 |    * link and count is present").
+  1133 |    */
+  1134 |   async isPendingDeliveriesTilePresent(): Promise<boolean> {
+  1135 |     await this.waitForBlockUIOverlayToClear("Pending Deliveries tile");
+  1136 |     return await this.pendingdeliveriestile
+  1137 |       .waitFor({ state: "visible", timeout: 20000 })
+  1138 |       .then(() => true)
+  1139 |       .catch(() => false);
+  1140 |   }
+  1141 | 
+  1142 |   /** Verifies the "Pending Deliveries" summary tile is displayed on the dashboard. */
+  1143 |   async verifyPendingDeliveriesTileDisplayed(): Promise<void> {
+  1144 |     await this.verifyVisibility(
+  1145 |       this.pendingdeliveriestile,
+  1146 |       "Pending Deliveries tile on Hana Dashboard"
+  1147 |     );
+  1148 |   }
+  1149 | 
+  1150 |   /**
+  1151 |    * Parses the trailing numeric count out of a dashboard summary tile
+  1152 |    * (e.g. "Pending Deliveries 34" → 34). The tiles hydrate asynchronously, so
+  1153 |    * this waits for a STABLE reading (two consecutive equal reads) to avoid
+  1154 |    * racing the KPI AJAX and capturing a transient value.
+  1155 |    */
+  1156 |   private async readTileCount(
+  1157 |     tile: Locator,
+  1158 |     label: string
+  1159 |   ): Promise<number> {
+  1160 |     await this.waitForBlockUIOverlayToClear(label);
+  1161 |     await this.waitUntilStableAndVisible(tile, label);
+  1162 | 
+  1163 |     const parse = (text: string): number => {
+  1164 |       const match = text.match(/(\d[\d,]*)\s*$/) ?? text.match(/(\d[\d,]*)/);
+  1165 |       if (!match) {
+  1166 |         throw new Error(
+  1167 |           `❌ Could not parse the ${label} count from "${text}" on Hana Dashboard.`
+  1168 |         );
+  1169 |       }
+  1170 |       return parseInt(match[1].replace(/,/g, ""), 10);
+  1171 |     };
+  1172 | 
+  1173 |     let last = parse(await this.extractLabelText(tile, label));
+  1174 |     let stable = last;
+  1175 |     for (let i = 0; i < 5; i++) {
+  1176 |       await this.page.waitForTimeout(700);
+  1177 |       const current = parse(await this.extractLabelText(tile, label));
+  1178 |       if (current === last) {
+  1179 |         stable = current;
+  1180 |         break;
+  1181 |       }
+  1182 |       last = current;
+  1183 |       stable = current;
+  1184 |     }
+  1185 |     // Frame the verified count with a colored rectangle + attach the evidence.
+  1186 |     await this.highlightAndCaptureCount(tile, `${label} = ${stable}`);
+  1187 |     return stable;
+  1188 |   }
+  1189 | 
+  1190 |   /**
+  1191 |    * Reads the live "Pending Deliveries" count from the dashboard summary tile
+  1192 |    * (`#clsAwaitingDispatch`). Reflects the shop currently selected in #ddlShop.
+  1193 |    */
+  1194 |   async getPendingDeliveriesCountOnDashboard(): Promise<number> {
+  1195 |     return await this.readTileCount(
+  1196 |       this.pendingdeliveriestile,
+  1197 |       "Pending Deliveries tile on Hana Dashboard"
+  1198 |     );
+  1199 |   }
+  1200 | 
+  1201 |   /**
+  1202 |    * Reads the live "Pending Confirmations" count from the dashboard summary tile
+  1203 |    * (`#clsUnconfirm`). Reflects the shop currently selected in #ddlShop.
+  1204 |    */
+  1205 |   async getPendingConfirmationsCountOnDashboard(): Promise<number> {
+  1206 |     return await this.readTileCount(
+  1207 |       this.pendingconfirmationstile,
+  1208 |       "Pending Confirmations tile on Hana Dashboard"
+  1209 |     );
+  1210 |   }
+  1211 | 
+  1212 |   /**
+  1213 |    * Returns the visible option texts of the shop dropdown (`#ddlShop`). The
+  1214 |    * first option is the aggregate "All" (every shop id comma-joined), followed
+  1215 |    * by one entry per shop the logged-in account can act on.
+  1216 |    */
+  1217 |   async getShopDropdownOptionTexts(): Promise<string[]> {
+  1218 |     await this.shopdropdownfield.waitFor({ state: "visible", timeout: 30000 });
+  1219 |     return await this.shopdropdownfield
+  1220 |       .locator("option")
+  1221 |       .allInnerTexts()
+  1222 |       .then((texts) => texts.map((t) => t.trim()).filter((t) => t.length > 0));
+```

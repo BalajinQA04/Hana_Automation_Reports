@@ -1,0 +1,1109 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: website_Testcases\paymentTypeTestcases\checkoutPage_PickupType_CreditCard_Payment_FunctionalityTest.spec.ts >> Checkout Page - Pickup Type Credit Card Payment Functionality >> Checkout Page Pickup Type - Credit Card Payment End to End Functionality Test
+- Location: tests\website_Testcases\paymentTypeTestcases\checkoutPage_PickupType_CreditCard_Payment_FunctionalityTest.spec.ts:114:3
+
+# Error details
+
+```
+Error: ❌ Place Order API Failed
+
+Request URL:
+https://checkout-live-dsbsehhwh4f2cph7.a01.azurefd.net/Global/MakeOrderPaymentVPASP
+
+Expected Status:
+200
+
+Actual Status:
+500
+
+Response:
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>This SqlTransaction has completed; it is no longer usable.</title>
+        <meta name="viewport" content="width=device-width" />
+        <style>
+         body {font-family:"Verdana";font-weight:normal;font-size: .7em;color:black;} 
+         p {font-family:"Verdana";font-weight:normal;color:black;margin-top: -5px}
+         b {font-family:"Verdana";font-weight:bold;color:black;margin-top: -5px}
+         H1 { font-family:"Verdana";font-weight:normal;font-size:18pt;color:red }
+         H2 { font-family:"Verdana";font-weight:normal;font-size:14pt;color:maroon }
+         pre {font-family:"Consolas","Lucida Console",Monospace;font-size:11pt;margin:0;padding:0.5em;line-height:14pt}
+         .marker {font-weight: bold; color: black;text-decoration: none;}
+         .version {color: gray;}
+         .error {margin-bottom: 10px;}
+         .expandable { text-decoration:underline; font-weight:bold; color:navy; cursor:pointer; }
+         @media screen and (max-width: 639px) {
+          pre { width: 440px; overflow: auto; white-space: pre-wrap; word-wrap: break-word; }
+         }
+         @media screen and (max-width: 479px) {
+          pre { width: 280px; }
+         }
+        </style>
+    </head>
+
+    <body bgcolor="white">
+
+            <span><H1>Server Error in '/' Application.<hr width=100% size=1 color=silver></H1>
+
+            <h2> <i>This SqlTransaction has completed; it is no longer usable.</i> </h2></span>
+
+            <font face="Arial, Helvetica, Geneva, SunSans-Regular, sans-serif ">
+
+            <b> Description: </b>An unhandled exception occurred during the execution of the current web request. Please review the stack trace for more information about the error and where it originated in the code.
+
+            <br><br>
+
+            <b> Exception Details: </b>System.InvalidOperationException: This SqlTransaction has completed; it is no longer usable.<br><br>
+
+            <b>Source Error:</b> <br><br>
+
+            <table width=100% bgcolor="#ffffcc">
+               <tr>
+                  <td>
+                      <code>
+
+An unhandled exception was generated during the execution of the current web request. Information regarding the origin and location of the exception can be identified using the exception stack trace below.                      </code>
+
+                  </td>
+               </tr>
+            </table>
+
+            <br>
+
+            <b>Stack Trace:</b> <br><br>
+
+            <table width=100% bgcolor="#ffffcc">
+               <tr>
+                  <td>
+                      <code><pre>
+
+[InvalidOperationException: This SqlTransaction has completed; it is no longer usable.]
+   System.Data.SqlClient.SqlTransaction.ZombieCheck() +85
+   System.Data.SqlClient.SqlTransaction.Rollback() +121
+   floristorder.Controllers.GlobalController.MakeOrderPaymentVPASP(VPASPPaymentDetails data) in D:\a\1\s\Controllers\GlobalController.cs:2144
+   lambda_method(Closure , ControllerBase , Object[] ) +104
+   System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters) +14
+   System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters) +157
+   System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters) +27
+   System.Web.Mvc.Async.AsyncControllerActionInvoker.&lt;BeginInvokeSynchronousActionMethod&gt;b__39(IAsyncResult asyncResult, ActionInvocation innerInvokeState) +22
+   System.Web.Mvc.Async.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult) +29
+   System.Web.Mvc.Async.WrappedAsyncResultBase`1.End() +49
+   System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult) +32
+   System.Web.Mvc.Async.AsyncInvocationWithFilters.&lt;InvokeActionMethodFilterAsynchronouslyRecursive&gt;b__3d() +50
+   System.Web.Mvc.Async.&lt;&gt;c__DisplayClass46.&lt;InvokeActionMethodFilterAsynchronouslyRecursive&gt;b__3f() +228
+   System.Web.Mvc.Async.&lt;&gt;c__DisplayClass33.&lt;BeginInvokeActionMethodWithFilters&gt;b__32(IAsyncResult asyncResult) +10
+   System.Web.Mvc.Async.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult) +10
+   System.Web.Mvc.Async.WrappedAsyncResultBase`1.End() +49
+   System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult) +34
+   System.Web.Mvc.Async.&lt;&gt;c__DisplayClass2b.&lt;BeginInvokeAction&gt;b__1c() +26
+   System.Web.Mvc.Async.&lt;&gt;c__DisplayClass21.&lt;BeginInvokeAction&gt;b__1e(IAsyncResult asyncResult) +100
+   System.Web.Mvc.Async.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult) +10
+   System.Web.Mvc.Async.WrappedAsyncResultBase`1.End() +49
+   System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeAction(IAsyncResult asyncResult) +27
+   System.Web.Mvc.Controller.&lt;BeginExecuteCore&gt;b__1d(IAsyncResult asyncResult, ExecuteCoreState innerState) +13
+   System.Web.Mvc.Async.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult) +29
+   System.Web.Mvc.Async.WrappedAsyncResultBase`1.End() +49
+   System.Web.Mvc.Controller.EndExecuteCore(IAsyncResult asyncResult) +36
+   System.Web.Mvc.Controller.&lt;BeginExecute&gt;b__15(IAsyncResult asyncResult, Controller controller) +12
+   System.Web.Mvc.Async.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult) +22
+   System.Web.Mvc.Async.WrappedAsyncResultBase`1.End() +49
+   System.Web.Mvc.Controller.EndExecute(IAsyncResult asyncResult) +26
+   System.Web.Mvc.Controller.System.Web.Mvc.Async.IAsyncController.EndExecute(IAsyncResult asyncResult) +10
+   System.Web.Mvc.MvcHandler.&lt;BeginProcessRequest&gt;b__5(IAsyncResult asyncResult, ProcessRequestState innerState) +21
+   System.Web.Mvc.Async.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult) +29
+   System.Web.Mvc.Async.WrappedAsyncResultBase`1.End() +49
+   System.Web.Mvc.MvcHandler.EndProcessRequest(IAsyncResult asyncResult) +28
+   System.Web.Mvc.MvcHandler.System.Web.IHttpAsyncHandler.EndProcessRequest(IAsyncResult result) +9
+   System.Web.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute() +573
+   System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step) +109
+   System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean&amp; completedSynchronously) +163
+</pre>                      </code>
+
+                  </td>
+               </tr>
+            </table>
+
+            <br>
+
+            <hr width=100% size=1 color=silver>
+
+            <b>Version Information:</b>&nbsp;Microsoft .NET Framework Version:4.0.30319; ASP.NET Version:4.8.9366.0
+
+            </font>
+
+    </body>
+</html>
+<!-- 
+[InvalidOperationException]: This SqlTransaction has completed; it is no longer usable.
+   at System.Data.SqlClient.SqlTransaction.ZombieCheck()
+   at System.Data.SqlClient.SqlTransaction.Rollback()
+   at floristorder.Controllers.GlobalController.MakeOrderPaymentVPASP(VPASPPaymentDetails data) in D:\a\1\s\Controllers\GlobalController.cs:line 2144
+   at lambda_method(Closure , ControllerBase , Object[] )
+   at System.Web.Mvc.ActionMethodDispatcher.Execute(ControllerBase controller, Object[] parameters)
+   at System.Web.Mvc.ReflectedActionDescriptor.Execute(ControllerContext controllerContext, IDictionary`2 parameters)
+   at System.Web.Mvc.ControllerActionInvoker.InvokeActionMethod(ControllerContext controllerContext, ActionDescriptor actionDescriptor, IDictionary`2 parameters)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<BeginInvokeSynchronousActionMethod>b__39(IAsyncResult asyncResult, ActionInvocation innerInvokeState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`2.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethod(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<InvokeActionMethodFilterAsynchronouslyRecursive>b__3d()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.AsyncInvocationWithFilters.<>c__DisplayClass46.<InvokeActionMethodFilterAsynchronouslyRecursive>b__3f()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass33.<BeginInvokeActionMethodWithFilters>b__32(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeActionMethodWithFilters(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass21.<>c__DisplayClass2b.<BeginInvokeAction>b__1c()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.<>c__DisplayClass21.<BeginInvokeAction>b__1e(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResult`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Async.AsyncControllerActionInvoker.EndInvokeAction(IAsyncResult asyncResult)
+   at System.Web.Mvc.Controller.<BeginExecuteCore>b__1d(IAsyncResult asyncResult, ExecuteCoreState innerState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Controller.EndExecuteCore(IAsyncResult asyncResult)
+   at System.Web.Mvc.Controller.<BeginExecute>b__15(IAsyncResult asyncResult, Controller controller)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.Controller.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.Controller.System.Web.Mvc.Async.IAsyncController.EndExecute(IAsyncResult asyncResult)
+   at System.Web.Mvc.MvcHandler.<BeginProcessRequest>b__5(IAsyncResult asyncResult, ProcessRequestState innerState)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncVoid`1.CallEndDelegate(IAsyncResult asyncResult)
+   at System.Web.Mvc.Async.AsyncResultWrapper.WrappedAsyncResultBase`1.End()
+   at System.Web.Mvc.MvcHandler.EndProcessRequest(IAsyncResult asyncResult)
+   at System.Web.Mvc.MvcHandler.System.Web.IHttpAsyncHandler.EndProcessRequest(IAsyncResult result)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+--><!-- 
+This error page might contain sensitive information because ASP.NET is configured to show verbose error messages using &lt;customErrors mode="Off"/&gt;. Consider using &lt;customErrors mode="On"/&gt; or &lt;customErrors mode="RemoteOnly"/&gt; in production environments.-->
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f38e1]:
+  - generic [ref=f38e2]:
+    - generic [ref=f38e3]:
+      - generic [ref=f38e4] [cursor=pointer]:
+        - generic [ref=f38e5]: 
+        - generic [ref=f38e6]: hana
+      - list [ref=f38e8]:
+        - listitem [ref=f38e9] [cursor=pointer]:
+          - link "Orders" [ref=f38e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f38e13] [cursor=pointer]:
+          - link "Customers" [ref=f38e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f38e17] [cursor=pointer]:
+          - link "Marketing" [ref=f38e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f38e21] [cursor=pointer]:
+          - link "Configuration" [ref=f38e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f38e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f38e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f38e28]: Proposals
+            - generic [ref=f38e29]: (5)
+        - listitem [ref=f38e30] [cursor=pointer]:
+          - link "Procurement" [ref=f38e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f38e34] [cursor=pointer]:
+          - generic [ref=f38e35]: Reports
+        - listitem [ref=f38e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f38e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f38e43]:
+        - listitem [ref=f38e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f38e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f38e46]: 
+            - generic [ref=f38e47]: Punch Clock
+    - generic [ref=f38e48]:
+      - navigation [ref=f38e50]:
+        - generic [ref=f38e51]:
+          - generic [ref=f38e52]:
+            - text:   
+            - link " 6" [ref=f38e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f38e54]: 
+              - generic [ref=f38e55]: "6"
+            - link " 56" [ref=f38e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f38e58]: 
+              - generic [ref=f38e59]: "56"
+            - text: 
+          - text: 
+        - generic [ref=f38e61]:
+          - list [ref=f38e62]:
+            - listitem [ref=f38e63]:
+              - button "New Order" [expanded] [ref=f38e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e67]: 
+                - text: New Order
+            - listitem [ref=f38e69]:
+              - button "Dispatch" [expanded] [ref=f38e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e73]: 
+                - text: Dispatch
+            - listitem [ref=f38e75]:
+              - button [expanded] [ref=f38e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e77]: 
+          - list [ref=f38e78]:
+            - listitem
+            - listitem [ref=f38e79]:
+              - generic [ref=f38e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f38e81]
+            - listitem [ref=f38e82]:
+              - link "" [ref=f38e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f38e85]:
+              - generic [ref=f38e87]:
+                - button "Notifications" [ref=f38e89] [cursor=pointer]:
+                  - generic [ref=f38e94]: "11"
+                - text:                                 
+            - listitem [ref=f38e95]:
+              - button [ref=f38e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e97]: 
+              - text:    
+            - listitem [ref=f38e98]:
+              - button [expanded] [ref=f38e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f38e100]: 
+            - listitem [ref=f38e101]:
+              - button [expanded] [ref=f38e102] [cursor=pointer]
+            - listitem [ref=f38e104]:
+              - button "" [ref=f38e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f38e107]:
+        - generic [ref=f38e113]:
+          - generic [ref=f38e114]:
+            - generic [ref=f38e117] [cursor=pointer]:
+              - generic [ref=f38e118]: 
+              - combobox [ref=f38e122]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f38e128]:
+              - generic [ref=f38e129]: Date Selection
+              - textbox [ref=f38e131] [cursor=pointer]: 12/12/2026
+          - generic [ref=f38e132]:
+            - generic [ref=f38e134] [cursor=pointer]:
+              - generic [ref=f38e135]: Pending Pickups
+              - generic [ref=f38e137]: "6"
+            - generic [ref=f38e140] [cursor=pointer]:
+              - generic [ref=f38e141]: Pending Deliveries
+              - generic [ref=f38e143]: "30"
+            - generic [ref=f38e146] [cursor=pointer]:
+              - generic [ref=f38e147]: Pending Confirmations
+              - generic [ref=f38e149]: "12"
+            - generic [ref=f38e152] [cursor=pointer]:
+              - generic [ref=f38e153]: Non Deliveries
+              - generic [ref=f38e155]: "4"
+        - generic [ref=f38e158]:
+          - generic [ref=f38e160]:
+            - generic [ref=f38e161]:
+              - paragraph [ref=f38e162]:
+                - text: Sales Summary
+                - generic [ref=f38e163]: (based on order date)
+              - combobox [ref=f38e165]:
+                - option "List view"
+                - option "Hourly"
+                - option "Last 7 Days"
+                - option "Last Month"
+                - option "Last 2 Month" [selected]
+            - img [ref=f38e167] [cursor=pointer]:
+              - generic [ref=f38e168]:
+                - generic [ref=f38e169]: Avg. Daily Sales
+                - generic [ref=f38e171]: Dec 12
+                - generic [ref=f38e173]: "0"
+                - generic [ref=f38e175]: "5000"
+                - generic [ref=f38e177]: "10000"
+                - generic [ref=f38e179]: "15000"
+                - generic [ref=f38e181]: "20000"
+                - generic [ref=f38e183]: "25000"
+                - generic [ref=f38e185]: "30000"
+                - generic [ref=f38e187]: "35000"
+          - generic [ref=f38e192]:
+            - generic [ref=f38e193]:
+              - paragraph [ref=f38e194]:
+                - text: Customers
+                - generic [ref=f38e195]: (based on order date)
+              - combobox [ref=f38e197]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f38e199] [cursor=pointer]:
+              - generic [ref=f38e200]: 0%
+              - generic [ref=f38e201]: 25%
+              - generic [ref=f38e202]: 50%
+              - generic [ref=f38e203]: 75%
+              - generic [ref=f38e204]: 100%
+          - generic [ref=f38e208]:
+            - paragraph [ref=f38e210]:
+              - text: Item Sales
+              - generic [ref=f38e211]: (based on order date)
+            - table [ref=f38e213]:
+              - rowgroup [ref=f38e214]:
+                - row [ref=f38e215]:
+                  - columnheader "Title" [ref=f38e216]
+                  - columnheader "Count/Item" [ref=f38e217]
+              - rowgroup [ref=f38e218]:
+                - row [ref=f38e219]:
+                  - cell "Total Item Sold" [ref=f38e220]
+                  - cell "138" [ref=f38e221]
+                - row [ref=f38e222]:
+                  - cell "Total Item Sales" [ref=f38e223]
+                  - cell "$33,652.88" [ref=f38e224]
+                - row [ref=f38e225]:
+                  - cell "Top-Selling Category" [ref=f38e226]
+                  - cell "Mother's Day" [ref=f38e227]
+                - row [ref=f38e228]:
+                  - cell "Top-Selling Category Sales" [ref=f38e229]
+                  - cell "$31,113.00" [ref=f38e230]
+                - row [ref=f38e231]:
+                  - cell "Top-Selling Item" [ref=f38e232]
+                  - cell "Red Rose" [ref=f38e233]
+                - row [ref=f38e234]:
+                  - cell "Top-Selling Item Sales" [ref=f38e235]
+                  - cell "$28,053.00" [ref=f38e236]
+          - generic [ref=f38e238]:
+            - generic [ref=f38e239]:
+              - paragraph [ref=f38e240]:
+                - text: Employees
+                - generic [ref=f38e241]: (based on order date)
+              - combobox [ref=f38e243]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f38e245] [cursor=pointer]:
+              - generic [ref=f38e246]: "0"
+              - generic [ref=f38e247]: 7,500
+              - generic [ref=f38e248]: 15,000
+              - generic [ref=f38e249]: 22,500
+              - generic [ref=f38e250]: 30,000
+              - generic [ref=f38e251]: Stuart ...
+              - generic [ref=f38e252]: Automat...
+              - generic [ref=f38e253]: Abish D...
+          - generic [ref=f38e258]:
+            - generic [ref=f38e259]:
+              - paragraph [ref=f38e260]:
+                - text: Total Deliveries
+                - generic [ref=f38e261]: (based on delivery date)
+              - combobox [ref=f38e263]:
+                - option "By City"
+                - option "By Zone" [selected]
+                - option "By Zip code"
+              - combobox [ref=f38e265]:
+                - option "Chart View"
+                - option "List view" [selected]
+            - table [ref=f38e268]:
+              - rowgroup [ref=f38e269]:
+                - row [ref=f38e270]:
+                  - columnheader "Zone" [ref=f38e271]
+                  - columnheader "Count" [ref=f38e272]
+                  - columnheader "Amount" [ref=f38e273]
+              - rowgroup [ref=f38e274]:
+                - row [ref=f38e275] [cursor=pointer]:
+                  - cell "No zone" [ref=f38e276]
+                  - cell "5" [ref=f38e277]
+                  - cell "$1906.12" [ref=f38e279]
+                - row [ref=f38e280] [cursor=pointer]:
+                  - cell "Automation Zone" [ref=f38e281]
+                  - cell "46" [ref=f38e282]
+                  - cell "$13662.95" [ref=f38e284]
+                - row [ref=f38e285] [cursor=pointer]:
+                  - cell "QA Zone" [ref=f38e286]
+                  - cell "1" [ref=f38e287]
+                  - cell "$563.78" [ref=f38e289]
+                - row [ref=f38e290] [cursor=pointer]:
+                  - cell "TOTAL" [ref=f38e291]
+                  - cell "52" [ref=f38e292]
+                  - cell "$16132.85" [ref=f38e294]
+          - generic [ref=f38e296]:
+            - generic [ref=f38e297]:
+              - paragraph [ref=f38e298]:
+                - text: Pending Deliveries
+                - generic [ref=f38e299]: (based on delivery date)
+              - combobox [ref=f38e301]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f38e303]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f38e307]:
+              - generic [ref=f38e318]:
+                - generic [ref=f38e319]: "20008"
+                - generic [ref=f38e320]: "35954"
+                - generic [ref=f38e321]: "63090"
+                - generic [ref=f38e322]: "63357"
+                - generic [ref=f38e323]: "77201"
+                - generic [ref=f38e324]: "0"
+                - generic [ref=f38e325]: "5"
+                - generic [ref=f38e326]: "10"
+                - generic [ref=f38e327]: "15"
+                - generic [ref=f38e328]: "20"
+                - generic [ref=f38e329]: "25"
+                - generic [ref=f38e330]: Count
+          - generic [ref=f38e332]:
+            - generic [ref=f38e333]:
+              - paragraph [ref=f38e334]:
+                - text: Orders Summary
+                - generic [ref=f38e335]: (based on delivery date)
+              - combobox [ref=f38e337]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f38e341]:
+              - generic [ref=f38e342]:
+                - generic [ref=f38e345]: Count
+                - generic [ref=f38e347]: Amount
+              - generic [ref=f38e359]:
+                - generic [ref=f38e360]: FSN Order
+                - generic [ref=f38e361]: Walkin Sales
+                - generic [ref=f38e362]: "0"
+                - generic [ref=f38e363]: "20"
+                - generic [ref=f38e364]: "40"
+                - generic [ref=f38e365]: "60"
+                - generic [ref=f38e366]: "0"
+                - generic [ref=f38e367]: 5K
+                - generic [ref=f38e368]: 10K
+                - generic [ref=f38e369]: 15K
+          - generic [ref=f38e372]:
+            - paragraph [ref=f38e373]:
+              - text: Pending Timed Deliveries
+              - generic [ref=f38e374]: (based on delivery date)
+            - table [ref=f38e377]:
+              - rowgroup [ref=f38e378]:
+                - row [ref=f38e379]:
+                  - columnheader "Invoice" [ref=f38e380]
+                  - columnheader "Recipient Name" [ref=f38e381]
+                  - columnheader "Time" [ref=f38e382]
+                  - columnheader "Location" [ref=f38e383]
+                  - columnheader "Address" [ref=f38e384]
+                  - columnheader "Total" [ref=f38e385]
+              - rowgroup [ref=f38e386]:
+                - row [ref=f38e387]:
+                  - cell "2061029532" [ref=f38e388] [cursor=pointer]
+                  - cell "Lionel Kelly" [ref=f38e389]
+                  - cell "Around 3:20 PM" [ref=f38e390]
+                  - cell "Church" [ref=f38e391]
+                  - cell "207 Depot St 301 West Front St Marthasville MO 63357" [ref=f38e392]
+                  - cell "$289.10" [ref=f38e393]
+                - row [ref=f38e394]:
+                  - cell "2061029528" [ref=f38e395] [cursor=pointer]
+                  - cell "Danyka Dickens" [ref=f38e396]
+                  - cell "Around 3:20 PM" [ref=f38e397]
+                  - cell "Church" [ref=f38e398]
+                  - cell "207 Depot St 301 West Front St Marthasville MO 63357" [ref=f38e399]
+                  - cell "$289.10" [ref=f38e400]
+                - row [ref=f38e401]:
+                  - cell "2061029529" [ref=f38e402] [cursor=pointer]
+                  - cell "Magali Trantow" [ref=f38e403]
+                  - cell "Around 5:30 PM" [ref=f38e404]
+                  - cell "Church" [ref=f38e405]
+                  - cell "600 Blue Jay Dr Washington MO 63090" [ref=f38e406]
+                  - cell "$289.10" [ref=f38e407]
+                - row [ref=f38e408]:
+                  - cell "2061029530" [ref=f38e409] [cursor=pointer]
+                  - cell "Jevon Upton" [ref=f38e410]
+                  - cell "Exactly At 5:30 PM" [ref=f38e411]
+                  - cell "Church" [ref=f38e412]
+                  - cell "600 Blue Jay Dr 25767 Muller Circle Washington MO 63090" [ref=f38e413]
+                  - cell "$289.10" [ref=f38e414]
+                - row [ref=f38e415]:
+                  - cell "2061029534" [ref=f38e416] [cursor=pointer]
+                  - cell "Haven Wolf" [ref=f38e417]
+                  - cell "Exactly At 5:30 PM" [ref=f38e418]
+                  - cell "Church" [ref=f38e419]
+                  - cell "600 Blue Jay Dr 8407 Reymundo Vista Washington MO 63090" [ref=f38e420]
+                  - cell "$309.75" [ref=f38e421]
+                - row [ref=f38e422]:
+                  - cell "2061029537" [ref=f38e423] [cursor=pointer]
+                  - cell "Gordon Doyle" [ref=f38e424]
+                  - cell "Exactly At 5:30 PM" [ref=f38e425]
+                  - cell "Church" [ref=f38e426]
+                  - cell "600 Blue Jay Dr 14026 Hermann Trace Washington MO 63090" [ref=f38e427]
+                  - cell "$309.75" [ref=f38e428]
+                - row [ref=f38e429]:
+                  - cell "2061029493" [ref=f38e430] [cursor=pointer]
+                  - cell "Brittany Corwin" [ref=f38e431]
+                  - cell "Exactly At 5:30 PM" [ref=f38e432]
+                  - cell "Church" [ref=f38e433]
+                  - cell "600 Blue Jay Dr 455 Nienow Camp Washington MO 63090" [ref=f38e434]
+                  - cell "$289.10" [ref=f38e435]
+                - row [ref=f38e436]:
+                  - cell "2061029494" [ref=f38e437] [cursor=pointer]
+                  - cell "Edwin Kerluke" [ref=f38e438]
+                  - cell "Exactly At 5:30 PM" [ref=f38e439]
+                  - cell "Church" [ref=f38e440]
+                  - cell "600 Blue Jay Dr 108 McCullough Corner Washington MO 63090" [ref=f38e441]
+                  - cell "$289.10" [ref=f38e442]
+                - row [ref=f38e443]:
+                  - cell "2061029518" [ref=f38e444] [cursor=pointer]
+                  - cell "Melissa Moen" [ref=f38e445]
+                  - cell "Exactly At 5:30 PM" [ref=f38e446]
+                  - cell "Church" [ref=f38e447]
+                  - cell "600 Blue Jay Dr 12427 Clarabelle Canyon Washington MO 63090" [ref=f38e448]
+                  - cell "$289.10" [ref=f38e449]
+                - row [ref=f38e450]:
+                  - cell "2061029520" [ref=f38e451] [cursor=pointer]
+                  - cell "Preston Hills" [ref=f38e452]
+                  - cell "Exactly At 5:30 PM" [ref=f38e453]
+                  - cell "Church" [ref=f38e454]
+                  - cell "600 Blue Jay Dr 2037 Beach Road Washington MO 63090" [ref=f38e455]
+                  - cell "$289.10" [ref=f38e456]
+                - row [ref=f38e457]:
+                  - cell "2061029521" [ref=f38e458] [cursor=pointer]
+                  - cell "Kacie Heidenreich" [ref=f38e459]
+                  - cell "Exactly At 5:30 PM" [ref=f38e460]
+                  - cell "Church" [ref=f38e461]
+                  - cell "600 Blue Jay Dr 280 Cummerata Corners Washington MO 63090" [ref=f38e462]
+                  - cell "$289.10" [ref=f38e463]
+                - row [ref=f38e464]:
+                  - cell "2061029548" [ref=f38e465] [cursor=pointer]
+                  - cell "Bria Kub" [ref=f38e466]
+                  - cell "Exactly At 5:30 PM" [ref=f38e467]
+                  - cell "Church" [ref=f38e468]
+                  - cell "600 Blue Jay Dr 246 Springfield Road Washington MO 63090" [ref=f38e469]
+                  - cell "$289.10" [ref=f38e470]
+                - row [ref=f38e471]:
+                  - cell "2061029551" [ref=f38e472] [cursor=pointer]
+                  - cell "Euna Stiedemann" [ref=f38e473]
+                  - cell "Exactly At 5:30 PM" [ref=f38e474]
+                  - cell "Church" [ref=f38e475]
+                  - cell "600 Blue Jay Dr 98756 Lockman Fort Washington MO 63090" [ref=f38e476]
+                  - cell "$289.10" [ref=f38e477]
+                - row [ref=f38e478]:
+                  - cell "2061029555" [ref=f38e479] [cursor=pointer]
+                  - cell "Alfreda Rutherford" [ref=f38e480]
+                  - cell "Exactly At 5:30 PM" [ref=f38e481]
+                  - cell "Church" [ref=f38e482]
+                  - cell "600 Blue Jay Dr 82636 Antonietta Tunnel Washington MO 63090" [ref=f38e483]
+                  - cell "$289.10" [ref=f38e484]
+                - row [ref=f38e485]:
+                  - cell "2061029567" [ref=f38e486] [cursor=pointer]
+                  - cell "Talon Marks" [ref=f38e487]
+                  - cell "Exactly At 5:30 PM" [ref=f38e488]
+                  - cell "Church" [ref=f38e489]
+                  - cell "600 Blue Jay Dr 64963 Breitenberg Throughway Washington MO 63090" [ref=f38e490]
+                  - cell "$289.10" [ref=f38e491]
+                - row [ref=f38e492]:
+                  - cell "2061029582" [ref=f38e493] [cursor=pointer]
+                  - cell "Keanu Metz" [ref=f38e494]
+                  - cell "Exactly At 5:30 PM" [ref=f38e495]
+                  - cell "Church" [ref=f38e496]
+                  - cell "600 Blue Jay Dr 5838 Hoeger Knoll Washington MO 63090" [ref=f38e497]
+                  - cell "$289.10" [ref=f38e498]
+                - row [ref=f38e499]:
+                  - cell "2061029583" [ref=f38e500] [cursor=pointer]
+                  - cell "Merle Labadie" [ref=f38e501]
+                  - cell "Exactly At 5:30 PM" [ref=f38e502]
+                  - cell "Church" [ref=f38e503]
+                  - cell "600 Blue Jay Dr 58144 Franklin Road Washington MO 63090" [ref=f38e504]
+                  - cell "$289.10" [ref=f38e505]
+                - row [ref=f38e506]:
+                  - cell "2061029340" [ref=f38e507] [cursor=pointer]
+                  - cell "Nora Gutkowski" [ref=f38e508]
+                  - cell "Exactly At 5:30 PM" [ref=f38e509]
+                  - cell "Church" [ref=f38e510]
+                  - cell "600 Blue Jay Dr Washington MO 63090" [ref=f38e511]
+                  - cell "$309.75" [ref=f38e512]
+                - row [ref=f38e513]:
+                  - cell "2061029339" [ref=f38e514] [cursor=pointer]
+                  - cell "Cleo Schamberger" [ref=f38e515]
+                  - cell "Exactly At 5:30 PM" [ref=f38e516]
+                  - cell "Church" [ref=f38e517]
+                  - cell "600 Blue Jay Dr 77298 Jacobs Ports Washington MO 63090" [ref=f38e518]
+                  - cell "$289.10" [ref=f38e519]
+                - row [ref=f38e520]:
+                  - cell "2061029538" [ref=f38e521] [cursor=pointer]
+                  - cell "Zoey Stiedemann" [ref=f38e522]
+                  - cell "Exactly At 5:30 PM" [ref=f38e523]
+                  - cell "Church" [ref=f38e524]
+                  - cell "600 Blue Jay Dr 5359 Crooks View Washington MO 63090" [ref=f38e525]
+                  - cell "$309.75" [ref=f38e526]
+                - row [ref=f38e527]:
+                  - cell "2061029522" [ref=f38e528] [cursor=pointer]
+                  - cell "Abish David" [ref=f38e529]
+                  - cell "Exactly At 5:30 PM" [ref=f38e530]
+                  - cell "Church" [ref=f38e531]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f38e532]
+                  - cell "$269.10" [ref=f38e533]
+                - row [ref=f38e534]:
+                  - cell "2061029570" [ref=f38e535] [cursor=pointer]
+                  - cell "Abish David" [ref=f38e536]
+                  - cell "Exactly At 5:30 PM" [ref=f38e537]
+                  - cell "Church" [ref=f38e538]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f38e539]
+                  - cell "$269.10" [ref=f38e540]
+                - row [ref=f38e541]:
+                  - cell "2061029536" [ref=f38e542] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f38e543]
+                  - cell "Exactly At 5:30 PM" [ref=f38e544]
+                  - cell "Church" [ref=f38e545]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f38e546]
+                  - cell "$269.10" [ref=f38e547]
+                - row [ref=f38e548]:
+                  - cell "2061029535" [ref=f38e549] [cursor=pointer]
+                  - cell "Jennifer Stehr" [ref=f38e550]
+                  - cell "Exactly At 5:30 PM" [ref=f38e551]
+                  - cell "Church" [ref=f38e552]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f38e553]
+                  - cell "$299.00" [ref=f38e554]
+                - row [ref=f38e555]:
+                  - cell "2061029526" [ref=f38e556] [cursor=pointer]
+                  - cell "Trenton Heaney" [ref=f38e557]
+                  - cell "Exactly At 5:30 PM" [ref=f38e558]
+                  - cell "Church" [ref=f38e559]
+                  - cell "600 Blue Jay Dr 131 Mill Close Washington MO 63090" [ref=f38e560]
+                  - cell "$289.10" [ref=f38e561]
+                - row [ref=f38e562]:
+                  - cell "2061029527" [ref=f38e563] [cursor=pointer]
+                  - cell "Melvin Boyle" [ref=f38e564]
+                  - cell "Exactly At 5:30 PM" [ref=f38e565]
+                  - cell "Church" [ref=f38e566]
+                  - cell "600 Blue Jay Dr 7289 Rowland Ramp Washington MO 63090" [ref=f38e567]
+                  - cell "$289.10" [ref=f38e568]
+                - row [ref=f38e569]:
+                  - cell "2061029531" [ref=f38e570] [cursor=pointer]
+                  - cell "Felix Miller" [ref=f38e571]
+                  - cell "Exactly At 5:30 PM" [ref=f38e572]
+                  - cell "Church" [ref=f38e573]
+                  - cell "600 Blue Jay Dr 9222 Vandervort Trail Washington MO 63090" [ref=f38e574]
+                  - cell "$289.10" [ref=f38e575]
+                - row [ref=f38e576]:
+                  - cell "2061029553" [ref=f38e577] [cursor=pointer]
+                  - cell "Lauriane Bahringer" [ref=f38e578]
+                  - cell "Exactly At 5:30 PM" [ref=f38e579]
+                  - cell "Church" [ref=f38e580]
+                  - cell "600 Blue Jay Dr 316 Rath Ridge Washington MO 63090" [ref=f38e581]
+                  - cell "$289.10" [ref=f38e582]
+                - row [ref=f38e583]:
+                  - cell "2061029554" [ref=f38e584] [cursor=pointer]
+                  - cell "Rick Kozey" [ref=f38e585]
+                  - cell "Exactly At 5:30 PM" [ref=f38e586]
+                  - cell "Church" [ref=f38e587]
+                  - cell "600 Blue Jay Dr 760 Greenholt Isle Washington MO 63090" [ref=f38e588]
+                  - cell "$289.10" [ref=f38e589]
+                - row [ref=f38e590]:
+                  - cell "2061029556" [ref=f38e591] [cursor=pointer]
+                  - cell "Yasmeen Franecki" [ref=f38e592]
+                  - cell "Exactly At 5:30 PM" [ref=f38e593]
+                  - cell "Church" [ref=f38e594]
+                  - cell "600 Blue Jay Dr 393 VonRueden Fords Washington MO 63090" [ref=f38e595]
+                  - cell "$289.10" [ref=f38e596]
+                - row [ref=f38e597]:
+                  - cell "2061029557" [ref=f38e598] [cursor=pointer]
+                  - cell "Arvilla Larson" [ref=f38e599]
+                  - cell "Exactly At 5:30 PM" [ref=f38e600]
+                  - cell "Church" [ref=f38e601]
+                  - cell "600 Blue Jay Dr 5427 Gerlach Ports Washington MO 63090" [ref=f38e602]
+                  - cell "$244.10" [ref=f38e603]
+                - row [ref=f38e604]:
+                  - cell "2061029558" [ref=f38e605] [cursor=pointer]
+                  - cell "Floy Conn" [ref=f38e606]
+                  - cell "Exactly At 5:30 PM" [ref=f38e607]
+                  - cell "Church" [ref=f38e608]
+                  - cell "600 Blue Jay Dr 1111 Maple Road Washington MO 63090" [ref=f38e609]
+                  - cell "$289.10" [ref=f38e610]
+                - row [ref=f38e611]:
+                  - cell "2061029559" [ref=f38e612] [cursor=pointer]
+                  - cell "Alec Feest" [ref=f38e613]
+                  - cell "Exactly At 5:30 PM" [ref=f38e614]
+                  - cell "Church" [ref=f38e615]
+                  - cell "600 Blue Jay Dr 658 Jerome Landing Washington MO 63090" [ref=f38e616]
+                  - cell "$558.20" [ref=f38e617]
+                - row [ref=f38e618]:
+                  - cell "2061029564" [ref=f38e619] [cursor=pointer]
+                  - cell "Arvilla Torphy" [ref=f38e620]
+                  - cell "Exactly At 5:30 PM" [ref=f38e621]
+                  - cell "Church" [ref=f38e622]
+                  - cell "600 Blue Jay Dr 767 S Maple Street Washington MO 63090" [ref=f38e623]
+                  - cell "$289.10" [ref=f38e624]
+                - row [ref=f38e625]:
+                  - cell "2061029571" [ref=f38e626] [cursor=pointer]
+                  - cell "Viola Schmeler" [ref=f38e627]
+                  - cell "Exactly At 5:30 PM" [ref=f38e628]
+                  - cell "Church" [ref=f38e629]
+                  - cell "600 Blue Jay Dr 769 Kendrick Pike Washington MO 63090" [ref=f38e630]
+                  - cell "$289.10" [ref=f38e631]
+                - row [ref=f38e632]:
+                  - cell "2061029574" [ref=f38e633] [cursor=pointer]
+                  - cell "Susanna Bahringer" [ref=f38e634]
+                  - cell "Exactly At 5:30 PM" [ref=f38e635]
+                  - cell "Church" [ref=f38e636]
+                  - cell "600 Blue Jay Dr 509 Remington Ferry Washington MO 63090" [ref=f38e637]
+                  - cell "$289.10" [ref=f38e638]
+                - row [ref=f38e639]:
+                  - cell "2061029581" [ref=f38e640] [cursor=pointer]
+                  - cell "Cesar Gerhold" [ref=f38e641]
+                  - cell "Exactly At 5:30 PM" [ref=f38e642]
+                  - cell "Church" [ref=f38e643]
+                  - cell "600 Blue Jay Dr 667 Broad Lane Washington MO 63090" [ref=f38e644]
+                  - cell "$289.10" [ref=f38e645]
+                - row [ref=f38e646]:
+                  - cell "2061029585" [ref=f38e647] [cursor=pointer]
+                  - cell "Catharine Kirlin" [ref=f38e648]
+                  - cell "Exactly At 5:30 PM" [ref=f38e649]
+                  - cell "Church" [ref=f38e650]
+                  - cell "600 Blue Jay Dr 818 Rosalee Cape Washington MO 63090" [ref=f38e651]
+                  - cell "$289.10" [ref=f38e652]
+                - row [ref=f38e653]:
+                  - cell "2061029586" [ref=f38e654] [cursor=pointer]
+                  - cell "Arianna Herman" [ref=f38e655]
+                  - cell "Exactly At 5:30 PM" [ref=f38e656]
+                  - cell "Church" [ref=f38e657]
+                  - cell "600 Blue Jay Dr 2581 Church Road Washington MO 63090" [ref=f38e658]
+                  - cell "$289.10" [ref=f38e659]
+                - row [ref=f38e660]:
+                  - cell "2061029588" [ref=f38e661] [cursor=pointer]
+                  - cell "Karen Crona" [ref=f38e662]
+                  - cell "Exactly At 5:30 PM" [ref=f38e663]
+                  - cell "Church" [ref=f38e664]
+                  - cell "600 Blue Jay Dr 85857 Block Spring Washington MO 63090" [ref=f38e665]
+                  - cell "$289.10" [ref=f38e666]
+                - row [ref=f38e667]:
+                  - cell "2061029490" [ref=f38e668] [cursor=pointer]
+                  - cell "Claud Labadie" [ref=f38e669]
+                  - cell "Exactly At 5:30 PM" [ref=f38e670]
+                  - cell "Church" [ref=f38e671]
+                  - cell "600 Blue Jay Dr 6782 Devonte Centers Washington MO 63090" [ref=f38e672]
+                  - cell "$289.10" [ref=f38e673]
+                - row [ref=f38e674]:
+                  - cell "2061029561" [ref=f38e675] [cursor=pointer]
+                  - cell "Ashly Kozey" [ref=f38e676]
+                  - cell "Around 6:45 PM" [ref=f38e677]
+                  - cell "Business" [ref=f38e678]
+                  - cell "331w 5th Ave NW 48786 Collier Ferry Attalla AL 35954" [ref=f38e679]
+                  - cell "$563.78" [ref=f38e680]
+                - row [ref=f38e681]:
+                  - cell "2061029412" [ref=f38e682] [cursor=pointer]
+                  - cell "Dewayne Medhurst" [ref=f38e683]
+                  - cell "09:00 PM" [ref=f38e684]
+                  - cell "Unknown" [ref=f38e685]
+                  - cell "PICK UP" [ref=f38e686]
+                  - cell "$530.39" [ref=f38e687]
+                - row [ref=f38e688]:
+                  - cell "2061029413" [ref=f38e689] [cursor=pointer]
+                  - cell "Marlee Okuneva" [ref=f38e690]
+                  - cell "09:00 PM" [ref=f38e691]
+                  - cell "Unknown" [ref=f38e692]
+                  - cell "PICK UP" [ref=f38e693]
+                  - cell "$530.39" [ref=f38e694]
+          - generic [ref=f38e697]:
+            - paragraph [ref=f38e698]:
+              - text: Sales by MOP
+              - generic [ref=f38e699]: (based on order date)
+            - img [ref=f38e703]:
+              - generic [ref=f38e710]: Sales
+              - generic [ref=f38e712]: Quantity
+              - generic [ref=f38e714]:
+                - generic [ref=f38e715]:
+                  - generic [ref=f38e716] [cursor=pointer]
+                  - generic [ref=f38e717] [cursor=pointer]
+                  - generic [ref=f38e718] [cursor=pointer]
+                  - generic [ref=f38e719] [cursor=pointer]
+                  - generic [ref=f38e720] [cursor=pointer]
+                  - generic [ref=f38e721] [cursor=pointer]
+                  - generic [ref=f38e722] [cursor=pointer]
+                  - generic [ref=f38e723] [cursor=pointer]
+                  - generic [ref=f38e724] [cursor=pointer]
+                - generic [ref=f38e725]:
+                  - generic [ref=f38e726] [cursor=pointer]
+                  - generic [ref=f38e727] [cursor=pointer]
+                  - generic [ref=f38e728] [cursor=pointer]
+                  - generic [ref=f38e729] [cursor=pointer]
+                  - generic [ref=f38e730] [cursor=pointer]
+                  - generic [ref=f38e731] [cursor=pointer]
+                  - generic [ref=f38e732] [cursor=pointer]
+                  - generic [ref=f38e733] [cursor=pointer]
+                  - generic [ref=f38e734] [cursor=pointer]
+              - generic [ref=f38e735]:
+                - generic [ref=f38e736] [cursor=pointer]: Cash
+                - generic [ref=f38e737] [cursor=pointer]: Gift Card
+                - generic [ref=f38e738] [cursor=pointer]: Check
+                - generic "Invoice/House Account" [ref=f38e739] [cursor=pointer]: Invoice/Hou…
+                - generic "Paid Outside Hana" [ref=f38e740] [cursor=pointer]: Paid Outside…
+                - generic [ref=f38e741] [cursor=pointer]: Donation
+                - generic [ref=f38e742] [cursor=pointer]: Split Payment
+                - generic [ref=f38e743] [cursor=pointer]: FSN
+                - generic "COD - Cash On Delivery" [ref=f38e744] [cursor=pointer]: COD - Cash…
+              - generic [ref=f38e745]:
+                - generic [ref=f38e746]: $6,000.00
+                - generic [ref=f38e747]: $12,000.00
+                - generic [ref=f38e748]: $18,000.00
+              - generic [ref=f38e749]:
+                - generic [ref=f38e750]: "0"
+                - generic [ref=f38e751]: "20"
+                - generic [ref=f38e752]: "40"
+                - generic [ref=f38e753]: "60"
+          - generic [ref=f38e756]:
+            - paragraph [ref=f38e757]:
+              - text: Payments by MOP
+              - generic [ref=f38e758]: (based on payment date)
+            - img [ref=f38e762]:
+              - generic [ref=f38e769]: Payment
+              - generic [ref=f38e771]: Quantity
+              - generic [ref=f38e773]:
+                - generic [ref=f38e774]:
+                  - generic [ref=f38e775] [cursor=pointer]
+                  - generic [ref=f38e776] [cursor=pointer]
+                  - generic [ref=f38e777] [cursor=pointer]
+                  - generic [ref=f38e778] [cursor=pointer]
+                  - generic [ref=f38e779] [cursor=pointer]
+                  - generic [ref=f38e780] [cursor=pointer]
+                  - generic [ref=f38e781] [cursor=pointer]
+                - generic [ref=f38e782]:
+                  - generic [ref=f38e783] [cursor=pointer]
+                  - generic [ref=f38e784] [cursor=pointer]
+                  - generic [ref=f38e785] [cursor=pointer]
+                  - generic [ref=f38e786] [cursor=pointer]
+                  - generic [ref=f38e787] [cursor=pointer]
+                  - generic [ref=f38e788] [cursor=pointer]
+                  - generic [ref=f38e789] [cursor=pointer]
+              - generic [ref=f38e790]:
+                - generic [ref=f38e791] [cursor=pointer]: Cash
+                - generic [ref=f38e792] [cursor=pointer]: Gift Card
+                - generic [ref=f38e793] [cursor=pointer]: Split Payment
+                - generic [ref=f38e794] [cursor=pointer]: Check
+                - generic [ref=f38e795] [cursor=pointer]: Paid Outside Hana
+                - generic [ref=f38e796] [cursor=pointer]: Donation
+                - generic [ref=f38e797] [cursor=pointer]: FSN
+              - generic [ref=f38e798]:
+                - generic [ref=f38e799]: $8,000.00
+                - generic [ref=f38e800]: $16,000.00
+              - generic [ref=f38e801]:
+                - generic [ref=f38e802]: "0"
+                - generic [ref=f38e803]: "20"
+                - generic [ref=f38e804]: "40"
+        - text:  
+  - generic [ref=f38e805]:
+    - generic [ref=f38e806]:
+      - strong [ref=f38e807]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f38e808]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f38e809]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f38e810]
+  - iframe [ref=f38e812]:
+    - button "Open chat" [ref=f54e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  3433 |     await this.refreshPage(options);
+  3434 |   }
+  3435 | 
+  3436 |   async convertDateYYYY_MM_DD(ceremonyDate: string) {
+  3437 |     const [month, day, year] = ceremonyDate.split("/");
+  3438 |     return `${year}-${month}-${day}`;
+  3439 |   }
+  3440 | 
+  3441 |   /**
+  3442 |    * Get a future date in AST (America/Halifax) timezone.
+  3443 |    * @author Balaji N
+  3444 |    * @param daysToAdd Number of days to add to the current date.
+  3445 |    * @returns The future date in MM/DD/YYYY format.
+  3446 |    */
+  3447 |   async getASTFutureDate(daysToAdd: number): Promise<string> {
+  3448 |     return this.getFutureDateInAST(daysToAdd);
+  3449 |   }
+  3450 | 
+  3451 |   async getASTFutureDates(daysToAdd: number): Promise<string> {
+  3452 |     try {
+  3453 |       return this.getFutureDateInAST(daysToAdd);
+  3454 |     } catch (error) {
+  3455 |       throw new Error(`Error getting future AST date: ${error}`);
+  3456 |     }
+  3457 |   }
+  3458 | 
+  3459 |   async convertMMDDYYYYToBannerDate(mmddyyyy: string) {
+  3460 |     const [month, day, year] = mmddyyyy.split("/").map(Number);
+  3461 | 
+  3462 |     const dateObj = new Date(year, month - 1, day);
+  3463 | 
+  3464 |     return dateObj.toLocaleDateString("en-US", {
+  3465 |       month: "short",
+  3466 |       day: "2-digit",
+  3467 |       year: "numeric",
+  3468 |     });
+  3469 |   }
+  3470 | 
+  3471 |   /**
+  3472 |    * Get a past date in AST (America/Halifax) timezone.
+  3473 |    * @author Balaji N
+  3474 |    * @param daysToSubtract Number of days to subtract from the current date.
+  3475 |    * @returns The past date in MM/DD/YYYY format.
+  3476 |    */
+  3477 |   async getASTPreviousDate(daysToSubtract: number): Promise<string> {
+  3478 |     const astTimeZone = SHOP_TIMEZONE;
+  3479 |     const now = new Date();
+  3480 |     const zonedDate = toZonedTime(now, astTimeZone);
+  3481 |     const pastDate = subDays(zonedDate, daysToSubtract);
+  3482 |     return format(pastDate, "MM/dd/yyyy");
+  3483 |   }
+  3484 | 
+  3485 |   async capturePlaceOrderNetworkCall(
+  3486 |     apiPartialUrl: string,
+  3487 |     action: () => Promise<void>,
+  3488 |     timeout = 30000,
+  3489 |   ): Promise<void> {
+  3490 |     let capturedResponse = null;
+  3491 | 
+  3492 |     const responsePromise = this.page.waitForResponse(
+  3493 |       (response) =>
+  3494 |         response.url().includes(apiPartialUrl) &&
+  3495 |         response.request().method() === "POST",
+  3496 |       { timeout },
+  3497 |     );
+  3498 | 
+  3499 |     // ---- Perform UI action (click Place Order) ----
+  3500 |     await action();
+  3501 | 
+  3502 |     try {
+  3503 |       capturedResponse = await responsePromise;
+  3504 |     } catch {
+  3505 |       throw new Error(
+  3506 |         `❌ Payment API call not triggered within ${timeout / 1000} seconds.
+  3507 | Expected API:
+  3508 | ${apiPartialUrl}`,
+  3509 |       );
+  3510 |     }
+  3511 | 
+  3512 |     const request = capturedResponse.request();
+  3513 |     const status = capturedResponse.status();
+  3514 | 
+  3515 |     let responseBody = "";
+  3516 |     try {
+  3517 |       responseBody = await capturedResponse.text();
+  3518 |     } catch {
+  3519 |       responseBody = "Unable to read response body";
+  3520 |     }
+  3521 | 
+  3522 |     // ---- Log output (console / Allure) ----
+  3523 |     console.log(`
+  3524 | 📡 Place Order API Captured
+  3525 | Request URL : ${request.url()}
+  3526 | Method      : ${request.method()}
+  3527 | Status Code : ${status}
+  3528 | Response    : ${responseBody}
+  3529 | `);
+  3530 | 
+  3531 |     // ---- Hard fail if API failed ----
+  3532 |     if (status !== 200) {
+> 3533 |       throw new Error(
+       |             ^ Error: ❌ Place Order API Failed
+  3534 |         `❌ Place Order API Failed
+  3535 | 
+  3536 | Request URL:
+  3537 | ${request.url()}
+  3538 | 
+  3539 | Expected Status:
+  3540 | 200
+  3541 | 
+  3542 | Actual Status:
+  3543 | ${status}
+  3544 | 
+  3545 | Response:
+  3546 | ${responseBody}`,
+  3547 |       );
+  3548 |     }
+  3549 |   }
+  3550 | 
+  3551 |   /**
+  3552 |    * Runs `action` (typically a Save/Submit click) while capturing every XHR/
+  3553 |    * fetch API call it triggers, then attaches a network trace to the Allure
+  3554 |    * report.
+  3555 |    *
+  3556 |    * - ALWAYS attaches a summary (request URL, method, response status code) for
+  3557 |    *   each captured API call.
+  3558 |    * - For ANY response with HTTP status >= 400, additionally attaches the
+  3559 |    *   request payload (the input that was sent) and the raw response body, so
+  3560 |    *   the failure is self-diagnosing from the report alone.
+  3561 |    *
+  3562 |    * Completion is anchored on the first XHR/fetch response matching
+  3563 |    * `options.anchorMethod` (+ `options.urlContains`), so no arbitrary sleep is
+  3564 |    * needed for fire-and-return actions (e.g. a Save click whose POST lands
+  3565 |    * after the click returns). For self-completing actions (e.g. type → wait
+  3566 |    * for suggestion → click), omit `anchorMethod`; the captured calls have
+  3567 |    * already landed by the time `action` resolves. If the anchor is never
+  3568 |    * observed, whatever was captured is still attached and a note is logged —
+  3569 |    * the instrumentation never crashes the test.
+  3570 |    *
+  3571 |    * @param actionLabel Human label used in attachment names (e.g. "Add New Customer Save").
+  3572 |    * @param action      The UI action that triggers the API call(s).
+  3573 |    * @param options.urlContains  Restrict captured calls to URLs containing any of these
+  3574 |    *                             substrings (case-insensitive). Omit to capture all XHR/fetch.
+  3575 |    * @param options.anchorMethod HTTP method to anchor completion on ("POST"/"GET"). Omit for
+  3576 |    *                             self-completing actions.
+  3577 |    * @param options.settleMs     Extra grace after the action (+anchor) to let late responses
+  3578 |    *                             land, e.g. an address-verification call fired on selection.
+  3579 |    * @param options.timeoutMs    Max wait for the anchor response (default 30000, scaled by TIMEOUT_FACTOR).
+  3580 |    * @param options.includePopups Listen at the BrowserContext level so requests fired in a
+  3581 |    *                             new tab / popup window (e.g. a print-receipt window) are also
+  3582 |    *                             captured, not just those on the current page.
+  3583 |    * @returns The captured API calls (so callers may assert on them if needed).
+  3584 |    */
+  3585 |   async captureApiCallsAndAttachToAllure(
+  3586 |     actionLabel: string,
+  3587 |     action: () => Promise<void>,
+  3588 |     options: {
+  3589 |       urlContains?: string | string[];
+  3590 |       anchorMethod?: "POST" | "GET";
+  3591 |       settleMs?: number;
+  3592 |       timeoutMs?: number;
+  3593 |       includePopups?: boolean;
+  3594 |     } = {},
+  3595 |   ): Promise<
+  3596 |     Array<{
+  3597 |       url: string;
+  3598 |       method: string;
+  3599 |       status: number;
+  3600 |       requestPayload: string;
+  3601 |       responseBody: string;
+  3602 |     }>
+  3603 |   > {
+  3604 |     const {
+  3605 |       urlContains,
+  3606 |       anchorMethod,
+  3607 |       settleMs = 0,
+  3608 |       timeoutMs = 30000,
+  3609 |       includePopups = false,
+  3610 |     } = options;
+  3611 |     // Context-level listener also sees popup / new-tab traffic.
+  3612 |     const eventTarget = includePopups ? this.page.context() : this.page;
+  3613 |     const filters = (
+  3614 |       urlContains === undefined
+  3615 |         ? []
+  3616 |         : Array.isArray(urlContains)
+  3617 |           ? urlContains
+  3618 |           : [urlContains]
+  3619 |     ).map((f) => f.toLowerCase());
+  3620 |     const urlMatches = (url: string) =>
+  3621 |       filters.length === 0 ||
+  3622 |       filters.some((f) => url.toLowerCase().includes(f));
+  3623 | 
+  3624 |     const calls: Array<{
+  3625 |       url: string;
+  3626 |       method: string;
+  3627 |       status: number;
+  3628 |       requestPayload: string;
+  3629 |       responseBody: string;
+  3630 |     }> = [];
+  3631 |     const pendingReads: Promise<void>[] = [];
+  3632 | 
+  3633 |     const handler = (response: Response) => {
+```

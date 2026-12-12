@@ -1,0 +1,629 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: quickDispatchTestCases\Hana_T712.spec.ts >> Hana_T712 - Quick Dispatch with Existing Customer Functionality Test
+- Location: tests\quickDispatchTestCases\Hana_T712.spec.ts:72:1
+
+# Error details
+
+```
+TimeoutError: locator.waitFor: Timeout 40000ms exceeded.
+Call log:
+  - waiting for locator('div#full-view-modal-body').locator('p.allinform').first()
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f59e1]:
+  - generic [ref=f59e2]:
+    - generic [ref=f59e3]:
+      - generic [ref=f59e4] [cursor=pointer]:
+        - generic [ref=f59e5]: 
+        - generic [ref=f59e6]: hana
+      - list [ref=f59e8]:
+        - listitem [ref=f59e9] [cursor=pointer]:
+          - link "Orders" [ref=f59e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f59e13] [cursor=pointer]:
+          - link "Customers" [ref=f59e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f59e17] [cursor=pointer]:
+          - link "Marketing" [ref=f59e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e21] [cursor=pointer]:
+          - link "Configuration" [ref=f59e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f59e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f59e28]: Proposals
+            - generic [ref=f59e29]: (5)
+        - listitem [ref=f59e30] [cursor=pointer]:
+          - link "Procurement" [ref=f59e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e34] [cursor=pointer]:
+          - generic [ref=f59e35]: Reports
+        - listitem [ref=f59e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f59e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f59e43]:
+        - listitem [ref=f59e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f59e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f59e46]: 
+            - generic [ref=f59e47]: Punch Clock
+    - generic [ref=f59e48]:
+      - navigation [ref=f59e50]:
+        - generic [ref=f59e51]:
+          - generic [ref=f59e52]:
+            - text:   
+            - link " 5" [ref=f59e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e54]: 
+              - generic [ref=f59e55]: "5"
+            - link " 56" [ref=f59e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e58]: 
+              - generic [ref=f59e59]: "56"
+            - text: 
+          - text: 
+        - generic [ref=f59e61]:
+          - list [ref=f59e62]:
+            - listitem [ref=f59e63]:
+              - button "New Order" [expanded] [ref=f59e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e67]: 
+                - text: New Order
+            - listitem [ref=f59e69]:
+              - button "Dispatch" [ref=f59e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e73]: 
+                - text: Dispatch
+            - listitem [ref=f59e75]:
+              - button [expanded] [ref=f59e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e77]: 
+          - list [ref=f59e78]:
+            - listitem
+            - listitem [ref=f59e79]:
+              - generic [ref=f59e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f59e81]
+            - listitem [ref=f59e82]:
+              - link "" [ref=f59e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f59e85]:
+              - generic [ref=f59e87]:
+                - button "Notifications" [ref=f59e89] [cursor=pointer]:
+                  - generic [ref=f59e94]: "6"
+                - text:                                 
+            - listitem [ref=f59e95]:
+              - button [ref=f59e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e97]: 
+              - text:    
+            - listitem [ref=f59e98]:
+              - button [expanded] [ref=f59e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e100]: 
+            - listitem [ref=f59e101]:
+              - button [expanded] [ref=f59e102] [cursor=pointer]
+            - listitem [ref=f59e104]:
+              - button "" [ref=f59e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f59e107]:
+        - generic [ref=f59e112]:
+          - generic [ref=f59e113]:
+            - generic [ref=f59e116] [cursor=pointer]:
+              - generic [ref=f59e117]: 
+              - combobox [ref=f59e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f59e127]:
+              - generic [ref=f59e128]: Date Selection
+              - textbox [ref=f59e130] [cursor=pointer]: 12/12/2026
+          - generic [ref=f59e131]:
+            - generic [ref=f59e133] [cursor=pointer]:
+              - generic [ref=f59e134]: Pending Pickups
+              - generic [ref=f59e136]: "5"
+            - generic [ref=f59e139] [cursor=pointer]:
+              - generic [ref=f59e140]: Pending Deliveries
+              - generic [ref=f59e142]: "16"
+            - generic [ref=f59e145] [cursor=pointer]:
+              - generic [ref=f59e146]: Pending Confirmations
+              - generic [ref=f59e148]: "8"
+        - generic [ref=f59e154]:
+          - generic [ref=f59e155]:
+            - generic [ref=f59e157]:
+              - button "Select View" [ref=f59e160] [cursor=pointer]
+              - generic [ref=f59e164]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f59e165]
+              - generic [ref=f59e166]:
+                - generic [ref=f59e167]:
+                  - text:   
+                  - generic [ref=f59e168]:
+                    - generic [ref=f59e169] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f59e170]: 
+                      - text: ..
+                    - link [ref=f59e171] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f59e172]: 
+                - generic [ref=f59e173] [cursor=pointer]:
+                  - button [ref=f59e175]
+                  - generic [ref=f59e177]: Filters
+                  - text: "|"
+                - generic [ref=f59e178]:
+                  - generic [ref=f59e179]:
+                    - generic [aria-hidden] [ref=f59e181] [cursor=pointer]
+                    - generic [ref=f59e183]: "Sort by :"
+                  - combobox [ref=f59e184]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f59e186]:
+              - grid [ref=f59e189]:
+                - rowgroup [ref=f59e200]:
+                  - row [ref=f59e201]:
+                    - columnheader [ref=f59e202]:
+                      - checkbox [ref=f59e203] [cursor=pointer]
+                    - columnheader "Action" [ref=f59e204]
+                    - columnheader "Invoice" [ref=f59e205]
+                    - columnheader "Status" [ref=f59e206]
+                    - columnheader "Order Details" [ref=f59e207]
+                    - columnheader "Recipient" [ref=f59e208]
+                    - columnheader "Sender/Customer" [ref=f59e209]
+                    - columnheader "Date" [ref=f59e210]
+                    - columnheader "Value" [ref=f59e211]
+              - grid [ref=f59e213]:
+                - rowgroup [ref=f59e224]:
+                  - row [ref=f59e225]:
+                    - gridcell [ref=f59e226]:
+                      - checkbox [ref=f59e227] [cursor=pointer]
+                    - gridcell "   " [ref=f59e228]:
+                      - link "" [ref=f59e232] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f59e236]:
+                        - link "" [ref=f59e237] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f59e239] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f59e240]: 
+                    - 'gridcell "2061029551  Bal Amt: $289.10 Exactly At 5:30 PM Church" [ref=f59e241]':
+                      - text: "2061029551"
+                      - generic [ref=f59e242]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f59e245]: $289.10
+                      - generic [ref=f59e246]: Exactly At 5:30 PM Church
+                    - 'gridcell "Dispatched Driver: Liam Jack Benjamin" [ref=f59e247]': "DispatchedDriver: Liam Jack Benjamin"
+                    - gridcell [ref=f59e248]:
+                      - table [ref=f59e249]:
+                        - rowgroup [ref=f59e250]:
+                          - row [ref=f59e251]:
+                            - cell "Type:" [ref=f59e252]
+                            - cell "Phone Order" [ref=f59e253]
+                          - row [ref=f59e254]:
+                            - cell "Delivery Type:" [ref=f59e255]
+                            - cell "Delivery" [ref=f59e256]
+                          - row [ref=f59e257]:
+                            - cell "MOP:" [ref=f59e258]
+                            - cell "Invoice/House Account" [ref=f59e259]
+                    - gridcell [ref=f59e260]:
+                      - text: Euna Stiedemann600 Blue Jay Dr 98756 Lockman Fort Washington MO 63090
+                      - link "770-638-8050" [ref=f59e261] [cursor=pointer]:
+                        - /url: tel:770-638-8050
+                    - gridcell [ref=f59e264]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f59e265] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f59e268]:
+                      - table [ref=f59e269]:
+                        - rowgroup [ref=f59e270]:
+                          - row [ref=f59e271]:
+                            - cell "Saturday" [ref=f59e272]
+                          - row [ref=f59e273]:
+                            - cell [ref=f59e274]:
+                              - text: "Delivery:"
+                              - generic [ref=f59e275]: 12/12/2026
+                          - row [ref=f59e276]:
+                            - 'cell "Order Date: 12/12/2026 01:41:34 AM" [ref=f59e277]'
+                          - row [ref=f59e278]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f59e279]'
+                    - gridcell "$289.10" [ref=f59e280]
+              - generic [ref=f59e281]:
+                - link "Go to the first page" [ref=f59e282]:
+                  - /url: "#"
+                  - generic [ref=f59e283]: 
+                - link "Go to the previous page" [ref=f59e284]:
+                  - /url: "#"
+                  - generic [ref=f59e285]: 
+                - list [ref=f59e286]:
+                  - listitem [ref=f59e287]:
+                    - generic [ref=f59e288] [cursor=pointer]: "1"
+                - link "Go to the next page" [ref=f59e289]:
+                  - /url: "#"
+                  - generic [ref=f59e290]: 
+                - link "Go to the last page" [ref=f59e291]:
+                  - /url: "#"
+                  - generic [ref=f59e292]: 
+                - listbox [ref=f59e294] [cursor=pointer]:
+                  - generic [ref=f59e295]:
+                    - generic [ref=f59e296]: "25"
+                    - generic "select" [ref=f59e297]: 
+                - link "" [ref=f59e299] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f59e301]: 1 - 1 of 1 items
+          - text: "OFF"
+        - text:     OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f59e304]:
+          - text: 
+          - generic [ref=f59e305]:
+            - generic [ref=f59e306]:
+              - heading "Filters" [level=2] [ref=f59e308]
+              - link [ref=f59e310] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f59e311]: 
+            - generic [ref=f59e312]:
+              - button "Apply" [disabled] [ref=f59e314]
+              - button "Cancel" [ref=f59e316] [cursor=pointer]
+          - text:    
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f59e317]:
+    - generic [ref=f59e318]:
+      - strong [ref=f59e319]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f59e320]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f59e321]
+  - text:  
+  - dialog [aria-hidden] [ref=f59e322]:
+    - generic [ref=f59e325]:
+      - generic [ref=f59e326]:
+        - paragraph [ref=f59e329]:
+          - text: Euna Stiedemann
+          - generic [ref=f59e330]:
+            - link [ref=f59e331] [cursor=pointer]:
+              - /url: tel:770-638-8050
+              - text: 770-638-8050
+            - text: /
+            - link [ref=f59e332] [cursor=pointer]:
+              - /url: tel:973-552-8379
+              - text: 973-552-8379
+          - generic [ref=f59e333]: 600 Blue Jay Dr 98756 Lockman Fort Washington MO 63090 US
+        - generic [ref=f59e335]:
+          - paragraph [ref=f59e336]:
+            - generic [ref=f59e337]: "Delivery : Saturday 12/12/2026 Requested Time : Exactly At 5:30 PM"
+          - generic [ref=f59e338]: Dispatched
+        - generic [ref=f59e340]:
+          - paragraph [ref=f59e343]:
+            - text: "#2061029551"
+            - generic [ref=f59e344]: Delivery Phone Order
+          - generic [ref=f59e345]:
+            - generic [ref=f59e346] [cursor=pointer]: 
+            - text: 
+      - generic [ref=f59e348]: 
+      - separator [ref=f59e350]
+      - generic [ref=f59e351]:
+        - generic [ref=f59e353]:
+          - generic [ref=f59e356]:
+            - generic [ref=f59e357]:   
+            - text: 
+          - generic [ref=f59e360]:
+            - generic [ref=f59e361]:
+              - generic [ref=f59e362]:
+                - generic [ref=f59e363]:
+                  - text: (Repeat Customer)
+                  - heading [level=3] [ref=f59e364]:
+                    - strong [ref=f59e365]: Hana_Sisterchicks | Abish David
+                - paragraph [ref=f59e367]: 3402 Park Blvd
+                - paragraph [ref=f59e369]: San Diego CA 92103
+                - generic [ref=f59e371]:
+                  - generic [ref=f59e372]:
+                    - generic [ref=f59e373]: 
+                    - generic [ref=f59e374]:
+                      - link [ref=f59e375] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                        - text: 956-655-0756
+                      - text: /
+                      - link [ref=f59e376] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                        - text: 956-655-0756
+                  - generic [ref=f59e377]:
+                    - generic [ref=f59e378]: 
+                    - link [ref=f59e380] [cursor=pointer]:
+                      - /url: mailto:hanaposqateam@gmail.com
+                      - text: hanaposqateam@gmail.com
+              - generic [ref=f59e381]:
+                - generic [ref=f59e382]:
+                  - generic [ref=f59e383]: Sold By
+                  - generic [ref=f59e384]: Stuart Markwood
+                - generic [ref=f59e385]:
+                  - generic [ref=f59e386]: Occasion
+                  - generic [ref=f59e387]: Birthday
+                - generic [ref=f59e388]:
+                  - generic [ref=f59e389]: Location
+                  - generic [ref=f59e390]: Church
+                - generic [ref=f59e391]:
+                  - generic [ref=f59e392]: Placed On
+                  - generic [ref=f59e393]: 12/12/2026 01:41:34 AM
+                - generic [ref=f59e394]:
+                  - generic [ref=f59e395]: Source Code
+                  - generic [ref=f59e396]: Social Media
+                - generic [ref=f59e397]:
+                  - generic [ref=f59e398]: Driver
+                  - generic [ref=f59e399]: LJB - Liam Jack Benjamin
+            - generic [ref=f59e400]:
+              - heading [level=3] [ref=f59e401]: Card Message
+              - generic [ref=f59e402]: Happy Birthday! Hope You Have An Amazing Day!
+            - generic [ref=f59e405]:
+              - generic [ref=f59e406]: Special Instructions
+              - generic [ref=f59e407]: Automation Test Special Instruction
+          - generic [ref=f59e409]:
+            - generic [ref=f59e412]:
+              - generic [ref=f59e413]:
+                - generic [ref=f59e414]: Upload image 
+                - text: Max 1024*1024px and up to 4 MB.
+              - button [ref=f59e416] [cursor=pointer]: Browse
+            - list [ref=f59e419]:
+              - listitem [ref=f59e420]:
+                - link [ref=f59e421] [cursor=pointer]:
+                  - /url: "#full-view-tab-products"
+                  - generic [aria-hidden] [ref=f59e422]: 
+                  - text: Products
+              - listitem [ref=f59e423]:
+                - link [expanded] [active] [ref=f59e424]:
+                  - /url: "#full-view-tab-dispatchhistory"
+                  - generic [aria-hidden] [ref=f59e425]: 
+                  - text: Dispatch
+              - tooltip [ref=f59e426]:
+                - generic [ref=f59e428]: Dispatch History
+              - listitem [ref=f59e429]:
+                - link [ref=f59e430] [cursor=pointer]:
+                  - /url: "#full-view-tab-statushistory"
+                  - generic [aria-hidden] [ref=f59e431]: 
+                  - text: Status
+              - listitem [ref=f59e432]:
+                - link [ref=f59e433] [cursor=pointer]:
+                  - /url: "#full-view-tab-notes"
+                  - generic [aria-hidden] [ref=f59e434]: 
+                  - text: Notes
+              - listitem [ref=f59e435]:
+                - link [ref=f59e436] [cursor=pointer]:
+                  - /url: "#full-view-tab-payments"
+                  - generic [aria-hidden] [ref=f59e437]: 
+                  - text: Payments
+        - generic [ref=f59e441]:
+          - heading [level=2] [ref=f59e442]: Activities
+          - table [ref=f59e445]:
+            - rowgroup [ref=f59e446]:
+              - row [ref=f59e447]:
+                - cell [ref=f59e448] [cursor=pointer]:
+                  - generic [ref=f59e449]: "Delivery On Truck Dec 12 2026 1:43AM Route No.: 2283624 This Delivery loaded into truck on Dec 12 2026 1:43AM Your delivery driver is LJB"
+  - text:   OFF                                            OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF     
+  - iframe [aria-hidden] [ref=f59e451]
+  - status [ref=f59e452]
+  - status [ref=f59e453]
+  - iframe [ref=f59e455]:
+    - button "Open chat" [ref=f81e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  5404 | 
+  5405 |   /**
+  5406 |    * Clicks Dispatch Tab On Order Details Popup on the page.
+  5407 |    */
+  5408 |   async clickDispatchTabOnOrderDetailsPopup() {
+  5409 |     await this.clickElement(
+  5410 |       this.page,
+  5411 |       this.dispatchtabonorderdetailspopup,
+  5412 |       "Dispatch tab on order details popup"
+  5413 |     );
+  5414 |   }
+  5415 | 
+  5416 |   /**
+  5417 |    * Clicks the Status tab on the order details popup and verifies the
+  5418 |    * Status-history section is displayed.
+  5419 |    */
+  5420 |   async clickStatusTabOnOrderDetailsPopup() {
+  5421 |     await this.clickElement(
+  5422 |       this.page,
+  5423 |       this.statustabonorderdetailspopup,
+  5424 |       "Status tab on order details popup"
+  5425 |     );
+  5426 |     await this.verifyVisibility(
+  5427 |       this.statushistorybindonorderdetailspopup,
+  5428 |       "Status history section on order details popup"
+  5429 |     );
+  5430 |   }
+  5431 | 
+  5432 |   /**
+  5433 |    * Verifies the Status-history table on the order details popup contains a row
+  5434 |    * whose Description matches the expected status, proving the order status was
+  5435 |    * logged with its corresponding date entry.
+  5436 |    *
+  5437 |    * NOTE: the Status-history tab is an order-lifecycle log (New / Paid /
+  5438 |    * Delivered ...). A quick-dispatch action is NOT recorded here as a discrete
+  5439 |    * "Dispatched" row — the dispatched state is reflected on the order-details
+  5440 |    * header status badge and the Dispatch / Activities tabs instead. Use this
+  5441 |    * only for statuses that the lifecycle log actually records.
+  5442 |    * @param expectedStatus - Status Description value to assert.
+  5443 |    */
+  5444 |   async verifyStatusHistoryContainsStatus(expectedStatus: string) {
+  5445 |     const statusRow = this.statushistorybindonorderdetailspopup.locator(
+  5446 |       `//tbody//tr[td[normalize-space()='${expectedStatus}']]`
+  5447 |     );
+  5448 |     await this.verifyVisibility(
+  5449 |       statusRow,
+  5450 |       `Status-history row with Description '${expectedStatus}'`
+  5451 |     );
+  5452 |   }
+  5453 | 
+  5454 |   /**
+  5455 |    * Verifies the Status-history table renders at least one status entry whose
+  5456 |    * Date cell carries a valid date (MM/DD/YYYY ...), proving the Status section
+  5457 |    * displays the order status "with the date which has been updated" as the
+  5458 |    * AIO expected result requires. The Description text is logged for evidence.
+  5459 |    */
+  5460 |   async verifyStatusHistoryHasDatedStatusEntry(): Promise<void> {
+  5461 |     const firstRow = this.statushistorybindonorderdetailspopup.locator(
+  5462 |       "//tbody//tr[1]"
+  5463 |     );
+  5464 |     await this.verifyVisibility(
+  5465 |       firstRow,
+  5466 |       "First Status-history entry on order details popup"
+  5467 |     );
+  5468 |     const dateText = (
+  5469 |       await this.statushistorybindonorderdetailspopup
+  5470 |         .locator("//tbody//tr[1]//td[1]")
+  5471 |         .innerText()
+  5472 |     ).trim();
+  5473 |     const statusText = (
+  5474 |       await this.statushistorybindonorderdetailspopup
+  5475 |         .locator("//tbody//tr[1]//td[2]")
+  5476 |         .innerText()
+  5477 |     ).trim();
+  5478 |     if (!/\d{1,2}\/\d{1,2}\/\d{4}/.test(dateText)) {
+  5479 |       throw new Error(
+  5480 |         `❌ Status-history entry is missing a valid date. Date cell was '${dateText}', Status was '${statusText}'.`
+  5481 |       );
+  5482 |     }
+  5483 |     console.log(
+  5484 |       `✅ Status-history shows status '${statusText}' dated '${dateText}'.`
+  5485 |     );
+  5486 |   }
+  5487 | 
+  5488 |   /**
+  5489 |    * Verifies Dispatch Confirmation Message On Dispatch Tab on the page.
+  5490 |    * @param dispatchedtime - Time value used for this action.
+  5491 |    * @param driverinitial - Input value used by this operation.
+  5492 |    * @param drivername - Name value used for this action.
+  5493 |    */
+  5494 |   async verifyDispatchConfirmationMessageOnDispatchTab(
+  5495 |     dispatchedtime: string,
+  5496 |     driverinitial: string,
+  5497 |     drivername: string
+  5498 |   ) {
+  5499 |     const expectedText = `Dispatched on ${dispatchedtime} Delivered by driver ${driverinitial} (${drivername})`;
+  5500 |     const normalize = (value: string): string =>
+  5501 |       value.replace(/\s+/g, " ").trim();
+  5502 | 
+  5503 |     const dispatchMessages = this.orderdetailspopup.locator("p.allinform");
+> 5504 |     await dispatchMessages.first().waitFor({ state: "attached", timeout: 40000 });
+       |                                    ^ TimeoutError: locator.waitFor: Timeout 40000ms exceeded.
+  5505 | 
+  5506 |     await expect
+  5507 |       .poll(
+  5508 |         async () => {
+  5509 |           const allMessages = await dispatchMessages.allInnerTexts();
+  5510 |           const normalizedMessages = allMessages.map((m) => normalize(m));
+  5511 |           return normalizedMessages.find((m) => m.includes("Dispatched on")) ?? "";
+  5512 |         },
+  5513 |         {
+  5514 |           timeout: 40000,
+  5515 |           message: "Dispatch confirmation text did not appear in dispatch tab messages",
+  5516 |         },
+  5517 |       )
+  5518 |       .toContain(normalize(expectedText));
+  5519 |   }
+  5520 | 
+  5521 |   /**
+  5522 |    * Verifies Delivery Code On Dispatch Tab on the page.
+  5523 |    *
+  5524 |    * After delivery confirmation, the Dispatch tab can render multiple
+  5525 |    * confirmation paragraphs (the original dispatch record + the delivery
+  5526 |    * confirmation record), each with class `infor-SignedBy`. A single-match
+  5527 |    * visibility wait can latch onto a stale/hidden first paragraph and time
+  5528 |    * out — even though the right delivery code is rendered later in DOM
+  5529 |    * order. Delegates to the base-class `verifyTextInAnyMatch` helper, which
+  5530 |    * polls `allInnerTexts()` and asserts the expected code appears in any
+  5531 |    * matching paragraph.
+  5532 |    *
+  5533 |    * @param deliverycode - Input value used by this operation.
+  5534 |    */
+  5535 |   async verifyDeliveryCodeOnDispatchTab(deliverycode: string) {
+  5536 |     await this.verifyTextInAnyMatch(
+  5537 |       this.deliverycodeondispatchtab,
+  5538 |       deliverycode,
+  5539 |       "Delivery code on Dispatch tab"
+  5540 |     );
+  5541 |   }
+  5542 | 
+  5543 |   /**
+  5544 |    * Verifies Delivery Notes On Dispatch Tab on the page.
+  5545 |    * @param deliverynotes - Input value used by this operation.
+  5546 |    */
+  5547 |   async verifyDeliveryNotesOnDispatchTab(deliverynotes: string) {
+  5548 |     await this.verifyTextWithSpecial(
+  5549 |       this.deliverynotes,
+  5550 |       deliverynotes,
+  5551 |       "Delivery notes on Dispatch tab"
+  5552 |     );
+  5553 |   }
+  5554 | 
+  5555 |   /**
+  5556 |    * Verifies Delivery Confirmation Source On Dispatch Tab on the page.
+  5557 |    * @param confsource - Input value used by this operation.
+  5558 |    */
+  5559 |   async verifyDeliveryConfirmationSourceOnDispatchTab(confsource: string) {
+  5560 |     await this.verifyTextWithSpecial(
+  5561 |       this.delconfsource,
+  5562 |       confsource,
+  5563 |       "Delivery Confirmation Source on Dispatch tab"
+  5564 |     );
+  5565 |   }
+  5566 | 
+  5567 |   /**
+  5568 |    * Counts the delivery proof image(s) uploaded from the HanaViewers driver app
+  5569 |    * and shown on the Dispatch tab of the Order Details popup. Call
+  5570 |    * {@link clickDispatchTabOnOrderDetailsPopup} first.
+  5571 |    * @returns Number of proof images rendered.
+  5572 |    */
+  5573 |   async getDeliveryProofImageCount(): Promise<number> {
+  5574 |     await this.waitForPageToBeStable();
+  5575 |     return this.deliveryproofimage.count();
+  5576 |   }
+  5577 | 
+  5578 |   /**
+  5579 |    * Verifies at least `minCount` delivery proof image(s) uploaded from the
+  5580 |    * HanaViewers driver app are displayed on the Dispatch tab of the Order
+  5581 |    * Details popup. Call {@link clickDispatchTabOnOrderDetailsPopup} first.
+  5582 |    * @param minCount - Minimum number of proof images expected (default 1).
+  5583 |    */
+  5584 |   async verifyDeliveryProofImageDisplayed(minCount = 1): Promise<void> {
+  5585 |     await this.verifyVisibility(
+  5586 |       this.deliveryproofimage.first(),
+  5587 |       "Delivery proof image on Dispatch tab"
+  5588 |     );
+  5589 |     const count = await this.deliveryproofimage.count();
+  5590 |     expect(
+  5591 |       count,
+  5592 |       `Expected at least ${minCount} delivery proof image(s) on the Dispatch tab`
+  5593 |     ).toBeGreaterThanOrEqual(minCount);
+  5594 |   }
+  5595 | 
+  5596 |   // Cancel Order Popup
+  5597 |   /**
+  5598 |    * Clicks On Action Menu For The Invoice Number on the page.
+  5599 |    * @param invoicenumber - Input value used by this operation.
+  5600 |    */
+  5601 |   async clickOnActionMenuForTheInvoiceNumber(invoicenumber: string) {
+  5602 |     const actionmenu = this.page.locator(
+  5603 |       `(//span[@class='set-invoice-number' and text()='${invoicenumber}']/preceding::td[1]//div/child::a//span)[1]`
+  5604 |     );
+```

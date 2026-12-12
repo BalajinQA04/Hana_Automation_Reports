@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: proposalTestcases\Hana_T_Wedding_Proposal_Cancel_Order_Functionality_Test.spec.ts >> Hana_T - Wedding Proposal Cancel Order Functionality Test
+- Location: tests\proposalTestcases\Hana_T_Wedding_Proposal_Cancel_Order_Functionality_Test.spec.ts:84:1
+
+# Error details
+
+```
+Error: Failed to upload inspiration board image 'testFiles\Thanks giving flower.jpg'. Reason: Drag and drop upload failed: TimeoutError: locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('.dropZoneElementNew') to be visible
+
+```
+
+# Test source
+
+```ts
+  4002 |   /**
+  4003 |    * Clicks On Inspiration Board Tab on the page.
+  4004 |    */
+  4005 |   async clickOnInspirationBoardTab() {
+  4006 |     await this.clickElement(
+  4007 |       this.page,
+  4008 |       this.inspirationboardtab,
+  4009 |       "Inspiration Board Tab"
+  4010 |     );
+  4011 |   }
+  4012 | 
+  4013 |   /**
+  4014 |    * Performs Upload Inspiration Board Image on the page.
+  4015 |    * @param fileName - Name value used for this action.
+  4016 |    */
+  4017 |   async uploadInspirationBoardImage(fileName: string) {
+  4018 |     /**
+  4019 |      * Mirrors the resilient strategy used in uploadDocument1 for images on the Inspiration Board.
+  4020 |      * 1. Normalizes and resolves path (supports bare name or testFiles/ prefix; absolute respected).
+  4021 |      * 2. Validates existence and basic image MIME (warn-only if unexpected type).
+  4022 |      * 3. Ensures the tab & drop zone visible (clicks tab if needed).
+  4023 |      * 4. Primary: trigger file chooser via dispatchEvent('click') on the browse button.
+  4024 |      * 5. Fallback: simulate drag & drop onto board drop zone.
+  4025 |      */
+  4026 |     const normalizedInput = fileName.replace(/[\\/]+/g, path.sep);
+  4027 |     const resolvedPath = path.isAbsolute(normalizedInput)
+  4028 |       ? normalizedInput
+  4029 |       : normalizedInput.toLowerCase().startsWith(`testfiles${path.sep}`)
+  4030 |       ? path.resolve(normalizedInput)
+  4031 |       : path.resolve("testFiles", normalizedInput);
+  4032 | 
+  4033 |     try {
+  4034 |       if (!fs.existsSync(resolvedPath)) {
+  4035 |         throw new Error(`Inspiration image not found: ${resolvedPath}`);
+  4036 |       }
+  4037 | 
+  4038 |       // Enforce allowed extensions (.jpg/.jpeg/.png) while still double-checking MIME for sanity.
+  4039 |       const allowedExts = [".jpg", ".jpeg", ".png"];
+  4040 |       const ext = path.extname(resolvedPath).toLowerCase();
+  4041 |       if (!allowedExts.includes(ext)) {
+  4042 |         throw new Error(
+  4043 |           `Unsupported inspiration image extension '${ext}'. Allowed: ${allowedExts.join(
+  4044 |             ", "
+  4045 |           )}`
+  4046 |         );
+  4047 |       }
+  4048 | 
+  4049 |       const mimeType = mime.lookup(resolvedPath) || "application/octet-stream";
+  4050 |       if (!mimeType.startsWith("image/")) {
+  4051 |         throw new Error(
+  4052 |           `File MIME '${mimeType}' is not an image type. Only image files (.jpg/.jpeg/.png) are supported.`
+  4053 |         );
+  4054 |       }
+  4055 | 
+  4056 |       // Assure tab & drop zone
+  4057 |       await this.inspirationboardtab
+  4058 |         .waitFor({ state: "visible", timeout: 5000 })
+  4059 |         .catch(() => {
+  4060 |           /* ignore */
+  4061 |         });
+  4062 |       if (!(await this.inspirationboarddropzone.isVisible())) {
+  4063 |         await this.clickOnInspirationBoardTab();
+  4064 |         await this.inspirationboarddropzone.waitFor({
+  4065 |           state: "visible",
+  4066 |           timeout: 5000,
+  4067 |         });
+  4068 |       }
+  4069 | 
+  4070 |       // Primary: file chooser
+  4071 |       if (await this.browsefilesbuttoninspirationtab.isVisible()) {
+  4072 |         try {
+  4073 |           const [fileChooser] = await Promise.all([
+  4074 |             this.page.waitForEvent("filechooser", { timeout: 4000 }),
+  4075 |             this.browsefilesbuttoninspirationtab.dispatchEvent("click"),
+  4076 |           ]);
+  4077 |           await fileChooser.setFiles(resolvedPath);
+  4078 |           console.log(
+  4079 |             `🖼 Inspiration image '${fileName}' uploaded via chooser.`
+  4080 |           );
+  4081 |           return;
+  4082 |         } catch (chooserErr) {
+  4083 |           console.warn(
+  4084 |             `Chooser failed for inspiration image (${
+  4085 |               chooserErr instanceof Error ? chooserErr.message : chooserErr
+  4086 |             }). Trying drag & drop.`
+  4087 |           );
+  4088 |         }
+  4089 |       }
+  4090 | 
+  4091 |       // Fallback: drag & drop
+  4092 |       await this.simulateDragAndDropFileUpload(
+  4093 |         this.page,
+  4094 |         this.inspirationboarddropzone,
+  4095 |         resolvedPath
+  4096 |       );
+  4097 |       console.log(
+  4098 |         `🖼 Inspiration image '${fileName}' uploaded via drag & drop.`
+  4099 |       );
+  4100 |     } catch (error) {
+  4101 |       const message = error instanceof Error ? error.message : String(error);
+> 4102 |       throw new Error(
+       |             ^ Error: Failed to upload inspiration board image 'testFiles\Thanks giving flower.jpg'. Reason: Drag and drop upload failed: TimeoutError: locator.waitFor: Timeout 5000ms exceeded.
+  4103 |         `Failed to upload inspiration board image '${fileName}'. Reason: ${message}`
+  4104 |       );
+  4105 |     }
+  4106 |   }
+  4107 | 
+  4108 |   // Taxes/Fees/Grand totals
+  4109 |   private parseMoneyToNumber(text: string): number {
+  4110 |     const cleaned = text.replace(/[$,\s]/g, "").trim();
+  4111 |     if (!cleaned) return 0;
+  4112 |     const val = Number(cleaned);
+  4113 |     if (Number.isNaN(val)) {
+  4114 |       throw new Error(`Unable to parse currency value from '${text}'`);
+  4115 |     }
+  4116 |     return val;
+  4117 |   }
+  4118 | 
+  4119 |   /**
+  4120 |    * Selects Tax Type on the page.
+  4121 |    * @param taxType - Input value used by this operation.
+  4122 |    */
+  4123 |   async selectTaxType(taxType: string) {
+  4124 |     const taxDropdowns = this.page.locator("tbody select#ddlProposalTaxType");
+  4125 |     const dropdownCount = await taxDropdowns.count();
+  4126 | 
+  4127 |     if (dropdownCount === 0) {
+  4128 |       throw new Error("Tax Type Dropdown not found on Items & products section");
+  4129 |     }
+  4130 | 
+  4131 |     for (let index = 0; index < dropdownCount; index++) {
+  4132 |       const dropdown = taxDropdowns.nth(index);
+  4133 |       const optionTexts = (await dropdown.locator("option").allTextContents()).map((t) =>
+  4134 |         t.trim()
+  4135 |       );
+  4136 | 
+  4137 |       if (!optionTexts.includes(taxType)) {
+  4138 |         continue;
+  4139 |       }
+  4140 | 
+  4141 |       const selected = await dropdown.evaluate(
+  4142 |         (el, text) => {
+  4143 |           const select = el as HTMLSelectElement;
+  4144 |           const option = Array.from(select.options).find(
+  4145 |             (opt) => opt.text.trim() === text
+  4146 |           );
+  4147 | 
+  4148 |           if (!option) {
+  4149 |             return false;
+  4150 |           }
+  4151 | 
+  4152 |           select.value = option.value;
+  4153 |           select.dispatchEvent(new Event("change", { bubbles: true }));
+  4154 |           return true;
+  4155 |         },
+  4156 |         taxType
+  4157 |       );
+  4158 | 
+  4159 |       if (selected) {
+  4160 |         console.log(`✅ Selected '${taxType}' in Tax Type Dropdown`);
+  4161 |         return;
+  4162 |       }
+  4163 |     }
+  4164 | 
+  4165 |     throw new Error(`Failed to select '${taxType}' in Tax Type Dropdown.`);
+  4166 |   }
+  4167 | 
+  4168 |   /**
+  4169 |    * Gets Selected Tax Type on the page.
+  4170 |    * @returns Returns the extracted value as a string.
+  4171 |    */
+  4172 |   async getSelectedTaxType(): Promise<string> {
+  4173 |     const taxDropdowns = this.page.locator("tbody select#ddlProposalTaxType");
+  4174 |     const dropdownCount = await taxDropdowns.count();
+  4175 | 
+  4176 |     for (let index = 0; index < dropdownCount; index++) {
+  4177 |       const selectedText = await taxDropdowns
+  4178 |         .nth(index)
+  4179 |         .evaluate((el) => {
+  4180 |           const select = el as HTMLSelectElement;
+  4181 |           return select.options[select.selectedIndex]?.text?.trim() ?? "";
+  4182 |         });
+  4183 | 
+  4184 |       if (selectedText && selectedText !== "--Select Tax Type--") {
+  4185 |         return selectedText;
+  4186 |       }
+  4187 |     }
+  4188 | 
+  4189 |     return "";
+  4190 |   }
+  4191 | 
+  4192 |   /**
+  4193 |    * Sets Delivery Fee on the page.
+  4194 |    * @param value - Input value used by this operation.
+  4195 |    */
+  4196 |   async setDeliveryFee(value: string) {
+  4197 |     await this.clickAndType(this.deliveryFeeInput, value, "Delivery Fee input");
+  4198 |   }
+  4199 | 
+  4200 |   /**
+  4201 |    * Verifies Setup Fee Type Dropdown Options Present on the page.
+  4202 |    */
+```

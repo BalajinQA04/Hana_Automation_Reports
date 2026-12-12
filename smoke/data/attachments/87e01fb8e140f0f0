@@ -1,0 +1,225 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: proposalTestcases\Hana_T243.spec.ts >> Hana_T243 - Wedding Proposal with existing customer Functionality Test
+- Location: tests\proposalTestcases\Hana_T243.spec.ts:78:1
+
+# Error details
+
+```
+Error: Make Payment popup (#lblCreditOnFileTotalDue) expected to render non-empty total-due amount
+
+Timeout 30000ms exceeded while waiting on the predicate
+```
+
+# Test source
+
+```ts
+  7070 |       console.log(
+  7071 |         "✅ Order Updated Successfully popup detected — refreshing page..."
+  7072 |       );
+  7073 |       await this.page.reload({ waitUntil: "load" }); // refresh the entire browser page
+  7074 |     } catch {
+  7075 |       console.log(
+  7076 |         "ℹ️ Order Updated Successfully popup not displayed — skipping refresh."
+  7077 |       );
+  7078 |     }
+  7079 |   }
+  7080 | 
+  7081 |   /**
+  7082 |    * Verifies Delivered Details Left Section On Order Details Popup on the page.
+  7083 |    * @param expectedText - Input value used by this operation.
+  7084 |    */
+  7085 |   async verifyDeliveredDetailsLeftSectionOnOrderDetailsPopup(
+  7086 |     expectedText: string
+  7087 |   ) {
+  7088 |     await this.verifyText(
+  7089 |       this.delivereddetailsleftsectiononorderdetailspopup,
+  7090 |       expectedText,
+  7091 |       "Delivered Details Left Section on Order Details Popup"
+  7092 |     );
+  7093 |   }
+  7094 | 
+  7095 |   /**
+  7096 |    * Clicks On Make Payment Button on the page.
+  7097 |    */
+  7098 |   async clickOnMakePaymentButton() {
+  7099 |     await this.clickElement(
+  7100 |       this.page,
+  7101 |       this.makepaymentoption,
+  7102 |       "Make Payment button on Update Order popup"
+  7103 |     );
+  7104 |   }
+  7105 | 
+  7106 |   /**
+  7107 |    * Opens the Make Payment popup from *inside* the already-open Order
+  7108 |    * Details popup — the alternate route to the grid row's Action menu.
+  7109 |    * Mirrors the real-user gesture in the reference screenshot: hover the
+  7110 |    * "Invoice Actions" 3-dots (`fa-ellipsis-v`) at the popup header's right
+  7111 |    * end, then click the "Make Payment" item that the hover reveals.
+  7112 |    *
+  7113 |    * Implementation notes (MCP-verified live 2026-07-28):
+  7114 |    * - The `.invoice-menu-hover-icon` dropdown is hover-driven, not click-
+  7115 |    *   driven, and the popup scrim intercepts pointer events at the element
+  7116 |    *   layer — a strict Playwright hover/click cannot land. So we dispatch
+  7117 |    *   `mouseover`/`mouseenter` on the trigger (what the hover-aware Hana
+  7118 |    *   menu listens to) to expand the menu, exactly like
+  7119 |    *   `openPrintFullReceiptPopup`.
+  7120 |    * - `a.fullviewmakepayment` is unique in the DOM (one per open popup),
+  7121 |    *   and its delegated jQuery handler only fires on a bubbled DOM-level
+  7122 |    *   click, so `HTMLElement.click()` is the primitive that triggers it
+  7123 |    *   deterministically. The resulting popup is the same
+  7124 |    *   "Customer Details → UnPaid Invoice(s)" Make Payment window the grid
+  7125 |    *   route opens, so every downstream helper (`selectPaymentTypeOn...`,
+  7126 |    *   `setPaymentAmountOn...`, `clickOnSubmitPaymentButtonOn...`, etc.)
+  7127 |    *   applies unchanged.
+  7128 |    */
+  7129 |   async openMakePaymentPopupFromOrderDetailsPopup(): Promise<void> {
+  7130 |     await this.orderDetailsPopupInvoiceActionsTrigger.waitFor({
+  7131 |       state: "visible",
+  7132 |       timeout: 10000,
+  7133 |     });
+  7134 |     await this.orderDetailsPopupInvoiceActionsTrigger.dispatchEvent("mouseover");
+  7135 |     await this.orderDetailsPopupInvoiceActionsTrigger.dispatchEvent(
+  7136 |       "mouseenter"
+  7137 |     );
+  7138 |     await this.orderDetailsPopupMakePaymentItem.waitFor({
+  7139 |       state: "visible",
+  7140 |       timeout: 10000,
+  7141 |     });
+  7142 |     await this.orderDetailsPopupMakePaymentItem.evaluate((el: HTMLElement) =>
+  7143 |       el.click()
+  7144 |     );
+  7145 |     await this.verifyMakePaymentPopupDisplayed();
+  7146 |   }
+  7147 | 
+  7148 |   /**
+  7149 |    * Verifies Make Payment Popup Displayed on the page.
+  7150 |    *
+  7151 |    * The popup animates in with an opacity transition that makes the
+  7152 |    * generic `toBeVisible` checker flap between visible/hidden. The
+  7153 |    * stronger contract is that `#lblCreditOnFileTotalDue` renders a
+  7154 |    * non-empty total-due amount once the popup has fully hydrated.
+  7155 |    * Polling for non-empty text on that span is deterministic where
+  7156 |    * visibility polling was not — clears the T243 / T272 / T283 class
+  7157 |    * of "Matches:1 Visible:true but deadline exceeded" failures.
+  7158 |    */
+  7159 |   async verifyMakePaymentPopupDisplayed() {
+  7160 |     await expect
+  7161 |       .poll(
+  7162 |         async () => (await this.makepaymentpopup.textContent()) ?? "",
+  7163 |         {
+  7164 |           message:
+  7165 |             "Make Payment popup (#lblCreditOnFileTotalDue) expected to render non-empty total-due amount",
+  7166 |           timeout: 30000,
+  7167 |           intervals: [500, 1000, 2000],
+  7168 |         },
+  7169 |       )
+> 7170 |       .not.toMatch(/^\s*$/);
+       |            ^ Error: Make Payment popup (#lblCreditOnFileTotalDue) expected to render non-empty total-due amount
+  7171 |   }
+  7172 | 
+  7173 |   /**
+  7174 |    * Performs Extract Total Due Amount On Make Payment Popup on the page.
+  7175 |    * @returns Returns a string result.
+  7176 |    */
+  7177 |   async extractTotalDueAmountOnMakePaymentPopup(): Promise<string> {
+  7178 |     try {
+  7179 |       // Return the EXACT net amount owed on the selected invoice so the check
+  7180 |       // amount matches the due to the cent (Balance -> $0.00, Submit enabled).
+  7181 |       //
+  7182 |       // The legacy `#lblCreditOnFileTotalDue` span carries a GROSS figure for
+  7183 |       // House-Account / Credit-On-File customers — e.g. "461.80" (invoice due
+  7184 |       // 269.10 + 192.70 credit balance) — while the popup actually displays the
+  7185 |       // real due of "269.10" against the "Total Due" (and identical "Selected
+  7186 |       // Invoices Total") label. Typing the gross value overpays and Hana
+  7187 |       // disables Submit. Resolve the amount from the VISIBLE "Total Due" ->
+  7188 |       // value pairing (fallback "Selected Invoices Total", then the legacy
+  7189 |       // span), poll until it settles, and return that exact figure.
+  7190 |       await this.waitUntilStableAndVisible(
+  7191 |         this.totalamountlabelonmakepaymentpopup,
+  7192 |         "Total Due Amount on Make Payment popup"
+  7193 |       );
+  7194 | 
+  7195 |       const readDue = () =>
+  7196 |         this.page.evaluate(() => {
+  7197 |           const money = (t: string | null): string => {
+  7198 |             const m = /\$?\s*(\d[\d,]*\.\d{2})/.exec(t || "");
+  7199 |             return m ? m[1].replace(/,/g, "") : "";
+  7200 |           };
+  7201 |           const wanted = ["total due", "selected invoices total", "balance amount"];
+  7202 |           const found: Record<string, string> = {};
+  7203 |           const nodes = Array.prototype.slice.call(
+  7204 |             document.querySelectorAll("body *")
+  7205 |           ) as HTMLElement[];
+  7206 |           for (const el of nodes) {
+  7207 |             if (el.offsetParent === null) continue; // visible only
+  7208 |             const own = Array.prototype.slice
+  7209 |               .call(el.childNodes)
+  7210 |               .filter((n: ChildNode) => n.nodeType === 3)
+  7211 |               .map((n: ChildNode) => (n.textContent || "").trim())
+  7212 |               .join(" ")
+  7213 |               .trim()
+  7214 |               .toLowerCase();
+  7215 |             const key = wanted.find((w) => own === w);
+  7216 |             if (!key || found[key]) continue;
+  7217 |             let val = "";
+  7218 |             let sib = el.nextElementSibling as HTMLElement | null;
+  7219 |             for (let i = 0; i < 5 && sib && !val; i++) {
+  7220 |               val = money(sib.textContent);
+  7221 |               sib = sib.nextElementSibling as HTMLElement | null;
+  7222 |             }
+  7223 |             if (!val && el.parentElement) {
+  7224 |               val = money(
+  7225 |                 (el.parentElement.textContent || "").replace(el.textContent || "", "")
+  7226 |               );
+  7227 |             }
+  7228 |             if (val) found[key] = val;
+  7229 |           }
+  7230 |           const legacyEl = document.querySelector("#lblCreditOnFileTotalDue");
+  7231 |           const legacy = money(legacyEl ? legacyEl.textContent : "");
+  7232 |           const due =
+  7233 |             found["total due"] ||
+  7234 |             found["selected invoices total"] ||
+  7235 |             found["balance amount"] ||
+  7236 |             legacy;
+  7237 |           return { due, found, legacy };
+  7238 |         });
+  7239 | 
+  7240 |       let last = "";
+  7241 |       let stableReads = 0;
+  7242 |       let diag: { due: string; found: Record<string, string>; legacy: string } | null = null;
+  7243 |       const deadline = Date.now() + 30000;
+  7244 |       while (Date.now() < deadline) {
+  7245 |         diag = await readDue();
+  7246 |         const current = diag.due || "";
+  7247 |         if (current !== "" && current === last) {
+  7248 |           stableReads++;
+  7249 |           if (stableReads >= 3) break; // settled ~1.5s
+  7250 |         } else {
+  7251 |           stableReads = 0;
+  7252 |         }
+  7253 |         last = current;
+  7254 |         await this.page.waitForTimeout(500);
+  7255 |       }
+  7256 |       console.log(
+  7257 |         `Make Payment exact Total Due = '${last}' | labels=${JSON.stringify(
+  7258 |           diag ? diag.found : {}
+  7259 |         )} | legacy(#lblCreditOnFileTotalDue)='${diag ? diag.legacy : ""}'`
+  7260 |       );
+  7261 |       if (last !== "") return last;
+  7262 |       throw new Error(
+  7263 |         "Total Due on the Make Payment popup never rendered a stable, non-empty value within 30s"
+  7264 |       );
+  7265 |     } catch (error: any) {
+  7266 |       throw new Error(
+  7267 |         `Failed to extract Total Due Amount on Make Payment popup: ${error.message}`
+  7268 |       );
+  7269 |     }
+  7270 |   }
+```

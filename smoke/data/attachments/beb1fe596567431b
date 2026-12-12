@@ -1,0 +1,519 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1431.spec.ts >> Hana_T1431 - All Orders Page - Verify status for Cash and Carry order created with an existing customer
+- Location: tests\recentOrdersTestcases\Hana_T1431.spec.ts:69:1
+
+# Error details
+
+```
+TimeoutError: locator.dblclick: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('//span[@class=\'set-invoice-number\' and contains(text(),\'2061029560\')]/following::td[1]')
+    - locator resolved to <td role="gridcell" class="hana-grid-row-fullview order-status-col overflowVisible">…</td>
+  - attempting dblclick action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying dblclick action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="blockUI blockOverlay"></div> intercepts pointer events
+    - retrying dblclick action
+      - waiting 100ms
+    54 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="blockUI blockOverlay"></div> intercepts pointer events
+     - retrying dblclick action
+       - waiting 500ms
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f44e1]:
+  - generic [ref=f44e2]:
+    - generic [ref=f44e3]:
+      - generic [ref=f44e4] [cursor=pointer]:
+        - generic [ref=f44e5]: 
+        - generic [ref=f44e6]: hana
+      - list [ref=f44e8]:
+        - listitem [ref=f44e9] [cursor=pointer]:
+          - link "Orders" [ref=f44e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f44e13] [cursor=pointer]:
+          - link "Customers" [ref=f44e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f44e17] [cursor=pointer]:
+          - link "Marketing" [ref=f44e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f44e21] [cursor=pointer]:
+          - link "Configuration" [ref=f44e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f44e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f44e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f44e28]: Proposals
+            - generic [ref=f44e29]: (5)
+        - listitem [ref=f44e30] [cursor=pointer]:
+          - link "Procurement" [ref=f44e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f44e34] [cursor=pointer]:
+          - generic [ref=f44e35]: Reports
+        - listitem [ref=f44e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f44e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f44e43]:
+        - listitem [ref=f44e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f44e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f44e46]: 
+            - generic [ref=f44e47]: Punch Clock
+    - generic [ref=f44e48]:
+      - navigation [ref=f44e50]:
+        - generic [ref=f44e51]:
+          - generic [ref=f44e52]:
+            - text:   
+            - link " 5" [ref=f44e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f44e54]: 
+              - generic [ref=f44e55]: "5"
+            - link " 56" [ref=f44e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f44e58]: 
+              - generic [ref=f44e59]: "56"
+            - text: 
+          - text: 
+        - generic [ref=f44e61]:
+          - list [ref=f44e62]:
+            - listitem [ref=f44e63]:
+              - button "New Order" [expanded] [ref=f44e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f44e67]: 
+                - text: New Order
+            - listitem [ref=f44e69]:
+              - button "Dispatch" [expanded] [ref=f44e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f44e73]: 
+                - text: Dispatch
+            - listitem [ref=f44e75]:
+              - button [expanded] [ref=f44e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f44e77]: 
+          - list [ref=f44e78]:
+            - listitem
+            - listitem [ref=f44e79]:
+              - generic [ref=f44e80]:
+                - generic: 
+                - textbox "Search for any order..." [active] [ref=f44e81]
+            - listitem [ref=f44e82]:
+              - link "" [ref=f44e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f44e85]:
+              - generic [ref=f44e87]:
+                - button "Notifications" [ref=f44e89] [cursor=pointer]:
+                  - generic [ref=f44e94]: "6"
+                - text:                                 
+            - listitem [ref=f44e95]:
+              - button [ref=f44e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f44e97]: 
+              - text:    
+            - listitem [ref=f44e98]:
+              - button [expanded] [ref=f44e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f44e100]: 
+            - listitem [ref=f44e101]:
+              - button [expanded] [ref=f44e102] [cursor=pointer]
+            - listitem [ref=f44e104]:
+              - button "" [ref=f44e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f44e107]:
+        - generic [ref=f44e112]:
+          - generic [ref=f44e113]:
+            - generic [ref=f44e116] [cursor=pointer]:
+              - generic [ref=f44e117]: 
+              - combobox [ref=f44e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f44e127]:
+              - generic [ref=f44e128]: Date Selection
+              - textbox [ref=f44e130] [cursor=pointer]: 12/12/2026
+          - generic [ref=f44e131]:
+            - generic [ref=f44e133] [cursor=pointer]:
+              - generic [ref=f44e134]: Pending Pickups
+              - generic [ref=f44e136]: "5"
+            - generic [ref=f44e139] [cursor=pointer]:
+              - generic [ref=f44e140]: Pending Deliveries
+              - generic [ref=f44e142]: "22"
+            - generic [ref=f44e145] [cursor=pointer]:
+              - generic [ref=f44e146]: Pending Confirmations
+              - generic [ref=f44e148]: "9"
+        - generic [ref=f44e154]:
+          - generic [ref=f44e155]:
+            - generic [ref=f44e157]:
+              - button "Select View" [ref=f44e160] [cursor=pointer]
+              - generic [ref=f44e164]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f44e165]
+              - generic [ref=f44e166]:
+                - generic [ref=f44e167]:
+                  - text:   
+                  - generic [ref=f44e168]:
+                    - generic [ref=f44e169] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f44e170]: 
+                      - text: ..
+                    - link [ref=f44e171] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f44e172]: 
+                - generic [ref=f44e173] [cursor=pointer]:
+                  - button [ref=f44e175]
+                  - generic [ref=f44e177]: Filters
+                  - text: "|"
+                - generic [ref=f44e178]:
+                  - generic [ref=f44e179]:
+                    - generic [aria-hidden] [ref=f44e181] [cursor=pointer]
+                    - generic [ref=f44e183]: "Sort by :"
+                  - combobox [ref=f44e184]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f44e186]:
+              - grid [ref=f44e189]:
+                - rowgroup [ref=f44e200]:
+                  - row [ref=f44e201]:
+                    - columnheader [ref=f44e202]:
+                      - checkbox [ref=f44e203] [cursor=pointer]
+                    - columnheader "Action" [ref=f44e204]
+                    - columnheader "Invoice" [ref=f44e205]
+                    - columnheader "Status" [ref=f44e206]
+                    - columnheader "Order Details" [ref=f44e207]
+                    - columnheader "Recipient" [ref=f44e208]
+                    - columnheader "Sender/Customer" [ref=f44e209]
+                    - columnheader "Date" [ref=f44e210]
+                    - columnheader "Value" [ref=f44e211]
+              - grid [ref=f44e213]:
+                - rowgroup [ref=f44e224]:
+                  - row [ref=f44e225]:
+                    - gridcell [ref=f44e226]:
+                      - checkbox [ref=f44e227] [cursor=pointer]
+                    - gridcell "   " [ref=f44e228]:
+                      - link "" [ref=f44e232] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f44e236]:
+                        - link "" [ref=f44e237] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f44e239] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f44e240]: 
+                    - gridcell "2061029560 " [ref=f44e241]:
+                      - text: "2061029560"
+                      - generic [ref=f44e242]: 
+                    - gridcell "Delivered" [ref=f44e245]
+                    - gridcell [ref=f44e246]:
+                      - table [ref=f44e247]:
+                        - rowgroup [ref=f44e248]:
+                          - row [ref=f44e249]:
+                            - cell "Type:" [ref=f44e250]
+                            - cell "Walkin Sales" [ref=f44e251]
+                          - row [ref=f44e252]:
+                            - cell "Delivery Type:" [ref=f44e253]
+                            - cell "Pick Up" [ref=f44e254]
+                          - row [ref=f44e255]:
+                            - cell "MOP:" [ref=f44e256]
+                            - cell "Cash" [ref=f44e257]
+                    - gridcell [ref=f44e258]
+                    - gridcell [ref=f44e259]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f44e260] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f44e263]:
+                      - table [ref=f44e264]:
+                        - rowgroup [ref=f44e265]:
+                          - row [ref=f44e266]:
+                            - cell "Saturday" [ref=f44e267]
+                          - row [ref=f44e268]:
+                            - cell [ref=f44e269]:
+                              - text: "Delivery:"
+                              - generic [ref=f44e270]: 12/12/2026
+                          - row [ref=f44e271]:
+                            - 'cell "Order Date: 12/12/2026 01:52:15 AM" [ref=f44e272]'
+                          - row [ref=f44e273]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f44e274]'
+                    - gridcell "$305.10" [ref=f44e275]
+              - generic [ref=f44e276]:
+                - link "Go to the first page" [ref=f44e277]:
+                  - /url: "#"
+                  - generic [ref=f44e278]: 
+                - link "Go to the previous page" [ref=f44e279]:
+                  - /url: "#"
+                  - generic [ref=f44e280]: 
+                - list [ref=f44e281]:
+                  - listitem [ref=f44e282]:
+                    - generic [ref=f44e283] [cursor=pointer]: "1"
+                - link "Go to the next page" [ref=f44e284]:
+                  - /url: "#"
+                  - generic [ref=f44e285]: 
+                - link "Go to the last page" [ref=f44e286]:
+                  - /url: "#"
+                  - generic [ref=f44e287]: 
+                - listbox [ref=f44e289] [cursor=pointer]:
+                  - generic [ref=f44e290]:
+                    - generic [ref=f44e291]: "25"
+                    - generic "select" [ref=f44e292]: 
+                - link "" [ref=f44e294] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f44e296]: 1 - 1 of 1 items
+          - text: "OFF"
+        - text:     OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f44e299]:
+          - text: 
+          - generic [ref=f44e300]:
+            - generic [ref=f44e301]:
+              - heading "Filters" [level=2] [ref=f44e303]
+              - link [ref=f44e305] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f44e306]: 
+            - generic [ref=f44e307]:
+              - button "Apply" [disabled] [ref=f44e309]
+              - button "Cancel" [ref=f44e311] [cursor=pointer]
+          - text:    
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f44e324]:
+    - generic [ref=f44e325]:
+      - strong [ref=f44e326]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f44e327]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f44e328]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF     
+  - iframe [aria-hidden] [ref=f44e329]
+  - status [ref=f44e330]
+  - status [ref=f44e331]
+  - iframe [ref=f44e333]:
+    - button "Open chat" [ref=f66e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1865 | 
+  1866 |       // Retry delay
+  1867 |       if (attempt < maxRetries) {
+  1868 |         await this.page.waitForTimeout(retryDelay);
+  1869 |       }
+  1870 |     }
+  1871 | 
+  1872 |     if (!statusText) {
+  1873 |       const errorMsg = `❌ Failed to retrieve status for Invoice '${invoiceNumber}' after ${maxRetries} attempts.`;
+  1874 |       console.error(errorMsg);
+  1875 |       throw new Error(errorMsg);
+  1876 |     }
+  1877 | 
+  1878 |     return statusText;
+  1879 |   }
+  1880 | 
+  1881 |   /**
+  1882 |    * Performs Validate Status On All Orders Page on the page.
+  1883 |    * @param invoicenumber - Input value used by this operation.
+  1884 |    */
+  1885 |   async validateStatusOnAllOrdersPage(invoicenumber: string) {
+  1886 |     return await this.getInvoiceStatusOnRecentOrdersPage(invoicenumber);
+  1887 |   }
+  1888 | 
+  1889 |   /**
+  1890 |    * Gets Order Type Locator On Recent Orders Page on the page.
+  1891 |    * @param invoiceNumber - Input value used by this operation.
+  1892 |    */
+  1893 |   async get_OrderTypeLocatorOnRecentOrdersPage(invoiceNumber: string) {
+  1894 |     try {
+  1895 |       const orderTypeLocator = this.page.locator(
+  1896 |         `//span[@class='set-invoice-number' and contains(text(),'${invoiceNumber}')]/following::td[2]//td[text()='Type: ']/following-sibling::td`
+  1897 |       );
+  1898 |       await orderTypeLocator.waitFor({ state: "visible", timeout: 5000 });
+  1899 |       return orderTypeLocator;
+  1900 |     } catch (error: any) {
+  1901 |       throw new Error(
+  1902 |         `❌ Failed to locate Order Type field for invoice number "${invoiceNumber}". Reason: ${error.message}`
+  1903 |       );
+  1904 |     }
+  1905 |   }
+  1906 | 
+  1907 |   /**
+  1908 |    * Gets Delivery Type Locator On Recent Orders Page on the page.
+  1909 |    * @param invoiceNumber - Input value used by this operation.
+  1910 |    */
+  1911 |   async get_DeliveryTypeLocatorOnRecentOrdersPage(invoiceNumber: string) {
+  1912 |     try {
+  1913 |       const deliveryTypeLocator = this.page.locator(
+  1914 |         `//span[@class='set-invoice-number' and contains(text(),'${invoiceNumber}')]/following::td[2]//td[text()='Delivery Type: ']/following-sibling::td`
+  1915 |       );
+  1916 |       await deliveryTypeLocator.waitFor({ state: "visible", timeout: 5000 });
+  1917 |       return deliveryTypeLocator;
+  1918 |     } catch (error: any) {
+  1919 |       throw new Error(
+  1920 |         `❌ Failed to locate Delivery Type field for invoice number "${invoiceNumber}". Reason: ${error.message}`
+  1921 |       );
+  1922 |     }
+  1923 |   }
+  1924 | 
+  1925 |   /**
+  1926 |    * Gets MOPLocator On Recent Orders Page on the page.
+  1927 |    * @param invoiceNumber - Input value used by this operation.
+  1928 |    */
+  1929 |   async get_MOPLocatorOnRecentOrdersPage(invoiceNumber: string) {
+  1930 |     try {
+  1931 |       const mopLocator = this.page.locator(
+  1932 |         `//span[@class='set-invoice-number' and contains(text(),'${invoiceNumber}')]/following::td[2]//td[text()='MOP: ']/following-sibling::td`
+  1933 |       );
+  1934 |       await mopLocator.waitFor({ state: "visible", timeout: 5000 });
+  1935 |       return mopLocator;
+  1936 |     } catch (error: any) {
+  1937 |       throw new Error(
+  1938 |         `❌ Failed to locate MOP field for invoice number "${invoiceNumber}".\n Reason: ${error.message}`
+  1939 |       );
+  1940 |     }
+  1941 |   }
+  1942 | 
+  1943 |   // async validateMOPOnRecentOrdersPage(invoicenumber: string) {
+  1944 |   //   return await this.get_MOPOnRecentOrdersPage(invoicenumber);
+  1945 |   // }
+  1946 | 
+  1947 |   /**
+  1948 |    * Gets Weborder Number on the page.
+  1949 |    */
+  1950 |   async getWeborderNumber() {
+  1951 |     return this.extractLabelText(
+  1952 |       this.ordernumber,
+  1953 |       "Web Order Number on recent orders table grid"
+  1954 |     );
+  1955 |   }
+  1956 | 
+  1957 |   /**
+  1958 |    * Clicks On Order Details Cell On Recent Orders Page on the page.
+  1959 |    * @param invoicenumber - Input value used by this operation.
+  1960 |    */
+  1961 |   async clickOnOrderDetailsCellOnRecentOrdersPage(invoicenumber: string) {
+  1962 |     const orderdetailscell = this.page.locator(
+  1963 |       `//span[@class='set-invoice-number' and contains(text(),'${invoicenumber}')]/following::td[1]`
+  1964 |     );
+> 1965 |     await orderdetailscell.dblclick();
+       |                            ^ TimeoutError: locator.dblclick: Timeout 30000ms exceeded.
+  1966 |   }
+  1967 | 
+  1968 |   /**
+  1969 |    * Verifies the Priority Flag on the given invoice row is RED.
+  1970 |    * The flag cell has id `IsFlagColor<invoiceNumber>` and its inline
+  1971 |    * style sets `color:#808080` for normal orders and a red hex (e.g.
+  1972 |    * `#ff0000`) for priority orders. Asserts the computed color is NOT
+  1973 |    * the default gray.
+  1974 |    * @param invoiceNumber - Invoice number of the target order row.
+  1975 |    */
+  1976 |   async verifyPriorityFlagIsRedForInvoice(invoiceNumber: string): Promise<void> {
+  1977 |     const flag = this.page.locator(`#IsFlagColor${invoiceNumber}`);
+  1978 |     await flag.waitFor({ state: "visible", timeout: 10000 });
+  1979 |     const color = await flag.evaluate((el) => getComputedStyle(el).color);
+  1980 |     const grayDefaults = ["rgb(128, 128, 128)", "rgb(136, 136, 136)"];
+  1981 |     if (grayDefaults.includes(color)) {
+  1982 |       throw new Error(
+  1983 |         `❌ Priority flag for invoice '${invoiceNumber}' is NOT red.\n` +
+  1984 |           `Computed color: ${color}\n` +
+  1985 |           `Expected: a non-gray red color (e.g. rgb(255, 0, 0) / #ff0000).`,
+  1986 |       );
+  1987 |     }
+  1988 |   }
+  1989 | 
+  1990 |   /**
+  1991 |    * Verifies Order Details Popup Displayed on the page.
+  1992 |    */
+  1993 |   async verifyOrderDetailsPopupDisplayed() {
+  1994 |     await this.page
+  1995 |       .locator("div#full-view-modal-body")
+  1996 |       .waitFor({ state: "visible" });
+  1997 |     return await this.validateElementVisible(
+  1998 |       this.orderdetailspopup,
+  1999 |       "Order details popup for the respective invoice"
+  2000 |     );
+  2001 |   }
+  2002 | 
+  2003 |   /**
+  2004 |    * Verifies the Recent Orders table grid is displayed (void assertion wrapper
+  2005 |    * so specs never assert on a returned Locator).
+  2006 |    */
+  2007 |   async verifyRecentOrdersTableGridDisplayed(): Promise<void> {
+  2008 |     await this.page.waitForLoadState("domcontentloaded");
+  2009 |     await this.verifyVisibility(
+  2010 |       this.recentorderstablegrid,
+  2011 |       "Recent Orders table grid"
+  2012 |     );
+  2013 |   }
+  2014 | 
+  2015 |   /**
+  2016 |    * Verifies the Order Details popup is displayed (void assertion wrapper).
+  2017 |    */
+  2018 |   async verifyOrderDetailsPopupIsDisplayed(): Promise<void> {
+  2019 |     await this.page
+  2020 |       .locator("div#full-view-modal-body")
+  2021 |       .waitFor({ state: "visible" });
+  2022 |     await this.verifyVisibility(
+  2023 |       this.orderdetailspopup,
+  2024 |       "Order Details popup for the respective invoice"
+  2025 |     );
+  2026 |   }
+  2027 | 
+  2028 |   /**
+  2029 |    * Asserts that at least one product thumbnail inside the open Order Details
+  2030 |    * popup (`#full-view-modal-body`) renders the SAME image that was set in Web
+  2031 |    * Admin — matched by the Cloudinary public-id / filename token carried in the
+  2032 |    * Web Admin `#spnimgname` reference (HANA-TC-2008: a product image updated in
+  2033 |    * Web Admin is reflected in the POS Order Detail Products tab).
+  2034 |    *
+  2035 |    * `webAdminImageRef` is the raw value from
+  2036 |    * `webadminProductPage.getFirstVariantImageName()` (a Cloudinary URL/filename);
+  2037 |    * the method derives its distinguishing token (last path segment, minus the
+  2038 |    * file extension and any `v<version>/` / transform prefix) and checks each
+  2039 |    * modal `<img>` src for that token.
+  2040 |    *
+  2041 |    * ⚠️ MCP-PENDING LOCATOR: the exact Products-tab thumbnail markup inside
+  2042 |    * `#full-view-modal-body` has NOT yet been confirmed against a live placed
+  2043 |    * order (reaching it needs a full order placed end-to-end). The scoped
+  2044 |    * `#full-view-modal-body img` locator below is a best-effort derived from the
+  2045 |    * modal container id; confirm/tighten it via live Playwright MCP before this
+  2046 |    * method is enabled (its only caller, Hana_T2008, is currently test.fixme).
+  2047 |    */
+  2048 |   async verifyProductImageInOrderDetailsPopupMatches(
+  2049 |     webAdminImageRef: string,
+  2050 |   ): Promise<void> {
+  2051 |     const token = (webAdminImageRef || "")
+  2052 |       .trim()
+  2053 |       .split(/[\\/]/)
+  2054 |       .pop()!
+  2055 |       .replace(/\.[a-z0-9]+$/i, "")
+  2056 |       .replace(/^v\d+_?/i, "")
+  2057 |       .trim();
+  2058 |     if (!token) {
+  2059 |       throw new Error(
+  2060 |         `Could not derive a Cloudinary image token from the Web Admin image reference "${webAdminImageRef}".`,
+  2061 |       );
+  2062 |     }
+  2063 |     const modalImages = this.page.locator("div#full-view-modal-body img");
+  2064 |     await modalImages.first().waitFor({ state: "visible", timeout: 15000 });
+  2065 |     const count = await modalImages.count();
+```
