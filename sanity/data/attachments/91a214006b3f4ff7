@@ -1,0 +1,241 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: customerPortalPaymentTestcases\Hana_T_CustomerPortalPaymentWithExistingCustomer.spec.ts >> Hana_T Customer Portal Payment with Existing Customer Functionality Test
+- Location: tests\customerPortalPaymentTestcases\Hana_T_CustomerPortalPaymentWithExistingCustomer.spec.ts:67:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  10  | import { faker } from "@faker-js/faker";
+  11  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  12  | import { customerPage } from "../../pageObjects_HanaPOS/customerPage";
+  13  | import { allure } from "allure-playwright";
+  14  | 
+  15  | let testData: any;
+  16  | let config: TestConfig;
+  17  | let loginPage: LoginPage;
+  18  | let hanadashboardpage: HanaDashboardPage;
+  19  | let phoneorderpage: phoneOrderPage;
+  20  | let orderconfirmationpage: orderConfirmationPage;
+  21  | let RecentOrdersPage: recentOrdersPage;
+  22  | let playwrightbase: playwrightBaseClass;
+  23  | let customerpage: customerPage;
+  24  | 
+  25  | // Testdata:
+  26  | let deliverydate: string;
+  27  | let invoicenumber: string;
+  28  | let salestaxamount: string;
+  29  | let deliveryfeeamount: string;
+  30  | let relayfeeamount: string;
+  31  | let discountamount: string;
+  32  | let totalamount: string;
+  33  | let customerprivatenote: string;
+  34  | 
+  35  | // Recipient Details:
+  36  | const recipientFirstName = generateRandomTestData.getFirstName();
+  37  | const recipientLastName = generateRandomTestData.getlastName();
+  38  | const recipientfullname = recipientFirstName + " " + recipientLastName;
+  39  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  40  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  41  | let recipientfulladdress: string;
+  42  | 
+  43  | test.beforeAll(() => {
+  44  |   testData = DataProvider.getTestDataFromJson(
+  45  |     "testData/phoneOrderDeliveryTestData.json",
+  46  |   );
+  47  | });
+  48  | 
+  49  | test.beforeEach(async ({ page }) => {
+  50  |   config = new TestConfig();
+  51  |   loginPage = new LoginPage(page);
+  52  |   hanadashboardpage = new HanaDashboardPage(page);
+  53  |   RecentOrdersPage = new recentOrdersPage(page);
+  54  |   phoneorderpage = new phoneOrderPage(page);
+  55  |   orderconfirmationpage = new orderConfirmationPage(page);
+  56  |   playwrightbase = new playwrightBaseClass(page);
+  57  |   await allure.feature("Customer Portal -> Payments");
+  58  |   customerpage = new customerPage(page);
+  59  | });
+  60  | 
+  61  | test.afterEach(async ({ page, context }) => {
+  62  |  // await context.close();
+  63  | });
+  64  | 
+  65  | 
+  66  | 
+  67  | test(
+  68  |   "Hana_T Customer Portal Payment with Existing Customer Functionality Test",
+  69  |   { tag: ["@sanity","@regression", "@smoke", "@customerportal"] },
+  70  |   async ({ page }) => {
+  71  |     // Environment/config limitation (confirmed with product owner): this tenant
+  72  |     // has no merchant/gateway key configured, so a Credit Card payment cannot be
+  73  |     // processed end-to-end. The Customer Portal Make Payment flow settles a saved
+  74  |     // credit card through the gateway, which fails on this shop. Mark this test
+  75  |     // SKIPPED (not FAILED) so it does not inflate the smoke fail count — genuine
+  76  |     // non-credit-card failures still surface. Re-enable when running against a
+  77  |     // shop with a configured merchant key.
+  78  |     // FIX (local): un-skipped so the test RUNS to completion and FAILS at the
+  79  |     // final step — customerPortal.clickMakePaymentSubmit() -> success-toast
+  80  |     // verification. On this tenant (no merchant/gateway key) the saved-card submit
+  81  |     // cannot settle through the gateway, so no success toast appears and the step
+  82  |     // fails. This surfaces the real credit-card-submit failure instead of a skip.
+  83  |     // Re-enable the skip (uncomment below) when running on a non-gateway shop.
+  84  |     // test.skip(
+  85  |     //   true,
+  86  |     //   "Credit Card payment cannot be processed on this shop: the merchant/gateway key is not configured for the tenant, so the Customer Portal saved-card payment cannot settle through the gateway and no CC payment can be made. Re-enable when running against a shop with a configured merchant key.",
+  87  |     // );
+  88  | 
+  89  |     // Business Step 1: Login into POS and verify the order details
+  90  |     await test.step("Login into POS and verify the order details", async () => {
+> 91  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  92  |       await loginPage.loginToHanaDashboard(
+  93  |         config.username,
+  94  |         config.password,
+  95  |         config.environment,
+  96  |         config.dashboardUrl,
+  97  |       );
+  98  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  99  |     });
+  100 | 
+  101 |     // Business Step 2: Select shopname option on Hana Dashboard
+  102 |     await test.step("Select shopname option on Hana Dashboard", async () => {
+  103 |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  104 |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  105 |     });
+  106 | 
+  107 |     // Business Step 3: Mouse hover over New Order button and click Order entry button then verify phone order page is displayed
+  108 |     await test.step("Mouse hover over New Order button and click Order entry button then verify phone order page is displayed", async () => {
+  109 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  110 |       await hanadashboardpage.clickOnOrderEntryButton();
+  111 |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  112 |     });
+  113 | 
+  114 |     // Business Step 4: Select and verify the shopname dropdown field on phone order page
+  115 |     await test.step("Select and verify the shopname dropdown field on phone order page", async () => {
+  116 |       await phoneorderpage.selectShopNameDropdown(config.shopname);
+  117 |       await phoneorderpage.verifySelectedShopname(config.shopname);
+  118 |     });
+  119 | 
+  120 |     // Business Step 5: Select and verify the sales person dropdown field on phone order page
+  121 |     await test.step("Select and verify the sales person dropdown field on phone order page", async () => {
+  122 |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  123 |       await phoneorderpage.verifySelectedSalesPerson(testData.salesperson);
+  124 |     });
+  125 | 
+  126 |     // Business Step 6: Clicks on the delivery tab
+  127 |     await test.step("Clicks on the delivery tab", async () => {
+  128 |       await phoneorderpage.clickOnDeliveryTab();
+  129 |     });
+  130 | 
+  131 |     // Business Step 7: Search and select the customer name then verify the values entered
+  132 |     await test.step("Search and select the customer name then verify the values entered", async () => {
+  133 |       await phoneorderpage.searchAndSelectCustomer(testData.customername);
+  134 | 
+  135 |       await phoneorderpage.verifyCustomerFirstnameTextboxValue(
+  136 |         testData.customerfirstname,
+  137 |       );
+  138 |       await phoneorderpage.verifyCustomerLastnameTextboxValue(
+  139 |         testData.customerlastname,
+  140 |       );
+  141 |       await phoneorderpage.verifyCustomerCompanynameTextboxValue(
+  142 |         testData.customercompanyname,
+  143 |       );
+  144 |       await phoneorderpage.verifyCustomerEmailTextboxValue(
+  145 |         testData.customeremailid,
+  146 |       );
+  147 |       await phoneorderpage.verifyCustomerAddress1TextboxValue(
+  148 |         testData.customeraddress1,
+  149 |       );
+  150 |       await phoneorderpage.verifyCustomerAddress2TextboxValue(
+  151 |         testData.customeraddress2,
+  152 |       );
+  153 |       await phoneorderpage.verifyCustomerZipcodeTextboxValue(
+  154 |         testData.customerzipcode,
+  155 |       );
+  156 |       await phoneorderpage.verifyCustomerCityTextboxValue(
+  157 |         testData.customercity,
+  158 |       );
+  159 |       await phoneorderpage.verifyCustomerStateTextboxValue(
+  160 |         testData.customerstate,
+  161 |       );
+  162 |       await phoneorderpage.verifyCustomerPhoneNumber1TextboxValue(
+  163 |         testData.customerphonenumber1,
+  164 |       );
+  165 |       await phoneorderpage.verifyCustomerPhoneNumber1ExtensionTextboxValue(
+  166 |         testData.customerphonenumber1ext,
+  167 |       );
+  168 |       await phoneorderpage.verifyCustomerPhoneNumber2TextboxValue(
+  169 |         testData.customerphonenumber2,
+  170 |       );
+  171 |       await phoneorderpage.verifyCustomerPhoneNumber2ExtensionTextboxValue(
+  172 |         testData.customerphonenumber2ext,
+  173 |       );
+  174 |     });
+  175 | 
+  176 |     // Business Step 8: Clicks the delivery tab and verify the recipient section details
+  177 |     await test.step("Clicks the delivery tab and verify the recipient section details", async () => {
+  178 |       let recipientaddress1 = testData.recipientaddress01.recipientaddress1;
+  179 |       let citystatezipcodecountrycode =
+  180 |         testData.recipientaddress01.recipientcitystatezipcodecountry;
+  181 |       let recipientStreetAddress2 = generateRandomTestData.getRandomAddress();
+  182 |       recipientfulladdress =
+  183 |         recipientaddress1 +
+  184 |         " " +
+  185 |         recipientStreetAddress2 +
+  186 |         " " +
+  187 |         citystatezipcodecountrycode;
+  188 | 
+  189 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  190 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  191 |       await phoneorderpage.searchRecipientAddress1FieldPhoneOrderPage(
+```

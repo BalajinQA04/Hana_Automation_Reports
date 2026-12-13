@@ -1,0 +1,170 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2366_Footer_Hospital_AddComplete_Persist_Functionality_Test.spec.ts >> Hana_T2366 | HANA-TC-2366 | Adding a complete Hospital/Nursing Home record persists across reload
+- Location: tests\webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2366_Footer_Hospital_AddComplete_Persist_Functionality_Test.spec.ts:52:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2366 | HANA-TC-2366
+  3   |  * Web Admin > Settings > Footer > Hospital and Nursing Homes —
+  4   |  * "Add a complete record + verify persistence" — Functionality.
+  5   |  *
+  6   |  * Adds a complete Hospital/Nursing Home record (Description + State), saves,
+  7   |  * reloads, and confirms the row persisted. Deletes the QA row in cleanup.
+  8   |  *
+  9   |  * ⚠ NOTES (MCP-verified live 2026-09-25):
+  10  |  *  - Grid save is SILENT (no toast — "FOOTER-BUG-02"); success verified via the
+  11  |  *    save API response (Status === 1). State is a Kendo dropdown of full state
+  12  |  *    NAMES → "Missouri" (manual case "MO" is the abbreviation).
+  13  |  *  - Run HEADED; footer suites run --workers=1.
+  14  |  *
+  15  |  * Source AIO steps: 26808..26815.
+  16  |  * Author: Balaji N
+  17  |  */
+  18  | import { test } from "@playwright/test";
+  19  | import { allure } from "allure-playwright";
+  20  | import { LoginPage } from "../../../../pageObjects_HanaPOS/loginPage";
+  21  | import { HanaDashboardPage } from "../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  22  | import { webadminHomePage } from "../../../../pageObjects_HanaPOS/webadminHomePage";
+  23  | import { webadminSettingsPage } from "../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  24  | import { TestConfig } from "../../../../testConfig";
+  25  | import { DataProvider } from "../../../../utilities/dataprovider";
+  26  | 
+  27  | let config: TestConfig;
+  28  | let loginPage: LoginPage;
+  29  | let dashboard: HanaDashboardPage;
+  30  | let webadminhome: webadminHomePage;
+  31  | let settings: webadminSettingsPage;
+  32  | let testData: any;
+  33  | 
+  34  | test.beforeAll(() => {
+  35  |   testData = DataProvider.getTestDataFromJson("testData/footerConfigurationTestData.json");
+  36  | });
+  37  | 
+  38  | test.beforeEach(async ({ page }) => {
+  39  |   config = new TestConfig();
+  40  |   loginPage = new LoginPage(page);
+  41  |   dashboard = new HanaDashboardPage(page);
+  42  |   webadminhome = new webadminHomePage(page);
+  43  |   settings = new webadminSettingsPage(page);
+  44  |   await allure.feature("Web Admin Module - Settings - Footer");
+  45  |   await allure.story("Footer - Hospital and Nursing Homes - Add complete record + persist (Functionality)");
+  46  | });
+  47  | 
+  48  | test.afterEach(async ({ context }) => {
+  49  |   await context.close();
+  50  | });
+  51  | 
+  52  | test(
+  53  |   "Hana_T2366 | HANA-TC-2366 | Adding a complete Hospital/Nursing Home record persists across reload",
+  54  |   { tag: ["@regression", "@webadmin", "@sanity", "@webadmin_settings"] },
+  55  |   async ({ page }) => {
+  56  |     test.info().annotations.push(
+  57  |       { type: "manual-case", description: "HANA-TC-2366" },
+  58  |       { type: "traceability", description: "AIO-26808..26815" },
+  59  |       {
+  60  |         type: "verification-method",
+  61  |         description:
+  62  |           "Grid save is silent (no toast — FOOTER-BUG-02); success verified via the save API response (Status===1).",
+  63  |       },
+  64  |     );
+  65  |     test.setTimeout(600000);
+  66  | 
+  67  |     const name = testData.hospitalName as string;
+  68  |     let added = false;
+  69  | 
+  70  |     try {
+  71  |       await test.step("AIO-26808/26809 | Steps 1-2: Launch Hana POS and log in → Expected: Hana Dashboard displayed", async () => {
+> 72  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  73  |         await loginPage.loginToHanaDashboard(
+  74  |           config.username,
+  75  |           config.password,
+  76  |           config.environment,
+  77  |           config.dashboardUrl,
+  78  |         );
+  79  |         await dashboard.verifyHomeIconIsDisplayed();
+  80  |         await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  81  |         await dashboard.verifySelectedShop(testData.shopname);
+  82  |       });
+  83  | 
+  84  |       await test.step("AIO-26810 | Step 3: Navigate to Configuration > WebAdmin > Settings > Footer → Expected: Footer page displayed with all sections", async () => {
+  85  |         await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  86  |         await webadminhome.verifyWebAdminHomePageIsDisplayed();
+  87  |         await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  88  |         await settings.verifyHospitalHomesGridDisplayed();
+  89  |       });
+  90  | 
+  91  |       await test.step("AIO-26811 | Step 4: Note the current Hospital grid row count → Expected: baseline recorded", async () => {
+  92  |         const baseline = await settings.getHospitalHomesRowCount();
+  93  |         console.log(`Baseline Hospital row count: ${baseline}.`);
+  94  |       });
+  95  | 
+  96  |       await test.step(`AIO-26812 | Step 5: Click "Add new record", enter Description "${name}" and State "${testData.recordState}" → Expected: the entered values are visible`, async () => {
+  97  |         await settings.clickAddNewHospitalHomeRecord();
+  98  |         await settings.verifyFooterEditorPopupDisplayed(testData.hospitalAddPopupTitle);
+  99  |         await settings.fillHospitalHomeForm({
+  100 |           description: name,
+  101 |           address: "",
+  102 |           city: "",
+  103 |           state: testData.recordState,
+  104 |           zipcode: "",
+  105 |           phone: "",
+  106 |         });
+  107 |         await settings.verifyFooterEditorDescriptionValue(name);
+  108 |       });
+  109 | 
+  110 |       await test.step("AIO-26813 | Step 6: Click Save → Expected: the dialog closes and the save succeeds (silent save; API Status===1)", async () => {
+  111 |         await settings.saveHospitalHomeAndReturnId();
+  112 |         added = true;
+  113 |       });
+  114 | 
+  115 |       await test.step(`AIO-26814 | Step 7: Hard-reload the page → Expected: the grid still contains the "${name}" row`, async () => {
+  116 |         await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  117 |         await settings.verifyHospitalHomeRowDisplayed(name);
+  118 |       });
+  119 |     } finally {
+  120 |       await test.step("AIO-26815 | Step 8: Cleanup — delete the QA-TEST Hospital row to restore baseline", async () => {
+  121 |         if (!added) return;
+  122 |         try {
+  123 |           await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  124 |           await settings.deleteHospitalHomeByDescription(name);
+  125 |           await settings.verifyHospitalHomeRowNotDisplayed(name);
+  126 |         } catch (err: any) {
+  127 |           console.log(`⚠️ Hospital cleanup failed: ${err?.message || err}`);
+  128 |         }
+  129 |       });
+  130 |     }
+  131 |   },
+  132 | );
+  133 | 
+```

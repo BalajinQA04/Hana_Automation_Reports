@@ -1,0 +1,243 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1985_WebAdmin_Products_EditProduct_ProductGallery_DeleteImage_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Product Gallery - Delete Image >> Hana_T1985 | HANA-TC-1985 | Edit Product - seed one gallery image, delete it, Update, and verify the gallery returns to empty (persists on reopen)
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1985_WebAdmin_Products_EditProduct_ProductGallery_DeleteImage_Functionality_Test.spec.ts:48:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1985 | HANA-TC-1985
+  3   |  * Web Admin > Products > Edit Product > Product Gallery > Delete Image —
+  4   |  * Functionality
+  5   |  *
+  6   |  * Verifies the florist can DELETE an image from a product's Product Gallery and
+  7   |  * that the removal persists after Update.
+  8   |  *
+  9   |  * Live flow (MCP-verified 2026-08-07 on hanafloralpos3.com, Automation Shop —
+  10  |  * same gallery as HANA-TC-1984): Edit Product → Gallery tab
+  11  |  * (a[href="#tab-GalleryImages"]) → "Add image" (#FileUploadGalleryImage) opens
+  12  |  * the Cloudinary Upload Widget → uploaded tiles render in
+  13  |  * #galleryImagesContainer, each with a
+  14  |  * button.delete-inspiration-img.removeImageProposal remove control → deleting a
+  15  |  * tile drops the count → product Update persists (SaveProductImages).
+  16  |  *
+  17  |  * As the AIO specifies, this spec first SEEDS one test gallery image
+  18  |  * (prerequisite), then deletes it, Updates, and verifies the gallery is empty
+  19  |  * again (and stays empty on reopen). The precondition product is seeded via
+  20  |  * createWebProduct and deleted in cleanup, so the tenant is always restored.
+  21  |  *
+  22  |  * Author: Balaji N
+  23  |  */
+  24  | import { test } from "../../fixtures/hanaPosFixtures";
+  25  | import { allure } from "allure-playwright";
+  26  | import { DataProvider } from "../../../utilities/dataprovider";
+  27  | import { CreatedWebProduct } from "../../fixtures/productFactory";
+  28  | 
+  29  | const testData: any = DataProvider.getTestDataFromJson(
+  30  |   "testData/webAdminEditProductTestData.json",
+  31  | );
+  32  | const SHARED_TAGS = testData.common.tags as string[];
+  33  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  34  | const GALLERY_IMAGE = testData.productGalleryDelete.image as string;
+  35  | 
+  36  | test.describe("Web Admin - Products - Edit Product - Product Gallery - Delete Image", () => {
+  37  |   test.beforeEach(async () => {
+  38  |     await allure.feature("Web Admin - Products");
+  39  |     await allure.story(
+  40  |       "Edit Product - Product Gallery - Delete Image - Functionality",
+  41  |     );
+  42  |   });
+  43  | 
+  44  |   test.afterEach(async ({ teardownHanaPos }) => {
+  45  |     await teardownHanaPos();
+  46  |   });
+  47  | 
+  48  |   test(
+  49  |     "Hana_T1985 | HANA-TC-1985 | Edit Product - seed one gallery image, delete it, Update, and verify the gallery returns to empty (persists on reopen)",
+  50  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  51  |     async ({
+  52  |       page,
+  53  |       config,
+  54  |       loginPage,
+  55  |       hanaDashboardPage,
+  56  |       webAdminHome,
+  57  |       webAdminProducts,
+  58  |       createWebProduct,
+  59  |       deleteWebProductFixture,
+  60  |     }) => {
+  61  |       test.info().annotations.push(
+  62  |         { type: "manual-case", description: "HANA-TC-1985" },
+  63  |         { type: "traceability", description: "AIO-23715..23723" },
+  64  |       );
+  65  |       const shopName = config.shopname;
+  66  |       let product: CreatedWebProduct;
+  67  |       // A freshly created product already has one baseline gallery tile (its
+  68  |       // primary/variant image rendered as a deletable tile), so the gallery is
+  69  |       // NOT empty at the start. Everything is asserted relative to this
+  70  |       // baseline: add a test image (baseline+1), delete it, return to baseline.
+  71  |       let baselineCount = 0;
+  72  | 
+  73  |       await test.step("AIO-23715 | Step 1: Launch Hana POS application using the URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 74  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  75  |         await loginPage.loginPageIsDisplayed();
+  76  |       });
+  77  | 
+  78  |       await test.step("AIO-23716 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana POS Dashboard is displayed", async () => {
+  79  |         await loginPage.loginToHanaDashboard(
+  80  |           config.username,
+  81  |           config.password,
+  82  |           config.environment,
+  83  |           config.dashboardUrl,
+  84  |         );
+  85  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  86  |       });
+  87  | 
+  88  |       await test.step("AIO-23717 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed at /admin/OrderDashBoard", async () => {
+  89  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  90  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  91  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  92  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  93  |       });
+  94  | 
+  95  |       await test.step("AIO-23718 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  96  |         await webAdminHome.clickOnProductsMenu();
+  97  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  98  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  99  |       });
+  100 | 
+  101 |       await test.step("AIO-23719 | Step 5: Select 'Automation Shop' from the Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  102 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  103 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  104 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  105 |       });
+  106 | 
+  107 |       await test.step("Precondition (added): create a fresh Web-published test product to hold a gallery image", async () => {
+  108 |         product = await createWebProduct({ label: "HANA-TC-1985 precondition" });
+  109 |         await page.goto(POS_PRODUCTS_URL);
+  110 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  111 |         await webAdminProducts.searchWebProduct(product.productCode);
+  112 |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  113 |       });
+  114 | 
+  115 |       await test.step("AIO-23720 | Step 6: Click the edit (pencil) icon for the test product with gallery images → Expected: Edit Product form is displayed with the Product Gallery", async () => {
+  116 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  117 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  118 |           product.productName,
+  119 |         );
+  120 |         await webAdminProducts.clickOnGalleryTabOnProductEditPage();
+  121 |         await webAdminProducts.verifyGallerySectionDisplayed();
+  122 |         // Capture the baseline gallery image count (a fresh product already has
+  123 |         // one tile — its primary/variant image). All later assertions are
+  124 |         // relative to this baseline.
+  125 |         baselineCount = await webAdminProducts.getGalleryImageCount();
+  126 |       });
+  127 | 
+  128 |       await test.step(`AIO-23721 | Step 7 (prerequisite): Upload one test image ("${GALLERY_IMAGE}") to the Product Gallery → Expected: the test image is added to the gallery (count grows by one)`, async () => {
+  129 |         await webAdminProducts.addGalleryImageViaCloudinary(GALLERY_IMAGE);
+  130 |         await webAdminProducts.verifyGalleryImageCount(baselineCount + 1);
+  131 |         // Persist the seeded image so the delete acts on a saved gallery image.
+  132 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  133 |         await allure.attachment(
+  134 |           "AIO-23721 Seed gallery image - Update Product API response",
+  135 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  136 |           "text/plain",
+  137 |         );
+  138 |         await webAdminHome.clickOnProductsMenu();
+  139 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  140 |         await webAdminProducts.searchWebProduct(product.productCode);
+  141 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  142 |         await webAdminProducts.clickOnGalleryTabOnProductEditPage();
+  143 |         await webAdminProducts.verifyGalleryImageCount(baselineCount + 1);
+  144 |       });
+  145 | 
+  146 |       await test.step("AIO-23722 | Step 8: Click the delete / remove icon for the test gallery image → Expected: the test gallery image is removed from the gallery (count returns to baseline)", async () => {
+  147 |         await webAdminProducts.deleteLastGalleryImage();
+  148 |         await webAdminProducts.verifyGalleryImageCount(baselineCount);
+  149 |       });
+  150 | 
+  151 |       await test.step("AIO-23723 | Step 9: Click the Update button → Expected: Product is saved successfully with the test gallery image removed (removal persists on reopen)", async () => {
+  152 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  153 |         await webAdminProducts.verifyLastUpdateProductApiSucceeded();
+  154 |         await allure.attachment(
+  155 |           "AIO-23723 Delete gallery image - Update Product API response",
+  156 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  157 |           "text/plain",
+  158 |         );
+  159 |         await webAdminHome.clickOnProductsMenu();
+  160 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  161 |         await webAdminProducts.searchWebProduct(product.productCode);
+  162 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  163 |         await webAdminProducts.clickOnGalleryTabOnProductEditPage();
+  164 |         await webAdminProducts.verifyGalleryImageCount(baselineCount);
+  165 |       });
+  166 | 
+  167 |       await test.step("Cleanup (added): delete the test product", async () => {
+  168 |         await page.goto(POS_PRODUCTS_URL);
+  169 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  170 |         await deleteWebProductFixture(product);
+  171 |       });
+  172 |     },
+  173 |   );
+  174 | });
+```

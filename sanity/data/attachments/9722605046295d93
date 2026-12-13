@@ -1,0 +1,217 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T2012_WebAdmin_Products_POSIntegration_BestSellingToggleWebsiteVerification_Functionality_Test.spec.ts >> Web Admin - Products - POS Integration - Best Selling Toggle Website Verification >> Hana_T2012 | HANA-TC-2012 | A Best Selling = ON product is displayed in the storefront 'Our Best Sellers' carousel
+- Location: tests\webadmin\webadminProductTestcases\Hana_T2012_WebAdmin_Products_POSIntegration_BestSellingToggleWebsiteVerification_Functionality_Test.spec.ts:72:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2012 | HANA-TC-2012
+  3   |  * Web Admin > Products > Products > POS Integration > Best Selling Product
+  4   |  * Toggle — Website Verification — Functionality.
+  5   |  *
+  6   |  * Confirms a product marked Best Selling = ON in Web Admin is displayed in the
+  7   |  * storefront "Our Best Sellers" carousel.
+  8   |  *
+  9   |  * ── STRATEGY (sibling of the shipped HANA-TC-2003) ──
+  10  |  * The Web Admin Products grid's default view shows the NEWEST products, not the
+  11  |  * older catalog best-sellers that populate the carousel. So this spec discovers
+  12  |  * a best-seller from the live storefront carousel, independently confirms that
+  13  |  * product carries the "Best Seller" badge in the Web Admin Products list (the
+  14  |  * AIO "note an existing Best Selling product" step), and finally asserts its
+  15  |  * carousel membership — proving the Web Admin ↔ storefront best-sellers
+  16  |  * integration with stable existing data (no seeding / no propagation lag).
+  17  |  *
+  18  |  * ── ENVIRONMENT NOTE ──
+  19  |  * Storefront WAF-blocks HEADLESS automation — run in the HEADED project. AIO
+  20  |  * cites automationshop.hanawebsites.com (dead); the live storefront is
+  21  |  * www.hanawebsites.com.
+  22  |  *
+  23  |  * Source AIO range: 23964..23972.
+  24  |  * Author: Balaji N
+  25  |  */
+  26  | import { test, BrowserContext, Page } from "@playwright/test";
+  27  | import { allure } from "allure-playwright";
+  28  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  29  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  30  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  31  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  32  | import { homePage } from "../../../pageObjects_Website/homePage";
+  33  | import { TestConfig } from "../../../testConfig";
+  34  | import { DataProvider } from "../../../utilities/dataprovider";
+  35  | 
+  36  | const testData: any = DataProvider.getTestDataFromJson(
+  37  |   "testData/webAdminEditProductTestData.json",
+  38  | );
+  39  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  40  | 
+  41  | let config: TestConfig;
+  42  | let posContext: BrowserContext;
+  43  | let posPage: Page;
+  44  | let loginPage: LoginPage;
+  45  | let hanaDashboardPage: HanaDashboardPage;
+  46  | let webAdminHome: webadminHomePage;
+  47  | let webAdminProducts: webadminProductPage;
+  48  | 
+  49  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_products"];
+  50  | const AUTOMATION_SHOP_STOREFRONT = "https://www.hanawebsites.com/";
+  51  | 
+  52  | test.describe("Web Admin - Products - POS Integration - Best Selling Toggle Website Verification", () => {
+  53  |   test.beforeEach(async ({ browser }) => {
+  54  |     config = new TestConfig();
+  55  |     posContext = await browser.newContext();
+  56  |     posPage = await posContext.newPage();
+  57  |     loginPage = new LoginPage(posPage);
+  58  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  59  |     webAdminHome = new webadminHomePage(posPage);
+  60  |     webAdminProducts = new webadminProductPage(posPage);
+  61  |     await allure.feature("Web Admin - Products");
+  62  |     await allure.story("POS Integration - Best Selling Toggle Website Verification - Functionality");
+  63  |   });
+  64  | 
+  65  |   test.afterEach(async () => {
+  66  |     if (posContext) {
+  67  |       await posContext.close();
+  68  |       posContext = undefined as any;
+  69  |     }
+  70  |   });
+  71  | 
+  72  |   test(
+  73  |     "Hana_T2012 | HANA-TC-2012 | A Best Selling = ON product is displayed in the storefront 'Our Best Sellers' carousel",
+  74  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  75  |     async () => {
+  76  |       test.info().annotations.push(
+  77  |         { type: "manual-case", description: "HANA-TC-2012" },
+  78  |         { type: "traceability", description: "AIO-23964..23972" },
+  79  |         {
+  80  |           type: "environment",
+  81  |           description:
+  82  |             "Storefront WAF blocks headless — run in the HEADED project. AIO's automationshop.hanawebsites.com is dead; live storefront is www.hanawebsites.com.",
+  83  |         },
+  84  |         {
+  85  |           type: "strategy",
+  86  |           description:
+  87  |             "Best-seller candidate discovered from the live carousel then independently confirmed " +
+  88  |             "as Best Seller in the Web Admin Products list (grid default view shows newest products, " +
+  89  |             "not older catalog best-sellers) — stable existing data, no seeding/propagation lag.",
+  90  |         },
+  91  |       );
+  92  |       const shopName = config.shopname;
+  93  |       let candidates: string[] = [];
+  94  |       let chosenBestSeller = "";
+  95  | 
+  96  |       await test.step("AIO-23964/23965 | Steps 1-2: Launch Hana POS and log in → Expected: Dashboard is displayed", async () => {
+> 97  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  98  |         await loginPage.loginToHanaDashboard(
+  99  |           config.username,
+  100 |           config.password,
+  101 |           config.environment,
+  102 |           config.dashboardUrl,
+  103 |         );
+  104 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-23966 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed", async () => {
+  108 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  109 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  110 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  111 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  112 |       });
+  113 | 
+  114 |       await test.step("AIO-23967/23968 | Steps 4-5: Open Products for Automation Shop → Expected: Products list is displayed", async () => {
+  115 |         await webAdminHome.clickOnProductsMenu();
+  116 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  117 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  118 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  119 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  120 |       });
+  121 | 
+  122 |       let websitePage: Page;
+  123 |       await test.step(`AIO-23970/23971 | Steps 7-8: Open the storefront home (${AUTOMATION_SHOP_STOREFRONT}) and scroll to 'Our Best Sellers' → Expected: Best Sellers carousel is displayed with products`, async () => {
+  124 |         websitePage = await posContext.newPage();
+  125 |         await websitePage.goto(`${AUTOMATION_SHOP_STOREFRONT}?_=${Date.now()}`);
+  126 |         await websitePage.waitForLoadState("networkidle").catch(() => undefined);
+  127 |         const storefront = new homePage(websitePage);
+  128 |         await storefront.isShopLogoDisplayed();
+  129 |         await storefront.verifyBestSellersSectionIsDisplayed();
+  130 |         candidates = (await storefront.getBestSellersCarouselProductNames())
+  131 |           .map((n) => n.replace(/\s*\$[\d.,]+\s*$/, "").trim())
+  132 |           .filter(Boolean);
+  133 |         if (candidates.length === 0) {
+  134 |           throw new Error(
+  135 |             "The 'Our Best Sellers' carousel rendered no product names — cannot verify the integration.",
+  136 |           );
+  137 |         }
+  138 |         test.info().annotations.push({
+  139 |           type: "data-evidence",
+  140 |           description: `Best-seller carousel candidates: ${candidates.join(", ")}`,
+  141 |         });
+  142 |       });
+  143 | 
+  144 |       await test.step("AIO-23969 | Step 6: Confirm an existing Best Selling = ON product from the Web Admin Products list (carries the 'Best Seller' badge) → Expected: a best-selling product is identified", async () => {
+  145 |         for (const candidate of candidates) {
+  146 |           try {
+  147 |             await posPage.goto(POS_PRODUCTS_URL);
+  148 |             await webAdminProducts.waitForPageToBeStableReadyState();
+  149 |             await webAdminProducts.searchWebProduct(candidate);
+  150 |             await webAdminProducts.verifyProductVisibleInGrid(candidate);
+  151 |             await webAdminProducts.verifyProductBestSellerBadgeInGrid(candidate, true);
+  152 |             chosenBestSeller = candidate;
+  153 |             break;
+  154 |           } catch {
+  155 |             // Not this candidate (ambiguous name / not badged in grid) — try next.
+  156 |           }
+  157 |         }
+  158 |         if (!chosenBestSeller) {
+  159 |           throw new Error(
+  160 |             `None of the carousel products [${candidates.join(", ")}] could be confirmed with a 'Best Seller' badge in the Web Admin Products list.`,
+  161 |           );
+  162 |         }
+  163 |         test.info().annotations.push({
+  164 |           type: "data-evidence",
+  165 |           description: `Confirmed Best Seller in Web Admin Products list: '${chosenBestSeller}'.`,
+  166 |         });
+  167 |       });
+  168 | 
+  169 |       await test.step("AIO-23972 | Step 9: Verify the Best Selling product is displayed in the 'Our Best Sellers' carousel → Expected: the product is present in the carousel", async () => {
+  170 |         const storefront = new homePage(websitePage);
+  171 |         await storefront.verifyProductInBestSellersCarousel(
+  172 |           AUTOMATION_SHOP_STOREFRONT,
+  173 |           chosenBestSeller,
+  174 |           true,
+  175 |         );
+  176 |       });
+  177 |     },
+  178 |   );
+  179 | });
+  180 | 
+```

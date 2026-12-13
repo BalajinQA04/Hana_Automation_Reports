@@ -1,0 +1,255 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T2014_WebAdmin_Products_POSIntegration_InventoryUpdateReflectedInPosStock_Functionality_Test.spec.ts >> Web Admin - Products - POS Integration - Inventory Update Reflected in POS Stock >> Hana_T2014 | HANA-TC-2014 | A Web Admin inventory update reflects in the product's POS-enforced stock count, then is reverted
+- Location: tests\webadmin\webadminProductTestcases\Hana_T2014_WebAdmin_Products_POSIntegration_InventoryUpdateReflectedInPosStock_Functionality_Test.spec.ts:71:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e10]:
+      - generic [ref=e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+        - generic [ref=e18]:
+          - textbox "Username" [ref=e20]
+          - textbox "Password" [ref=e22]
+          - generic [ref=e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e32]:
+        - img "Hana Software" [ref=e33]
+        - generic [ref=e34]:
+          - text: Need Help?
+          - paragraph [ref=e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2014 | HANA-TC-2014
+  3   |  * Web Admin > Products > Products > POS Integration > Inventory Update in
+  4   |  * WebAdmin Reflected in POS Product Stock — Functionality.
+  5   |  *
+  6   |  * Seeds a throwaway product, makes it stock-tracked with Enforce POS Stock
+  7   |  * Control ON (so its Product Level Inventory #txtInventory is the figure POS
+  8   |  * reads/enforces), notes the baseline count, applies a New/Damaged stock update
+  9   |  * in Web Admin, reopens the product and confirms the POS-enforced stock count
+  10  |  * reflects the update, then reverts the update and deletes the product.
+  11  |  *
+  12  |  * AIO 23990 "inventory update button" maps to the Inventory tab inline Apply
+  13  |  * control; the product-level inventory (with Enforce POS Stock Control ON) is
+  14  |  * the POS stock figure — no separate pure-POS stock-count screen exists
+  15  |  * (aio-gap). Runs headed.
+  16  |  *
+  17  |  * Source AIO range: 23984..23993.
+  18  |  * Author: Balaji N
+  19  |  */
+  20  | import { test, BrowserContext, Page } from "@playwright/test";
+  21  | import { allure } from "allure-playwright";
+  22  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  23  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  24  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  25  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  26  | import { TestConfig } from "../../../testConfig";
+  27  | import { DataProvider } from "../../../utilities/dataprovider";
+  28  | import {
+  29  |   createWebProduct,
+  30  |   deleteWebProduct,
+  31  |   CreatedWebProduct,
+  32  | } from "../../fixtures/productFactory";
+  33  | 
+  34  | const testData: any = DataProvider.getTestDataFromJson(
+  35  |   "testData/webAdminEditProductTestData.json",
+  36  | );
+  37  | const SHARED_TAGS = testData.common.tags as string[];
+  38  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  39  | const INV = testData.inventoryPosSync;
+  40  | 
+  41  | let config: TestConfig;
+  42  | let posContext: BrowserContext;
+  43  | let posPage: Page;
+  44  | let loginPage: LoginPage;
+  45  | let hanaDashboardPage: HanaDashboardPage;
+  46  | let webAdminHome: webadminHomePage;
+  47  | let webAdminProducts: webadminProductPage;
+  48  | 
+  49  | test.describe.configure({ mode: "serial", timeout: 900_000 });
+  50  | 
+  51  | test.describe("Web Admin - Products - POS Integration - Inventory Update Reflected in POS Stock", () => {
+  52  |   test.beforeEach(async ({ browser }) => {
+  53  |     config = new TestConfig();
+  54  |     posContext = await browser.newContext();
+  55  |     posPage = await posContext.newPage();
+  56  |     loginPage = new LoginPage(posPage);
+  57  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  58  |     webAdminHome = new webadminHomePage(posPage);
+  59  |     webAdminProducts = new webadminProductPage(posPage);
+  60  |     await allure.feature("Web Admin - Products");
+  61  |     await allure.story("POS Integration - Inventory Update Reflected in POS Product Stock - Functionality");
+  62  |   });
+  63  | 
+  64  |   test.afterEach(async () => {
+  65  |     if (posContext) {
+  66  |       await posContext.close();
+  67  |       posContext = undefined as any;
+  68  |     }
+  69  |   });
+  70  | 
+  71  |   test(
+  72  |     "Hana_T2014 | HANA-TC-2014 | A Web Admin inventory update reflects in the product's POS-enforced stock count, then is reverted",
+  73  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  74  |     async () => {
+  75  |       test.info().annotations.push(
+  76  |         { type: "manual-case", description: "HANA-TC-2014" },
+  77  |         { type: "traceability", description: "AIO-23984..23993" },
+  78  |         {
+  79  |           type: "aio-gap",
+  80  |           description:
+  81  |             "AIO-23992 'reflected in POS product information': no separate pure-POS stock-count " +
+  82  |             "screen is surfaced. With Enforce POS Stock Control ON, the product-level inventory " +
+  83  |             "(#txtInventory) IS the POS stock figure; the spec verifies it on reopen.",
+  84  |         },
+  85  |       );
+  86  |       const shopName = config.shopname;
+  87  |       let product: CreatedWebProduct | undefined;
+  88  | 
+  89  |       await test.step("AIO-23984/23985 | Steps 1-2: Launch Hana POS and log in → Expected: Dashboard is displayed", async () => {
+> 90  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  91  |         await loginPage.loginToHanaDashboard(
+  92  |           config.username,
+  93  |           config.password,
+  94  |           config.environment,
+  95  |           config.dashboardUrl,
+  96  |         );
+  97  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  98  |       });
+  99  | 
+  100 |       await test.step("AIO-23986 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed", async () => {
+  101 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  102 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  103 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  104 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-23987/23988 | Steps 4-5: Open Products for Automation Shop → Expected: Products list is displayed", async () => {
+  108 |         await webAdminHome.clickOnProductsMenu();
+  109 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  110 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  111 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  112 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  113 |       });
+  114 | 
+  115 |       await test.step(`Precondition (added): create a throwaway product and make it stock-tracked (Enforce POS Stock Control ON) with an initial count of ${INV.initialStock}`, async () => {
+  116 |         product = await createWebProduct(webAdminProducts, {
+  117 |           baseName: "QA Inventory Sync",
+  118 |           label: "HANA-TC-2014 precondition",
+  119 |           store: true,
+  120 |         });
+  121 |         await posPage.goto(POS_PRODUCTS_URL);
+  122 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  123 |         await webAdminProducts.searchWebProduct(product.productCode);
+  124 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  125 |         await webAdminProducts.clickOnInventoryTabOnProductEditPage();
+  126 |         await webAdminProducts.enableInventoryControlAndPosStockOnInventoryTab();
+  127 |         await webAdminProducts.setInitialProductLevelInventoryOnInventoryTab(
+  128 |           INV.initialStock,
+  129 |         );
+  130 |       });
+  131 | 
+  132 |       await test.step(`AIO-23989 | Step 6: Note the current inventory count → Expected: baseline count (${INV.initialStock}) noted`, async () => {
+  133 |         await posPage.goto(POS_PRODUCTS_URL);
+  134 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  135 |         await webAdminProducts.searchWebProduct(product!.productCode);
+  136 |         await webAdminProducts.openProductForEditFromGrid(product!.productName);
+  137 |         await webAdminProducts.clickOnInventoryTabOnProductEditPage();
+  138 |         await webAdminProducts.verifyProductLevelInventoryOnInventoryTab(
+  139 |           INV.initialStock,
+  140 |         );
+  141 |       });
+  142 | 
+  143 |       await test.step(`AIO-23990/23991 | Steps 7-8: Update the inventory quantity (New/Damaged +${INV.updateDelta}) and Apply → Expected: inventory updated successfully`, async () => {
+  144 |         await webAdminProducts.setNewOrDamagedStockDeltaOnInventoryTab(
+  145 |           INV.updateDelta,
+  146 |         );
+  147 |       });
+  148 | 
+  149 |       await test.step(`AIO-23992 | Step 9: Reopen the product and verify the POS-enforced stock reflects the update → Expected: Product Level Inventory = ${INV.expectedAfterUpdate}`, async () => {
+  150 |         await posPage.goto(POS_PRODUCTS_URL);
+  151 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  152 |         await webAdminProducts.searchWebProduct(product!.productCode);
+  153 |         await webAdminProducts.openProductForEditFromGrid(product!.productName);
+  154 |         await webAdminProducts.clickOnInventoryTabOnProductEditPage();
+  155 |         await webAdminProducts.verifyProductLevelInventoryOnInventoryTab(
+  156 |           INV.expectedAfterUpdate,
+  157 |         );
+  158 |       });
+  159 | 
+  160 |       await test.step(`AIO-23993 | Step 10: Revert the inventory to the original value (New/Damaged -${INV.updateDelta}) → Expected: count restored to ${INV.initialStock}`, async () => {
+  161 |         await webAdminProducts.setNewOrDamagedStockDeltaOnInventoryTab(
+  162 |           `-${INV.updateDelta}`,
+  163 |         );
+  164 |         await posPage.goto(POS_PRODUCTS_URL);
+  165 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  166 |         await webAdminProducts.searchWebProduct(product!.productCode);
+  167 |         await webAdminProducts.openProductForEditFromGrid(product!.productName);
+  168 |         await webAdminProducts.clickOnInventoryTabOnProductEditPage();
+  169 |         await webAdminProducts.verifyProductLevelInventoryOnInventoryTab(
+  170 |           INV.initialStock,
+  171 |         );
+  172 |       });
+  173 | 
+  174 |       await test.step("Cleanup (added): delete the throwaway product", async () => {
+  175 |         await posPage.goto(POS_PRODUCTS_URL);
+  176 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  177 |         if (product) {
+  178 |           await deleteWebProduct(webAdminProducts, product);
+  179 |         }
+  180 |       });
+  181 |     },
+  182 |   );
+  183 | });
+  184 | 
+```

@@ -1,0 +1,229 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3315_Recent_Orders_Filter_Invoice_Functionality.spec.ts >> Hana_T3315 | HANA-TC-3315 | Recent Orders -> Filter -> Invoice - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3315_Recent_Orders_Filter_Invoice_Functionality.spec.ts:38:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let config: TestConfig;
+  11  | let loginPage: LoginPage;
+  12  | let hanadashboardpage: HanaDashboardPage;
+  13  | let RecentOrdersPage: recentOrdersPage;
+  14  | 
+  15  | let unfilteredCount: number;
+  16  | let filteredCount: number;
+  17  | let capturedInvoice: string;
+  18  | 
+  19  | test.beforeAll(() => {
+  20  |   testData = DataProvider.getTestDataFromJson(
+  21  |     "testData/recentOrdersTestData.json"
+  22  |   );
+  23  | });
+  24  | 
+  25  | test.beforeEach(async ({ page }) => {
+  26  |   config = new TestConfig();
+  27  |   loginPage = new LoginPage(page);
+  28  |   hanadashboardpage = new HanaDashboardPage(page);
+  29  |   RecentOrdersPage = new recentOrdersPage(page);
+  30  |   await allure.feature("Recent Orders -> Filter");
+  31  |   await allure.story("Filter - Invoice - Functionality");
+  32  | });
+  33  | 
+  34  | test.afterEach(async ({ context }) => {
+  35  |   await context.close();
+  36  | });
+  37  | 
+  38  | test(
+  39  |   "Hana_T3315 | HANA-TC-3315 | Recent Orders -> Filter -> Invoice - Functionality",
+  40  |   {
+  41  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@filter"],
+  42  |   },
+  43  |   async ({ page }) => {
+  44  |     test.info().annotations.push(
+  45  |       { type: "manual-case", description: "HANA-TC-3315" },
+  46  |       { type: "traceability", description: "AIO-37601..AIO-37608" }
+  47  |     );
+  48  | 
+  49  |     // AIO-37601 | Step 1: Launch Hana POS
+  50  |     await test.step("AIO-37601 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 51  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  52  |     });
+  53  | 
+  54  |     // AIO-37602 | Step 2: Login
+  55  |     await test.step("AIO-37602 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  56  |       await loginPage.loginToHanaDashboard(
+  57  |         config.username,
+  58  |         config.password,
+  59  |         config.environment,
+  60  |         config.dashboardUrl
+  61  |       );
+  62  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  63  |     });
+  64  | 
+  65  |     // AIO-37603 | Step 3: Orders -> Recent Orders
+  66  |     await test.step("AIO-37603 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  67  |       await hanadashboardpage.clickOrdersMenu();
+  68  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  69  |     });
+  70  | 
+  71  |     // AIO-37604 | Step 4: Select shop with orders (+ capture baseline + a known invoice)
+  72  |     await test.step(`AIO-37604 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  73  |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  74  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  75  |       unfilteredCount = await RecentOrdersPage.getGridTotalItemsCount();
+  76  |       // A known invoice = the top listed order's invoice (guaranteed to exist
+  77  |       // and to be unique, so the filter narrows to exactly that order).
+  78  |       capturedInvoice = await RecentOrdersPage.captureTopGridInvoiceNumber();
+  79  |       expect(capturedInvoice, "A known invoice should be captured").toBeTruthy();
+  80  |     });
+  81  | 
+  82  |     // AIO-37605 | Step 5: Click Filters
+  83  |     await test.step("AIO-37605 | Step 5: Click the Filters button → Expected: The Filters panel is displayed", async () => {
+  84  |       await RecentOrdersPage.clickFilterIconOnAllOrdersPage();
+  85  |       await RecentOrdersPage.verifyFiltersSidebarDisplayed();
+  86  |     });
+  87  | 
+  88  |     // AIO-37606 | Step 6: Enter known invoice + Tab -> Apply enabled
+  89  |     await test.step(`AIO-37606 | Step 6: Enter the known invoice "${capturedInvoice}" in the Invoice field and press Tab → Expected: The Apply button becomes enabled`, async () => {
+  90  |       await RecentOrdersPage.enterInvoiceFilterValue(capturedInvoice);
+  91  |       await RecentOrdersPage.verifyApplyFilterButtonEnabledOnAllOrdersPage();
+  92  |     });
+  93  | 
+  94  |     // AIO-37607 | Step 7: Click Apply -> only matching invoice + count reduced
+  95  |     await test.step("AIO-37607 | Step 7: Click Apply → Expected: The grid lists only orders whose invoice matches the entered value AND the pager updates to the reduced count", async () => {
+  96  |       await RecentOrdersPage.clickApplyFilterButtonOnAllOrdersPage();
+  97  |       await RecentOrdersPage.verifyAllGridRowsInvoiceContains(capturedInvoice);
+  98  |       filteredCount = await RecentOrdersPage.getGridTotalItemsCount();
+  99  |       expect(
+  100 |         filteredCount,
+  101 |         `Filtered count (${filteredCount}) should be less than the unfiltered total (${unfilteredCount})`
+  102 |       ).toBeLessThan(unfilteredCount);
+  103 |     });
+  104 | 
+  105 |     // AIO-37608 | Step 8: Cleanup - clear filters -> full list restored
+  106 |     await test.step("AIO-37608 | Step 8: Click the X (clear filters) icon on the grid toolbar → Expected: All filters are cleared and the full, unfiltered order list is restored", async () => {
+  107 |       await RecentOrdersPage.clickClearAllFiltersOnGridToolbar();
+  108 |       const restoredCount = await RecentOrdersPage.getGridTotalItemsCount();
+  109 |       expect(
+  110 |         restoredCount,
+  111 |         `Cleared grid (${restoredCount}) should list more orders than the invoice-filtered subset (${filteredCount})`
+  112 |       ).toBeGreaterThan(filteredCount);
+  113 |     });
+  114 |   }
+  115 | );
+  116 | 
+```

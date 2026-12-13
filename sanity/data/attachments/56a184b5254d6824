@@ -1,0 +1,301 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3370_Recent_Orders_Action_Menu_Make_Payment_Process_Functionality.spec.ts >> Hana_T3370 | HANA-TC-3370 | Recent Orders -> Action Menu -> Make Payment process - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3370_Recent_Orders_Action_Menu_Make_Payment_Process_Functionality.spec.ts:61:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  10  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  11  | import { allure } from "allure-playwright";
+  12  | 
+  13  | // recentOrdersTestData drives the Make Payment window assertions; the order that
+  14  | // carries an outstanding balance is created fresh below (AIO-38005 precondition)
+  15  | // using the proven Phone Order → Invoice/House Account flow + its fixture, so the
+  16  | // spec never depends on a pre-existing unpaid order on the shared live tenant.
+  17  | let testData: any;
+  18  | let orderData: any;
+  19  | let config: TestConfig;
+  20  | let loginPage: LoginPage;
+  21  | let hanadashboardpage: HanaDashboardPage;
+  22  | let phoneorderpage: phoneOrderPage;
+  23  | let orderconfirmationpage: orderConfirmationPage;
+  24  | let RecentOrdersPage: recentOrdersPage;
+  25  | let playwrightbase: playwrightBaseClass;
+  26  | 
+  27  | let deliverydate: string;
+  28  | let invoicenumber = "";
+  29  | 
+  30  | // Recipient details (random per run)
+  31  | const recipientFirstName = generateRandomTestData.getFirstName();
+  32  | const recipientLastName = generateRandomTestData.getlastName();
+  33  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  34  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  35  | 
+  36  | test.beforeAll(() => {
+  37  |   testData = DataProvider.getTestDataFromJson(
+  38  |     "testData/recentOrdersTestData.json"
+  39  |   );
+  40  |   orderData = DataProvider.getTestDataFromJson(
+  41  |     "testData/makePaymentTestData.json"
+  42  |   );
+  43  | });
+  44  | 
+  45  | test.beforeEach(async ({ page }) => {
+  46  |   config = new TestConfig();
+  47  |   loginPage = new LoginPage(page);
+  48  |   hanadashboardpage = new HanaDashboardPage(page);
+  49  |   phoneorderpage = new phoneOrderPage(page);
+  50  |   orderconfirmationpage = new orderConfirmationPage(page);
+  51  |   RecentOrdersPage = new recentOrdersPage(page);
+  52  |   playwrightbase = new playwrightBaseClass(page);
+  53  |   await allure.feature("Recent Orders -> Action Menu");
+  54  |   await allure.story("Action Menu - Make Payment process - Functionality");
+  55  | });
+  56  | 
+  57  | test.afterEach(async ({ context }) => {
+  58  |   await context.close();
+  59  | });
+  60  | 
+  61  | test(
+  62  |   "Hana_T3370 | HANA-TC-3370 | Recent Orders -> Action Menu -> Make Payment process - Functionality",
+  63  |   {
+  64  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@actionmenu"],
+  65  |   },
+  66  |   async ({ page }) => {
+  67  |     test.info().annotations.push(
+  68  |       { type: "manual-case", description: "HANA-TC-3370" },
+  69  |       { type: "traceability", description: "AIO-38005..AIO-38008" },
+  70  |       // The AIO asks for a non-production run because it processes a real
+  71  |       // payment. On this framework the canonical target is the dedicated
+  72  |       // "Automation Shop" test tenant on live, and the payment type is Cash
+  73  |       // (no card is charged) against a freshly-created disposable order, which
+  74  |       // satisfies the non-prod intent of the AIO.
+  75  |       {
+  76  |         type: "environment-note",
+  77  |         description:
+  78  |           "Creates its own disposable Invoice/House Account order (outstanding balance) on the Automation Shop test tenant, then settles it with a Cash payment (no card charge).",
+  79  |       }
+  80  |     );
+  81  | 
+  82  |     let totalDue = "";
+  83  |     let amount = "";
+  84  | 
+  85  |     // ── Setup (realises AIO-38005 precondition): place a disposable Phone Order
+  86  |     //    with Invoice/House Account payment so it carries an outstanding balance ──
+  87  |     await test.step("Setup: Login and select the shop", async () => {
+> 88  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  89  |       await loginPage.loginToHanaDashboard(
+  90  |         config.username,
+  91  |         config.password,
+  92  |         config.environment,
+  93  |         config.dashboardUrl
+  94  |       );
+  95  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  96  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  97  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  98  |     });
+  99  | 
+  100 |     await test.step("Setup: Open the Phone Order entry page (Delivery tab) and select shop + sales person", async () => {
+  101 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  102 |       await hanadashboardpage.clickOnOrderEntryButton();
+  103 |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  104 |       await phoneorderpage.selectShopNameDropdown(orderData.shopname);
+  105 |       await phoneorderpage.verifySelectedShopname(orderData.shopname);
+  106 |       await phoneorderpage.selectSalesPerson(orderData.salesperson);
+  107 |       await phoneorderpage.verifySelectedSalesPerson(orderData.salesperson);
+  108 |       await phoneorderpage.clickOnDeliveryTab();
+  109 |     });
+  110 | 
+  111 |     await test.step("Setup: Search and select the customer", async () => {
+  112 |       await phoneorderpage.searchAndSelectCustomer(orderData.customername);
+  113 |       await phoneorderpage.verifyCustomerFirstnameTextboxValue(
+  114 |         orderData.customerfirstname
+  115 |       );
+  116 |       await phoneorderpage.verifyCustomerLastnameTextboxValue(
+  117 |         orderData.customerlastname
+  118 |       );
+  119 |     });
+  120 | 
+  121 |     await test.step("Setup: Fill the recipient (delivery) section", async () => {
+  122 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  123 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  124 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  125 |         orderData.recipientaddress01.recipientfulladdress
+  126 |       );
+  127 |       await phoneorderpage.setRecipientAddress2TextboxValue(
+  128 |         generateRandomTestData.getRandomAddress()
+  129 |       );
+  130 |       await phoneorderpage.setRecipientPhone1TextboxValue(recipientPhoneNumber1);
+  131 |       await phoneorderpage.setRecipientPhone2TextboxValue(recipientPhoneNumber2);
+  132 |       await phoneorderpage.selectRecipientCountryDropdown(
+  133 |         orderData.recipientcountry
+  134 |       );
+  135 |       await phoneorderpage.selectRecipientLocationDropdown(
+  136 |         orderData.recipientlocation
+  137 |       );
+  138 |       await phoneorderpage.selectRecipientZoneDropdown(orderData.recipientzone);
+  139 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  140 |         orderData.recipientdeliveryontime
+  141 |       );
+  142 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  143 |       deliverydate = playwrightbase.getCurrentDateInAST();
+  144 |       await phoneorderpage.verifyRecipientDeliveryDateTextboxValue(deliverydate);
+  145 |     });
+  146 | 
+  147 |     await test.step("Setup: Fill order details + product line", async () => {
+  148 |       await phoneorderpage.selectOccasionDropdown(orderData.occasion);
+  149 |       await phoneorderpage.setCardMessage(orderData.cardmessage);
+  150 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  151 |         orderData.itemcode1,
+  152 |         orderData.itemdescription1
+  153 |       );
+  154 |       await phoneorderpage.verifyItemPrice1TextboxValue(orderData.itemprice1);
+  155 |     });
+  156 | 
+  157 |     await test.step("Setup: Select Invoice/House Account payment (leaves an outstanding balance)", async () => {
+  158 |       await phoneorderpage.selectPaymentMethod(orderData.paymentmethodIHA);
+  159 |       await phoneorderpage.verifySelectedPaymentMethod(
+  160 |         orderData.paymentmethodIHA
+  161 |       );
+  162 |       expect(
+  163 |         await phoneorderpage.actualGrandTotalAmount(),
+  164 |         "Grand total value must be properly displayed"
+  165 |       ).toEqual(await phoneorderpage.expectedGrandTotalAmount());
+  166 |     });
+  167 | 
+  168 |     await test.step("Setup: Place the order and capture the invoice number", async () => {
+  169 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  170 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  171 |       await phoneorderpage.clickOnOrderConfirmationPopupCancelButton();
+  172 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  173 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  174 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  175 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  176 |       invoicenumber = await orderconfirmationpage.getInvoiceNumber();
+  177 |       expect(
+  178 |         invoicenumber,
+  179 |         "A disposable Invoice/House Account order should have been created"
+  180 |       ).toMatch(/\d{6,}/);
+  181 |     });
+  182 | 
+  183 |     // AIO-38005 | Step 1: Disposable test order with an outstanding balance
+  184 |     await test.step(`AIO-38005 | Step 1: Open Recent Orders and locate the freshly placed Invoice/House Account order ${invoicenumber} → Expected: A test order with an outstanding balance is available in a non-production environment`, async () => {
+  185 |       await hanadashboardpage.clickOrdersMenu();
+  186 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  187 |       await RecentOrdersPage.globalSearchAnyOrder(invoicenumber);
+  188 |       expect(
+```

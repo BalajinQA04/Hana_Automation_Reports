@@ -1,0 +1,168 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3401_Recent_Orders_Saved_Views_Pending_Timed_Deliveries_View_Functionality.spec.ts >> Hana_T3401 | HANA-TC-3401 | Recent Orders -> Saved Views -> Pending Timed Deliveries view - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3401_Recent_Orders_Saved_Views_Pending_Timed_Deliveries_View_Functionality.spec.ts:38:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let config: TestConfig;
+  11  | let loginPage: LoginPage;
+  12  | let hanadashboardpage: HanaDashboardPage;
+  13  | let RecentOrdersPage: recentOrdersPage;
+  14  | 
+  15  | // Unfiltered "all orders" total captured after shop-select — used to prove the
+  16  | // Pending Timed Deliveries view narrows the grid to a filtered subset.
+  17  | let baselineTotal: number;
+  18  | 
+  19  | test.beforeAll(() => {
+  20  |   testData = DataProvider.getTestDataFromJson(
+  21  |     "testData/recentOrdersTestData.json"
+  22  |   );
+  23  | });
+  24  | 
+  25  | test.beforeEach(async ({ page }) => {
+  26  |   config = new TestConfig();
+  27  |   loginPage = new LoginPage(page);
+  28  |   hanadashboardpage = new HanaDashboardPage(page);
+  29  |   RecentOrdersPage = new recentOrdersPage(page);
+  30  |   await allure.feature("Recent Orders -> Saved Views");
+  31  |   await allure.story("Saved Views - Pending Timed Deliveries view - Functionality");
+  32  | });
+  33  | 
+  34  | test.afterEach(async ({ context }) => {
+  35  |   await context.close();
+  36  | });
+  37  | 
+  38  | test(
+  39  |   "Hana_T3401 | HANA-TC-3401 | Recent Orders -> Saved Views -> Pending Timed Deliveries view - Functionality",
+  40  |   {
+  41  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@savedviews"],
+  42  |   },
+  43  |   async ({ page }) => {
+  44  |     const data = testData.t3401_pendingTimedDeliveriesView;
+  45  | 
+  46  |     test.info().annotations.push(
+  47  |       { type: "manual-case", description: "HANA-TC-3401" },
+  48  |       { type: "traceability", description: "AIO-38738..AIO-38743" }
+  49  |     );
+  50  | 
+  51  |     // AIO-38738 | Step 1: Launch Hana POS
+  52  |     await test.step("AIO-38738 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 53  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  54  |     });
+  55  | 
+  56  |     // AIO-38739 | Step 2: Login
+  57  |     await test.step("AIO-38739 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  58  |       await loginPage.loginToHanaDashboard(
+  59  |         config.username,
+  60  |         config.password,
+  61  |         config.environment,
+  62  |         config.dashboardUrl
+  63  |       );
+  64  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  65  |     });
+  66  | 
+  67  |     // AIO-38740 | Step 3: Orders -> Recent Orders
+  68  |     await test.step("AIO-38740 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  69  |       await hanadashboardpage.clickOrdersMenu();
+  70  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  71  |     });
+  72  | 
+  73  |     // AIO-38741 | Step 4: Select shop with orders
+  74  |     await test.step(`AIO-38741 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  75  |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  76  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  77  |       // Baseline unfiltered total — the Pending Timed Deliveries view must be a subset of this.
+  78  |       baselineTotal = await RecentOrdersPage.getGridTotalItemsCount();
+  79  |       expect(
+  80  |         baselineTotal,
+  81  |         `Unfiltered grid should list orders for "${config.shopname}" (got ${baselineTotal})`
+  82  |       ).toBeGreaterThan(0);
+  83  |     });
+  84  | 
+  85  |     // AIO-38742 | Step 5: Open Select View dropdown and select "Pending Timed Deliveries"
+  86  |     await test.step(`AIO-38742 | Step 5: Open the Select View dropdown and select "${data.view}" → Expected: (1) the view selector shows "${data.view}", (2) the grid reloads and lists pending deliveries that have a specific delivery time, (3) the pager shows the result count`, async () => {
+  87  |       await RecentOrdersPage.selectViewFromViewSelectorByLabelOnAllOrdersPage(
+  88  |         data.view
+  89  |       );
+  90  |       // Clause 1 — selector reflects the selected view
+  91  |       await RecentOrdersPage.verifySelectedViewOnDefaultViewsDropdownOnAllOrdersPage(
+  92  |         data.view
+  93  |       );
+  94  |       // Clause 2 — grid reloads and lists pending deliveries with a specific
+  95  |       // delivery time: proven deterministically by the view narrowing the grid
+  96  |       // to a strict subset of the unfiltered total (timed deliveries ⊂ all
+  97  |       // orders), not just grid-visible.
+  98  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  99  |       const resultCount = await RecentOrdersPage.getGridTotalItemsCount();
+  100 |       expect(
+  101 |         resultCount,
+  102 |         `Pending Timed Deliveries view should list orders (got ${resultCount})`
+  103 |       ).toBeGreaterThan(0);
+  104 |       expect(
+  105 |         resultCount,
+  106 |         `Pending Timed Deliveries view (${resultCount}) should be a filtered subset of the unfiltered total (${baselineTotal})`
+  107 |       ).toBeLessThan(baselineTotal);
+  108 |       // Clause 3 — pager shows the result count for this view (asserted above via getGridTotalItemsCount)
+  109 |     });
+  110 | 
+  111 |     // AIO-38743 | Step 6: Cleanup - reload to return to the default listing
+  112 |     await test.step("AIO-38743 | Step 6: Reload the Recent Orders page → Expected: The grid returns to the default listing", async () => {
+  113 |       await RecentOrdersPage.reloadAllOrdersPageAndWaitForGrid();
+  114 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  115 |     });
+  116 |   }
+  117 | );
+  118 | 
+```

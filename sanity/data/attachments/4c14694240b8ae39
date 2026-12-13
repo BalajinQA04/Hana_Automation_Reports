@@ -1,0 +1,229 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminCategoryTestcases\Hana_T1910_WebAdmin_Categories_Edit_ManageProducts_RemoveProduct_Functionality_Test.spec.ts >> Web Admin - Categories - Edit Category - Manage Products - Remove Product Functionality >> Hana_T1910 | HANA-TC-1910 | Web Admin > Categories > Edit > Manage Products > Per-row Remove unassigns product, per-row Add reverts
+- Location: tests\webadmin\webadminCategoryTestcases\Hana_T1910_WebAdmin_Categories_Edit_ManageProducts_RemoveProduct_Functionality_Test.spec.ts:69:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1910 | HANA-TC-1910
+  3   |  * Web Admin > Products > Categories > Edit Category > Manage Products
+  4   |  * > Remove Product from Category — Functionality.
+  5   |  *
+  6   |  * Owns its fixture — creates a fresh sub-category under "Balaji
+  7   |  * Flower category", seeds it with two real florist products
+  8   |  * ("Red Rose" + "Test Automation") so the Selected Products panel
+  9   |  * has rows, then mirrors the AIO flow:
+  10  |  *   1. Note the name of a product to be removed (pick the first
+  11  |  *      seeded product so the test is deterministic).
+  12  |  *   2. Click the per-row Remove (arrow-left) button on the Selected
+  13  |  *      Products panel.
+  14  |  *   3. Assert the product disappears from the Selected grid and
+  15  |  *      re-appears in the All Products grid as an unassigned row.
+  16  |  *   4. Revert: click the per-row Add (arrow-right) button on the
+  17  |  *      All Products panel and assert the product returns to the
+  18  |  *      Selected Products grid.
+  19  |  *
+  20  |  * Source AIO range: 22976..22984.
+  21  |  *
+  22  |  * Author: Balaji N
+  23  |  */
+  24  | import { test, BrowserContext, Page } from "@playwright/test";
+  25  | import { allure } from "allure-playwright";
+  26  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  27  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  28  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  29  | import { webadminCategoriesPage } from "../../../pageObjects_HanaPOS/webadminCategoriesPage";
+  30  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  31  | import { TestConfig } from "../../../testConfig";
+  32  | 
+  33  | let config: TestConfig;
+  34  | let posContext: BrowserContext;
+  35  | let posPage: Page;
+  36  | let loginPage: LoginPage;
+  37  | let hanaDashboardPage: HanaDashboardPage;
+  38  | let webAdminHome: webadminHomePage;
+  39  | let webAdminCategories: webadminCategoriesPage;
+  40  | let webAdminAssignProduct: webadminAssignProductPage;
+  41  | 
+  42  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmincategories"];
+  43  | const PARENT_CATEGORY = "Balaji Flower category";
+  44  | const PRODUCTS_TO_ASSIGN = ["Red Rose", "Test Automation"];
+  45  | 
+  46  | test.describe("Web Admin - Categories - Edit Category - Manage Products - Remove Product Functionality", () => {
+  47  |   test.beforeEach(async ({ browser }) => {
+  48  |     config = new TestConfig();
+  49  |     posContext = await browser.newContext();
+  50  |     posPage = await posContext.newPage();
+  51  |     loginPage = new LoginPage(posPage);
+  52  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  53  |     webAdminHome = new webadminHomePage(posPage);
+  54  |     webAdminCategories = new webadminCategoriesPage(posPage);
+  55  |     webAdminAssignProduct = new webadminAssignProductPage(posPage);
+  56  |     await allure.feature("Web Admin - Categories");
+  57  |     await allure.story(
+  58  |       "Edit Category - Manage Products - Remove Product from Category - Functionality",
+  59  |     );
+  60  |   });
+  61  | 
+  62  |   test.afterEach(async () => {
+  63  |     if (posContext) {
+  64  |       await posContext.close();
+  65  |       posContext = undefined as any;
+  66  |     }
+  67  |   });
+  68  | 
+  69  |   test(
+  70  |     "Hana_T1910 | HANA-TC-1910 | Web Admin > Categories > Edit > Manage Products > Per-row Remove unassigns product, per-row Add reverts",
+  71  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  72  |     async () => {
+  73  |       const shopName = config.shopname;
+  74  |       const categoryName =
+  75  |         webadminCategoriesPage.generateFloristCategoryName();
+  76  |       const productToRemove = PRODUCTS_TO_ASSIGN[0];
+  77  | 
+  78  |       await test.step("AIO-22976 | Step 1: Launch Hana POS application using URL → Expected: Login page displayed with Username and Password fields", async () => {
+> 79  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  80  |         await loginPage.loginPageIsDisplayed();
+  81  |       });
+  82  | 
+  83  |       await test.step("AIO-22977 | Step 2: Enter valid credentials and click Login → Expected: Login successful, Hana POS Dashboard displayed", async () => {
+  84  |         await loginPage.loginToHanaDashboard(
+  85  |           config.username,
+  86  |           config.password,
+  87  |           config.environment,
+  88  |           config.dashboardUrl,
+  89  |         );
+  90  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  91  |       });
+  92  | 
+  93  |       await test.step("AIO-22978 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed at /admin/OrderDashBoard", async () => {
+  94  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  95  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  96  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  97  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  98  |       });
+  99  | 
+  100 |       await test.step("AIO-22979 | Step 4: Click 'Categories' tab → Expected: Web Categories list page at /Admin/categorymanagement", async () => {
+  101 |         await webAdminHome.clickCategoriesTab();
+  102 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  103 |         await webAdminCategories.verifyWebAdminCategoriesPageTitle(
+  104 |           "Web Categories",
+  105 |         );
+  106 |       });
+  107 | 
+  108 |       await test.step("AIO-22980 | Step 5: Select 'Automation Shop' from Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  109 |         await webAdminCategories.verifyShopSelectedOnCategoriesPage(shopName);
+  110 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  111 |       });
+  112 | 
+  113 |       await test.step(`PRECONDITION (non-AIO addition): Create sub-category '${categoryName}' under '${PARENT_CATEGORY}' → Expected: row appears in grid`, async () => {
+  114 |         // Self-heal the shared fixture parent category if it was removed.
+  115 |         await webAdminCategories.ensureParentCategoryExists(PARENT_CATEGORY);
+  116 |         await webAdminCategories.clickAddNewCategoryButton();
+  117 |         await webAdminCategories.verifyAddNewCategoryFormIsDisplayed();
+  118 |         await webAdminCategories.enterCategoryName(categoryName);
+  119 |         await webAdminCategories.verifyCategoryNameEntered(categoryName);
+  120 |         await webAdminCategories.selectParentCategory(PARENT_CATEGORY);
+  121 |         await webAdminCategories.verifyParentCategorySelected(PARENT_CATEGORY);
+  122 |         await webAdminCategories.clickCreateWebCategoryButton();
+  123 |         try {
+  124 |           await webAdminCategories.verifyToastMessage(
+  125 |             "Category Details Saved.",
+  126 |             "Create Category",
+  127 |           );
+  128 |         } catch (e) {
+  129 |           test.info().annotations.push({
+  130 |             type: "soft-skip",
+  131 |             description: `Create toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid presence probe.`,
+  132 |           });
+  133 |         }
+  134 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  135 |         await webAdminCategories.waitForCategoryInGridAfterCreate(
+  136 |           categoryName,
+  137 |         );
+  138 |       });
+  139 | 
+  140 |       await test.step(`SEED (non-AIO addition): Open Edit → Manage Products → assign '${PRODUCTS_TO_ASSIGN.join("' + '")}' so the Selected Products panel has at least one product to remove`, async () => {
+  141 |         await webAdminCategories.clickEditIconOnGrid();
+  142 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  143 |         await webAdminCategories.verifyManageProductsLinkIsVisible();
+  144 |         await webAdminCategories.clickManageProductsLink();
+  145 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  146 |         if (!posPage.url().toLowerCase().includes("/admin/assignproduct")) {
+  147 |           const assignUrl = webAdminAssignProduct.buildAssignProductUrl(
+  148 |             config.dashboardUrl,
+  149 |           );
+  150 |           await posPage.goto(assignUrl);
+  151 |         }
+  152 |         await webAdminAssignProduct.verifyAssignProductPageIsDisplayed();
+  153 |         await webAdminAssignProduct.selectCategory(categoryName);
+  154 |         await webAdminAssignProduct.verifyGridsAreLoaded();
+  155 |         for (const product of PRODUCTS_TO_ASSIGN) {
+  156 |           await webAdminAssignProduct.tickProductCheckbox(product);
+  157 |         }
+  158 |         await webAdminAssignProduct.clickAddSelectedProducts();
+  159 |         await webAdminAssignProduct.verifyProductsAddedToCategoryToast();
+  160 |         for (const product of PRODUCTS_TO_ASSIGN) {
+  161 |           await webAdminAssignProduct.verifyProductInSelectedList(product);
+  162 |         }
+  163 |       });
+  164 | 
+  165 |       await test.step(`AIO-22981 | Step 6: Click Edit icon for '${categoryName}' and click Manage Products link → Expected: Manage Products page displayed with assigned products in the Selected Products panel`, async () => {
+  166 |         await webAdminAssignProduct.verifyAssignProductPageIsDisplayed();
+  167 |         await webAdminAssignProduct.verifyGridsAreLoaded();
+  168 |         for (const product of PRODUCTS_TO_ASSIGN) {
+  169 |           await webAdminAssignProduct.verifyProductInSelectedList(product);
+  170 |         }
+  171 |       });
+  172 | 
+  173 |       await test.step(`AIO-22982 | Step 7: Note the name of the product to be removed from the Selected Products panel → Expected: product name captured ('${productToRemove}')`, async () => {
+  174 |         await webAdminAssignProduct.verifyProductInSelectedList(
+  175 |           productToRemove,
+  176 |         );
+  177 |         test.info().annotations.push({
+  178 |           type: "data-evidence",
+  179 |           description: `Product targeted for removal: '${productToRemove}'.`,
+```

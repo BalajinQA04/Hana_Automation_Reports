@@ -1,0 +1,243 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T554_delivery_products_section_create_recipe_add_notes_functionality_test.spec.ts >> Hana_T554 | OLD-TC-554 | Delivery | Products Section Create Recipe Add Notes functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T554_delivery_products_section_create_recipe_add_notes_functionality_test.spec.ts:42:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  6   | import { TestConfig } from "../../../testConfig";
+  7   | import { DataProvider } from "../../../utilities/dataprovider";
+  8   | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  9   | import { generateRandomTestData as Rand } from "../../../utilities/generateRandomTestData";
+  10  | import path from "path";
+  11  | 
+  12  | let testData: any;
+  13  | let config: TestConfig;
+  14  | let loginPage: LoginPage;
+  15  | let hanaDashboardPage: HanaDashboardPage;
+  16  | let phoneOrder: phoneOrderPage;
+  17  | let playwrightBase: playwrightBaseClass;
+  18  | 
+  19  | test.beforeAll(() => {
+  20  |   testData = DataProvider.getTestDataFromJson(
+  21  |     "testData/phoneOrderDeliveryTestData.json",
+  22  |   );
+  23  | });
+  24  | 
+  25  | test.beforeEach(async ({ page }) => {
+  26  |   config = new TestConfig();
+  27  |   loginPage = new LoginPage(page);
+  28  |   hanaDashboardPage = new HanaDashboardPage(page);
+  29  |   phoneOrder = new phoneOrderPage(page);
+  30  |   playwrightBase = new playwrightBaseClass(page);
+  31  | 
+  32  |   await allure.feature("Phone Order Module - Delivery Type");
+  33  |   await allure.story(
+  34  |     "Products Section - Create Recipe - Add Notes (Private / Public / Photo) - Functionality",
+  35  |   );
+  36  | });
+  37  | 
+  38  | test.afterEach(async ({ context }) => {
+  39  |   await context.close();
+  40  | });
+  41  | 
+  42  | test(
+  43  |   "Hana_T554 | OLD-TC-554 | Delivery | Products Section Create Recipe Add Notes functionality",
+  44  |   { tag: ["@phoneorder_deltype", "@regression", "@phoneorder", "@sanity"] },
+  45  |   async ({ page }) => {
+  46  |     const t = testData.t554_create_recipe_add_notes_functionality;
+  47  | 
+  48  |     // Random-suffix the new recipe name so Save As (AIO-8471) does not
+  49  |     // collide with prior runs' persisted product-level recipes on `rrd`.
+  50  |     const newRecipeName = `${t.newRecipeNamePrefix}_${Rand.getRandomNumeric(4)}`;
+  51  |     // Absolute path resolves against the project root when Playwright runs
+  52  |     // — matches the existing `testFiles/` upload pattern used by
+  53  |     // addProposalPage / emailMarketingPage. `Bride.jpg` is a small test
+  54  |     // image, keeping the upload round-trip fast.
+  55  |     const photoAbsolutePath = path.resolve("testFiles", t.photoFileName);
+  56  |     const recipientFirstName = Rand.getRecipientFirstName();
+  57  |     const recipientLastName = Rand.getRecipientLastName();
+  58  | 
+  59  |     test.info().annotations.push(
+  60  |       {
+  61  |         type: "manual-case",
+  62  |         description: "AIO: Hana_T554 | Legacy Zephyr Key: OLD-TC-554",
+  63  |       },
+  64  |       {
+  65  |         type: "traceability",
+  66  |         description: "Manual Step IDs: 8454-8475 (AIO Steps Export)",
+  67  |       },
+  68  |     );
+  69  | 
+  70  |     await test.step(
+  71  |       "AIO-8454/8458 | Launch POS, login, open Order Entry and verify Products section",
+  72  |       async () => {
+> 73  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  74  |         await loginPage.loginToHanaDashboard(
+  75  |           config.username,
+  76  |           config.password,
+  77  |           config.environment,
+  78  |           config.dashboardUrl,
+  79  |         );
+  80  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  81  |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  82  |         await hanaDashboardPage.verifyOrderEntryOptionIsDisplayed();
+  83  |         await hanaDashboardPage.verify_Cashandcarry_OptionIsDisplayed();
+  84  |         await hanaDashboardPage.clickOnOrderEntryButton();
+  85  | 
+  86  |         await phoneOrder.selectShopNameDropdown(testData.shopname);
+  87  |         await phoneOrder.verifySelectedShopname(testData.shopname);
+  88  |         await phoneOrder.selectSalesPerson(testData.salesperson);
+  89  |         await phoneOrder.verifySelectedSalesPerson(testData.salesperson);
+  90  |         await phoneOrder.verifyPhoneOrderPageDisplayed();
+  91  |         await phoneOrder.verifyProductsSectionDisplayed();
+  92  |       },
+  93  |     );
+  94  | 
+  95  |     await test.step("AIO-8459 | Switch to Delivery and verify blue highlight", async () => {
+  96  |       await phoneOrder.clickOnDeliveryTab();
+  97  |       await phoneOrder.verifyDeliveryTabHighlightedColor(
+  98  |         testData.t438_searchExistingCustomer.deliveryTabHighlightHex,
+  99  |       );
+  100 |     });
+  101 | 
+  102 |     await test.step(
+  103 |       "AIO-8460/8462 | Fill customer, recipient and order details mandatory fields",
+  104 |       async () => {
+  105 |         await phoneOrder.searchAndSelectCustomer(testData.customername);
+  106 |         await phoneOrder.verifyCustomerFirstnameTextboxValue(
+  107 |           testData.customerfirstname,
+  108 |         );
+  109 | 
+  110 |         await phoneOrder.clickOnRecipientAddress1Textbox();
+  111 |         await playwrightBase.waitForPageToBeStable();
+  112 |         await phoneOrder.setRecipientFirstName(recipientFirstName);
+  113 |         await phoneOrder.setRecipientLastName(recipientLastName);
+  114 |         await phoneOrder.searchRecipientAddress1AndSelectAutosuggestion(
+  115 |           testData.t503_addressLookup.fulladdresslookup1,
+  116 |         );
+  117 |         await phoneOrder.selectRecipientCountryDropdown(testData.recipientcountry);
+  118 |         await phoneOrder.selectRecipientLocationDropdown(testData.recipientlocation);
+  119 |         await phoneOrder.selectRecipientZoneDropdown(testData.recipientzone);
+  120 |         await phoneOrder.selectDeliveryOnTimeDropdown(testData.recipientdeliveryontime);
+  121 |         await phoneOrder.setDeliveryTimeOnRecipientSection(5, 30);
+  122 |         await phoneOrder.selectTodayDeliveryDate();
+  123 |         const deliveryDate = await phoneOrder.getSelectedDeliveryDate();
+  124 | 
+  125 |         await phoneOrder.selectOccasionDropdown(testData.occasion);
+  126 |         await phoneOrder.verifySelectedOccasionDropdownValue(testData.occasion);
+  127 |         await phoneOrder.setCardMessage(testData.cardmessage);
+  128 |       },
+  129 |     );
+  130 | 
+  131 |     // AIO-8464 carries pre-req "Respective products should have a recipe".
+  132 |     // The `rrd` / `Red Rose Deluxe` pairing carries a persisted product-
+  133 |     // level recipe from prior runs, so Step-13 reaches edit-state Create
+  134 |     // Recipe popup without an explicit fresh-save seed.
+  135 |     await test.step(
+  136 |       "AIO-8463/8464 | Search item description and add Row 1 product (pre-req: product has a saved recipe)",
+  137 |       async () => {
+  138 |         await phoneOrder.searchItemCodeAndSelectItemDescriptionRow1(
+  139 |           testData.itemcode1,
+  140 |           testData.itemdescription1,
+  141 |         );
+  142 |         await phoneOrder.verifyItemcode1TextboxValue(testData.itemcode1);
+  143 |         await phoneOrder.verifyItemDescription1TextboxValue(
+  144 |           testData.itemdescription1,
+  145 |         );
+  146 |       },
+  147 |     );
+  148 | 
+  149 |     await test.step(
+  150 |       "AIO-8465 | Verify Recipe flower icon is displayed on Row 1",
+  151 |       async () => {
+  152 |         await phoneOrder.verifyRecipeIconRow1IsDisplayed();
+  153 |       },
+  154 |     );
+  155 | 
+  156 |     await test.step(
+  157 |       "AIO-8466 | Click Recipe flower icon and verify Create Recipe popup opens",
+  158 |       async () => {
+  159 |         await phoneOrder.clickRecipeIconRow1();
+  160 |         await phoneOrder.verifyCreateRecipePopupDisplayed();
+  161 |       },
+  162 |     );
+  163 | 
+  164 |     // Asserting `recipeGridRowCount >= 1` confirms the product-level
+  165 |     // recipe hydrated — an empty recipe would have 0 rows. The Save As
+  166 |     // split-button visibility is the secondary edit-state signal.
+  167 |     await test.step(
+  168 |       "AIO-8467 | Verify previously saved recipe is displayed",
+  169 |       async () => {
+  170 |         await phoneOrder.verifyRecipeGridRowCountAtLeast(1);
+  171 |         await phoneOrder.verifySaveAsSplitButtonIsVisible();
+  172 |       },
+  173 |     );
+```

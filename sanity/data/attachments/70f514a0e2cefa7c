@@ -1,0 +1,158 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2719_WebAdmin_Settings_Close_Store_Add_All_Toggles_On_Functionality_Test.spec.ts >> Web Admin - Settings - Close Store - Add All Toggles On >> Hana_T2719 | HANA-TC-2719 | Close Store Add new entry with all four toggles ON
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2719_WebAdmin_Settings_Close_Store_Add_All_Toggles_On_Functionality_Test.spec.ts:63:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2719 | HANA-TC-2719
+  3   |  * Web Admin > Settings > Business Hours > Close Store — Add new entry with all four toggles ON (Functionality)
+  4   |  *
+  5   |  * Opens the Add Store Holiday dialog, picks a future date, types a Description,
+  6   |  * leaves all four channel toggles at their default ON state, and saves. Verifies
+  7   |  * the dialog closes, a "Details Saved." success toast shows, the new row appears
+  8   |  * and all four channel indicators (Web Delivery, Web Pickup, Store Delivery,
+  9   |  * Store Pickup) are checked. Deletes the new row in cleanup.
+  10  |  *
+  11  |  * Source AIO steps: (HANA-TC-2719) Step 31110..31114. Runs on the live
+  12  |  * Automation Shop tenant (repo-default environment). Toggle→grid mapping (td4
+  13  |  * Web Delivery, td5 Web Pickup, td6 Store Delivery, td7 Store Pickup)
+  14  |  * MCP-verified live 2026-10-14.
+  15  |  *
+  16  |  * Author: Balaji N
+  17  |  */
+  18  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  19  | import { allure } from "allure-playwright";
+  20  | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  21  | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  22  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  23  | import { TestConfig } from "../../../../../testConfig";
+  24  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  25  | 
+  26  | let config: TestConfig;
+  27  | let posContext: BrowserContext;
+  28  | let posPage: Page;
+  29  | let loginPage: LoginPage;
+  30  | let hanaDashboardPage: HanaDashboardPage;
+  31  | let webAdminSettings: webadminSettingsPage;
+  32  | let testData: any;
+  33  | 
+  34  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_businesshours", "@webadmin_settings"];
+  35  | 
+  36  | test.beforeAll(() => {
+  37  |   testData = DataProvider.getTestDataFromJson(
+  38  |     "testData/webadminCloseStoreTestData.json",
+  39  |   );
+  40  | });
+  41  | 
+  42  | test.describe("Web Admin - Settings - Close Store - Add All Toggles On", () => {
+  43  |   test.beforeEach(async ({ browser }) => {
+  44  |     config = new TestConfig();
+  45  |     posContext = await browser.newContext();
+  46  |     posPage = await posContext.newPage();
+  47  |     loginPage = new LoginPage(posPage);
+  48  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  49  |     webAdminSettings = new webadminSettingsPage(posPage);
+  50  |     await allure.feature("Web Admin - Settings - Business Hours - Close Store");
+  51  |     await allure.story(
+  52  |       "Close Store Add with all four channel toggles ON stores them checked",
+  53  |     );
+  54  |   });
+  55  | 
+  56  |   test.afterEach(async () => {
+  57  |     if (posContext) {
+  58  |       await posContext.close();
+  59  |       posContext = undefined as any;
+  60  |     }
+  61  |   });
+  62  | 
+  63  |   test(
+  64  |     "Hana_T2719 | HANA-TC-2719 | Close Store Add new entry with all four toggles ON",
+  65  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  66  |     async () => {
+  67  |       test.info().annotations.push(
+  68  |         { type: "manual-case", description: "HANA-TC-2719" },
+  69  |         { type: "traceability", description: "HANA-TC-2719 Step 31110..31114" },
+  70  |       );
+  71  |       // Run against a LOW-TRAFFIC shop — the Automation Shop's Close Store date
+  72  |       // table is saturated (near dates taken, which the app hard-blocks at
+  73  |       // validation). sisterchicks keeps near dates free and rows on grid page 1.
+  74  |       const shopName = config.closeStoreShopName;
+  75  |       const successToast = testData.validation.addToggles.successToast;
+  76  |       const description = testData.validation.addToggles.allOn.description;
+  77  | 
+  78  |       await test.step("AIO-31110 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 79  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  80  |         await loginPage.loginPageIsDisplayed();
+  81  |       });
+  82  | 
+  83  |       await test.step("AIO-31111 | Step 2: Enter valid credentials and click Login → Expected: Hana Dashboard is displayed", async () => {
+  84  |         await loginPage.loginToHanaDashboard(
+  85  |           config.username,
+  86  |           config.password,
+  87  |           config.environment,
+  88  |           config.dashboardUrl,
+  89  |         );
+  90  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  91  |       });
+  92  | 
+  93  |       await test.step(`AIO-31112 | Step 3: Navigate to Close Store and select shop "${shopName}" → Expected: Close Store page is displayed`, async () => {
+  94  |         await webAdminSettings.navigateToCloseStorePage(config.appUrl);
+  95  |         await webAdminSettings.selectShopOnCloseStorePage(shopName);
+  96  |         await webAdminSettings.verifyCloseStorePageTableGridDisplayed();
+  97  |         await webAdminSettings.deleteCloseStoreIfPresent(description);
+  98  |       });
+  99  | 
+  100 |       await test.step("AIO-31113 | Step 4: Click Add new → Expected: The Add Store Holiday dialog opens", async () => {
+  101 |         await webAdminSettings.clickAddNewCloseStoreButton();
+  102 |         await webAdminSettings.verifyAddStoreHolidayPopupDisplayed();
+  103 |       });
+  104 | 
+  105 |       try {
+  106 |         await test.step('AIO-31114 | Step 5: Pick a future date, type a Description, leave all four toggles ON and Save → Expected: Dialog closes, "Details Saved." toast, new row added with all four channel indicators checked', async () => {
+  107 |           const result =
+  108 |             await webAdminSettings.addCloseStoreHolidayWithToggles(description, {
+  109 |               webDelivery: true,
+  110 |               webPickup: true,
+  111 |               storeDelivery: true,
+  112 |               storePickup: true,
+  113 |             });
+  114 |           await webAdminSettings.verifyAddStoreHolidayDialogClosed();
+  115 |           expect(
+  116 |             result.toast,
+  117 |             `Add should succeed with a "${successToast}" toast. Actual: "${result.toast}".`,
+  118 |           ).toContain(successToast);
+  119 |           await webAdminSettings.verifyCloseStoreRowPresent(description);
+  120 |           await webAdminSettings.verifyCloseStoreRowChannelStates(description, {
+  121 |             webDelivery: true,
+  122 |             webPickup: true,
+  123 |             storeDelivery: true,
+  124 |             storePickup: true,
+  125 |           });
+  126 |         });
+  127 |       } finally {
+  128 |         await webAdminSettings.deleteCloseStoreIfPresent(description);
+  129 |       }
+  130 |     },
+  131 |   );
+  132 | });
+  133 | 
+```

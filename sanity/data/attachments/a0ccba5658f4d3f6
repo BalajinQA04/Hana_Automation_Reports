@@ -1,0 +1,286 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3339_Recent_Orders_Filter_Designed_By_And_Delivered_By_Functionality.spec.ts >> Hana_T3339 | HANA-TC-3339 | Recent Orders -> Filter -> Designed By and Delivered By - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3339_Recent_Orders_Filter_Designed_By_And_Delivered_By_Functionality.spec.ts:51:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  10  | import { allure } from "allure-playwright";
+  11  | 
+  12  | let testData: any;
+  13  | let config: TestConfig;
+  14  | let loginPage: LoginPage;
+  15  | let hanadashboardpage: HanaDashboardPage;
+  16  | let phoneorderpage: phoneOrderPage;
+  17  | let orderconfirmationpage: orderConfirmationPage;
+  18  | let RecentOrdersPage: recentOrdersPage;
+  19  | 
+  20  | let invoiceNumber: string;
+  21  | let unfilteredCount: number;
+  22  | let designedByFilteredCount: number;
+  23  | let deliveredByFilteredCount: number;
+  24  | 
+  25  | const recipientFirstName = generateRandomTestData.getFirstName();
+  26  | const recipientLastName = generateRandomTestData.getlastName();
+  27  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  28  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  29  | 
+  30  | test.beforeAll(() => {
+  31  |   testData = DataProvider.getTestDataFromJson(
+  32  |     "testData/recentOrdersTestData.json"
+  33  |   );
+  34  | });
+  35  | 
+  36  | test.beforeEach(async ({ page }) => {
+  37  |   config = new TestConfig();
+  38  |   loginPage = new LoginPage(page);
+  39  |   hanadashboardpage = new HanaDashboardPage(page);
+  40  |   phoneorderpage = new phoneOrderPage(page);
+  41  |   orderconfirmationpage = new orderConfirmationPage(page);
+  42  |   RecentOrdersPage = new recentOrdersPage(page);
+  43  |   await allure.feature("Recent Orders -> Filter");
+  44  |   await allure.story("Filter - Designed By and Delivered By - Functionality");
+  45  | });
+  46  | 
+  47  | test.afterEach(async ({ context }) => {
+  48  |   await context.close();
+  49  | });
+  50  | 
+  51  | test(
+  52  |   "Hana_T3339 | HANA-TC-3339 | Recent Orders -> Filter -> Designed By and Delivered By - Functionality",
+  53  |   {
+  54  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@filter"],
+  55  |   },
+  56  |   async ({ page }) => {
+  57  |     test.info().annotations.push(
+  58  |       { type: "manual-case", description: "HANA-TC-3339" },
+  59  |       { type: "traceability", description: "AIO-37800..AIO-37810" }
+  60  |     );
+  61  | 
+  62  |     // Designed By: the precondition marks the created order design-completed with
+  63  |     // a REAL EMPLOYEE designer ("Stuart Markwood"), which populates the order's
+  64  |     // Designed By field (MCP-verified — the shop-name "Automation Shop" does NOT
+  65  |     // register). Delivered By: filtered against the existing driver "Liam Jack
+  66  |     // Benjamin" (a delivered order is not created in-run, so that half is
+  67  |     // asserted by reduced count only).
+  68  |     const designedBy = testData.filter.designedByFilterValue; // "Stuart Markwood"
+  69  |     const deliveredBy = testData.filter.deliveredByFilterValue; // "Liam Jack Benjamin"
+  70  | 
+  71  |     // AIO-37800 | Step 1: Launch Hana POS
+  72  |     await test.step("AIO-37800 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 73  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  74  |     });
+  75  | 
+  76  |     // AIO-37801 | Step 2: Login
+  77  |     await test.step("AIO-37801 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  78  |       await loginPage.loginToHanaDashboard(
+  79  |         config.username,
+  80  |         config.password,
+  81  |         config.environment,
+  82  |         config.dashboardUrl
+  83  |       );
+  84  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  85  |     });
+  86  | 
+  87  |     // Precondition A (NOT an AIO step): create a Delivery order.
+  88  |     await test.step(`Precondition A: Create a Delivery order for customer "${testData.notifyCustomer.fullname}"`, async () => {
+  89  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  90  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  91  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  92  |       await hanadashboardpage.clickOnOrderEntryButton();
+  93  |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  94  |       await phoneorderpage.clickOnDeliveryTab();
+  95  |       await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  96  |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  97  |       await phoneorderpage.searchAndSelectCustomer(
+  98  |         testData.notifyCustomer.fullname
+  99  |       );
+  100 | 
+  101 |       const recipientStreetAddress2 = generateRandomTestData.getRandomAddress();
+  102 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  103 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  104 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  105 |         testData.recipientaddress01.recipientfulladdress
+  106 |       );
+  107 |       await phoneorderpage.setRecipientAddress2TextboxValue(
+  108 |         recipientStreetAddress2
+  109 |       );
+  110 |       await phoneorderpage.setRecipientPhone1TextboxValue(recipientPhoneNumber1);
+  111 |       await phoneorderpage.setRecipientPhone2TextboxValue(recipientPhoneNumber2);
+  112 |       await phoneorderpage.selectRecipientCountryDropdown(
+  113 |         testData.recipientcountry
+  114 |       );
+  115 |       await phoneorderpage.selectRecipientLocationDropdown(
+  116 |         testData.recipientlocation
+  117 |       );
+  118 |       await phoneorderpage.selectRecipientZoneDropdown(testData.recipientzone);
+  119 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  120 |         testData.recipientdeliveryontime
+  121 |       );
+  122 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  123 |       await phoneorderpage.selectOccasionDropdown(testData.occasion);
+  124 |       await phoneorderpage.setCardMessage(testData.cardmessage);
+  125 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  126 |         testData.itemcode1,
+  127 |         testData.itemdescription1
+  128 |       );
+  129 |       await phoneorderpage.selectPaymentMethod(testData.paymentmethodCOD);
+  130 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  131 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  132 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  133 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  134 |       invoiceNumber = await orderconfirmationpage.getInvoiceNumber();
+  135 |       expect(invoiceNumber, "Invoice number should be captured").toBeTruthy();
+  136 |     });
+  137 | 
+  138 |     // Precondition B (NOT an AIO step): mark the created order design-completed
+  139 |     // with designer "${designedBy}" so it carries a Designed By value.
+  140 |     await test.step(`Precondition B: Mark order ${invoiceNumber} design-completed with designer "${designedBy}" so it carries a Designed By value`, async () => {
+  141 |       await hanadashboardpage.clickOrdersMenu();
+  142 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  143 |       await RecentOrdersPage.globalSearchAnyOrder(invoiceNumber);
+  144 |       await RecentOrdersPage.clickOnActionMenuForTheInvoiceNumber(invoiceNumber);
+  145 |       await RecentOrdersPage.verifyActionMenuOptionsPopup(invoiceNumber);
+  146 |       await RecentOrdersPage.clickOnFulfillmentDetailsOptionInActionMenu(
+  147 |         invoiceNumber
+  148 |       );
+  149 |       await RecentOrdersPage.verifyFulfillmentDetailsPopupDisplayed();
+  150 |       await RecentOrdersPage.selectDesignerOnFulfillmentDetailsPopup(designedBy);
+  151 |       await RecentOrdersPage.clickFlowerDesignCompletedToggle();
+  152 |       await RecentOrdersPage.verifyFlowerDesignCompletedToggleIsOn();
+  153 |       await RecentOrdersPage.setDesignRecipeTextboxOnFulfillmentDetailsPopup(
+  154 |         testData.filter.designRecipe
+  155 |       );
+  156 |       await RecentOrdersPage.clickSubmitOnFulfillmentDetailsPopup();
+  157 |       await RecentOrdersPage.verifyFulfillmentSavedToasterDisplayed();
+  158 |       await RecentOrdersPage.verifyFulfillmentDetailsPopupClosed();
+  159 |     });
+  160 | 
+  161 |     // AIO-37802 | Step 3: Orders -> Recent Orders (fresh grid, clears search)
+  162 |     await test.step("AIO-37802 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  163 |       await hanadashboardpage.clickOrdersMenu();
+  164 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  165 |     });
+  166 | 
+  167 |     // AIO-37803 | Step 4: Select shop with orders (+ capture baseline)
+  168 |     await test.step(`AIO-37803 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  169 |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  170 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  171 |       unfilteredCount = await RecentOrdersPage.getGridTotalItemsCount();
+  172 |     });
+  173 | 
+```

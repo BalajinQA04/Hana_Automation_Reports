@@ -1,0 +1,285 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T3264_WebAdmin_Merchandize_OrganizeProducts_RemoveActiveToggleOnRetainsInactive_Functionality_Test.spec.ts >> Web Admin - Merchandise - Organize Products - Remove active (toggle ON) >> Hana_T3264 | HANA-TC-3264 | Removing an active product with Only-Active ON persists and retains inactive products
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T3264_WebAdmin_Merchandize_OrganizeProducts_RemoveActiveToggleOnRetainsInactive_Functionality_Test.spec.ts:108:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3264 | HANA-TC-3264
+  3   |  * Web Admin > Merchandise (/Admin/AssignProduct) — "Organize Products":
+  4   |  * Removing an ACTIVE product while "Only Active Products" is ON persists the
+  5   |  * removal AND retains the category's inactive/hidden products (#422582 guard).
+  6   |  * (Functionality / Regression)
+  7   |  *
+  8   |  * SOURCE AIO CASE IS TITLE-ONLY — flow DERIVED from the title (aio-gap). This is
+  9   |  * the AIO-formalised sibling of ticket-432636 GAP_003.
+  10  |  * DATA SAFETY: removed product re-added + Saved in a finally block.
+  11  |  * LIVE-only (Automation Shop; ticket-432636 save-persist fix shipped to live 2026-10-15). Run with TEST_ENV=live.
+  12  |  *
+  13  |  * Author: Balaji N
+  14  |  */
+  15  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  16  | import { allure } from "allure-playwright";
+  17  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  18  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  19  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  20  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  21  | import { TestConfig } from "../../../testConfig";
+  22  | import { DataProvider } from "../../../utilities/dataprovider";
+  23  | 
+  24  | let config: TestConfig;
+  25  | let posContext: BrowserContext;
+  26  | let posPage: Page;
+  27  | let loginPage: LoginPage;
+  28  | let hanaDashboardPage: HanaDashboardPage;
+  29  | let webAdminHome: webadminHomePage;
+  30  | let webAdminMerchandise: webadminAssignProductPage;
+  31  | let testData: any;
+  32  | 
+  33  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  34  | 
+  35  | test.beforeAll(() => {
+  36  |   testData = DataProvider.getTestDataFromJson(
+  37  |     "testData/webadminMerchandizeOrganizeProductsTestData.json",
+  38  |   );
+  39  | });
+  40  | 
+  41  | test.describe("Web Admin - Merchandise - Organize Products - Remove active (toggle ON)", () => {
+  42  |   test.beforeEach(async ({ browser }) => {
+  43  |     config = new TestConfig();
+  44  |     test.skip(
+  45  |       config.environment !== "live",
+  46  |       "Hana_T3264 is a LIVE-only Merchandise spec (Automation Shop; ticket-432636 save-persist fix shipped to live 2026-10-15) — run with TEST_ENV=live.",
+  47  |     );
+  48  |     posContext = await browser.newContext();
+  49  |     posPage = await posContext.newPage();
+  50  |     loginPage = new LoginPage(posPage);
+  51  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  52  |     webAdminHome = new webadminHomePage(posPage);
+  53  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  54  |     await allure.feature("WebAdmin - Merchandize");
+  55  |     await allure.story("Organize Products - Remove active product retains inactive");
+  56  |   });
+  57  | 
+  58  |   test.afterEach(async () => {
+  59  |     if (posContext) {
+  60  |       await posContext.close();
+  61  |       posContext = undefined as any;
+  62  |     }
+  63  |   });
+  64  | 
+  65  |   async function openMerchandiseWithSandboxCategory(): Promise<void> {
+  66  |     const username = config.username;
+  67  |     const password = config.password;
+  68  |     const shopName: string = config.shopname;
+  69  |     const categoryName: string = testData.categoryName;
+  70  | 
+  71  |     await test.step("Step 1: Launch Hana POS → Expected: Login page is displayed", async () => {
+> 72  |       await posPage.goto(config.appUrl);
+      |                     ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  73  |       await loginPage.loginPageIsDisplayed();
+  74  |     });
+  75  |     await test.step("Step 2: Login with valid credentials → Expected: Hana Dashboard is displayed", async () => {
+  76  |       await loginPage.loginToHanaDashboard(
+  77  |         username,
+  78  |         password,
+  79  |         config.environment,
+  80  |         config.dashboardUrl,
+  81  |       );
+  82  |       await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  83  |     });
+  84  |     await test.step("Step 3: Navigate Configuration > WebAdmin > Merchandise → Expected: Merchandise page with Shop + Category selectors", async () => {
+  85  |       await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  86  |       await hanaDashboardPage.verifySelectedShop(shopName);
+  87  |       await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  88  |       await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  89  |       await webAdminHome.clickMerchandiseTab();
+  90  |       await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  91  |     });
+  92  |     await test.step(`Step 4: Select shop '${shopName}' then category '${categoryName}' → Expected: dual-panel layout loads`, async () => {
+  93  |       await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  94  |       await webAdminMerchandise.selectCategory(categoryName);
+  95  |       await webAdminMerchandise.verifyGridsAreLoaded();
+  96  |     });
+  97  |   }
+  98  | 
+  99  |   async function reselectSandboxCategory(): Promise<void> {
+  100 |     await webAdminMerchandise.reloadMerchandisePage();
+  101 |     await webAdminMerchandise.selectShopOnMerchandisePage(
+  102 |       config.shopname,
+  103 |     );
+  104 |     await webAdminMerchandise.selectCategory(testData.categoryName);
+  105 |     await webAdminMerchandise.verifyGridsAreLoaded();
+  106 |   }
+  107 | 
+  108 |   test(
+  109 |     "Hana_T3264 | HANA-TC-3264 | Removing an active product with Only-Active ON persists and retains inactive products",
+  110 |     { tag: [...SHARED_TAGS, "@sanity"] },
+  111 |     async () => {
+  112 |       test.info().annotations.push(
+  113 |         { type: "manual-case", description: "HANA-TC-3264" },
+  114 |         {
+  115 |           type: "traceability",
+  116 |           description:
+  117 |             "HANA-TC-3264 — removing an active product under Only-Active ON persists across a reload and must NOT silently drop inactive products (#422582).",
+  118 |         },
+  119 |         {
+  120 |           type: "aio-gap",
+  121 |           description:
+  122 |             "AIO HANA-TC-3264 is title-only. Flow derived (AIO-formalised sibling of ticket-432636 GAP_003): capture inactive set, remove first active, Save, reload, re-assert removal persisted and inactive set intact.",
+  123 |         },
+  124 |         {
+  125 |           type: "data-safety",
+  126 |           description:
+  127 |             "Removed product re-added + Saved in a finally block; inactive products only observed.",
+  128 |         },
+  129 |       );
+  130 | 
+  131 |       await openMerchandiseWithSandboxCategory();
+  132 | 
+  133 |       let removed: { code: string; name: string } = { code: "", name: "" };
+  134 |       let inactiveCodes: string[] = [];
+  135 | 
+  136 |       try {
+  137 |         await test.step("Step 5: Capture the inactive set (toggle OFF to peek, restore ON) → Expected: filter left ON (ticket precondition)", async () => {
+  138 |           await webAdminMerchandise.verifyOnlyActiveProductsSelectedPanelToggleIsOn();
+  139 |           const activeCodes =
+  140 |             await webAdminMerchandise.getAllSelectedProductCodesAcrossPages();
+  141 |           await webAdminMerchandise.clickOnlyActiveProductsSelectedPanelToggle();
+  142 |           await webAdminMerchandise.verifyOnlyActiveProductsSelectedPanelToggleIsOff();
+  143 |           const allCodes =
+  144 |             await webAdminMerchandise.getAllSelectedProductCodesAcrossPages();
+  145 |           inactiveCodes = allCodes.filter((c) => !activeCodes.includes(c));
+  146 |           await webAdminMerchandise.clickOnlyActiveProductsSelectedPanelToggle();
+  147 |           await webAdminMerchandise.verifyOnlyActiveProductsSelectedPanelToggleIsOn();
+  148 |           expect(
+  149 |             activeCodes.length,
+  150 |             "Need at least 1 active product to remove.",
+  151 |           ).toBeGreaterThanOrEqual(1);
+  152 |           test.skip(
+  153 |             inactiveCodes.length === 0,
+  154 |             `Sandbox category '${testData.categoryName}' has no inactive/hidden product to guard #422582 against. Seed one (prior DEV validation used inactive Hana029).`,
+  155 |           );
+  156 |         });
+  157 | 
+  158 |         await test.step("Step 6: Remove the first active product (Only-Active ON) and Save → Expected: it leaves the Selected grid", async () => {
+  159 |           removed =
+  160 |             await webAdminMerchandise.removeFirstSelectedProductAndReturnIdentity();
+  161 |           await webAdminMerchandise.clickSaveProductsButton();
+  162 |           await webAdminMerchandise.verifyProductCodeNotInSelectedList(
+  163 |             removed.code,
+  164 |           );
+  165 |         });
+  166 | 
+  167 |         await test.step("Step 7: Reload + re-select the category → Expected: the removal persisted AND every inactive product is still mapped", async () => {
+  168 |           await reselectSandboxCategory();
+  169 |           const afterActive =
+  170 |             await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  171 |           expect(
+  172 |             afterActive,
+```

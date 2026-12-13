@@ -1,0 +1,239 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T2989_WebAdmin_Merchandize_AllProductsPagination_ChangePageSize25_Functionality_Test.spec.ts >> Web Admin - Merchandise - All Products Pagination - change page size >> Hana_T2989 | HANA-TC-2989 | Changing page size to 25 reloads the All Products grid with 25 products
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T2989_WebAdmin_Merchandize_AllProductsPagination_ChangePageSize25_Functionality_Test.spec.ts:61:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2989 | HANA-TC-2989
+  3   |  * Web Admin > Merchandise > All Products Pagination — Functionality
+  4   |  *
+  5   |  * Verifies that changing the All Products page-size selector to 25
+  6   |  * reloads the grid with a maximum of 25 products per page (and the
+  7   |  * pager range updates accordingly), then restores the default 50 as a
+  8   |  * cleanup step.
+  9   |  *
+  10  |  * Source AIO steps: 33554..33559. Runs on the live Automation Shop
+  11  |  * tenant (repo-default environment).
+  12  |  *
+  13  |  * Author: Balaji N
+  14  |  */
+  15  | import { test, BrowserContext, Page } from "@playwright/test";
+  16  | import { allure } from "allure-playwright";
+  17  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  18  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  19  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  20  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  21  | import { TestConfig } from "../../../testConfig";
+  22  | import { DataProvider } from "../../../utilities/dataprovider";
+  23  | 
+  24  | let config: TestConfig;
+  25  | let posContext: BrowserContext;
+  26  | let posPage: Page;
+  27  | let loginPage: LoginPage;
+  28  | let hanaDashboardPage: HanaDashboardPage;
+  29  | let webAdminHome: webadminHomePage;
+  30  | let webAdminMerchandise: webadminAssignProductPage;
+  31  | let testData: any;
+  32  | 
+  33  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  34  | 
+  35  | test.beforeAll(() => {
+  36  |   testData = DataProvider.getTestDataFromJson(
+  37  |     "testData/webadminMerchandizeSortTestData.json",
+  38  |   );
+  39  | });
+  40  | 
+  41  | test.describe("Web Admin - Merchandise - All Products Pagination - change page size", () => {
+  42  |   test.beforeEach(async ({ browser }) => {
+  43  |     config = new TestConfig();
+  44  |     posContext = await browser.newContext();
+  45  |     posPage = await posContext.newPage();
+  46  |     loginPage = new LoginPage(posPage);
+  47  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  48  |     webAdminHome = new webadminHomePage(posPage);
+  49  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  50  |     await allure.feature("Web Admin - Merchandise");
+  51  |     await allure.story("All Products Pagination - Changing page size to 25 reloads grid with 25 products");
+  52  |   });
+  53  | 
+  54  |   test.afterEach(async () => {
+  55  |     if (posContext) {
+  56  |       await posContext.close();
+  57  |       posContext = undefined as any;
+  58  |     }
+  59  |   });
+  60  | 
+  61  |   test(
+  62  |     "Hana_T2989 | HANA-TC-2989 | Changing page size to 25 reloads the All Products grid with 25 products",
+  63  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  64  |     async () => {
+  65  |       test.info().annotations.push(
+  66  |         { type: "manual-case", description: "HANA-TC-2989" },
+  67  |         { type: "traceability", description: "AIO-33554..33559" },
+  68  |       );
+  69  |       const shopName = config.shopname;
+  70  |       const categoryName: string = testData.categoryName;
+  71  |       const defaultPageSize: string = testData.defaultPageSize;
+  72  |       const alternatePageSize: string = testData.alternatePageSize;
+  73  |       let baselinePagerInfo = "";
+  74  | 
+  75  |       await test.step("AIO-33554 | Step 1: Launch Hana POS application → Expected: Login page is displayed with Username and Password fields", async () => {
+> 76  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  77  |         await loginPage.loginPageIsDisplayed();
+  78  |       });
+  79  | 
+  80  |       await test.step("AIO-33555 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana Dashboard is displayed", async () => {
+  81  |         await loginPage.loginToHanaDashboard(
+  82  |           config.username,
+  83  |           config.password,
+  84  |           config.environment,
+  85  |           config.dashboardUrl,
+  86  |         );
+  87  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  88  |       });
+  89  | 
+  90  |       await test.step("AIO-33556 | Step 3: Navigate to Configuration > WebAdmin > Merchandise → Expected: The Merchandise page is displayed with the Shop selector and Category selector visible in the top bar", async () => {
+  91  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  92  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  93  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  94  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  95  |         await webAdminHome.clickMerchandiseTab();
+  96  |         await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  97  |       });
+  98  | 
+  99  |       await test.step(`AIO-33557 | Step 4: Select '${shopName}' then '${categoryName}' → Expected: The dual-panel layout loads with the default page size of ${defaultPageSize}`, async () => {
+  100 |         await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  101 |         await webAdminMerchandise.selectCategory(categoryName);
+  102 |         await webAdminMerchandise.verifyGridsAreLoaded();
+  103 |         await webAdminMerchandise.verifyAllProductsDefaultPageSize(
+  104 |           defaultPageSize,
+  105 |         );
+  106 |         baselinePagerInfo =
+  107 |           await webAdminMerchandise.getAllProductsPagerInfoText();
+  108 |       });
+  109 | 
+  110 |       await test.step(`AIO-33558 | Step 5: Change the page size selector to ${alternatePageSize} → Expected: The grid reloads with a maximum of ${alternatePageSize} products per page and the pager range updates`, async () => {
+  111 |         await webAdminMerchandise.changeAllProductsPageSize(alternatePageSize);
+  112 |         await webAdminMerchandise.verifyAllProductsPageSize(alternatePageSize);
+  113 |         await webAdminMerchandise.verifyAllProductsPagerInfoChanged(
+  114 |           baselinePagerInfo,
+  115 |         );
+  116 |         await webAdminMerchandise.verifyAllProductsPagerLabelConsistent();
+  117 |       });
+  118 | 
+  119 |       await test.step(`AIO-33559 | Step 6: Cleanup - change the page size back to ${defaultPageSize} → Expected: The grid reloads with the default ${defaultPageSize} products per page`, async () => {
+  120 |         await webAdminMerchandise.changeAllProductsPageSize(defaultPageSize);
+  121 |         await webAdminMerchandise.verifyAllProductsPageSize(defaultPageSize);
+  122 |       });
+  123 |     },
+  124 |   );
+  125 | });
+  126 | 
+```

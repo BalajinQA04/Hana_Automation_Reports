@@ -1,0 +1,270 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T101_Cash_and_Carry_Page_Choose_Default_values_Cash_And_Carry_Functionality.spec.ts >> Hana_T101_Cash_and_Carry_Page_Choose_Default_values_Cash_And_Carry_Functionality | OLD-TC-101 | Cash and Carry Page - Choose Default values - Cash & Carry - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T101_Cash_and_Carry_Page_Choose_Default_values_Cash_And_Carry_Functionality.spec.ts:41:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { CashAndCarryPage } from "../../pageObjects_HanaPOS/cashAndCarryPage";
+  5   | import { cashAndCarryPaymentPage } from "../../pageObjects_HanaPOS/cashAndCarryPaymentPage";
+  6   | import { TestConfig } from "../../testConfig";
+  7   | import { DataProvider } from "../../utilities/dataprovider";
+  8   | import { allure } from "allure-playwright";
+  9   | 
+  10  | let testData: any;
+  11  | let caseData: any;
+  12  | let config: TestConfig;
+  13  | let loginPage: LoginPage;
+  14  | let hanadashboardpage: HanaDashboardPage;
+  15  | let cashAndCarryPage: CashAndCarryPage;
+  16  | let CashAndCarryPaymentPage: cashAndCarryPaymentPage;
+  17  | 
+  18  | test.beforeAll(() => {
+  19  |   testData = DataProvider.getTestDataFromJson(
+  20  |     "testData/cashAndCarryTestData.json"
+  21  |   );
+  22  |   caseData = testData.t101_chooseDefaultValuesFunctionality;
+  23  | });
+  24  | 
+  25  | test.beforeEach(async ({ page }) => {
+  26  |   config = new TestConfig();
+  27  |   loginPage = new LoginPage(page);
+  28  |   hanadashboardpage = new HanaDashboardPage(page);
+  29  |   cashAndCarryPage = new CashAndCarryPage(page);
+  30  |   CashAndCarryPaymentPage = new cashAndCarryPaymentPage(page);
+  31  |   await allure.feature("Cash & Carry Orders");
+  32  |   await allure.story(
+  33  |     "Cash and Carry Page - Choose Page Default Values - Functionality"
+  34  |   );
+  35  | });
+  36  | 
+  37  | test.afterEach(async ({ context }) => {
+  38  |   await context.close();
+  39  | });
+  40  | 
+  41  | test(
+  42  |   "Hana_T101_Cash_and_Carry_Page_Choose_Default_values_Cash_And_Carry_Functionality | OLD-TC-101 | Cash and Carry Page - Choose Default values - Cash & Carry - Functionality",
+  43  |   { tag: ["@regression", "@cashandcarryorder", "@sanity"] },
+  44  |   async ({ page }) => {
+  45  |     test.info().annotations.push(
+  46  |       { type: "manual-case", description: "OLD-TC-101" },
+  47  |       { type: "traceability", description: "AIO-1104..AIO-1132" },
+  48  |       {
+  49  |         type: "manual-only",
+  50  |         description:
+  51  |           "Two manual-only carve-outs observed on the Automation Shop tenant (2026-06-12):\n1) AIO-1112 ('Qty field — verify special characters and characters cannot be entered; only numeric allowed') is a UI-input-filter assertion that cannot be reliably asserted via Playwright because the Qty input does NOT visibly reject special chars on input — the live tenant accepts the keystroke into the DOM `value` but a numeric-only filter normalises the saved value on blur. We assert numeric input is preserved, but the negative case (special chars rejected at keystroke) is manual-only.\n2) AIO-1122 ('verify Source Code field on Cash and Carry page is auto-populated with the saved default') does NOT auto-populate the `#productReferral` dropdown on this tenant after the Choose Default Values save completes. The popup's `#ddlSourceCode` saved value (`12374` = Friend) does not sync to the Cash and Carry page's Source Code dropdown on the next page load. The popup save itself IS automated (AIO-1115/1116); only the cross-page auto-population is manual-only.",
+  52  |       }
+  53  |     );
+  54  | 
+  55  |     // AIO-1104 | Step 1
+  56  |     await test.step("AIO-1104 | Step 1: Launch Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 57  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  58  |       await loginPage.loginPageIsDisplayed();
+  59  |     });
+  60  | 
+  61  |     // AIO-1105 | Step 2
+  62  |     await test.step("AIO-1105 | Step 2: Enter username and password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  63  |       await loginPage.loginToHanaDashboard(
+  64  |         config.username,
+  65  |         config.password,
+  66  |         config.environment,
+  67  |         config.dashboardUrl
+  68  |       );
+  69  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  70  |     });
+  71  | 
+  72  |     // AIO-1106 | Step 3
+  73  |     await test.step("AIO-1106 | Step 3: Mouse hover +New Order and click Cash & Carry → Expected: Cash and Carry page is displayed", async () => {
+  74  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  75  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  76  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  77  |       await hanadashboardpage.click_CashAndCarryButton();
+  78  |       expect
+  79  |         .soft(
+  80  |           await cashAndCarryPage.verifyCashAndCarryPageHeader(),
+  81  |           "Cash and Carry Page header should be visible"
+  82  |         )
+  83  |         .toBeVisible({ timeout: 15000 });
+  84  |     });
+  85  | 
+  86  |     // AIO-1107 | Step 4: Click Choose Default Value Icon → popup
+  87  |     await test.step("AIO-1107 | Step 4: Click the Choose Default Value Icon → Expected: Choose Page Default Values popup is displayed", async () => {
+  88  |       await cashAndCarryPage.clickChooseDefaultsIcon();
+  89  |       await cashAndCarryPage.verifyChooseDefaultsPopupDisplayed();
+  90  |     });
+  91  | 
+  92  |     // AIO-1108 | Step 5: Select shop → page auto-populates to "Cash & Carry"
+  93  |     await test.step(`AIO-1108 | Step 5: Select Shop="${caseData.shopname}" → Expected: Selected shop displayed in Shop dropdown + Page Name auto-populated with "${caseData.pageName}"`, async () => {
+  94  |       await cashAndCarryPage.selectShopOnChooseDefaultsPopup(caseData.shopname);
+  95  |       await cashAndCarryPage.verifySelectedShopOnChooseDefaultsPopup(
+  96  |         caseData.shopname
+  97  |       );
+  98  |       // Page Name autopopulates with the current page context "Cash & Carry"
+  99  |       // when the popup is opened from the Cash & Carry page (MCP-verified).
+  100 |       await cashAndCarryPage.selectPageOnChooseDefaultsPopup(caseData.pageName);
+  101 |       await cashAndCarryPage.verifySelectedPageOnChooseDefaultsPopup(
+  102 |         caseData.pageName
+  103 |       );
+  104 |     });
+  105 | 
+  106 |     // AIO-1109 | Step 6: Bank Name
+  107 |     await test.step(`AIO-1109 | Step 6: Enter Bank Name="${caseData.bankName}" → Expected: Entered data displayed in the Bank Name field`, async () => {
+  108 |       await cashAndCarryPage.setBankNameOnChooseDefaultsPopup(caseData.bankName);
+  109 |       await cashAndCarryPage.verifyBankNameOnChooseDefaultsPopup(caseData.bankName);
+  110 |     });
+  111 | 
+  112 |     // AIO-1110 | Step 7: Check No
+  113 |     await test.step(`AIO-1110 | Step 7: Enter Check No="${caseData.checkNo}" → Expected: Entered data displayed in the Check No field`, async () => {
+  114 |       await cashAndCarryPage.setCheckNoOnChooseDefaultsPopup(caseData.checkNo);
+  115 |       await cashAndCarryPage.verifyCheckNoOnChooseDefaultsPopup(caseData.checkNo);
+  116 |     });
+  117 | 
+  118 |     // AIO-1111 | Step 8: Name On Check
+  119 |     await test.step(`AIO-1111 | Step 8: Enter Name on Check="${caseData.nameOnCheck}" → Expected: Entered data displayed in the Name on Check field`, async () => {
+  120 |       await cashAndCarryPage.setNameOnCheckOnChooseDefaultsPopup(
+  121 |         caseData.nameOnCheck
+  122 |       );
+  123 |       await cashAndCarryPage.verifyNameOnCheckOnChooseDefaultsPopup(
+  124 |         caseData.nameOnCheck
+  125 |       );
+  126 |     });
+  127 | 
+  128 |     // AIO-1112 | Step 9: Qty numeric-only enforcement
+  129 |     //   Negative-case (special-char rejection at keystroke) is
+  130 |     //   MANUAL-ONLY per header annotation. We assert the numeric path.
+  131 |     await test.step(`AIO-1112 | Step 9: Enter Qty="${caseData.qty}" (numeric) → Expected: Qty textbox accepts numeric values; special characters cannot be entered (special-char negative case is MANUAL-ONLY — see header annotation)`, async () => {
+  132 |       await cashAndCarryPage.setQtyOnChooseDefaultsPopup(caseData.qty);
+  133 |       await cashAndCarryPage.verifyQtyOnChooseDefaultsPopup(caseData.qty);
+  134 |     });
+  135 | 
+  136 |     // AIO-1113 | Step 10: Default Occasion
+  137 |     await test.step(`AIO-1113 | Step 10: Select Default Occasion="${caseData.defaultOccasion}" → Expected: Selected value displayed in the Default Occasion dropdown`, async () => {
+  138 |       await cashAndCarryPage.selectDefaultOccasionOnChooseDefaultsPopup(
+  139 |         caseData.defaultOccasion
+  140 |       );
+  141 |       await cashAndCarryPage.verifySelectedDefaultOccasionOnChooseDefaultsPopup(
+  142 |         caseData.defaultOccasion
+  143 |       );
+  144 |     });
+  145 | 
+  146 |     // AIO-1114 | Step 11: Sales Person
+  147 |     await test.step(`AIO-1114 | Step 11: Select Sales Person="${caseData.salesPerson}" → Expected: Selected value displayed in the Sales Person dropdown`, async () => {
+  148 |       await cashAndCarryPage.selectSalesPersonOnChooseDefaultsPopup(
+  149 |         caseData.salesPerson
+  150 |       );
+  151 |       await cashAndCarryPage.verifySelectedSalesPersonOnChooseDefaultsPopup(
+  152 |         caseData.salesPerson
+  153 |       );
+  154 |     });
+  155 | 
+  156 |     // AIO-1115 | Step 12: Source Code
+  157 |     await test.step(`AIO-1115 | Step 12: Select Source Code="${caseData.sourceCode}" → Expected: Selected value displayed in the Source Code dropdown`, async () => {
+```

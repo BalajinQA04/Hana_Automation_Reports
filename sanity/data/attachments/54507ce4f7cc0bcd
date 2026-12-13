@@ -1,0 +1,236 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminAddonTestcases\Hana_T2924_WebAdminAddOns_CreateCheckboxAddon_Functionality.spec.ts >> Web Admin - Add-Ons - Create Checkbox add-on >> Hana_T2924 | HANA-TC-2924 | Web Admin - Add-Ons - Create a Checkbox-type add-on with image and persist after refresh
+- Location: tests\webadmin\webadminAddonTestcases\Hana_T2924_WebAdminAddOns_CreateCheckboxAddon_Functionality.spec.ts:82:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2924_WebAdminAddOns_CreateCheckboxAddon_Functionality
+  3   |  * Web Admin > Configuration > Add-Ons — create a Checkbox-type add-on with image
+  4   |  * + Active Start Date and persist after refresh. One testcase per class. Every
+  5   |  * AIO step ID is mirrored 1-to-1 as its own test.step (per
+  6   |  * [[feedback_aio_step_mirror_rule]] / [[feedback_aio_step_expected_result_mirror]]).
+  7   |  *
+  8   |  *   | TC         | AIO range        | Steps | Flow                                                              |
+  9   |  *   |------------|------------------|-------|-------------------------------------------------------------------|
+  10  |  *   | Hana_T2924 | AIO-33257..33097 | 12    | Create Checkbox add-on w/ image + Active Start Date, persist+deactivate |
+  11  |  *
+  12  |  * MCP-verified application facts (live, Automation Shop, /Admin/AddOnsManagement):
+  13  |  *  - Save (SaveOrUpdateFeatureDetailsV3) is gated on Caption, Type, a non-default
+  14  |  *    image, AND >= 1 complete feature row (Name + Price + Item Code + SKU). Even
+  15  |  *    a Checkbox add-on must supply a feature row to persist — a framework-required
+  16  |  *    ADDITION on top of the AIO steps, never a replacement.
+  17  |  *  - Active Start/End Date is a per-row Day+Month <select> pair; a Start Date
+  18  |  *    without an End Date is rejected, so both are set to today.
+  19  |  *  - Create toast = "Add-On Saved."; Deactivate toast = "Add-On Updated.".
+  20  |  *  - Deactivate = grid Active switch -> SweetAlert "...deactivate this record?"
+  21  |  *    (Yes/No) -> "Add-On Updated." -> row leaves the active grid.
+  22  |  *
+  23  |  * Per [[feedback_automation_shop_only]] this case uses ONLY Automation Shop; the
+  24  |  * QA-owned row is deactivated at the end so the tenant baseline is left intact.
+  25  |  *
+  26  |  * Author: Balaji N
+  27  |  * Date: 2026-06-24
+  28  |  */
+  29  | import { test, BrowserContext, Page } from "@playwright/test";
+  30  | import { allure } from "allure-playwright";
+  31  | import { faker } from "@faker-js/faker";
+  32  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  33  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  34  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  35  | import { webadminAddonsPage } from "../../../pageObjects_HanaPOS/webadminAddonsPage";
+  36  | import { TestConfig } from "../../../testConfig";
+  37  | import { DataProvider } from "../../../utilities/dataprovider";
+  38  | 
+  39  | let testData: any;
+  40  | let config: TestConfig;
+  41  | let posContext: BrowserContext;
+  42  | let posPage: Page;
+  43  | let loginPage: LoginPage;
+  44  | let hanaDashboardPage: HanaDashboardPage;
+  45  | let webAdminHome: webadminHomePage;
+  46  | let addons: webadminAddonsPage;
+  47  | 
+  48  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_addons"];
+  49  | 
+  50  | const uniqueSuffix = () => faker.number.int({ min: 10000, max: 99999 });
+  51  | const itemCode = (prefix: string) =>
+  52  |   `${prefix}${faker.string.alpha(2).toUpperCase()}${uniqueSuffix()}`;
+  53  | 
+  54  | test.describe("Web Admin - Add-Ons - Create Checkbox add-on", () => {
+  55  |   test.describe.configure({ retries: 1 });
+  56  | 
+  57  |   test.beforeAll(() => {
+  58  |     testData = DataProvider.getTestDataFromJson(
+  59  |       "testData/webAdminAddonsTestData.json",
+  60  |     );
+  61  |   });
+  62  | 
+  63  |   test.beforeEach(async ({ browser }) => {
+  64  |     config = new TestConfig();
+  65  |     posContext = await browser.newContext();
+  66  |     posPage = await posContext.newPage();
+  67  |     loginPage = new LoginPage(posPage);
+  68  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  69  |     webAdminHome = new webadminHomePage(posPage);
+  70  |     addons = new webadminAddonsPage(posPage);
+  71  |     await allure.feature("Web Admin - Add-Ons");
+  72  |     await allure.owner("Balaji N");
+  73  |   });
+  74  | 
+  75  |   test.afterEach(async () => {
+  76  |     if (posContext) {
+  77  |       await posContext.close();
+  78  |       posContext = undefined as any;
+  79  |     }
+  80  |   });
+  81  | 
+  82  |   test(
+  83  |     "Hana_T2924 | HANA-TC-2924 | Web Admin - Add-Ons - Create a Checkbox-type add-on with image and persist after refresh",
+  84  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  85  |     async () => {
+  86  |       test.info().annotations.push(
+  87  |         { type: "manual-case", description: "HANA-TC-2924" },
+  88  |         { type: "manual-case", description: "Hana_T2924" },
+  89  |         { type: "traceability", description: "AIO-33257..33097" },
+  90  |       );
+  91  |       test.setTimeout(300000);
+  92  |       await allure.story("Create Add-On — Checkbox type with image + Active Start Date");
+  93  | 
+  94  |       const td = testData.t2924_checkboxAddon;
+  95  |       const caption = `${td.captionPrefix} ${uniqueSuffix()}`;
+  96  |       let saveApi: { status: number; body: string; result: string };
+  97  | 
+  98  |       await test.step("AIO-33257: Launch Hana-POS application (https://hanafloralpos3.com/Account/Login) — Login page should be displayed", async () => {
+> 99  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  100 |         await loginPage.loginPageIsDisplayed();
+  101 |       });
+  102 |       await test.step("AIO-33258: Enter username/password and click Login — Hana Dashboard page should be displayed", async () => {
+  103 |         await loginPage.loginToHanaDashboard(
+  104 |           config.username,
+  105 |           config.password,
+  106 |           config.environment,
+  107 |           config.dashboardUrl,
+  108 |         );
+  109 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  110 |         await hanaDashboardPage.selectShopOnHanaDashboard(config.shopname);
+  111 |         await hanaDashboardPage.verifySelectedShop(config.shopname);
+  112 |       });
+  113 |       await test.step("AIO-33091: Navigate to Configuration > WebAdmin > Add-Ons — Add-Ons page should display with listing grid and action buttons", async () => {
+  114 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  115 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  116 |         await webAdminHome.clickAddonsTab();
+  117 |         await addons.verifyAddonsListingPageReady();
+  118 |       });
+  119 |       await test.step("AIO-33092: Click the Add New button — the Add-On entry form opens", async () => {
+  120 |         await addons.clickAddNewAddonButton();
+  121 |         await addons.verifyAddNewAddonPageDisplayed();
+  122 |       });
+  123 |       await test.step(`AIO-33093: Type "${caption}" in the Caption input — the Caption field shows the typed value`, async () => {
+  124 |         await addons.enterCaption(caption);
+  125 |         await addons.verifyEnteredCaptionOnAddNewAddonPage(caption);
+  126 |       });
+  127 |       await test.step("AIO-33191: Select Checkbox from the Type dropdown — the Type dropdown shows Checkbox", async () => {
+  128 |         await addons.selectAddonType(td.type);
+  129 |         await addons.verifySelectedAddonType(td.type);
+  130 |       });
+  131 |       await test.step("AIO-33192: Attach the test image via the Add-On Image upload control — the image preview is displayed", async () => {
+  132 |         await addons.uploadAddonImage(testData.common.imageFile);
+  133 |         await addons.verifyAddonImagePreviewDisplayed();
+  134 |       });
+  135 |       await test.step("AIO-33193: Select today's date as the Start Date — the Start Date field shows today's date", async () => {
+  136 |         // App-required companion: a Start Date without an End Date is rejected
+  137 |         // on save, so the matching End Date is set as well (added, not a swap).
+  138 |         await addons.selectActiveStartDateToday();
+  139 |         await addons.selectActiveEndDateToday();
+  140 |         await addons.verifyActiveStartDateToday();
+  141 |         // Framework-required to persist a Checkbox add-on (see file header):
+  142 |         // supply one complete feature row (Name + Price + Item Code + SKU).
+  143 |         await addons.enterAddonName(td.feature.name);
+  144 |         await addons.enterAddonPrice(td.feature.price);
+  145 |         await addons.enterAddonItemCode(itemCode("CHK"));
+  146 |         await addons.autoGenerateSkuFromItemCode();
+  147 |       });
+  148 |       await test.step("AIO-33094: Click the Create Add-On button — toast 'Add-On Management / Add-On Saved.' appears and the listing grid is shown", async () => {
+  149 |         saveApi = await addons.clickCreateAndCaptureApi();
+  150 |         await addons.verifyToasterMessage(testData.common.toastSaved);
+  151 |         await addons.verifyAddonsListingPageReady();
+  152 |       });
+  153 |       await test.step("Capture API response (added): SaveOrUpdateFeatureDetailsV3 returns HTTP 200 with result 'S' (Saved)", async () => {
+  154 |         await addons.verifySaveOrUpdateApiResponse(saveApi, "S");
+  155 |         await allure.attachment(
+  156 |           "AIO-33094 - SaveOrUpdateFeatureDetailsV3 response",
+  157 |           saveApi.body,
+  158 |           "application/json",
+  159 |         );
+  160 |       });
+  161 |       await test.step(`AIO-33095: Verify the new row appears in the listing grid — caption "${caption}" with Type Checkbox is visible`, async () => {
+  162 |         await addons.selectRecordsPerPage();
+  163 |         await addons.verifyAddonCaptionPresentInGrid(caption);
+  164 |         // Grid exposes Caption + Type columns (no image column); the uploaded
+  165 |         // image was already asserted via the preview in AIO-33192.
+  166 |         await addons.verifyAddonTypeInGrid(caption, td.type);
+  167 |       });
+  168 |       await test.step(`AIO-33096: Hard-refresh the browser and inspect the grid — the "${caption}" row is still present`, async () => {
+  169 |         await posPage.reload({ waitUntil: "domcontentloaded" });
+  170 |         await addons.verifyAddonsListingPageReady();
+  171 |         await addons.selectRecordsPerPage();
+  172 |         await addons.verifyAddonCaptionPresentInGrid(caption);
+  173 |       });
+  174 |       await test.step("AIO-33097: Cleanup — deactivate the QA row via the Active toggle, confirm the prompt, refresh — row leaves the active grid (toast 'Add-On Updated.')", async () => {
+  175 |         await addons.clickActiveToggleByCaption(caption);
+  176 |         await addons.verifyDeactivateConfirmationPrompt(
+  177 |           testData.common.deactivateConfirmText,
+  178 |         );
+  179 |         await addons.confirmDeactivation();
+  180 |         await addons.verifyToasterMessage(testData.common.toastUpdated);
+  181 |         await addons.verifyAddonCaptionAbsentInGrid(caption);
+  182 |       });
+  183 |     },
+  184 |   );
+  185 | });
+  186 | 
+```

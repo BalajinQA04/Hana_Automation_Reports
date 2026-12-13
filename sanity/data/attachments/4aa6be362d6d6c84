@@ -1,0 +1,180 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\ContentManagementTestcases\BlogsTestcases\Hana_T2434_WebAdmin_Blogs_Tags_ChipInputAddsAndRemovesPills_Functionality_Test.spec.ts >> Hana_T2434 | HANA-TC-2434 | WebAdmin Blogs | Tags - Chip input adds and removes tag pills - Functionality
+- Location: tests\webadmin\webadminSettingsTestcases\ContentManagementTestcases\BlogsTestcases\Hana_T2434_WebAdmin_Blogs_Tags_ChipInputAddsAndRemovesPills_Functionality_Test.spec.ts:48:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { webadminHomePage } from "../../../../../pageObjects_HanaPOS/webadminHomePage";
+  6   | import { webadminBlogsPage } from "../../../../../pageObjects_HanaPOS/webadminBlogsPage";
+  7   | import { TestConfig } from "../../../../../testConfig";
+  8   | import { DataProvider } from "../../../../../utilities/dataprovider";
+  9   | 
+  10  | /**
+  11  |  * HANA-TC-2434 — Tags chip input adds and removes tag pills.
+  12  |  * On the Add Blog form the Tags field is a bootstrap-tagsinput widget: typing a
+  13  |  * value and pressing Enter renders a chip/pill; clicking a chip's remove icon
+  14  |  * deletes just that chip. No blog is saved — the form is cancelled at the end.
+  15  |  *
+  16  |  * DOM verified live via Playwright MCP on 2026-10-30: `.bootstrap-tagsinput` wraps
+  17  |  * the type-here input; each tag is a `span.badge` with a `span[data-role=remove]`;
+  18  |  * the comma-joined value is mirrored into the hidden `#blogTags` input.
+  19  |  */
+  20  | 
+  21  | let config: TestConfig;
+  22  | let loginPage: LoginPage;
+  23  | let dashboard: HanaDashboardPage;
+  24  | let webadminhome: webadminHomePage;
+  25  | let blogs: webadminBlogsPage;
+  26  | let testData: any;
+  27  | 
+  28  | const TAGS = ["@regression", "@webadmin", "@webadmin_contentmanagement", "@webadmin_settings"];
+  29  | 
+  30  | test.beforeAll(() => {
+  31  |   testData = DataProvider.getTestDataFromJson("testData/blogTestData.json");
+  32  | });
+  33  | 
+  34  | test.beforeEach(async ({ page }) => {
+  35  |   config = new TestConfig();
+  36  |   loginPage = new LoginPage(page);
+  37  |   dashboard = new HanaDashboardPage(page);
+  38  |   webadminhome = new webadminHomePage(page);
+  39  |   blogs = new webadminBlogsPage(page);
+  40  |   await allure.feature("Web Admin - Settings - Content Management - Blogs");
+  41  |   await allure.story("Blogs - Tags - Chip input adds and removes tag pills");
+  42  | });
+  43  | 
+  44  | test.afterEach(async ({ context }) => {
+  45  |   await context.close();
+  46  | });
+  47  | 
+  48  | test(
+  49  |   "Hana_T2434 | HANA-TC-2434 | WebAdmin Blogs | Tags - Chip input adds and removes tag pills - Functionality",
+  50  |   { tag: [...TAGS, "@sanity"] },
+  51  |   async ({ page }) => {
+  52  |     test.setTimeout(300000);
+  53  |     test.info().annotations.push(
+  54  |       { type: "manual-case", description: "HANA-TC-2434 / Hana_T2434" },
+  55  |       { type: "traceability", description: "AIO-27391..27399" },
+  56  |       { type: "screen", description: "/Admin/HanaBlogs → Add Blog → Tags chip widget" },
+  57  |     );
+  58  | 
+  59  |     const tag1 = testData.tags.tag1;
+  60  |     const tag2 = testData.tags.tag2;
+  61  | 
+  62  |     await test.step("AIO-27391/27392 | Step 1-2: Launch Hana POS and log in as automationshop → Login page then Hana Dashboard displayed", async () => {
+> 63  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  64  |       await loginPage.loginToHanaDashboard(config.username, config.password, config.environment, config.dashboardUrl);
+  65  |       await dashboard.verifyHomeIconIsDisplayed();
+  66  |       await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  67  |       await dashboard.verifySelectedShop(testData.shopname);
+  68  |     });
+  69  | 
+  70  |     await test.step("AIO-27393 | Step 3: Navigate to Configuration > WebAdmin > Settings > Blogs → Blogs page displayed", async () => {
+  71  |       await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  72  |       await webadminhome.verifyWebAdminHomePageIsDisplayed();
+  73  |       await blogs.navigateToBlogs(config.dashboardUrl);
+  74  |       await blogs.verifyBlogsPageDisplayed();
+  75  |     });
+  76  | 
+  77  |     await test.step("AIO-27394 | Step 4: Click '+ Add Blog' → the Add Blog form opens", async () => {
+  78  |       await blogs.clickAddBlog();
+  79  |     });
+  80  | 
+  81  |     await test.step("AIO-27395 | Step 5: Locate the Tags input → a multi-value chip/tag input is visible", async () => {
+  82  |       await blogs.verifyTagsInputDisplayed();
+  83  |     });
+  84  | 
+  85  |     await test.step(`AIO-27396 | Step 6: Type "${tag1}" and press Enter → a chip labelled "${tag1}" appears`, async () => {
+  86  |       await blogs.addBlogTag(tag1);
+  87  |       await blogs.verifyTagChipVisible(tag1);
+  88  |     });
+  89  | 
+  90  |     await test.step(`AIO-27397 | Step 7: Add a second tag "${tag2}" → two chips visible (${tag1}, ${tag2})`, async () => {
+  91  |       await blogs.addBlogTag(tag2);
+  92  |       await blogs.verifyTagChipVisible(tag1);
+  93  |       await blogs.verifyTagChipVisible(tag2);
+  94  |       await blogs.verifyTagChipCount(2);
+  95  |     });
+  96  | 
+  97  |     await test.step(`AIO-27398 | Step 8: Click the remove icon on the "${tag1}" chip → that chip is removed; only "${tag2}" remains`, async () => {
+  98  |       await blogs.removeTagChip(tag1);
+  99  |       await blogs.verifyTagChipNotVisible(tag1);
+  100 |       await blogs.verifyTagChipVisible(tag2);
+  101 |       await blogs.verifyTagChipCount(1);
+  102 |     });
+  103 | 
+  104 |     await test.step("AIO-27399 | Step 9: Cleanup — click Cancel → the Add Blog form closes", async () => {
+  105 |       await blogs.cancelAddBlogForm();
+  106 |       await blogs.verifyBlogsPageDisplayed();
+  107 |     });
+  108 |   },
+  109 | );
+  110 | 
+```

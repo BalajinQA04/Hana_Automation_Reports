@@ -1,0 +1,217 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T577_delivery_payment_section_check_functionality_test.spec.ts >> Hana_T577 | OLD-TC-577 | Delivery | Payment section Check functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T577_delivery_payment_section_check_functionality_test.spec.ts:45:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  6   | import { orderConfirmationPage } from "../../../pageObjects_HanaPOS/orderConfirmationPage";
+  7   | import { recentOrdersPage } from "../../../pageObjects_HanaPOS/recentOrdersPage";
+  8   | import { TestConfig } from "../../../testConfig";
+  9   | import { DataProvider } from "../../../utilities/dataprovider";
+  10  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  11  | import { generateRandomTestData as Rand } from "../../../utilities/generateRandomTestData";
+  12  | 
+  13  | let testData: any;
+  14  | let config: TestConfig;
+  15  | let loginPage: LoginPage;
+  16  | let hanaDashboardPage: HanaDashboardPage;
+  17  | let phoneOrder: phoneOrderPage;
+  18  | let orderConfirmation: orderConfirmationPage;
+  19  | let recentOrders: recentOrdersPage;
+  20  | let playwrightBase: playwrightBaseClass;
+  21  | 
+  22  | test.beforeAll(() => {
+  23  |   testData = DataProvider.getTestDataFromJson(
+  24  |     "testData/phoneOrderDeliveryTestData.json",
+  25  |   );
+  26  | });
+  27  | 
+  28  | test.beforeEach(async ({ page }) => {
+  29  |   config = new TestConfig();
+  30  |   loginPage = new LoginPage(page);
+  31  |   hanaDashboardPage = new HanaDashboardPage(page);
+  32  |   phoneOrder = new phoneOrderPage(page);
+  33  |   orderConfirmation = new orderConfirmationPage(page);
+  34  |   recentOrders = new recentOrdersPage(page);
+  35  |   playwrightBase = new playwrightBaseClass(page);
+  36  | 
+  37  |   await allure.feature("Phone Order Module - Delivery Type");
+  38  |   await allure.story("Payment Section - Check - Functionality");
+  39  | });
+  40  | 
+  41  | test.afterEach(async ({ context }) => {
+  42  |   await context.close();
+  43  | });
+  44  | 
+  45  | test(
+  46  |   "Hana_T577 | OLD-TC-577 | Delivery | Payment section Check functionality",
+  47  |   { tag: ["@phoneorder_deltype", "@regression", "@phoneorder", "@sanity"] },
+  48  |   async ({ page }) => {
+  49  |     const selectedPaymentMethod = testData.paymentMethods.check;
+  50  |     const checkPayment = testData.t577_check_payment;
+  51  |     const recipientFirstName = Rand.getRecipientFirstName();
+  52  |     const recipientLastName = Rand.getRecipientLastName();
+  53  |     let invoiceNumber = "";
+  54  | 
+  55  |     test.info().annotations.push(
+  56  |       {
+  57  |         type: "manual-case",
+  58  |         description: "AIO: Hana_T577 | Legacy Zephyr Key: OLD-TC-577",
+  59  |       },
+  60  |       {
+  61  |         type: "traceability",
+  62  |         description: "Manual Step IDs (AIO Steps Export)",
+  63  |       },
+  64  |       {
+  65  |         type: "condensed-coverage",
+  66  |         description:
+  67  |           "Account Number / Routing Number AIO steps are skipped — the " +
+  68  |           "#paymentAccNumber and #paymentRoutingNumber inputs still exist in " +
+  69  |           "the DOM but are hidden in the live UI for the standard Check flow " +
+  70  |           "(only Bank Name / Name on Check / Check Number / Cash Registry " +
+  71  |           "are visible). POM setters are retained for shop-configs that may " +
+  72  |           "re-enable the fields. Mirror of pickup T410 condensed-coverage " +
+  73  |           "decision.",
+  74  |       },
+  75  |     );
+  76  | 
+  77  |     await test.step(
+  78  |       "AIO | Login, open Order Entry, select shop and salesperson",
+  79  |       async () => {
+> 80  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  81  |         await loginPage.loginToHanaDashboard(
+  82  |           config.username,
+  83  |           config.password,
+  84  |           config.environment,
+  85  |           config.dashboardUrl,
+  86  |         );
+  87  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  88  |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  89  |         await hanaDashboardPage.clickOnOrderEntryButton();
+  90  | 
+  91  |         await phoneOrder.selectShopNameDropdown(testData.shopname);
+  92  |         await phoneOrder.verifySelectedShopname(testData.shopname);
+  93  |         await phoneOrder.selectSalesPerson(testData.salesperson);
+  94  |         await phoneOrder.verifySelectedSalesPerson(testData.salesperson);
+  95  |         await phoneOrder.verifyPhoneOrderPageDisplayed();
+  96  |       },
+  97  |     );
+  98  | 
+  99  |     await test.step(
+  100 |       "AIO | Switch to Delivery, fill mandatory customer/recipient/order/product fields",
+  101 |       async () => {
+  102 |         await phoneOrder.clickOnDeliveryTab();
+  103 |         await phoneOrder.verifyDeliveryTabHighlightedColor(
+  104 |           testData.t438_searchExistingCustomer.deliveryTabHighlightHex,
+  105 |         );
+  106 | 
+  107 |         await phoneOrder.searchAndSelectCustomer(testData.customername);
+  108 |         await phoneOrder.verifyCustomerFirstnameTextboxValue(
+  109 |           testData.customerfirstname,
+  110 |         );
+  111 | 
+  112 |         await phoneOrder.clickOnRecipientAddress1Textbox();
+  113 |         await playwrightBase.waitForPageToBeStable();
+  114 |         await phoneOrder.setRecipientFirstName(recipientFirstName);
+  115 |         await phoneOrder.setRecipientLastName(recipientLastName);
+  116 |         await phoneOrder.searchRecipientAddress1AndSelectFirstAutosuggestion(
+  117 |           testData.deliveryPaymentRecipientAddresses.t577,
+  118 |         );
+  119 |         await phoneOrder.selectRecipientCountryDropdown(testData.recipientcountry);
+  120 |         await phoneOrder.selectRecipientLocationDropdown(
+  121 |           testData.recipientlocation,
+  122 |         );
+  123 |         await phoneOrder.selectRecipientZoneDropdown(testData.recipientzone);
+  124 |         await phoneOrder.selectDeliveryOnTimeDropdown(
+  125 |           testData.recipientdeliveryontime,
+  126 |         );
+  127 |         await phoneOrder.setDeliveryTimeOnRecipientSection(5, 30);
+  128 |         await phoneOrder.selectTodayDeliveryDate();
+  129 |         const deliveryDate = await phoneOrder.getSelectedDeliveryDate();
+  130 | 
+  131 |         await phoneOrder.selectOccasionDropdown(testData.occasion);
+  132 |         await phoneOrder.setCardMessage(testData.cardmessage);
+  133 | 
+  134 |         await phoneOrder.searchItemCodeAndSelectItemDescriptionRow1(
+  135 |           testData.itemcode1,
+  136 |           testData.itemdescription1,
+  137 |         );
+  138 |         await phoneOrder.verifyItemcode1TextboxValue(testData.itemcode1);
+  139 |         await phoneOrder.verifyItemDescription1TextboxValue(
+  140 |           testData.itemdescription1,
+  141 |         );
+  142 |       },
+  143 |     );
+  144 | 
+  145 |     await test.step("AIO | Select Check payment method", async () => {
+  146 |       await phoneOrder.selectPaymentMethod(selectedPaymentMethod);
+  147 |       await phoneOrder.verifySelectedPaymentMethod(selectedPaymentMethod);
+  148 |     });
+  149 | 
+  150 |     await test.step(
+  151 |       "AIO | Place Order with empty Bank Name → 'Bank Name is Required' validation",
+  152 |       async () => {
+  153 |         await phoneOrder.clicksOnPlaceOrderButton();
+  154 |         await phoneOrder.verifyCheckPaymentBankNameRequiredValidation(
+  155 |           checkPayment.bankNameRequiredValidation,
+  156 |         );
+  157 |       },
+  158 |     );
+  159 | 
+  160 |     await test.step("AIO | Enter Bank Name", async () => {
+  161 |       await phoneOrder.setCheckPaymentBankName(checkPayment.bankName);
+  162 |       await phoneOrder.verifyCheckPaymentBankNameValue(checkPayment.bankName);
+  163 |     });
+  164 | 
+  165 |     await test.step("AIO | Enter Name on Check", async () => {
+  166 |       await phoneOrder.setCheckPaymentNameOnCheck(checkPayment.nameOnCheck);
+  167 |       await phoneOrder.verifyCheckPaymentNameOnCheckValue(
+  168 |         checkPayment.nameOnCheck,
+  169 |       );
+  170 |     });
+  171 | 
+  172 |     await test.step("AIO | Enter Check Number", async () => {
+  173 |       await phoneOrder.setCheckPaymentCheckNumber(checkPayment.checkNumber);
+  174 |       await phoneOrder.verifyCheckPaymentCheckNumberValue(
+  175 |         checkPayment.checkNumber,
+  176 |       );
+  177 |     });
+  178 | 
+  179 |     await test.step(
+  180 |       "AIO | Select Cash Registry on Check payment section",
+```

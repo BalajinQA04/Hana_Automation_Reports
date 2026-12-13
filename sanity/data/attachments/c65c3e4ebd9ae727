@@ -1,0 +1,309 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: checkoutTestcases\checkout_Recipient_Address_Lookup_BusinessName_DataDriven_Test.spec.ts >> Checkout Page - Recipient Address Lookup (Business Name) - Data Driven >> Validate business-name lookup autofill for 75 businesses from businessname_addresslookup.json
+- Location: tests\checkoutTestcases\checkout_Recipient_Address_Lookup_BusinessName_DataDriven_Test.spec.ts:90:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software"
+        - generic [ref=e30]:
+          - text: Need Help?
+          - paragraph [ref=e31]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e32] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e33] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e34]:
+    - generic [ref=e36]:
+      - generic [ref=e37]: New Subscription
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e41]
+        - generic [ref=e42]:
+          - text: Choose Plan
+          - combobox [ref=e44]
+      - generic [ref=e46]:
+        - button "Close" [ref=e47]
+        - button "Subscribe" [ref=e48]
+  - dialog [ref=e49]:
+    - generic [ref=e51]:
+      - generic [ref=e52]:
+        - button "×" [ref=e53]
+        - heading "Subscription Alert" [level=4] [ref=e54]
+      - generic [ref=e55]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e58]
+        - generic [ref=e59]:
+          - generic [ref=e60]: Your Current Plan
+          - combobox [disabled] [ref=e62]
+          - generic [ref=e63]:
+            - button "Cancel" [ref=e64]
+            - button "Renew" [ref=e65]
+  - dialog [ref=e66]:
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - button "×" [ref=e70]
+        - heading "Subscription Alert" [level=4] [ref=e71]
+      - generic [ref=e72]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e75]
+        - generic [ref=e76]:
+          - heading "Client Portal:" [level=3] [ref=e78]
+          - heading "Click here to Make Payment" [level=3] [ref=e80]
+          - heading "Your Login Email:" [level=3] [ref=e82]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e84]
+          - heading "Click here if you already made payment online." [level=3] [ref=e86]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e89]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Data-driven validation of the Recipient tab's BUSINESS-NAME lookup textbox
+  3   |  * (`#txtCompany`) on the website checkout flow.
+  4   |  *
+  5   |  * Approach:
+  6   |  *   - Navigate website → checkout → recipient tab ONCE (single session).
+  7   |  *   - Loop through every entry of testData/businessname_addresslookup.json,
+  8   |  *     typing each business name sequentially into the company lookup field,
+  9   |  *     verifying that the Google Places autosuggestion list appears, picking
+  10  |  *     the first matching suggestion, and then asserting the autofilled
+  11  |  *     address / city / state / zipcode match the JSON row values.
+  12  |  *   - Soft-style assertion per row (mismatches recorded, loop continues) so
+  13  |  *     one stale Google Places result doesn't abort the rest of the dataset.
+  14  |  *
+  15  |  * JSON row shape (see testData/businessname_addresslookup.json):
+  16  |  *   { businessName, fullAddress, phoneNumber, address, zipcode,
+  17  |  *     city, statecode, state }
+  18  |  *
+  19  |  * `state` is the full state name (e.g. "Maryland") to match the value the
+  20  |  * Recipient → State dropdown renders after Google autofill.
+  21  |  */
+  22  | 
+  23  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  24  | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  25  | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  26  | import { TestConfig } from "../../testConfig";
+  27  | import { homePage } from "../../pageObjects_Website/homePage";
+  28  | import { searchResultPage } from "../../pageObjects_Website/searchResultPage";
+  29  | import { productPage } from "../../pageObjects_Website/productPage";
+  30  | import { addonsPage } from "../../pageObjects_Website/addonsPage";
+  31  | import { productSummaryPage } from "../../pageObjects_Website/productSummaryPage";
+  32  | import { checkoutPage } from "../../pageObjects_Website/checkoutPage";
+  33  | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  34  | import { DataProvider } from "../../utilities/dataprovider";
+  35  | import { faker } from "@faker-js/faker";
+  36  | import { allure } from "allure-playwright";
+  37  | 
+  38  | type BusinessLookupRow = {
+  39  |   businessName: string;
+  40  |   fullAddress: string;
+  41  |   phoneNumber: string;
+  42  |   address: string;
+  43  |   zipcode: string;
+  44  |   city: string;
+  45  |   statecode: string;
+  46  |   state: string;
+  47  | };
+  48  | 
+  49  | const businessRows: BusinessLookupRow[] = (
+  50  |   DataProvider.getTestDataFromJson(
+  51  |     "testData/businessname_addresslookup.json",
+  52  |   ) as BusinessLookupRow[]
+  53  | ).filter((row) => (row.businessName ?? "").trim().length > 0);
+  54  | 
+  55  | let loginpage: LoginPage;
+  56  | let hanadashboardpage: HanaDashboardPage;
+  57  | let config: TestConfig;
+  58  | let homepage: homePage;
+  59  | let searchresultpage: searchResultPage;
+  60  | let productpage: productPage;
+  61  | let addonspage: addonsPage;
+  62  | let productsummarypage: productSummaryPage;
+  63  | let checkoutpage: checkoutPage;
+  64  | let base: playwrightBaseClass;
+  65  | let context: BrowserContext;
+  66  | let posPage: Page;
+  67  | let websitePage: Page;
+  68  | 
+  69  | const recifname = faker.person.firstName();
+  70  | const recilname = faker.person.lastName();
+  71  | 
+  72  | test.describe("Checkout Page - Recipient Address Lookup (Business Name) - Data Driven", () => {
+  73  |   test.beforeEach(async ({ browser }) => {
+  74  |     config = new TestConfig();
+  75  |     context = await browser.newContext();
+  76  |     posPage = await context.newPage();
+  77  |     loginpage = new LoginPage(posPage);
+  78  |     hanadashboardpage = new HanaDashboardPage(posPage);
+  79  |     await allure.feature("Checkout Page - Address Lookup");
+  80  |   });
+  81  | 
+  82  |   test.afterEach(async () => {
+  83  |     await context.close();
+  84  |   });
+  85  | 
+  86  |   // Allow up to 20 minutes for a long business sweep — actual time scales
+  87  |   // with row count and Google Places suggestion latency.
+  88  |   test.setTimeout(20 * 60 * 1000);
+  89  | 
+  90  |   test(
+  91  |     `Validate business-name lookup autofill for ${businessRows.length} businesses from businessname_addresslookup.json`,
+  92  |     { tag: ["@sanity","@regression", "@checkout", "@addresslookup"] },
+  93  |     async () => {
+  94  |       // ── 1) POS login + open storefront via dashboard ──────────────────
+  95  |       await test.step("Login into POS and verify Home icon", async () => {
+> 96  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  97  |         await loginpage.loginToHanaDashboard(
+  98  |           config.username,
+  99  |           config.password,
+  100 |           config.environment,
+  101 |           config.dashboardUrl,
+  102 |         );
+  103 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  104 |       });
+  105 | 
+  106 |       await test.step("Select shop on Hana Dashboard", async () => {
+  107 |         await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  108 |         await hanadashboardpage.verifySelectedShop(config.shopname);
+  109 |       });
+  110 | 
+  111 |       await test.step("Hover profile icon and open Website page", async () => {
+  112 |         base = new playwrightBaseClass(posPage, test.info());
+  113 |         await hanadashboardpage.hover_Over_ProfileIcon();
+  114 |         websitePage = await base.waitAndSwitchToNewTab(() =>
+  115 |           hanadashboardpage.click_WebsiteLink(),
+  116 |         );
+  117 |         websitePage = await base.switchToTabByIndex(1);
+  118 |         await websitePage.waitForLoadState("domcontentloaded");
+  119 | 
+  120 |         homepage = new homePage(websitePage);
+  121 |         searchresultpage = new searchResultPage(websitePage);
+  122 |         productpage = new productPage(websitePage);
+  123 |         addonspage = new addonsPage(websitePage);
+  124 |         productsummarypage = new productSummaryPage(websitePage);
+  125 |         checkoutpage = new checkoutPage(websitePage);
+  126 |         base = new playwrightBaseClass(websitePage, test.info());
+  127 | 
+  128 |         await homepage.isShopLogoDisplayed();
+  129 |       });
+  130 | 
+  131 |       // ── 2) Search → product → addons → summary → cart → recipient ──────
+  132 |       await test.step("Search the product", async () => {
+  133 |         await homepage.enterSearchText(config.ecommerce_product);
+  134 |         await homepage.verifySearchedTextAutoSuggestionIsDisplayed();
+  135 |         await homepage.clickSearchButton();
+  136 |       });
+  137 | 
+  138 |       await test.step("Verify search results", async () => {
+  139 |         await searchresultpage.verifySearchResultPage();
+  140 |         await searchresultpage.verifyDisplayedProductName(
+  141 |           config.ecommerce_product,
+  142 |         );
+  143 |       });
+  144 | 
+  145 |       await test.step("Open product details page", async () => {
+  146 |         await base.waitForPageLoadToBeStable();
+  147 |         await searchresultpage.clickOnDisplayedProductName();
+  148 |         await base.waitForPageLoadToBeStable();
+  149 |         if (await productpage.isProductNameVisible()) {
+  150 |           await productpage.verifyProductDetailSectionIsVisible();
+  151 |           await productpage.verifyProductNameOnProductDetailsPage(
+  152 |             config.ecommerce_product,
+  153 |           );
+  154 |         }
+  155 |       });
+  156 | 
+  157 |       await test.step("Select variant + delivery date + zip", async () => {
+  158 |         await productpage.verifyProductVariantOnProductDetailsPage(
+  159 |           config.productvariant1,
+  160 |         );
+  161 |         await productpage.clickProductVariantOnProductDetailsPage(
+  162 |           config.productvariant1,
+  163 |         );
+  164 | 
+  165 |         if (await productpage.isDeliveryTabDisplayed()) {
+  166 |           await productpage.clickOnDeliveryTab();
+  167 |         }
+  168 |         if (await productpage.isDeliveryDateButtonDisplayed()) {
+  169 |           await productpage.clickOnFirstAvailableDeliveryDate();
+  170 |         }
+  171 |         await websitePage.waitForLoadState("domcontentloaded");
+  172 |         if (await productpage.isZipcodeTextboxVisible()) {
+  173 |           await productpage.enterZipCode(config.zipcode1);
+  174 |           await productpage.clickCheckZipCodeButton();
+  175 |           await productpage.verifyZipCodeMessage(config.zipcode_confirmation1);
+  176 |         }
+  177 |       });
+  178 | 
+  179 |       await test.step("Click Order then traverse the addons + summary pages", async () => {
+  180 |         if (await productpage.isAddonDisplayed(config.addonitemname)) {
+  181 |           await productpage.clickMediumChocolateCheckbox();
+  182 |         }
+  183 |         if (await productpage.isOrderButtonDisplayed()) {
+  184 |           await productpage.clickOnOrderButton();
+  185 |         }
+  186 |         await websitePage.waitForLoadState("domcontentloaded");
+  187 |         if (await addonspage.is_AddonPage_Displayed()) {
+  188 |           await addonspage.verifyaddonsPageIsDisplayed();
+  189 |           await addonspage.checkTheMediumBox();
+  190 |           await addonspage.isMediumBoxChecked();
+  191 |           await addonspage.clickOnContinueToCheckout();
+  192 |         }
+  193 |         await base.waitForPageLoadToBeStable();
+  194 |         if (await productsummarypage.verifyOrderSummaryIsDisplayed()) {
+  195 |           await productsummarypage.clickProceedToCheckoutButton();
+  196 |         }
+```

@@ -1,0 +1,253 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: website_Testcases\websiteHomePageTestcases\addNewCouponFunctionalityTest.spec.ts >> Web Admin - Settings - Footer - Zipcode based Delivery Availability Functionality >> Verify website homepage Added New Coupon - Functionality Test
+- Location: tests\website_Testcases\websiteHomePageTestcases\addNewCouponFunctionalityTest.spec.ts:74:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  2   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { recentOrdersPage } from "../../../pageObjects_HanaPOS/recentOrdersPage";
+  5   | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  6   | import { viewWebOrdersPage } from "../../../pageObjects_HanaPOS/viewWebOrdersPage";
+  7   | import { TestConfig } from "../../../testConfig";
+  8   | import { homePage } from "../../../pageObjects_Website/homePage";
+  9   | import { searchResultPage } from "../../../pageObjects_Website/searchResultPage";
+  10  | import { productPage } from "../../../pageObjects_Website/productPage";
+  11  | import { addonsPage } from "../../../pageObjects_Website/addonsPage";
+  12  | import { productSummaryPage } from "../../../pageObjects_Website/productSummaryPage";
+  13  | import { checkoutPage } from "../../../pageObjects_Website/checkoutPage";
+  14  | import { checkoutOrderConfirmationPage } from "../../../pageObjects_Website/checkoutOrderConfirmationPage";
+  15  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  16  | import { generateRandomTestData } from "../../../utilities/generateRandomTestData";
+  17  | import { faker } from "@faker-js/faker";
+  18  | import { webadminSettingsPage } from "../../../pageObjects_HanaPOS/webadminSettingsPage";
+  19  | import { allure } from "allure-playwright";
+  20  | import { configurationSettingsPage } from "../../../pageObjects_HanaPOS/configurationSettingsPage";
+  21  | 
+  22  | let loginpage: LoginPage;
+  23  | let hanadashboardpage: HanaDashboardPage;
+  24  | let configurationsettingspage: configurationSettingsPage;
+  25  | let RecentOrdersPage: recentOrdersPage;
+  26  | let webadminhomepage: webadminHomePage;
+  27  | let webadminsettingspage: webadminSettingsPage;
+  28  | let viewweborderspage: viewWebOrdersPage;
+  29  | let playwrightbase: playwrightBaseClass;
+  30  | let configurationSettingsTab: Page;
+  31  | 
+  32  | let config: TestConfig;
+  33  | let homepage: homePage;
+  34  | let searchresultpage: searchResultPage;
+  35  | let productpage: productPage;
+  36  | let addonspage: addonsPage;
+  37  | let productsummarypage: productSummaryPage;
+  38  | let checkoutpage: checkoutPage;
+  39  | let checkoutorderconfirmationpage: checkoutOrderConfirmationPage;
+  40  | 
+  41  | let zipcode = generateRandomTestData.getRandomZipcode();
+  42  | 
+  43  | let base: playwrightBaseClass;
+  44  | let context: BrowserContext;
+  45  | let posPage: Page;
+  46  | let websitePage: Page;
+  47  | let couponName = generateRandomTestData.generateCouponName();
+  48  | let popuptitle = "Coupon Details Add New Record";
+  49  | let couponpercentage = "10";
+  50  | let couponlimit = "50";
+  51  | let couponminimum = "20";
+  52  | let couponsucessmessage = "Successfully updated settings";
+  53  | 
+  54  | test.describe("Web Admin - Settings - Footer - Zipcode based Delivery Availability Functionality", () => {
+  55  |   test.beforeEach(async ({ browser }) => {
+  56  |     config = new TestConfig();
+  57  |     context = await browser.newContext();
+  58  |     posPage = await context.newPage();
+  59  |     loginpage = new LoginPage(posPage);
+  60  |     playwrightbase = new playwrightBaseClass(posPage, test.info());
+  61  |     hanadashboardpage = new HanaDashboardPage(posPage);
+  62  |     RecentOrdersPage = new recentOrdersPage(posPage);
+  63  |     webadminhomepage = new webadminHomePage(posPage);
+  64  |     viewweborderspage = new viewWebOrdersPage(posPage);
+  65  |     webadminsettingspage = new webadminSettingsPage(posPage);
+  66  |     configurationsettingspage = new configurationSettingsPage(posPage);
+  67  |     await allure.feature("Website Homepage");
+  68  |   });
+  69  | 
+  70  |   test.afterEach(async () => {
+  71  |     await context.close();
+  72  |   });
+  73  | 
+  74  |   test(
+  75  |     "Verify website homepage Added New Coupon - Functionality Test",
+  76  |     { tag: ["@sanity", "@regression"] },
+  77  |     async () => {
+  78  |       let startdate = await playwrightbase.getASTPreviousDate(2);
+  79  |       let enddate = await playwrightbase.getASTFutureDates(5);
+  80  |       let couponenddate = await playwrightbase.convertMMDDYYYYToBannerDate(enddate);
+  81  |       // Business Step 1: Login to Hana POS application and verify dashboard page is displayed
+  82  |       await test.step("Login to Hana POS application and verify dashboard page is displayed", async () => {
+> 83  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  84  |         await loginpage.loginToHanaDashboard(
+  85  |           config.username,
+  86  |           config.password,
+  87  |           config.environment,
+  88  |           config.dashboardUrl
+  89  |         );
+  90  |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  91  |       });
+  92  | 
+  93  |       // Business Step 2: Mouse hover on Configuration menu & verify Configuration Settings page should be displayed
+  94  |       await test.step("Mouse hover on Configuration menu & verify Configuration Settings page should be displayed", async () => {
+  95  |         await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  96  |         await hanadashboardpage.verifySelectedShop(config.shopname);
+  97  |         // ⬇️ Capture new tab
+  98  |         configurationSettingsTab =
+  99  |           await hanadashboardpage.hoverOnConfigurationMenuAndClicksOnSettings();
+  100 | 
+  101 |         // ⬇️ Reinitialize page object with new tab
+  102 |         configurationsettingspage = new configurationSettingsPage(
+  103 |           configurationSettingsTab
+  104 |         );
+  105 | 
+  106 |         await configurationsettingspage.verifyConfigurationSettingsPageIsDisplayed();
+  107 |       });
+  108 | 
+  109 |       // Business Step 3: Click on Coupon Details menu in Configuration Settings page
+  110 |       await test.step("Click on Coupon Details menu in Configuration Settings page", async () => {
+  111 |         await configurationsettingspage.clickOnOrderEntryLeftMenu();
+  112 |         await configurationsettingspage.clickOnCouponDetailsMenu();
+  113 |         await configurationsettingspage.verifyCouponDetailsPageIsDisplayed();
+  114 |       });
+  115 | 
+  116 |       // Business Step 4: Click on Add New button on Coupon Details page
+  117 |       await test.step("Click on Add New button on Coupon Details page", async () => {
+  118 |         await configurationsettingspage.clickOnAddNewButtonOnCouponDetailsPage();
+  119 |       });
+  120 | 
+  121 |       // Business Step 5: Verify Add New Coupon Details popup is displayed and fill the Coupon Details
+  122 |       await test.step("Verify Add New Coupon Details popup is displayed and fill the Coupon Details", async () => {
+  123 |         await configurationsettingspage.waitForPageToBeStable();
+  124 |         await configurationsettingspage.verifyAddnewCouponDetailsPopupIsDisplayed(
+  125 |           popuptitle
+  126 |         );
+  127 |         await configurationsettingspage.setCouponName(couponName);
+  128 |         await configurationsettingspage.verifyCouponNameIsSet(couponName);
+  129 |         // await configurationsettingspage.setCouponAmount("10");
+  130 |         // await configurationsettingspage.verifyCouponAmountIsSet("10");
+  131 |         await configurationsettingspage.setCouponPercentage(couponpercentage);
+  132 |         await configurationsettingspage.verifyCouponPercentageIsSet(couponpercentage);
+  133 | 
+  134 |         await configurationsettingspage.setCouponStartDate(startdate);
+  135 |         await configurationsettingspage.setCouponEndDate(enddate);
+  136 |         await configurationsettingspage.setCouponLimit(couponlimit);
+  137 |         await configurationsettingspage.verifyCouponLimitIsSet(couponlimit);
+  138 |         await configurationsettingspage.setCouponMinimum(couponminimum);
+  139 |         await configurationsettingspage.verifyCouponMinimumIsSet(couponminimum);
+  140 |         await configurationsettingspage.verifyDisplayToggleIsDisabledByDefault();
+  141 |         await configurationsettingspage.EnabledDisplayThisCouponOnTheWebsiteToggleButton();
+  142 |         await posPage.waitForTimeout(2000);
+  143 |         await configurationsettingspage.verifyDisplayThisCouponIsEnabled();
+  144 |         await configurationsettingspage.clickOnSubmitButtonOnCouponDetailsPage();
+  145 |         await configurationsettingspage.verifyToasterMessage(
+  146 |           couponsucessmessage
+  147 |         );
+  148 |       });
+  149 | 
+  150 |       // Business Step 6: Verify the created coupon is displayed on Coupon Details table grid
+  151 |       await test.step("Verify the created coupon is displayed on Coupon Details table grid", async () => {
+  152 |         expect(
+  153 |           await configurationsettingspage.isCouponNameDisplayedOnCouponDetailsTableGrid(
+  154 |             couponName
+  155 |           )
+  156 |         ).toBeTruthy();
+  157 | 
+  158 |         expect(
+  159 |           await configurationsettingspage.isCouponPercentDisplayedOnCouponDetailsTableGrid(
+  160 |             couponName
+  161 |           )
+  162 |         ).toBeTruthy();
+  163 |       });
+  164 | 
+  165 |       // Business Step 7: Mouse Hover on profile icon and open Website Page
+  166 |       await test.step("Mouse Hover on profile icon and open Website Page", async () => {
+  167 |         base = new playwrightBaseClass(posPage, test.info());
+  168 | 
+  169 |         await hanadashboardpage.hover_Over_ProfileIcon();
+  170 | 
+  171 |         // ⬇️ Capture 3rd tab safely
+  172 |         websitePage = await base.waitAndSwitchToNewTabEvent(() =>
+  173 |           hanadashboardpage.click_WebsiteLink()
+  174 |         );
+  175 | 
+  176 |         // ⬇️ Initialize website page objects
+  177 |         homepage = new homePage(websitePage);
+  178 |         searchresultpage = new searchResultPage(websitePage);
+  179 |         productpage = new productPage(websitePage);
+  180 |         addonspage = new addonsPage(websitePage);
+  181 |         productsummarypage = new productSummaryPage(websitePage);
+  182 |         checkoutpage = new checkoutPage(websitePage);
+  183 |         checkoutorderconfirmationpage = new checkoutOrderConfirmationPage(
+```

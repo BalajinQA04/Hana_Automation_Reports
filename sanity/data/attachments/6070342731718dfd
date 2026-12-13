@@ -1,0 +1,201 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T3022_WebAdmin_Merchandize_RemoveButton_RemovesProductFromSelected_Functionality_Test.spec.ts >> Web Admin - Merchandise - REMOVE Button - removes product from Selected >> Hana_T3022 | HANA-TC-3022 | Clicking REMOVE removes the product from the Selected Products grid
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T3022_WebAdmin_Merchandize_RemoveButton_RemovesProductFromSelected_Functionality_Test.spec.ts:70:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3022 | HANA-TC-3022
+  3   |  * Web Admin > Merchandise > REMOVE Button — Functionality
+  4   |  *
+  5   |  * Verifies that clicking a Selected Products row's REMOVE button removes that
+  6   |  * product from the Selected Products grid immediately.
+  7   |  *
+  8   |  * DATA SAFETY (live): the per-row REMOVE only mutates the client-side staging —
+  9   |  * MCP-verified that it is discarded on reload and is NEVER persisted unless the
+  10  |  * "Save products" button is clicked. This spec deliberately NEVER clicks Save
+  11  |  * products, so the shared live Birthday category baseline is left untouched
+  12  |  * regardless of outcome. The cleanup step performs a staged re-add purely to
+  13  |  * restore the in-session view; since nothing was saved, the baseline is
+  14  |  * preserved either way. Removal is verified by product CODE (unique) rather
+  15  |  * than display name, because several Birthday products share name substrings.
+  16  |  *
+  17  |  * Source AIO steps: (HANA-TC-3022) Step 1..6. Runs on the live Automation Shop
+  18  |  * tenant (repo-default environment).
+  19  |  *
+  20  |  * Author: Balaji N
+  21  |  */
+  22  | import { test, BrowserContext, Page } from "@playwright/test";
+  23  | import { allure } from "allure-playwright";
+  24  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  25  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  26  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  27  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  28  | import { TestConfig } from "../../../testConfig";
+  29  | import { DataProvider } from "../../../utilities/dataprovider";
+  30  | 
+  31  | let config: TestConfig;
+  32  | let posContext: BrowserContext;
+  33  | let posPage: Page;
+  34  | let loginPage: LoginPage;
+  35  | let hanaDashboardPage: HanaDashboardPage;
+  36  | let webAdminHome: webadminHomePage;
+  37  | let webAdminMerchandise: webadminAssignProductPage;
+  38  | let testData: any;
+  39  | 
+  40  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  41  | 
+  42  | test.beforeAll(() => {
+  43  |   testData = DataProvider.getTestDataFromJson(
+  44  |     "testData/webadminMerchandizeSortTestData.json",
+  45  |   );
+  46  | });
+  47  | 
+  48  | test.describe("Web Admin - Merchandise - REMOVE Button - removes product from Selected", () => {
+  49  |   test.beforeEach(async ({ browser }) => {
+  50  |     config = new TestConfig();
+  51  |     posContext = await browser.newContext();
+  52  |     posPage = await posContext.newPage();
+  53  |     loginPage = new LoginPage(posPage);
+  54  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  55  |     webAdminHome = new webadminHomePage(posPage);
+  56  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  57  |     await allure.feature("Web Admin - Merchandise");
+  58  |     await allure.story(
+  59  |       "REMOVE Button - Clicking REMOVE removes the product from the Selected Products grid",
+  60  |     );
+  61  |   });
+  62  | 
+  63  |   test.afterEach(async () => {
+  64  |     if (posContext) {
+  65  |       await posContext.close();
+  66  |       posContext = undefined as any;
+  67  |     }
+  68  |   });
+  69  | 
+  70  |   test(
+  71  |     "Hana_T3022 | HANA-TC-3022 | Clicking REMOVE removes the product from the Selected Products grid",
+  72  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  73  |     async () => {
+  74  |       test.info().annotations.push(
+  75  |         { type: "manual-case", description: "HANA-TC-3022" },
+  76  |         { type: "traceability", description: "HANA-TC-3022 Step 1..6" },
+  77  |         {
+  78  |           type: "data-safety",
+  79  |           description:
+  80  |             "REMOVE is staged only (MCP-verified); Save products is never clicked, so the live baseline is untouched.",
+  81  |         },
+  82  |       );
+  83  |       const shopName = config.shopname;
+  84  |       const categoryName: string = testData.categoryName;
+  85  |       let removed: { code: string; name: string } = { code: "", name: "" };
+  86  | 
+  87  |       await test.step("Step 1: Launch Hana POS application → Expected: Login page is displayed with Username and Password fields", async () => {
+> 88  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  89  |         await loginPage.loginPageIsDisplayed();
+  90  |       });
+  91  | 
+  92  |       await test.step("Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana Dashboard is displayed", async () => {
+  93  |         await loginPage.loginToHanaDashboard(
+  94  |           config.username,
+  95  |           config.password,
+  96  |           config.environment,
+  97  |           config.dashboardUrl,
+  98  |         );
+  99  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  100 |       });
+  101 | 
+  102 |       await test.step("Step 3: Navigate to Configuration > WebAdmin > Merchandise → Expected: The Merchandise page is displayed with the Shop selector and Category selector visible in the top bar", async () => {
+  103 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  104 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  105 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  106 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  107 |         await webAdminHome.clickMerchandiseTab();
+  108 |         await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  109 |       });
+  110 | 
+  111 |       await test.step(`Step 4: Select '${shopName}' then '${categoryName}' → Expected: The dual-panel layout loads`, async () => {
+  112 |         await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  113 |         await webAdminMerchandise.selectCategory(categoryName);
+  114 |         await webAdminMerchandise.verifyGridsAreLoaded();
+  115 |       });
+  116 | 
+  117 |       await test.step("Step 5: Note the product in the first Selected row, then click its REMOVE button → Expected: The product is removed from the Selected Products panel immediately", async () => {
+  118 |         removed =
+  119 |           await webAdminMerchandise.removeFirstSelectedProductAndReturnIdentity();
+  120 |         await webAdminMerchandise.verifyProductCodeNotInSelectedList(
+  121 |           removed.code,
+  122 |         );
+  123 |       });
+  124 | 
+  125 |       await test.step("Step 6: Cleanup - re-add the product via its right-arrow button in the All Products panel (staged, not saved) → Expected: The product is restored to the in-session Selected view without persisting any change", async () => {
+  126 |         await webAdminMerchandise.reAddProductToSelectedByCode(removed.code);
+  127 |       });
+  128 |     },
+  129 |   );
+  130 | });
+  131 | 
+```

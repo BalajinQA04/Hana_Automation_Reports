@@ -1,0 +1,947 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Pickup_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Pickups count lifecycle across Place → Confirm Pickup
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Pickup_Count_Lifecycle.spec.ts:51:1
+
+# Error details
+
+```
+Error: Filtered grid result count should match the tile badge (8)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 8
+Received: 9
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f76e1]:
+  - generic [ref=f76e2]:
+    - generic [ref=f76e3]:
+      - generic [ref=f76e4] [cursor=pointer]:
+        - generic [ref=f76e5]: 
+        - generic [ref=f76e6]: hana
+      - list [ref=f76e8]:
+        - listitem [ref=f76e9] [cursor=pointer]:
+          - link "Orders" [ref=f76e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f76e13] [cursor=pointer]:
+          - link "Customers" [ref=f76e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f76e17] [cursor=pointer]:
+          - link "Marketing" [ref=f76e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f76e21] [cursor=pointer]:
+          - link "Configuration" [ref=f76e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f76e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f76e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f76e28]: Proposals
+            - generic [ref=f76e29]: (5)
+        - listitem [ref=f76e30] [cursor=pointer]:
+          - link "Procurement" [ref=f76e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f76e34] [cursor=pointer]:
+          - generic [ref=f76e35]: Reports
+        - listitem [ref=f76e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f76e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f76e43]:
+        - listitem [ref=f76e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f76e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f76e46]: 
+            - generic [ref=f76e47]: Punch Clock
+    - generic [ref=f76e48]:
+      - navigation [ref=f76e50]:
+        - generic [ref=f76e51]:
+          - generic [ref=f76e52]:
+            - text:   
+            - link " 9" [ref=f76e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f76e54]: 
+              - generic [ref=f76e55]: "9"
+            - link " 58" [ref=f76e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f76e58]: 
+              - generic [ref=f76e59]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f76e61]:
+          - list [ref=f76e62]:
+            - listitem [ref=f76e63]:
+              - button "New Order" [expanded] [ref=f76e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f76e67]: 
+                - text: New Order
+            - listitem [ref=f76e69]:
+              - button "Dispatch" [expanded] [ref=f76e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f76e73]: 
+                - text: Dispatch
+            - listitem [ref=f76e75]:
+              - button [expanded] [ref=f76e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f76e77]: 
+          - list [ref=f76e78]:
+            - listitem
+            - listitem [ref=f76e79]:
+              - generic [ref=f76e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f76e81]
+            - listitem [ref=f76e82]:
+              - link "" [ref=f76e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f76e85]:
+              - generic [ref=f76e87]:
+                - button "Notifications" [ref=f76e89] [cursor=pointer]:
+                  - generic [ref=f76e94]: "14"
+                - text:                                 
+            - listitem [ref=f76e95]:
+              - button [ref=f76e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f76e97]: 
+              - text:    
+            - listitem [ref=f76e98]:
+              - button [expanded] [ref=f76e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f76e100]: 
+            - listitem [ref=f76e101]:
+              - button [expanded] [ref=f76e102] [cursor=pointer]
+            - listitem [ref=f76e104]:
+              - button "" [ref=f76e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f76e107]:
+        - generic [ref=f76e112]:
+          - generic [ref=f76e113]:
+            - generic [ref=f76e116] [cursor=pointer]:
+              - generic [ref=f76e117]: 
+              - combobox [ref=f76e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f76e127]:
+              - generic [ref=f76e128]: Date Selection
+              - textbox [ref=f76e130] [cursor=pointer]: 12/12/2026
+          - generic [ref=f76e131]:
+            - generic [ref=f76e133] [cursor=pointer]:
+              - generic [ref=f76e134]: Pending Pickups
+              - generic [ref=f76e136]: "9"
+            - generic [ref=f76e139] [cursor=pointer]:
+              - generic [ref=f76e140]: Pending Deliveries
+              - generic [ref=f76e142]: "66"
+            - generic [ref=f76e145] [cursor=pointer]:
+              - generic [ref=f76e146]: Pending Confirmations
+              - generic [ref=f76e148]: "20"
+            - generic [ref=f76e151] [cursor=pointer]:
+              - generic [ref=f76e152]: Non Deliveries
+              - generic [ref=f76e154]: "4"
+        - generic [ref=f76e160]:
+          - generic [ref=f76e161]:
+            - generic [ref=f76e163]:
+              - button "Pending Pickup" [ref=f76e166] [cursor=pointer]
+              - generic [ref=f76e170]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f76e171]
+              - generic [ref=f76e172]:
+                - generic:     
+                - generic [ref=f76e173] [cursor=pointer]:
+                  - button [ref=f76e175]
+                  - generic [ref=f76e177]: Filters
+                  - text: "|"
+                - generic [ref=f76e178]:
+                  - generic [ref=f76e179]:
+                    - generic [aria-hidden] [ref=f76e181] [cursor=pointer]
+                    - generic [ref=f76e183]: "Sort by :"
+                  - combobox [ref=f76e184]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f76e186]:
+              - grid [ref=f76e189]:
+                - rowgroup [ref=f76e200]:
+                  - row [ref=f76e201]:
+                    - columnheader [ref=f76e202]:
+                      - checkbox [ref=f76e203] [cursor=pointer]
+                    - columnheader "Action" [ref=f76e204]
+                    - columnheader "Invoice" [ref=f76e205]
+                    - columnheader "Status" [ref=f76e206]
+                    - columnheader "Order Details" [ref=f76e207]
+                    - columnheader "Recipient" [ref=f76e208]
+                    - columnheader "Sender/Customer" [ref=f76e209]
+                    - columnheader "Date" [ref=f76e210]
+                    - columnheader "Value" [ref=f76e211]
+              - grid [ref=f76e213]:
+                - rowgroup [ref=f76e224]:
+                  - row [ref=f76e225]:
+                    - gridcell [ref=f76e226]:
+                      - checkbox [ref=f76e227] [cursor=pointer]
+                    - gridcell "   " [ref=f76e228]:
+                      - link "" [ref=f76e232] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e236]:
+                        - link "" [ref=f76e237] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e239] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e240]: 
+                    - gridcell "2061029741  Hospital" [ref=f76e241]:
+                      - text: "2061029741"
+                      - generic [ref=f76e242]: 
+                      - text: Hospital
+                    - gridcell [ref=f76e246]:
+                      - button " Confirm Pickup" [ref=f76e248] [cursor=pointer]:
+                        - generic [ref=f76e249]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e250]:
+                      - table [ref=f76e251]:
+                        - rowgroup [ref=f76e252]:
+                          - row [ref=f76e253]:
+                            - cell "Type:" [ref=f76e254]
+                            - cell "Phone Order" [ref=f76e255]
+                          - row [ref=f76e256]:
+                            - cell "Delivery Type:" [ref=f76e257]
+                            - cell "Pick Up" [ref=f76e258]
+                          - row [ref=f76e259]:
+                            - cell "MOP:" [ref=f76e260]
+                            - cell "American Express" [ref=f76e261]
+                    - gridcell "QATEST Cust116 114 N CHURCH ST PICK UP Union MO 63084" [ref=f76e262]: QATEST Cust116114 N CHURCH ST PICK UP Union MO 63084
+                    - gridcell [ref=f76e263]:
+                      - text: QATEST Cust116
+                      - link "555-012-1161" [ref=f76e264] [cursor=pointer]:
+                        - /url: tel:555-012-1161
+                    - gridcell [ref=f76e267]:
+                      - table [ref=f76e268]:
+                        - rowgroup [ref=f76e269]:
+                          - row [ref=f76e270]:
+                            - cell "Saturday" [ref=f76e271]
+                          - row [ref=f76e272]:
+                            - cell [ref=f76e273]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e274]: 12/12/2026
+                          - row [ref=f76e275]:
+                            - 'cell "Order Date: 12/12/2026 12:27:41 PM" [ref=f76e276]'
+                          - row [ref=f76e277]:
+                            - 'cell "Sales Person: Automation Shop" [ref=f76e278]'
+                    - gridcell "$200.99" [ref=f76e279]
+                  - row [ref=f76e280]:
+                    - gridcell [ref=f76e281]:
+                      - checkbox [ref=f76e282] [cursor=pointer]
+                    - gridcell "   " [ref=f76e283]:
+                      - link "" [ref=f76e287] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e291]:
+                        - link "" [ref=f76e292] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e294] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e295]: 
+                    - 'gridcell "2061029740  Bal Amt: $269.10 Exactly At 5:30 PM Church" [ref=f76e296]':
+                      - text: "2061029740"
+                      - generic [ref=f76e297]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f76e300]: $269.10
+                      - generic [ref=f76e301]: Exactly At 5:30 PM Church
+                    - gridcell [ref=f76e302]:
+                      - button " Confirm Pickup" [ref=f76e304] [cursor=pointer]:
+                        - generic [ref=f76e305]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e306]:
+                      - table [ref=f76e307]:
+                        - rowgroup [ref=f76e308]:
+                          - row [ref=f76e309]:
+                            - cell "Type:" [ref=f76e310]
+                            - cell "Phone Order" [ref=f76e311]
+                          - row [ref=f76e312]:
+                            - cell "Delivery Type:" [ref=f76e313]
+                            - cell "Pick Up" [ref=f76e314]
+                          - row [ref=f76e315]:
+                            - cell "MOP:" [ref=f76e316]
+                            - cell "Invoice/House Account" [ref=f76e317]
+                    - gridcell [ref=f76e318]:
+                      - text: Abish David114 N CHURCH ST PICK UP Union MO 63084
+                      - link "956-655-0756" [ref=f76e319] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f76e322]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f76e323] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f76e326]:
+                      - table [ref=f76e327]:
+                        - rowgroup [ref=f76e328]:
+                          - row [ref=f76e329]:
+                            - cell "Saturday" [ref=f76e330]
+                          - row [ref=f76e331]:
+                            - cell [ref=f76e332]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e333]: 12/12/2026
+                          - row [ref=f76e334]:
+                            - 'cell "Order Date: 12/12/2026 12:26:49 PM" [ref=f76e335]'
+                          - row [ref=f76e336]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f76e337]'
+                    - gridcell "$269.10" [ref=f76e338]
+                  - row [ref=f76e339]:
+                    - gridcell [ref=f76e340]:
+                      - checkbox [ref=f76e341] [cursor=pointer]
+                    - gridcell "   " [ref=f76e342]:
+                      - link "" [ref=f76e346] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e350]:
+                        - link "" [ref=f76e351] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e353] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e354]: 
+                    - gridcell "2061029739  Hospital" [ref=f76e355]:
+                      - text: "2061029739"
+                      - generic [ref=f76e356]: 
+                      - text: Hospital
+                    - gridcell [ref=f76e360]:
+                      - button " Confirm Pickup" [ref=f76e362] [cursor=pointer]:
+                        - generic [ref=f76e363]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e364]:
+                      - table [ref=f76e365]:
+                        - rowgroup [ref=f76e366]:
+                          - row [ref=f76e367]:
+                            - cell "Type:" [ref=f76e368]
+                            - cell "Phone Order" [ref=f76e369]
+                          - row [ref=f76e370]:
+                            - cell "Delivery Type:" [ref=f76e371]
+                            - cell "Pick Up" [ref=f76e372]
+                          - row [ref=f76e373]:
+                            - cell "MOP:" [ref=f76e374]
+                            - cell "Cash" [ref=f76e375]
+                    - gridcell "QATEST Cust116 114 N CHURCH ST PICK UP Union MO 63084" [ref=f76e376]: QATEST Cust116114 N CHURCH ST PICK UP Union MO 63084
+                    - gridcell [ref=f76e377]:
+                      - text: QATEST Cust116
+                      - link "555-012-1161" [ref=f76e378] [cursor=pointer]:
+                        - /url: tel:555-012-1161
+                    - gridcell [ref=f76e381]:
+                      - table [ref=f76e382]:
+                        - rowgroup [ref=f76e383]:
+                          - row [ref=f76e384]:
+                            - cell "Saturday" [ref=f76e385]
+                          - row [ref=f76e386]:
+                            - cell [ref=f76e387]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e388]: 12/12/2026
+                          - row [ref=f76e389]:
+                            - 'cell "Order Date: 12/12/2026 12:26:18 PM" [ref=f76e390]'
+                          - row [ref=f76e391]:
+                            - 'cell "Sales Person: Automation Shop" [ref=f76e392]'
+                    - gridcell "$200.99" [ref=f76e393]
+                  - row [ref=f76e394]:
+                    - gridcell [ref=f76e395]:
+                      - checkbox [ref=f76e396] [cursor=pointer]
+                    - gridcell "   " [ref=f76e397]:
+                      - link "" [ref=f76e401] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e405]:
+                        - link "" [ref=f76e406] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e408] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e409]: 
+                    - 'gridcell "2061029570  Bal Amt: $269.10 Exactly At 5:30 PM Church" [ref=f76e410]':
+                      - text: "2061029570"
+                      - generic [ref=f76e411]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f76e414]: $269.10
+                      - generic [ref=f76e415]: Exactly At 5:30 PM Church
+                    - gridcell [ref=f76e416]:
+                      - button " Confirm Pickup" [ref=f76e418] [cursor=pointer]:
+                        - generic [ref=f76e419]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e420]:
+                      - table [ref=f76e421]:
+                        - rowgroup [ref=f76e422]:
+                          - row [ref=f76e423]:
+                            - cell "Type:" [ref=f76e424]
+                            - cell "Phone Order" [ref=f76e425]
+                          - row [ref=f76e426]:
+                            - cell "Delivery Type:" [ref=f76e427]
+                            - cell "Pick Up" [ref=f76e428]
+                          - row [ref=f76e429]:
+                            - cell "MOP:" [ref=f76e430]
+                            - cell "Invoice/House Account" [ref=f76e431]
+                    - gridcell "Abish David 114 N CHURCH ST PICK UP Union MO 63084" [ref=f76e432]: Abish David114 N CHURCH ST PICK UP Union MO 63084
+                    - gridcell [ref=f76e433]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f76e434] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f76e437]:
+                      - table [ref=f76e438]:
+                        - rowgroup [ref=f76e439]:
+                          - row [ref=f76e440]:
+                            - cell "Saturday" [ref=f76e441]
+                          - row [ref=f76e442]:
+                            - cell [ref=f76e443]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e444]: 12/12/2026
+                          - row [ref=f76e445]:
+                            - 'cell "Order Date: 12/12/2026 02:03:23 AM" [ref=f76e446]'
+                          - row [ref=f76e447]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f76e448]'
+                    - gridcell "$269.10" [ref=f76e449]
+                  - row [ref=f76e450]:
+                    - gridcell [ref=f76e451]:
+                      - checkbox [ref=f76e452] [cursor=pointer]
+                    - gridcell "   " [ref=f76e453]:
+                      - link "" [ref=f76e457] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e461]:
+                        - link "" [ref=f76e462] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e464] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e465]: 
+                    - 'gridcell "2061029536  Bal Amt: $269.10 Exactly At 5:30 PM Church" [ref=f76e466]':
+                      - text: "2061029536"
+                      - generic [ref=f76e467]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f76e470]: $269.10
+                      - generic [ref=f76e471]: Exactly At 5:30 PM Church
+                    - gridcell [ref=f76e472]:
+                      - button " Confirm Pickup" [ref=f76e474] [cursor=pointer]:
+                        - generic [ref=f76e475]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e476]:
+                      - table [ref=f76e477]:
+                        - rowgroup [ref=f76e478]:
+                          - row [ref=f76e479]:
+                            - cell "Type:" [ref=f76e480]
+                            - cell "Phone Order" [ref=f76e481]
+                          - row [ref=f76e482]:
+                            - cell "Delivery Type:" [ref=f76e483]
+                            - cell "Pick Up" [ref=f76e484]
+                          - row [ref=f76e485]:
+                            - cell "MOP:" [ref=f76e486]
+                            - cell "Invoice/House Account" [ref=f76e487]
+                    - gridcell [ref=f76e488]:
+                      - text: Lillian Pierce114 N CHURCH ST PICK UP Union MO 63084
+                      - link "651-555-0188" [ref=f76e489] [cursor=pointer]:
+                        - /url: tel:651-555-0188
+                    - gridcell [ref=f76e492]:
+                      - text: Pierce Petals Studio (QA) | Lillian Pierce1830 Grand Ave Saint Paul MN 55105
+                      - link "651-555-0188" [ref=f76e493] [cursor=pointer]:
+                        - /url: tel:651-555-0188
+                    - gridcell [ref=f76e496]:
+                      - table [ref=f76e497]:
+                        - rowgroup [ref=f76e498]:
+                          - row [ref=f76e499]:
+                            - cell "Saturday" [ref=f76e500]
+                          - row [ref=f76e501]:
+                            - cell [ref=f76e502]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e503]: 12/12/2026
+                          - row [ref=f76e504]:
+                            - 'cell "Order Date: 12/12/2026 01:23:23 AM" [ref=f76e505]'
+                          - row [ref=f76e506]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f76e507]'
+                    - gridcell "$269.10" [ref=f76e508]
+                  - row [ref=f76e509]:
+                    - gridcell [ref=f76e510]:
+                      - checkbox [ref=f76e511] [cursor=pointer]
+                    - gridcell "   " [ref=f76e512]:
+                      - link "" [ref=f76e516] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e520]:
+                        - link "" [ref=f76e521] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e523] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e524]: 
+                    - gridcell "2061029535  Exactly At 5:30 PM Church" [ref=f76e525]:
+                      - text: "2061029535"
+                      - generic [ref=f76e526]: 
+                      - generic [ref=f76e529]: Exactly At 5:30 PM Church
+                    - gridcell [ref=f76e530]:
+                      - button " Confirm Pickup" [ref=f76e532] [cursor=pointer]:
+                        - generic [ref=f76e533]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e534]:
+                      - table [ref=f76e535]:
+                        - rowgroup [ref=f76e536]:
+                          - row [ref=f76e537]:
+                            - cell "Type:" [ref=f76e538]
+                            - cell "Phone Order" [ref=f76e539]
+                          - row [ref=f76e540]:
+                            - cell "Delivery Type:" [ref=f76e541]
+                            - cell "Pick Up" [ref=f76e542]
+                          - row [ref=f76e543]:
+                            - cell "MOP:" [ref=f76e544]
+                            - cell "Cash" [ref=f76e545]
+                    - gridcell [ref=f76e546]:
+                      - text: Jennifer Stehr114 N CHURCH ST PICK UP Union MO 63084
+                      - link "977-561-8650" [ref=f76e547] [cursor=pointer]:
+                        - /url: tel:977-561-8650
+                    - gridcell [ref=f76e550]:
+                      - text: Quigley Group | Jennifer Stehr201 Raymond Circles 5505 Marlborough RoadMoody AL 35004
+                      - link "977-561-8650" [ref=f76e551] [cursor=pointer]:
+                        - /url: tel:977-561-8650
+                    - gridcell [ref=f76e554]:
+                      - table [ref=f76e555]:
+                        - rowgroup [ref=f76e556]:
+                          - row [ref=f76e557]:
+                            - cell "Saturday" [ref=f76e558]
+                          - row [ref=f76e559]:
+                            - cell [ref=f76e560]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e561]: 12/12/2026
+                          - row [ref=f76e562]:
+                            - 'cell "Order Date: 12/12/2026 01:23:04 AM" [ref=f76e563]'
+                          - row [ref=f76e564]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f76e565]'
+                    - gridcell "$299.00" [ref=f76e566]
+                  - row [ref=f76e567]:
+                    - gridcell [ref=f76e568]:
+                      - checkbox [ref=f76e569] [cursor=pointer]
+                    - gridcell "   " [ref=f76e570]:
+                      - link "" [ref=f76e574] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e578]:
+                        - link "" [ref=f76e579] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e581] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e582]: 
+                    - 'gridcell "2061029522  Bal Amt: $269.10 Exactly At 5:30 PM Church" [ref=f76e583]':
+                      - text: "2061029522"
+                      - generic [ref=f76e584]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f76e587]: $269.10
+                      - generic [ref=f76e588]: Exactly At 5:30 PM Church
+                    - gridcell [ref=f76e589]:
+                      - button " Confirm Pickup" [ref=f76e591] [cursor=pointer]:
+                        - generic [ref=f76e592]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e593]:
+                      - table [ref=f76e594]:
+                        - rowgroup [ref=f76e595]:
+                          - row [ref=f76e596]:
+                            - cell "Type:" [ref=f76e597]
+                            - cell "Phone Order" [ref=f76e598]
+                          - row [ref=f76e599]:
+                            - cell "Delivery Type:" [ref=f76e600]
+                            - cell "Pick Up" [ref=f76e601]
+                          - row [ref=f76e602]:
+                            - cell "MOP:" [ref=f76e603]
+                            - cell "Invoice/House Account" [ref=f76e604]
+                    - gridcell [ref=f76e605]:
+                      - text: Abish David114 N CHURCH ST PICK UP Union MO 63084
+                      - link "956-655-0756" [ref=f76e606] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f76e609]:
+                      - text: Hana_Sisterchicks | Abish David3402 Park Blvd San Diego CA 92103
+                      - link "956-655-0756" [ref=f76e610] [cursor=pointer]:
+                        - /url: tel:956-655-0756
+                    - gridcell [ref=f76e613]:
+                      - table [ref=f76e614]:
+                        - rowgroup [ref=f76e615]:
+                          - row [ref=f76e616]:
+                            - cell "Saturday" [ref=f76e617]
+                          - row [ref=f76e618]:
+                            - cell [ref=f76e619]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e620]: 12/12/2026
+                          - row [ref=f76e621]:
+                            - 'cell "Order Date: 12/12/2026 01:07:10 AM" [ref=f76e622]'
+                          - row [ref=f76e623]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f76e624]'
+                    - gridcell "$269.10" [ref=f76e625]
+                  - row [ref=f76e626]:
+                    - gridcell [ref=f76e627]:
+                      - checkbox [ref=f76e628] [cursor=pointer]
+                    - gridcell "   " [ref=f76e629]:
+                      - link "" [ref=f76e633] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e637]:
+                        - link "" [ref=f76e638] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e640] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e641]: 
+                    - 'gridcell "2061029413  Bal Amt: $530.39 09:00 PM" [ref=f76e642]':
+                      - text: "2061029413"
+                      - generic [ref=f76e643]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f76e646]: $530.39
+                      - generic [ref=f76e647]: 09:00 PM
+                    - gridcell [ref=f76e648]:
+                      - button " Confirm Pickup" [ref=f76e650] [cursor=pointer]:
+                        - generic [ref=f76e651]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e652]:
+                      - table [ref=f76e653]:
+                        - rowgroup [ref=f76e654]:
+                          - row [ref=f76e655]:
+                            - cell "Order#:" [ref=f76e656]
+                            - cell "1663000" [ref=f76e657]
+                      - table [ref=f76e658]:
+                        - rowgroup [ref=f76e659]:
+                          - row [ref=f76e660]:
+                            - cell "Type:" [ref=f76e661]
+                            - cell "Web Order" [ref=f76e662]
+                          - row [ref=f76e663]:
+                            - cell "Delivery Type:" [ref=f76e664]
+                            - cell "Pick Up" [ref=f76e665]
+                          - row [ref=f76e666]:
+                            - cell "MOP:" [ref=f76e667]
+                            - cell "COD - Cash On Delivery" [ref=f76e668]
+                    - gridcell "Marlee Okuneva PICK UP" [ref=f76e669]
+                    - gridcell [ref=f76e670]:
+                      - text: Beahan And Sons | Dominique Dooley6119 Gusikowski Way 1738 Carrie StravenueMercedesberg TX 77201
+                      - link "+19872697756" [ref=f76e671] [cursor=pointer]:
+                        - /url: tel:+19872697756
+                    - gridcell [ref=f76e674]:
+                      - table [ref=f76e675]:
+                        - rowgroup [ref=f76e676]:
+                          - row [ref=f76e677]:
+                            - cell "Saturday" [ref=f76e678]
+                          - row [ref=f76e679]:
+                            - cell [ref=f76e680]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e681]: 12/12/2026
+                          - row [ref=f76e682]:
+                            - 'cell "Order Date: 12/10/2026 03:43:57 PM" [ref=f76e683]'
+                    - gridcell "$530.39" [ref=f76e684]
+                  - row [ref=f76e685]:
+                    - gridcell [ref=f76e686]:
+                      - checkbox [ref=f76e687] [cursor=pointer]
+                    - gridcell "   " [ref=f76e688]:
+                      - link "" [ref=f76e692] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f76e696]:
+                        - link "" [ref=f76e697] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f76e699] [cursor=pointer]:
+                          - text: 
+                          - generic [ref=f76e700]: 
+                    - 'gridcell "2061029412  Bal Amt: $530.39 09:00 PM" [ref=f76e701]':
+                      - text: "2061029412"
+                      - generic [ref=f76e702]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f76e705]: $530.39
+                      - generic [ref=f76e706]: 09:00 PM
+                    - gridcell [ref=f76e707]:
+                      - button " Confirm Pickup" [ref=f76e709] [cursor=pointer]:
+                        - generic [ref=f76e710]: 
+                        - text: Confirm Pickup
+                      - text: Pending
+                    - gridcell [ref=f76e711]:
+                      - table [ref=f76e712]:
+                        - rowgroup [ref=f76e713]:
+                          - row [ref=f76e714]:
+                            - cell "Order#:" [ref=f76e715]
+                            - cell "1662995" [ref=f76e716]
+                      - table [ref=f76e717]:
+                        - rowgroup [ref=f76e718]:
+                          - row [ref=f76e719]:
+                            - cell "Type:" [ref=f76e720]
+                            - cell "Web Order" [ref=f76e721]
+                          - row [ref=f76e722]:
+                            - cell "Delivery Type:" [ref=f76e723]
+                            - cell "Pick Up" [ref=f76e724]
+                          - row [ref=f76e725]:
+                            - cell "MOP:" [ref=f76e726]
+                            - cell "Split Payment" [ref=f76e727]
+                    - gridcell "Dewayne Medhurst PICK UP" [ref=f76e728]
+                    - gridcell [ref=f76e729]:
+                      - text: Beahan And Sons | Dominique Dooley6119 Gusikowski Way 1738 Carrie StravenueMercedesberg TX 77201
+                      - link "+19872697756" [ref=f76e730] [cursor=pointer]:
+                        - /url: tel:+19872697756
+                    - gridcell [ref=f76e733]:
+                      - table [ref=f76e734]:
+                        - rowgroup [ref=f76e735]:
+                          - row [ref=f76e736]:
+                            - cell "Saturday" [ref=f76e737]
+                          - row [ref=f76e738]:
+                            - cell [ref=f76e739]:
+                              - text: "Delivery:"
+                              - generic [ref=f76e740]: 12/12/2026
+                          - row [ref=f76e741]:
+                            - 'cell "Order Date: 12/10/2026 03:41:53 PM" [ref=f76e742]'
+                    - gridcell "$530.39" [ref=f76e743]
+              - generic [ref=f76e744]:
+                - link "Go to the first page" [ref=f76e745]:
+                  - /url: "#"
+                  - generic [ref=f76e746]: 
+                - link "Go to the previous page" [ref=f76e747]:
+                  - /url: "#"
+                  - generic [ref=f76e748]: 
+                - list [ref=f76e749]:
+                  - listitem [ref=f76e750]:
+                    - generic [ref=f76e751] [cursor=pointer]: "1"
+                - link "Go to the next page" [ref=f76e752]:
+                  - /url: "#"
+                  - generic [ref=f76e753]: 
+                - link "Go to the last page" [ref=f76e754]:
+                  - /url: "#"
+                  - generic [ref=f76e755]: 
+                - listbox [ref=f76e757] [cursor=pointer]:
+                  - generic [ref=f76e758]:
+                    - generic [ref=f76e759]: "25"
+                    - generic "select" [ref=f76e760]: 
+                - link "" [ref=f76e762] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f76e764]: 1 - 9 of 9 items
+          - text: "OFF"
+        - text:     OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f76e767]:
+          - text: 
+          - generic [ref=f76e768]:
+            - generic [ref=f76e769]:
+              - heading "Filters" [level=2] [ref=f76e771]
+              - link [ref=f76e773] [cursor=pointer]:
+                - /url: JavaScript:Void(0);
+                - generic [aria-hidden] [ref=f76e774]: 
+            - generic [ref=f76e775]:
+              - button "Apply" [disabled] [ref=f76e777]
+              - button "Cancel" [ref=f76e779] [cursor=pointer]
+          - text:    
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f76e780]:
+    - generic [ref=f76e781]:
+      - strong [ref=f76e782]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f76e783]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f76e784]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF     
+  - iframe [aria-hidden] [ref=f76e785]
+  - status [ref=f76e786]
+  - status [ref=f76e787]
+  - iframe [ref=f76e789]:
+    - button "Open chat" [ref=f98e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  10054 |    * Clicks the "Pending Deliveries" summary tile (`#clsAwaitingDispatch`) to
+  10055 |    * filter the grid to orders pending delivery, then waits for the grid to
+  10056 |    * settle. HANA-TC-3341.
+  10057 |    */
+  10058 |   async clickPendingDeliveriesTile(): Promise<void> {
+  10059 |     const tile = this.page.locator("#clsAwaitingDispatch").first();
+  10060 |     await this.waitUntilStableAndVisible(tile, "Pending Deliveries tile");
+  10061 |     await this.clickElement(this.page, tile, "Pending Deliveries tile");
+  10062 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (Pending Deliveries view)");
+  10063 |     await this.waitForPageToBeStable();
+  10064 |   }
+  10065 | 
+  10066 |   /** Returns the Wait Queue quick-view tile locator (HANA-TC-3359). */
+  10067 |   getWaitQueueTile(): Locator {
+  10068 |     return this.quickviewwaitqueuetile;
+  10069 |   }
+  10070 | 
+  10071 |   /** Returns the Pending Pickups quick-view tile locator (HANA-TC-3360). */
+  10072 |   getPendingPickupsTile(): Locator {
+  10073 |     return this.quickviewpendingpickupstile;
+  10074 |   }
+  10075 | 
+  10076 |   /** Returns the Pending Confirmations quick-view tile locator (HANA-TC-3361). */
+  10077 |   getPendingConfirmationsTile(): Locator {
+  10078 |     return this.quickviewpendingconfirmationstile;
+  10079 |   }
+  10080 | 
+  10081 |   /**
+  10082 |    * Reports whether a quick-view summary tile is currently visible. MCP-verified
+  10083 |    * on live: a tile carries a `hidden` class (display:none) when its count is 0,
+  10084 |    * so an invisible tile means zero items for the current context — the AIO's
+  10085 |    * "Not Applicable" condition for HANA-TC-3359 / 3360.
+  10086 |    * @param tile - The quick-view tile locator.
+  10087 |    */
+  10088 |   async isQuickViewTileVisible(tile: Locator): Promise<boolean> {
+  10089 |     // The summary counters hydrate asynchronously and auto-poll, so a tile can
+  10090 |     // briefly read visible-with-0 before its `hidden` class is applied. Wait for
+  10091 |     // a STABLE reading (two consecutive equal reads) so callers never race the
+  10092 |     // hydration and treat a transiently-visible zero tile as present.
+  10093 |     await this.waitForPageToBeStable();
+  10094 |     let last = await tile.isVisible();
+  10095 |     for (let i = 0; i < 5; i++) {
+  10096 |       await this.page.waitForTimeout(700);
+  10097 |       const current = await tile.isVisible();
+  10098 |       if (current === last) {
+  10099 |         return current;
+  10100 |       }
+  10101 |       last = current;
+  10102 |     }
+  10103 |     return last;
+  10104 |   }
+  10105 | 
+  10106 |   /**
+  10107 |    * Reads the numeric badge from a quick-view summary tile (e.g.
+  10108 |    * "Pending Confirmations 1" → 1). MCP-verified on live (HANA-TC-3359..3361).
+  10109 |    * @param tile - The quick-view tile locator.
+  10110 |    * @param label - Human label for logs/errors.
+  10111 |    */
+  10112 |   async getQuickViewTileBadgeCount(
+  10113 |     tile: Locator,
+  10114 |     label: string
+  10115 |   ): Promise<number> {
+  10116 |     await this.waitUntilStableAndVisible(tile, `${label} quick-view tile`);
+  10117 |     const text = await this.extractLabelText(tile, `${label} quick-view tile`);
+  10118 |     const match = text.match(/(\d[\d,]*)\s*$/) ?? text.match(/(\d[\d,]*)/);
+  10119 |     if (!match) {
+  10120 |       throw new Error(
+  10121 |         `❌ Could not parse the ${label} tile badge from "${text}"`
+  10122 |       );
+  10123 |     }
+  10124 |     return parseInt(match[1].replace(/,/g, ""), 10);
+  10125 |   }
+  10126 | 
+  10127 |   /**
+  10128 |    * Clicks a quick-view summary tile to filter the grid to that view, then
+  10129 |    * waits for the grid to settle (HANA-TC-3359..3361). The tiles fire
+  10130 |    * `GetNonEditableFilter(defaultFilterIdEnum.X)`.
+  10131 |    * @param tile - The quick-view tile locator.
+  10132 |    * @param label - Human label for logs/errors.
+  10133 |    */
+  10134 |   async clickQuickViewTile(tile: Locator, label: string): Promise<void> {
+  10135 |     await this.waitUntilStableAndVisible(tile, `${label} quick-view tile`);
+  10136 |     await this.clickElement(this.page, tile, `${label} quick-view tile`);
+  10137 |     await this.waitForKendoLoadingMaskToClear(
+  10138 |       `Recent Orders grid (${label} view)`
+  10139 |     );
+  10140 |     await this.waitForPageToBeStable();
+  10141 |   }
+  10142 | 
+  10143 |   /**
+  10144 |    * Verifies the grid pager total equals the given count — used to assert a
+  10145 |    * quick-view tile's badge count matches the filtered result count
+  10146 |    * (HANA-TC-3359..3361).
+  10147 |    * @param expected - Expected total item count (the tile badge value).
+  10148 |    */
+  10149 |   async verifyGridTotalCountEquals(expected: number) {
+  10150 |     const actual = await this.getGridTotalItemsCount();
+  10151 |     expect(
+  10152 |       actual,
+  10153 |       `Filtered grid result count should match the tile badge (${expected})`
+> 10154 |     ).toBe(expected);
+        |       ^ Error: Filtered grid result count should match the tile badge (8)
+  10155 |   }
+  10156 | 
+  10157 |   /**
+  10158 |    * Verifies the default All-Orders grid renders the expected VISIBLE column
+  10159 |    * headers in left-to-right order (HANA-TC-3342). The DOM also contains hidden
+  10160 |    * sort-helper columns (Delivery Date / Order Date / Customer Id) which are
+  10161 |    * excluded — only visible `th` headers are asserted. The first visible column
+  10162 |    * is the select-all checkbox header.
+  10163 |    * @param expectedHeaders - Ordered visible header labels after the checkbox
+  10164 |    *   column (e.g. ["Action","Invoice","Status",...,"Value"]).
+  10165 |    */
+  10166 |   async verifyDefaultGridColumnHeadersInOrder(expectedHeaders: string[]) {
+  10167 |     await this.waitForPageToBeStable();
+  10168 |     const headerCells = this.recentorderstablegrid.locator("thead th:visible");
+  10169 |     // First visible header is the select-all checkbox column.
+  10170 |     const firstCheckbox = headerCells.first().locator("input[type=checkbox]");
+  10171 |     await this.verifyVisibility(
+  10172 |       firstCheckbox,
+  10173 |       "Select-all checkbox in the first grid column header"
+  10174 |     );
+  10175 |     const actual = (await headerCells.allTextContents())
+  10176 |       .map((t) => t.trim())
+  10177 |       .filter((t) => t.length > 0);
+  10178 |     expect(
+  10179 |       actual,
+  10180 |       `Visible grid column headers should be [${expectedHeaders.join(", ")}] in order (got [${actual.join(", ")}])`
+  10181 |     ).toEqual(expectedHeaders);
+  10182 |   }
+  10183 | 
+  10184 |   /**
+  10185 |    * Verifies the Recipient filter textbox (`#txtFilterRecipient`) still holds
+  10186 |    * the given value after the filter panel is reopened — the applied-criterion
+  10187 |    * persistence check for HANA-TC-3340.
+  10188 |    * @param value - The recipient value expected to remain populated.
+  10189 |    */
+  10190 |   async verifyRecipientFilterValueRetained(value: string) {
+  10191 |     await this.verifyValue(
+  10192 |       this.recipientfiltertextbox,
+  10193 |       value,
+  10194 |       "Recipient filter textbox (persistence after reopen)"
+  10195 |     );
+  10196 |   }
+  10197 | 
+  10198 |   /**
+  10199 |    * Selects the row checkbox on the All Orders grid for the given invoice and
+  10200 |    * clicks the Confirm Delivery action button.
+  10201 |    *
+  10202 |    * The All Orders header exposes TWO Confirm Delivery buttons and the app
+  10203 |    * toggles which one is live based on the active saved view / order state
+  10204 |    * (MCP-verified on live):
+  10205 |    * - `button#deliveryConfiurationNew` (typo in app spelling) — active in the
+  10206 |    *   **Pending Deliveries** view for orders in New / out-for-delivery state.
+  10207 |    * - `button#deliveryConfiurationForOutDeliveryNew` — active in the
+  10208 |    *   **Pending Confirmations** view for already-dispatched orders.
+  10209 |    * The inactive button stays hidden AND disabled, so picking the first DOM
+  10210 |    * match blindly (as before) clicked a dead button in Pending Confirmations.
+  10211 |    * Select the checkbox first (this enables the correct button), then click
+  10212 |    * whichever Confirm Delivery button is currently visible and enabled.
+  10213 |    * @param invoiceNumber - The invoice number of the order to confirm.
+  10214 |    */
+  10215 |   async selectInvoiceCheckboxAndClickConfirmDelivery(invoiceNumber: string) {
+  10216 |     const rowCheckbox = this.page.locator(
+  10217 |       `//span[@class='set-invoice-number' and contains(text(),'${invoiceNumber}')]/ancestor::tr[1]//input[@type='checkbox']`
+  10218 |     );
+  10219 |     await this.waitUntilStableAndVisible(
+  10220 |       rowCheckbox,
+  10221 |       `Row checkbox for invoice ${invoiceNumber}`
+  10222 |     );
+  10223 |     await this.clickElement(
+  10224 |       this.page,
+  10225 |       rowCheckbox,
+  10226 |       `Row checkbox for invoice ${invoiceNumber}`
+  10227 |     );
+  10228 |     // Row selection re-enables the view-appropriate Confirm Delivery button,
+  10229 |     // but the enable happens asynchronously after the checkbox change event —
+  10230 |     // clicking too early lands on a still-disabled button and the popup never
+  10231 |     // opens. Wait until one of the two buttons is ENABLED first.
+  10232 |     //
+  10233 |     // Visibility is deliberately NOT part of the readiness check: when the row
+  10234 |     // is reached via the top-nav global search the active saved view resets to
+  10235 |     // the default "Select View" state, which leaves the correct button ENABLED
+  10236 |     // but CSS-hidden. A JS .click() still fires its onclick handler, so we gate
+  10237 |     // on `!disabled` only and dispatch the click programmatically (MCP-verified
+  10238 |     // on live — the hidden+enabled out-for-delivery button opens the popup).
+  10239 |     //
+  10240 |     // Precedence: the regular Confirm Delivery button (#deliveryConfiurationNew)
+  10241 |     // is the live one in the Pending Deliveries view; only when it is disabled
+  10242 |     // (the Pending Confirmations / dispatched-order case) does the
+  10243 |     // out-for-delivery variant (#deliveryConfiurationForOutDeliveryNew) take over.
+  10244 |     await this.page
+  10245 |       .waitForFunction(
+  10246 |         () => {
+  10247 |           const enabled = (id: string) => {
+  10248 |             const b = document.querySelector<HTMLButtonElement>(`button#${id}`);
+  10249 |             return !!b && !b.disabled;
+  10250 |           };
+  10251 |           return (
+  10252 |             enabled("deliveryConfiurationNew") ||
+  10253 |             enabled("deliveryConfiurationForOutDeliveryNew")
+  10254 |           );
+```

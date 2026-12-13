@@ -1,0 +1,195 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2371_Footer_Areas_Title_Edit_Persist_Functionality_Test.spec.ts >> Hana_T2371 | HANA-TC-2371 | Areas section title edit persists and survives reload
+- Location: tests\webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2371_Footer_Areas_Title_Edit_Persist_Functionality_Test.spec.ts:53:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software"
+      - generic [ref=e33]:
+        - text: Need Help?
+        - paragraph [ref=e34]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e35] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e36] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2371 | HANA-TC-2371
+  3   |  * Web Admin > Settings > Footer > Areas —
+  4   |  * "Section title edit + Update persists" — Functionality.
+  5   |  *
+  6   |  * Edits the Areas section title, saves, hard-reloads, and confirms the new value
+  7   |  * persisted. Restores the original title in cleanup.
+  8   |  *
+  9   |  * ⚠ FINDINGS (MCP-verified live 2026-09-25):
+  10  |  *  - AIO-GAP: no dedicated Update button next to the Areas title — the shared
+  11  |  *    #BtnSaveFooterHeaderTitle (SaveFooterHeaderData()) persists ALL section
+  12  |  *    titles + HTML together. Save verified via the API response
+  13  |  *    (POST /WebAdmin/SaveFooterHeaderData → 200), not the toast label.
+  14  |  *  - Run HEADED; footer suites run --workers=1.
+  15  |  *
+  16  |  * Source AIO steps: 26847..26853.
+  17  |  * Author: Balaji N
+  18  |  */
+  19  | import { test } from "@playwright/test";
+  20  | import { allure } from "allure-playwright";
+  21  | import { LoginPage } from "../../../../pageObjects_HanaPOS/loginPage";
+  22  | import { HanaDashboardPage } from "../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  23  | import { webadminHomePage } from "../../../../pageObjects_HanaPOS/webadminHomePage";
+  24  | import { webadminSettingsPage } from "../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  25  | import { TestConfig } from "../../../../testConfig";
+  26  | import { DataProvider } from "../../../../utilities/dataprovider";
+  27  | 
+  28  | let config: TestConfig;
+  29  | let loginPage: LoginPage;
+  30  | let dashboard: HanaDashboardPage;
+  31  | let webadminhome: webadminHomePage;
+  32  | let settings: webadminSettingsPage;
+  33  | let testData: any;
+  34  | 
+  35  | test.beforeAll(() => {
+  36  |   testData = DataProvider.getTestDataFromJson("testData/footerConfigurationTestData.json");
+  37  | });
+  38  | 
+  39  | test.beforeEach(async ({ page }) => {
+  40  |   config = new TestConfig();
+  41  |   loginPage = new LoginPage(page);
+  42  |   dashboard = new HanaDashboardPage(page);
+  43  |   webadminhome = new webadminHomePage(page);
+  44  |   settings = new webadminSettingsPage(page);
+  45  |   await allure.feature("Web Admin Module - Settings - Footer");
+  46  |   await allure.story("Footer - Areas - Section title edit + persists (Functionality)");
+  47  | });
+  48  | 
+  49  | test.afterEach(async ({ context }) => {
+  50  |   await context.close();
+  51  | });
+  52  | 
+  53  | test(
+  54  |   "Hana_T2371 | HANA-TC-2371 | Areas section title edit persists and survives reload",
+  55  |   { tag: ["@regression", "@webadmin", "@sanity", "@webadmin_settings"] },
+  56  |   async ({ page }) => {
+  57  |     test.info().annotations.push(
+  58  |       { type: "manual-case", description: "HANA-TC-2371" },
+  59  |       { type: "traceability", description: "AIO-26847..26853" },
+  60  |       {
+  61  |         type: "aio-gap",
+  62  |         description:
+  63  |           "No dedicated Update button next to the Areas title — the shared #BtnSaveFooterHeaderTitle saves all " +
+  64  |           "section titles + HTML together. Save verified via API (SaveFooterHeaderData 200).",
+  65  |       },
+  66  |     );
+  67  |     test.setTimeout(600000);
+  68  | 
+  69  |     const newTitle = testData.areaTitleProbe as string;
+  70  |     let baselineTitle = "";
+  71  | 
+  72  |     try {
+  73  |       await test.step("AIO-26847/26848 | Steps 1-2: Launch Hana POS and log in → Expected: Hana Dashboard displayed", async () => {
+> 74  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  75  |         await loginPage.loginToHanaDashboard(
+  76  |           config.username,
+  77  |           config.password,
+  78  |           config.environment,
+  79  |           config.dashboardUrl,
+  80  |         );
+  81  |         await dashboard.verifyHomeIconIsDisplayed();
+  82  |         await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  83  |         await dashboard.verifySelectedShop(testData.shopname);
+  84  |       });
+  85  | 
+  86  |       await test.step("AIO-26849 | Step 3: Navigate to Configuration > WebAdmin > Settings > Footer → Expected: Footer page displayed with all sections", async () => {
+  87  |         await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  88  |         await webadminhome.verifyWebAdminHomePageIsDisplayed();
+  89  |         await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  90  |         await settings.verifyFooterConfigurationPageDisplayed();
+  91  |       });
+  92  | 
+  93  |       await test.step("AIO-26850 | Step 4: Note the current Areas section title → Expected: original title recorded", async () => {
+  94  |         baselineTitle = await settings.getFooterAreaTitle();
+  95  |         console.log(`Captured baseline Areas title (${baselineTitle.length} chars).`);
+  96  |       });
+  97  | 
+  98  |       await test.step(`AIO-26851 | Step 5: Replace the title with "${newTitle}" and click Update → Expected: the save succeeds (SaveFooterHeaderData API returns 200)`, async () => {
+  99  |         await settings.setFooterAreaTitle(newTitle);
+  100 |         await settings.verifyFooterAreaTitle(newTitle);
+  101 |         await settings.clickFooterUpdateButtonAndVerifySave();
+  102 |       });
+  103 | 
+  104 |       await test.step(`AIO-26852 | Step 6: Hard-reload the page → Expected: the Areas title input shows "${newTitle}"`, async () => {
+  105 |         await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  106 |         await settings.verifyFooterAreaTitle(newTitle);
+  107 |       });
+  108 |     } finally {
+  109 |       await test.step("AIO-26853 | Step 7: Cleanup — restore the original Areas title and Update", async () => {
+  110 |         if (!baselineTitle) {
+  111 |           console.log("⚠️ Baseline Areas title was not captured; skipping restore to avoid writing an empty title.");
+  112 |           return;
+  113 |         }
+  114 |         try {
+  115 |           await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  116 |           await settings.setFooterAreaTitle(baselineTitle);
+  117 |           await settings.clickFooterUpdateButtonAndVerifySave();
+  118 |           await settings.verifyFooterAreaTitle(baselineTitle);
+  119 |         } catch (err: any) {
+  120 |           console.log(`⚠️ Areas title restore failed: ${err?.message || err}`);
+  121 |         }
+  122 |       });
+  123 |     }
+  124 |   },
+  125 | );
+  126 | 
+```

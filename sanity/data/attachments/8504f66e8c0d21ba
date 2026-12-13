@@ -1,0 +1,246 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\websiteConfigurationTestcases\Hana_T2033_T2034_WebsiteConfig_SuppressZipCode_ProductScreen_Functionality_Suite.spec.ts >> Web Admin - Website Configuration - Suppress Zip code - Product Screen >> Hana_T2033 | HANA-TC-2033 | Suppress Zip code ON — zip code textbox is NOT displayed on the product screen
+- Location: tests\webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\websiteConfigurationTestcases\Hana_T2033_T2034_WebsiteConfig_SuppressZipCode_ProductScreen_Functionality_Suite.spec.ts:80:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  103 |             testData.common.savedToasterMessageBroadRegex as string,
+  104 |             "AIO-24205",
+  105 |             "Suppress Zip code ON",
+  106 |           );
+  107 |           await webAdminSettings.reloadWebsiteConfigurationPage();
+  108 |           await webAdminSettings.verifySuppressZipCodeToggleStateOnWebsiteConfigurationPage(true);
+  109 |         });
+  110 | 
+  111 |         const sf = await openStorefrontProductScreen();
+  112 |         websiteContext = sf.websiteContext;
+  113 | 
+  114 |         await test.step("AIO-24206 | Step 6: Navigate to the storefront product screen → Expected: product screen displayed", async () => {
+  115 |           await sf.productpage.verifyProductNameOnProductDetailsPage(config.ecommerce_product);
+  116 |         });
+  117 | 
+  118 |         await test.step("AIO-24223 | Step 7: Verify whether the zipcode textbox is displayed or not → Expected: zip code textbox is NOT displayed", async () => {
+  119 |           await sf.productpage.verifyZipCodeFieldNotDisplayed();
+  120 |         });
+  121 |       } finally {
+  122 |         if (websiteContext) await websiteContext.close();
+  123 |         await revertSuppressZip(originalSuppressZip);
+  124 |       }
+  125 |     },
+  126 |   );
+  127 | 
+  128 |   test(
+  129 |     "Hana_T2034 | HANA-TC-2034 | Suppress Zip code OFF — zip code textbox is displayed and a zip code can be entered",
+  130 |     { tag: SHARED_TAGS },
+  131 |     async () => {
+  132 |       test.info().annotations.push(
+  133 |         { type: "manual-case", description: "HANA-TC-2034" },
+  134 |         { type: "traceability", description: "AIO-24208..24215" },
+  135 |         {
+  136 |           type: "aio-gap",
+  137 |           description:
+  138 |             "AIO-24214 expected-result ('item code should not be displayed in braces') is a copy-paste " +
+  139 |             "artifact from the Show Item Code case; the meaningful check for Suppress Zip code OFF is that " +
+  140 |             "the zip code field is displayed. Mapped to that assertion.",
+  141 |         },
+  142 |       );
+  143 |       test.setTimeout(420000);
+  144 | 
+  145 |       let originalSuppressZip = false;
+  146 |       let websiteContext: BrowserContext | undefined;
+  147 | 
+  148 |       try {
+  149 |         await openWebsiteConfiguration("24208", "24209", "24210", "24211");
+  150 | 
+  151 |         await test.step('AIO-24212 | Step 5: Set the "Suppress zipcode" toggle OFF and Save → Expected: toggle shows OFF and saves', async () => {
+  152 |           originalSuppressZip =
+  153 |             await webAdminSettings.getSuppressZipCodeToggleStateOnWebsiteConfigurationPage();
+  154 |           await webAdminSettings.setSuppressZipCodeToggleStateOnWebsiteConfigurationPage(false);
+  155 |           await webAdminSettings.verifySuppressZipCodeToggleStateOnWebsiteConfigurationPage(false);
+  156 |           await webAdminSettings.clickOnUpdateButtonOnWebsiteConfigurationPage();
+  157 |           await webAdminSettings.verifySaveToasterDisplayedOnWebsiteConfigurationPage(
+  158 |             testData.common.savedToasterMessageBroadRegex as string,
+  159 |             "AIO-24212",
+  160 |             "Suppress Zip code OFF",
+  161 |           );
+  162 |           await webAdminSettings.reloadWebsiteConfigurationPage();
+  163 |           await webAdminSettings.verifySuppressZipCodeToggleStateOnWebsiteConfigurationPage(false);
+  164 |         });
+  165 | 
+  166 |         const sf = await openStorefrontProductScreen();
+  167 |         websiteContext = sf.websiteContext;
+  168 | 
+  169 |         await test.step("AIO-24213 | Step 6: Navigate to the storefront product screen → Expected: product screen displayed", async () => {
+  170 |           await sf.productpage.verifyProductNameOnProductDetailsPage(config.ecommerce_product);
+  171 |         });
+  172 | 
+  173 |         await test.step("AIO-24214 | Step 7: Product screen renders with the zip code field available (see aio-gap note) → Expected: zip code field is displayed", async () => {
+  174 |           if (await sf.productpage.isDeliveryTabDisplayed()) {
+  175 |             await sf.productpage.clickOnDeliveryTab();
+  176 |           }
+  177 |           await sf.productpage.verifyZipCodeFieldDisplayed();
+  178 |         });
+  179 | 
+  180 |         await test.step("AIO-24215 | Step 8: Verify a zip code can be entered in the zip code field → Expected: the zip code is accepted in the field", async () => {
+  181 |           await sf.productpage.verifyZipCodeCanBeEnteredOnProductScreen(config.zipcode1);
+  182 |         });
+  183 |       } finally {
+  184 |         if (websiteContext) await websiteContext.close();
+  185 |         await revertSuppressZip(originalSuppressZip);
+  186 |       }
+  187 |     },
+  188 |   );
+  189 | });
+  190 | 
+  191 | // ─────────────────────────────────────────────────────────────────────────────
+  192 | // Shared helpers
+  193 | // ─────────────────────────────────────────────────────────────────────────────
+  194 | 
+  195 | /** AIO steps 1-4: login → Web Admin → Settings → Website Configuration page. */
+  196 | async function openWebsiteConfiguration(
+  197 |   s1: string,
+  198 |   s2: string,
+  199 |   s3: string,
+  200 |   s4: string,
+  201 | ): Promise<void> {
+  202 |   await test.step(`AIO-${s1}/${s2} | Steps 1-2: Login to Hana POS and open Configuration > Web Admin → Expected: Web Admin home displayed`, async () => {
+> 203 |     await posPage.goto(config.appUrl);
+      |                   ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  204 |     await loginPage.loginToHanaDashboard(
+  205 |       config.username,
+  206 |       config.password,
+  207 |       config.environment,
+  208 |       config.dashboardUrl,
+  209 |     );
+  210 |     await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  211 |     await hanaDashboardPage.selectShopOnHanaDashboard(config.shopname);
+  212 |     await hanaDashboardPage.verifySelectedShop(config.shopname);
+  213 |     await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  214 |     await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  215 |   });
+  216 | 
+  217 |   await test.step(`AIO-${s3} | Step 3: Select Settings from the Web Admin home → Expected: Web Admin settings displayed`, async () => {
+  218 |     await webAdminHome.clickOnSettingsMenu();
+  219 |     await posPage.waitForLoadState("domcontentloaded");
+  220 |     await webAdminSettings.verifyWebsiteConfigurationSectionDisplayed();
+  221 |   });
+  222 | 
+  223 |   await test.step(`AIO-${s4} | Step 4: Select the Website Configuration menu → Expected: Website Configuration page displayed`, async () => {
+  224 |     await webAdminSettings.clickOnWebsiteConfigurationSection();
+  225 |     await webAdminSettings.verifyWebsiteConfigurationPageDisplayed();
+  226 |   });
+  227 | }
+  228 | 
+  229 | interface StorefrontScope {
+  230 |   websiteContext: BrowserContext;
+  231 |   websitePage: Page;
+  232 |   productpage: productPage;
+  233 | }
+  234 | 
+  235 | /**
+  236 |  * Opens a fresh storefront browser context and navigates to the product screen
+  237 |  * (search → PDP). Returns the product page POM for the caller's assertions.
+  238 |  */
+  239 | async function openStorefrontProductScreen(): Promise<StorefrontScope> {
+  240 |   const websiteContext = await posContext.browser()!.newContext();
+  241 |   const websitePage = await websiteContext.newPage();
+  242 |   const websiteBase = new playwrightBaseClass(websitePage, test.info());
+  243 |   const homepage = new homePage(websitePage);
+  244 |   const searchresultpage = new searchResultPage(websitePage);
+  245 |   const productpage = new productPage(websitePage);
+  246 | 
+  247 |   await websitePage.goto(config.automationshop_website_url, {
+  248 |     waitUntil: "domcontentloaded",
+  249 |   });
+  250 |   await homepage.isShopLogoDisplayed();
+  251 |   await homepage.enterSearchText(config.ecommerce_product);
+  252 |   await homepage.clickSearchButton();
+  253 |   await searchresultpage.verifySearchResultPage();
+  254 |   await searchresultpage.verifyDisplayedProductName(config.ecommerce_product);
+  255 |   await websiteBase.waitForPageLoadToBeStable();
+  256 |   await searchresultpage.clickOnDisplayedProductName();
+  257 |   await websiteBase.waitForPageLoadToBeStable();
+  258 |   return { websiteContext, websitePage, productpage };
+  259 | }
+  260 | 
+  261 | /** Reverts the Suppress Zip code toggle to its original state (cleanup). */
+  262 | async function revertSuppressZip(original: boolean): Promise<void> {
+  263 |   try {
+  264 |     await posPage.bringToFront();
+  265 |     await webAdminSettings.setSuppressZipCodeToggleStateOnWebsiteConfigurationPage(original);
+  266 |     await webAdminSettings.clickOnUpdateButtonOnWebsiteConfigurationPage();
+  267 |     await webAdminSettings.verifySaveToasterDisplayedOnWebsiteConfigurationPage(
+  268 |       testData.common.savedToasterMessageBroadRegex as string,
+  269 |       "cleanup",
+  270 |       `Suppress Zip code revert to ${original ? "ON" : "OFF"}`,
+  271 |     );
+  272 |     await webAdminSettings.reloadWebsiteConfigurationPage();
+  273 |     await webAdminSettings.verifySuppressZipCodeToggleStateOnWebsiteConfigurationPage(original);
+  274 |   } catch (err: any) {
+  275 |     console.log(`⚠️ Suppress Zip code revert failed: ${err?.message || err}`);
+  276 |   }
+  277 | }
+  278 | 
+```

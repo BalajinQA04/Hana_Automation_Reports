@@ -1,0 +1,169 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3341_Recent_Orders_Quick_View_Pending_Deliveries_Functionality.spec.ts >> Hana_T3341 | HANA-TC-3341 | Recent Orders -> Quick View -> Pending Deliveries - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3341_Recent_Orders_Quick_View_Pending_Deliveries_Functionality.spec.ts:36:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from "@playwright/test";
+  2  | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3  | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4  | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  5  | import { TestConfig } from "../../testConfig";
+  6  | import { DataProvider } from "../../utilities/dataprovider";
+  7  | import { allure } from "allure-playwright";
+  8  | 
+  9  | let testData: any;
+  10 | let config: TestConfig;
+  11 | let loginPage: LoginPage;
+  12 | let hanadashboardpage: HanaDashboardPage;
+  13 | let RecentOrdersPage: recentOrdersPage;
+  14 | 
+  15 | let tileBadgeCount: number;
+  16 | 
+  17 | test.beforeAll(() => {
+  18 |   testData = DataProvider.getTestDataFromJson(
+  19 |     "testData/recentOrdersTestData.json"
+  20 |   );
+  21 | });
+  22 | 
+  23 | test.beforeEach(async ({ page }) => {
+  24 |   config = new TestConfig();
+  25 |   loginPage = new LoginPage(page);
+  26 |   hanadashboardpage = new HanaDashboardPage(page);
+  27 |   RecentOrdersPage = new recentOrdersPage(page);
+  28 |   await allure.feature("Recent Orders -> Quick View");
+  29 |   await allure.story("Quick View - Pending Deliveries - Functionality");
+  30 | });
+  31 | 
+  32 | test.afterEach(async ({ context }) => {
+  33 |   await context.close();
+  34 | });
+  35 | 
+  36 | test(
+  37 |   "Hana_T3341 | HANA-TC-3341 | Recent Orders -> Quick View -> Pending Deliveries - Functionality",
+  38 |   {
+  39 |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@quickview"],
+  40 |   },
+  41 |   async ({ page }) => {
+  42 |     test.info().annotations.push(
+  43 |       { type: "manual-case", description: "HANA-TC-3341" },
+  44 |       { type: "traceability", description: "AIO-37821..AIO-37826" }
+  45 |     );
+  46 | 
+  47 |     // AIO-37821 | Step 1: Launch Hana POS
+  48 |     await test.step("AIO-37821 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 49 |       await page.goto(config.appUrl);
+     |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  50 |     });
+  51 | 
+  52 |     // AIO-37822 | Step 2: Login
+  53 |     await test.step("AIO-37822 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  54 |       await loginPage.loginToHanaDashboard(
+  55 |         config.username,
+  56 |         config.password,
+  57 |         config.environment,
+  58 |         config.dashboardUrl
+  59 |       );
+  60 |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  61 |     });
+  62 | 
+  63 |     // AIO-37823 | Step 3: Orders -> Recent Orders
+  64 |     await test.step("AIO-37823 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  65 |       await hanadashboardpage.clickOrdersMenu();
+  66 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  67 |     });
+  68 | 
+  69 |     // AIO-37824 | Step 4: Select shop with orders
+  70 |     await test.step(`AIO-37824 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  71 |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  72 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  73 |     });
+  74 | 
+  75 |     // AIO-37825 | Step 5: Note the Pending Deliveries tile badge, then click it
+  76 |     await test.step("AIO-37825 | Step 5: Note the count on the Pending Deliveries tile, then click the tile → Expected: the grid filters to pending-delivery orders AND the pager count matches the tile badge", async () => {
+  77 |       tileBadgeCount = await RecentOrdersPage.getPendingDeliveriesTileBadgeCount();
+  78 |       // AIO pass criterion is "When present" — guard against a vacuous match on
+  79 |       // a shop with zero pending deliveries (tile badge 0 == empty grid).
+  80 |       expect(
+  81 |         tileBadgeCount,
+  82 |         "Pending Deliveries tile must show at least one order for a meaningful assertion"
+  83 |       ).toBeGreaterThan(0);
+  84 |       await RecentOrdersPage.clickPendingDeliveriesTile();
+  85 |       const gridCount = await RecentOrdersPage.getGridTotalItemsCount();
+  86 |       expect(
+  87 |         gridCount,
+  88 |         `Filtered grid count (${gridCount}) should match the Pending Deliveries tile badge (${tileBadgeCount})`
+  89 |       ).toBe(tileBadgeCount);
+  90 |     });
+  91 | 
+  92 |     // AIO-37826 | Step 6: Cleanup - reload Recent Orders to clear the applied view
+  93 |     await test.step("AIO-37826 | Step 6: Reload the Recent Orders page → Expected: The grid returns to its default unfiltered listing", async () => {
+  94 |       await hanadashboardpage.clickOrdersMenu();
+  95 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  96 |     });
+  97 |   }
+  98 | );
+  99 | 
+```

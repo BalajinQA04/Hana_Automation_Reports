@@ -1,0 +1,258 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminAddonTestcases\Hana_T2926_WebAdminAddOns_EditCaption_Functionality.spec.ts >> Web Admin - Add-Ons - Edit Caption >> Hana_T2926 | HANA-TC-2926 | Web Admin - Add-Ons - Update Caption on an existing add-on and verify in listing
+- Location: tests\webadmin\webadminAddonTestcases\Hana_T2926_WebAdminAddOns_EditCaption_Functionality.spec.ts:109:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  29  | import { webadminAddonsPage } from "../../../pageObjects_HanaPOS/webadminAddonsPage";
+  30  | import { TestConfig } from "../../../testConfig";
+  31  | import { DataProvider } from "../../../utilities/dataprovider";
+  32  | 
+  33  | let testData: any;
+  34  | let config: TestConfig;
+  35  | let posContext: BrowserContext;
+  36  | let posPage: Page;
+  37  | let loginPage: LoginPage;
+  38  | let hanaDashboardPage: HanaDashboardPage;
+  39  | let webAdminHome: webadminHomePage;
+  40  | let addons: webadminAddonsPage;
+  41  | 
+  42  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_addons"];
+  43  | 
+  44  | const uniqueSuffix = () => faker.number.int({ min: 10000, max: 99999 });
+  45  | const itemCode = (prefix: string) =>
+  46  |   `${prefix}${faker.string.alpha(2).toUpperCase()}${uniqueSuffix()}`;
+  47  | 
+  48  | test.describe("Web Admin - Add-Ons - Edit Caption", () => {
+  49  |   test.describe.configure({ retries: 1 });
+  50  | 
+  51  |   test.beforeAll(() => {
+  52  |     testData = DataProvider.getTestDataFromJson(
+  53  |       "testData/webAdminAddonsTestData.json",
+  54  |     );
+  55  |   });
+  56  | 
+  57  |   test.beforeEach(async ({ browser }) => {
+  58  |     config = new TestConfig();
+  59  |     posContext = await browser.newContext();
+  60  |     posPage = await posContext.newPage();
+  61  |     loginPage = new LoginPage(posPage);
+  62  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  63  |     webAdminHome = new webadminHomePage(posPage);
+  64  |     addons = new webadminAddonsPage(posPage);
+  65  |     await allure.feature("Web Admin - Add-Ons");
+  66  |     await allure.owner("Balaji N");
+  67  |   });
+  68  | 
+  69  |   test.afterEach(async () => {
+  70  |     if (posContext) {
+  71  |       await posContext.close();
+  72  |       posContext = undefined as any;
+  73  |     }
+  74  |   });
+  75  | 
+  76  |   /**
+  77  |    * Precondition helper — creates a fully-valid, persisted add-on with one
+  78  |    * complete feature row (caller owns the caption).
+  79  |    */
+  80  |   async function createAddonPrecondition(
+  81  |     caption: string,
+  82  |     type: string,
+  83  |     featureName: string,
+  84  |     featurePrice: string,
+  85  |     codePrefix: string,
+  86  |   ): Promise<void> {
+  87  |     await addons.clickAddNewAddonButton();
+  88  |     await addons.verifyAddNewAddonPageDisplayed();
+  89  |     await addons.enterCaption(caption);
+  90  |     await addons.selectAddonType(type);
+  91  |     await addons.uploadAddonImage(testData.common.imageFile);
+  92  |     await addons.verifyAddonImagePreviewDisplayed();
+  93  |     await addons.enterAddonName(featureName);
+  94  |     await addons.enterAddonPrice(featurePrice);
+  95  |     await addons.enterAddonItemCode(itemCode(codePrefix));
+  96  |     await addons.autoGenerateSkuFromItemCode();
+  97  |     const api = await addons.clickCreateAndCaptureApi();
+  98  |     await addons.verifySaveOrUpdateApiResponse(api, "S");
+  99  |     await allure.attachment(
+  100 |       "Precondition - SaveOrUpdateFeatureDetailsV3 response",
+  101 |       api.body,
+  102 |       "application/json",
+  103 |     );
+  104 |     await addons.verifyToasterMessage(testData.common.toastSaved);
+  105 |     await addons.selectRecordsPerPage();
+  106 |     await addons.verifyAddonCaptionPresentInGrid(caption);
+  107 |   }
+  108 | 
+  109 |   test(
+  110 |     "Hana_T2926 | HANA-TC-2926 | Web Admin - Add-Ons - Update Caption on an existing add-on and verify in listing",
+  111 |     { tag: [...SHARED_TAGS, "@sanity"] },
+  112 |     async () => {
+  113 |       test.info().annotations.push(
+  114 |         { type: "manual-case", description: "HANA-TC-2926" },
+  115 |         { type: "manual-case", description: "Hana_T2926" },
+  116 |         { type: "traceability", description: "AIO-33261..33112" },
+  117 |       );
+  118 |       test.setTimeout(300000);
+  119 |       await allure.story("Edit Add-On — update Caption and verify in the listing grid");
+  120 | 
+  121 |       const td = testData.t2926_editCaption;
+  122 |       // CAPTION_ORIG is a QA-owned add-on created as the precondition so the
+  123 |       // edit + restore acts on a row we own.
+  124 |       const captionOrig = `${td.captionPrefix} ${uniqueSuffix()}`;
+  125 |       const newCaption = `${td.newCaptionPrefix} ${uniqueSuffix()}`;
+  126 |       let updateApi: { status: number; body: string; result: string };
+  127 | 
+  128 |       await test.step("AIO-33261: Launch Hana-POS application (https://hanafloralpos3.com/Account/Login) — Login page should be displayed", async () => {
+> 129 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  130 |         await loginPage.loginPageIsDisplayed();
+  131 |       });
+  132 |       await test.step("AIO-33262: Enter username/password and click Login — Hana Dashboard page should be displayed", async () => {
+  133 |         await loginPage.loginToHanaDashboard(
+  134 |           config.username,
+  135 |           config.password,
+  136 |           config.environment,
+  137 |           config.dashboardUrl,
+  138 |         );
+  139 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  140 |         await hanaDashboardPage.selectShopOnHanaDashboard(config.shopname);
+  141 |         await hanaDashboardPage.verifySelectedShop(config.shopname);
+  142 |       });
+  143 |       await test.step("AIO-33107: Navigate to Configuration > WebAdmin > Add-Ons — Add-Ons page should display with listing grid and action buttons", async () => {
+  144 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  145 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  146 |         await webAdminHome.clickAddonsTab();
+  147 |         await addons.verifyAddonsListingPageReady();
+  148 |       });
+  149 | 
+  150 |       await test.step("Precondition (added): create a QA-owned add-on whose Caption is treated as CAPTION_ORIG", async () => {
+  151 |         await createAddonPrecondition(
+  152 |           captionOrig,
+  153 |           td.type,
+  154 |           td.feature.name,
+  155 |           td.feature.price,
+  156 |           "EDT",
+  157 |         );
+  158 |       });
+  159 | 
+  160 |       await test.step(`AIO-33108: Note the original Caption of the target add-on row — CAPTION_ORIG ("${captionOrig}") is recorded and present in the grid`, async () => {
+  161 |         await addons.verifyAddonCaptionPresentInGrid(captionOrig);
+  162 |         console.log(`ℹ️ CAPTION_ORIG recorded: "${captionOrig}"`);
+  163 |       });
+  164 |       await test.step("AIO-33109: Click the Edit icon on that row — the Edit form opens populated with CAPTION_ORIG", async () => {
+  165 |         await addons.clickEditIconForAddon(captionOrig);
+  166 |         await addons.verifyEnteredCaptionOnAddNewAddonPage(captionOrig);
+  167 |       });
+  168 |       await test.step(`AIO-33110: Clear the Caption field and type "${newCaption}" — the Caption field shows the new value`, async () => {
+  169 |         await addons.enterCaption(newCaption);
+  170 |         await addons.verifyEnteredCaptionOnAddNewAddonPage(newCaption);
+  171 |       });
+  172 |       await test.step("AIO-33197: Click the Update button — toast 'Add-On Management / Add-On Updated.' appears and the listing grid is shown (app returns Updated, not Saved, for edits of an existing record — AIO doc says 'Add-On Saved.')", async () => {
+  173 |         updateApi = await addons.clickUpdateAndCaptureApi();
+  174 |         await addons.verifyToasterMessage(testData.common.toastUpdated);
+  175 |         await addons.verifyAddonsListingPageReady();
+  176 |       });
+  177 |       await test.step("Capture API response (added): SaveOrUpdateFeatureDetailsV3 returns HTTP 200 with result 'U' (Updated)", async () => {
+  178 |         await addons.verifySaveOrUpdateApiResponse(updateApi, "U");
+  179 |         await allure.attachment(
+  180 |           "AIO-33197 - SaveOrUpdateFeatureDetailsV3 response",
+  181 |           updateApi.body,
+  182 |           "application/json",
+  183 |         );
+  184 |       });
+  185 |       await test.step(`AIO-33111: Verify the listing grid shows the new caption — row now displays "${newCaption}"`, async () => {
+  186 |         await addons.selectRecordsPerPage();
+  187 |         await addons.verifyAddonCaptionPresentInGrid(newCaption);
+  188 |       });
+  189 |       await test.step(`AIO-33112: Cleanup — restore the Caption to CAPTION_ORIG and Update — listing displays "${captionOrig}" again (toast 'Add-On Updated.')`, async () => {
+  190 |         await addons.clickEditIconForAddon(newCaption);
+  191 |         await addons.verifyEnteredCaptionOnAddNewAddonPage(newCaption);
+  192 |         await addons.enterCaption(captionOrig);
+  193 |         await addons.verifyEnteredCaptionOnAddNewAddonPage(captionOrig);
+  194 |         const restoreApi = await addons.clickUpdateAndCaptureApi();
+  195 |         await addons.verifySaveOrUpdateApiResponse(restoreApi, "U");
+  196 |         await allure.attachment(
+  197 |           "AIO-33112 - SaveOrUpdateFeatureDetailsV3 response (restore)",
+  198 |           restoreApi.body,
+  199 |           "application/json",
+  200 |         );
+  201 |         await addons.verifyToasterMessage(testData.common.toastUpdated);
+  202 |         await addons.selectRecordsPerPage();
+  203 |         await addons.verifyAddonCaptionPresentInGrid(captionOrig);
+  204 |         // Leave the tenant clean — deactivate the QA-owned row.
+  205 |         await addons.clickActiveToggleByCaption(captionOrig);
+  206 |         await addons.verifyDeactivateConfirmationPrompt(
+  207 |           testData.common.deactivateConfirmText,
+  208 |         );
+  209 |         await addons.confirmDeactivation();
+  210 |         await addons.verifyToasterMessage(testData.common.toastUpdated);
+  211 |         await addons.verifyAddonCaptionAbsentInGrid(captionOrig);
+  212 |       });
+  213 |     },
+  214 |   );
+  215 | });
+  216 | 
+```

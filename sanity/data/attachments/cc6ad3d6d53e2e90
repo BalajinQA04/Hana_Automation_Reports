@@ -1,0 +1,248 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: advanceDispatchTestcases\Hana_T952.spec.ts >> Hana_T952 - Default - Advance Dispatch with Existing Customer Functionality Test
+- Location: tests\advanceDispatchTestcases\Hana_T952.spec.ts:72:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  10  | import { faker } from "@faker-js/faker";
+  11  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  12  | import { customerPage } from "../../pageObjects_HanaPOS/customerPage";
+  13  | import { advanceDispatchPage } from "../../pageObjects_HanaPOS/advanceDispatchPage";
+  14  | import { allure } from "allure-playwright";
+  15  | 
+  16  | let config: TestConfig;
+  17  | let loginPage: LoginPage;
+  18  | let hanadashboardpage: HanaDashboardPage;
+  19  | let phoneorderpage: phoneOrderPage;
+  20  | let orderconfirmationpage: orderConfirmationPage;
+  21  | let RecentOrdersPage: recentOrdersPage;
+  22  | let playwrightbase: playwrightBaseClass;
+  23  | let advancedispatchpage: advanceDispatchPage;
+  24  | 
+  25  | // Each row of the smoke Excel sheet is one data-driven run.
+  26  | const dataSets = DataProvider.getTestDataFromExcelAsRows(
+  27  |   "testData/smokeAdvanceDispatchTestData.xlsx"
+  28  | );
+  29  | 
+  30  | test.beforeEach(async ({ page }) => {
+  31  |   config = new TestConfig();
+  32  |   loginPage = new LoginPage(page);
+  33  |   hanadashboardpage = new HanaDashboardPage(page);
+  34  |   RecentOrdersPage = new recentOrdersPage(page);
+  35  |   phoneorderpage = new phoneOrderPage(page);
+  36  |   orderconfirmationpage = new orderConfirmationPage(page);
+  37  |   playwrightbase = new playwrightBaseClass(page);
+  38  |   advancedispatchpage = new advanceDispatchPage(page);
+  39  |   await allure.feature("Advance Dispatch");
+  40  | });
+  41  | 
+  42  | test.afterEach(async ({ page, context }) => {
+  43  |   await context.close();
+  44  | });
+  45  | 
+  46  | 
+  47  | 
+  48  | for (const testData of dataSets) {
+  49  |   // Per-run dynamic data (fresh for each data set)
+  50  |   const recipientFirstName = generateRandomTestData.getFirstName();
+  51  |   const recipientLastName = generateRandomTestData.getlastName();
+  52  |   const recipientfullname = recipientFirstName + " " + recipientLastName;
+  53  |   const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  54  |   const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  55  |   let recipientfulladdress: string;
+  56  | 
+  57  |   // Per-run mutable state
+  58  |   let deliverydate: string;
+  59  |   let invoicenumber: string;
+  60  |   let salestaxamount: string;
+  61  |   let deliveryfeeamount: string;
+  62  |   let relayfeeamount: string;
+  63  |   let discountamount: string;
+  64  |   let recipientStreetAddress2: string;
+  65  |   let dispatchtime: string;
+  66  |   let advancedispatchdatetime: string;
+  67  |   let routeNumber: string;
+  68  |   // Pending Deliveries "Total Deliveries" count captured on the Advance Dispatch
+  69  |   // page (before scanning) and stored for reuse in later assertions.
+  70  |   let pendingDeliveriesCount: number;
+  71  | 
+  72  |   test(
+  73  |     `Hana_T952 - ${testData.DataSetName} - Advance Dispatch with Existing Customer Functionality Test`,
+  74  |     { tag: ["@sanity", "@regression", "@smoke", "@advancedispatch"] },
+  75  |     async ({ page }) => {
+  76  |     // Business Step 1: Login into POS and verify the order details
+  77  |     await test.step("Login into POS and verify the order details", async () => {
+> 78  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  79  |       await loginPage.loginToHanaDashboard(
+  80  |         config.username,
+  81  |         config.password,
+  82  |         config.environment,
+  83  |         config.dashboardUrl
+  84  |       );
+  85  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  86  |     });
+  87  | 
+  88  |     // Business Step 2: Select shopname option on Hana Dashboard
+  89  |     await test.step("Select shopname option on Hana Dashboard", async () => {
+  90  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  91  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  92  |     });
+  93  | 
+  94  |     // Business Step 3: Mouse hover over New Order button and click Order entry button then verify phone order page is displayed
+  95  |     await test.step("Mouse hover over New Order button and click Order entry button then verify phone order page is displayed", async () => {
+  96  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  97  |       await hanadashboardpage.clickOnOrderEntryButton();
+  98  |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  99  |     });
+  100 | 
+  101 |     // Business Step 4: Select and verify the shopname dropdown field on phone order page
+  102 |     await test.step("Select and verify the shopname dropdown field on phone order page", async () => {
+  103 |       await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  104 |       await phoneorderpage.verifySelectedShopname(testData.shopname);
+  105 |     });
+  106 | 
+  107 |     // Business Step 5: Select and verify the sales person dropdown field on phone order page
+  108 |     await test.step("Select and verify the sales person dropdown field on phone order page", async () => {
+  109 |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  110 |       await phoneorderpage.verifySelectedSalesPerson(testData.salesperson);
+  111 |     });
+  112 | 
+  113 |     // Business Step 6: Clicks on the delivery tab
+  114 |     await test.step("Clicks on the delivery tab", async () => {
+  115 |       await phoneorderpage.clickOnDeliveryTab();
+  116 |     });
+  117 | 
+  118 |     // Business Step 7: Search and select the customer name then verify the values entered
+  119 |     await test.step("Search and select the customer name then verify the values entered", async () => {
+  120 |       await phoneorderpage.searchAndSelectCustomer(testData.customername);
+  121 | 
+  122 |       await phoneorderpage.verifyCustomerFirstnameTextboxValue(
+  123 |         testData.customerfirstname
+  124 |       );
+  125 |       await phoneorderpage.verifyCustomerLastnameTextboxValue(
+  126 |         testData.customerlastname
+  127 |       );
+  128 |       await phoneorderpage.verifyCustomerCompanynameTextboxValue(
+  129 |         testData.customercompanyname
+  130 |       );
+  131 |       await phoneorderpage.verifyCustomerEmailTextboxValue(
+  132 |         testData.customeremailid
+  133 |       );
+  134 |       await phoneorderpage.verifyCustomerAddress1TextboxValue(
+  135 |         testData.customeraddress1
+  136 |       );
+  137 |       await phoneorderpage.verifyCustomerAddress2TextboxValue(
+  138 |         testData.customeraddress2
+  139 |       );
+  140 |       await phoneorderpage.verifyCustomerZipcodeTextboxValue(
+  141 |         testData.customerzipcode
+  142 |       );
+  143 |       await phoneorderpage.verifyCustomerCityTextboxValue(
+  144 |         testData.customercity
+  145 |       );
+  146 |       await phoneorderpage.verifyCustomerStateTextboxValue(
+  147 |         testData.customerstate
+  148 |       );
+  149 |       await phoneorderpage.verifyCustomerPhoneNumber1TextboxValue(
+  150 |         testData.customerphonenumber1
+  151 |       );
+  152 |       await phoneorderpage.verifyCustomerPhoneNumber1ExtensionTextboxValue(
+  153 |         testData.customerphonenumber1ext
+  154 |       );
+  155 |       await phoneorderpage.verifyCustomerPhoneNumber2TextboxValue(
+  156 |         testData.customerphonenumber2
+  157 |       );
+  158 |       await phoneorderpage.verifyCustomerPhoneNumber2ExtensionTextboxValue(
+  159 |         testData.customerphonenumber2ext
+  160 |       );
+  161 |     });
+  162 | 
+  163 |     // Business Step 8: Clicks the delivery tab and verify the recipient section details
+  164 |     await test.step("Clicks the delivery tab and verify the recipient section details", async () => {
+  165 |       let recipientaddress1 = testData.recipientaddress01.recipientaddress1;
+  166 |       let citystatezipcodecountrycode =
+  167 |         testData.recipientaddress01.recipientcitystatezipcodecountry;
+  168 |       recipientStreetAddress2 = generateRandomTestData.getRandomAddress();
+  169 |       recipientfulladdress =
+  170 |         recipientaddress1 +
+  171 |         " " +
+  172 |         recipientStreetAddress2 +
+  173 |         " " +
+  174 |         citystatezipcodecountrycode;
+  175 | 
+  176 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  177 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  178 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+```

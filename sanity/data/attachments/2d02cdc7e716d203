@@ -1,0 +1,240 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T3010_WebAdmin_Merchandize_BulkAddButton_ProductsAppearImmediately_Functionality_Test.spec.ts >> Web Admin - Merchandise - Bulk Add Button - products appear immediately >> Hana_T3010 | HANA-TC-3010 | Two bulk-added products appear in Selected Products immediately
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T3010_WebAdmin_Merchandize_BulkAddButton_ProductsAppearImmediately_Functionality_Test.spec.ts:65:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3010 | HANA-TC-3010
+  3   |  * Web Admin > Merchandise > Bulk Add Button — Functionality
+  4   |  *
+  5   |  * Verifies that checking two unassigned product rows and clicking the bulk
+  6   |  * Add button makes BOTH products appear in the Selected Products grid
+  7   |  * immediately — without requiring a page refresh. Cleanup removes both to
+  8   |  * restore the baseline.
+  9   |  *
+  10  |  * Source AIO steps: 34129..34134. Runs on the live Automation Shop tenant
+  11  |  * (repo-default environment). The checkbox+Add flow STAGES the products
+  12  |  * (persisted only on Save products), so they are discarded on reload —
+  13  |  * cleanup removal keeps the panel clean.
+  14  |  *
+  15  |  * Author: Balaji N
+  16  |  */
+  17  | import { test, BrowserContext, Page } from "@playwright/test";
+  18  | import { allure } from "allure-playwright";
+  19  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  20  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  21  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  22  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  23  | import { TestConfig } from "../../../testConfig";
+  24  | import { DataProvider } from "../../../utilities/dataprovider";
+  25  | 
+  26  | let config: TestConfig;
+  27  | let posContext: BrowserContext;
+  28  | let posPage: Page;
+  29  | let loginPage: LoginPage;
+  30  | let hanaDashboardPage: HanaDashboardPage;
+  31  | let webAdminHome: webadminHomePage;
+  32  | let webAdminMerchandise: webadminAssignProductPage;
+  33  | let testData: any;
+  34  | 
+  35  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  36  | 
+  37  | test.beforeAll(() => {
+  38  |   testData = DataProvider.getTestDataFromJson(
+  39  |     "testData/webadminMerchandizeSortTestData.json",
+  40  |   );
+  41  | });
+  42  | 
+  43  | test.describe("Web Admin - Merchandise - Bulk Add Button - products appear immediately", () => {
+  44  |   test.beforeEach(async ({ browser }) => {
+  45  |     config = new TestConfig();
+  46  |     posContext = await browser.newContext();
+  47  |     posPage = await posContext.newPage();
+  48  |     loginPage = new LoginPage(posPage);
+  49  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  50  |     webAdminHome = new webadminHomePage(posPage);
+  51  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  52  |     await allure.feature("Web Admin - Merchandise");
+  53  |     await allure.story(
+  54  |       "Bulk Add Button - Bulk-added products appear in Selected Products grid immediately",
+  55  |     );
+  56  |   });
+  57  | 
+  58  |   test.afterEach(async () => {
+  59  |     if (posContext) {
+  60  |       await posContext.close();
+  61  |       posContext = undefined as any;
+  62  |     }
+  63  |   });
+  64  | 
+  65  |   test(
+  66  |     "Hana_T3010 | HANA-TC-3010 | Two bulk-added products appear in Selected Products immediately",
+  67  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  68  |     async () => {
+  69  |       test.info().annotations.push(
+  70  |         { type: "manual-case", description: "HANA-TC-3010" },
+  71  |         { type: "traceability", description: "AIO-34129..34134" },
+  72  |       );
+  73  |       const shopName = config.shopname;
+  74  |       const categoryName: string = testData.categoryName;
+  75  |       let addedProducts: string[] = [];
+  76  | 
+  77  |       await test.step("AIO-34129 | Step 1: Launch Hana POS application → Expected: Login page is displayed with Username and Password fields", async () => {
+> 78  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  79  |         await loginPage.loginPageIsDisplayed();
+  80  |       });
+  81  | 
+  82  |       await test.step("AIO-34130 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana Dashboard is displayed", async () => {
+  83  |         await loginPage.loginToHanaDashboard(
+  84  |           config.username,
+  85  |           config.password,
+  86  |           config.environment,
+  87  |           config.dashboardUrl,
+  88  |         );
+  89  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  90  |       });
+  91  | 
+  92  |       await test.step("AIO-34131 | Step 3: Navigate to Configuration > WebAdmin > Merchandise → Expected: The Merchandise page is displayed with the Shop selector and Category selector visible in the top bar", async () => {
+  93  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  94  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  95  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  96  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  97  |         await webAdminHome.clickMerchandiseTab();
+  98  |         await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  99  |       });
+  100 | 
+  101 |       await test.step(`AIO-34132 | Step 4: Select '${shopName}' then '${categoryName}' → Expected: The dual-panel layout loads`, async () => {
+  102 |         await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  103 |         await webAdminMerchandise.selectCategory(categoryName);
+  104 |         await webAdminMerchandise.verifyGridsAreLoaded();
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-34133 | Step 5: Check two product rows and click Add → Expected: Both products appear in the Selected Products panel immediately without a refresh", async () => {
+  108 |         addedProducts = await webAdminMerchandise.checkFirstUnassignedProducts(
+  109 |           2,
+  110 |         );
+  111 |         await webAdminMerchandise.verifyAddButtonIsEnabled();
+  112 |         await webAdminMerchandise.clickAddSelectedProductsAndSettle();
+  113 |         for (const product of addedProducts) {
+  114 |           await webAdminMerchandise.verifyProductInSelectedList(product);
+  115 |         }
+  116 |       });
+  117 | 
+  118 |       await test.step("AIO-34134 | Step 6: Cleanup - remove each added product from the Selected panel → Expected: The added products are removed from the Selected Products panel", async () => {
+  119 |         for (const product of addedProducts) {
+  120 |           await webAdminMerchandise.clickRemoveRowButtonForProduct(product);
+  121 |           await webAdminMerchandise.verifyProductNotInSelectedList(product);
+  122 |         }
+  123 |       });
+  124 |     },
+  125 |   );
+  126 | });
+  127 | 
+```

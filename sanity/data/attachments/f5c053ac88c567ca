@@ -1,0 +1,154 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3167_WebAdmin_Products_Storefront_PDP_MetaTitleInPageTitle_Functionality_Test.spec.ts >> Web Admin - Products - Storefront - PDP Meta Title in Page Title - Functionality >> Hana_T3167 | HANA-TC-3167 | A product's SEO Meta Title is reflected in the storefront PDP page title
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3167_WebAdmin_Products_Storefront_PDP_MetaTitleInPageTitle_Functionality_Test.spec.ts:45:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3167 | HANA-TC-3167
+  3   |  * Web Admin > Products > Storefront > PDP Meta Title in Page Title — Functionality.
+  4   |  *
+  5   |  * Verifies a product's SEO > Meta Title is reflected in the storefront PDP browser
+  6   |  * tab title (<title>). The spec SETS a known, stable Meta Title marker on a known
+  7   |  * web product (idempotent — the same value each run), confirms it persists at the
+  8   |  * Web Admin layer, then confirms the storefront <title> is sourced from that
+  9   |  * custom Meta Title (cache-tolerant poll for the marker).
+  10  |  *
+  11  |  * Run-verified 2026-09-28: the storefront <title> reflects the custom SEO Meta
+  12  |  * Title EXACTLY, but propagation to the storefront head is server-cache-gated with
+  13  |  * a variable/long TTL (observed >180s; a run-unique value still showed a stale
+  14  |  * prior value, and ?_qacb does not force a fresh render). So the Meta Title is set
+  15  |  * to a STABLE marker (kept on the product, not restored) and the storefront is
+  16  |  * asserted to contain that marker — deterministic against the cache. The marker
+  17  |  * ("...| QA-3167") never occurs in the product's natural title, so its presence on
+  18  |  * the storefront proves the SEO Meta Title → storefront <title> wiring.
+  19  |  *
+  20  |  * Pinned to "Purple Mokara Orchids" (web-visible, known PDP). Run HEADED
+  21  |  * (storefront WAF-blocks headless).
+  22  |  *
+  23  |  * Source AIO range: 36964..36968. Author: Balaji N
+  24  |  */
+  25  | import { test } from "../../fixtures/hanaPosFixtures";
+  26  | import { allure } from "allure-playwright";
+  27  | import { DataProvider } from "../../../utilities/dataprovider";
+  28  | 
+  29  | const testData: any = DataProvider.getTestDataFromJson(
+  30  |   "testData/webAdminEditProductTestData.json",
+  31  | );
+  32  | const SHARED_TAGS = testData.common.tags as string[];
+  33  | const M = testData.t3167_metaTitle;
+  34  | 
+  35  | test.describe("Web Admin - Products - Storefront - PDP Meta Title in Page Title - Functionality", () => {
+  36  |   test.beforeEach(async () => {
+  37  |     await allure.feature("Web Admin - Products");
+  38  |     await allure.story("Storefront - PDP Meta Title in Page Title - Functionality");
+  39  |   });
+  40  | 
+  41  |   test.afterEach(async ({ teardownHanaPos }) => {
+  42  |     await teardownHanaPos();
+  43  |   });
+  44  | 
+  45  |   test(
+  46  |     "Hana_T3167 | HANA-TC-3167 | A product's SEO Meta Title is reflected in the storefront PDP page title",
+  47  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  48  |     async ({
+  49  |       page,
+  50  |       config,
+  51  |       loginPage,
+  52  |       hanaDashboardPage,
+  53  |       webAdminHome,
+  54  |       webAdminProducts,
+  55  |     }) => {
+  56  |       test.info().annotations.push(
+  57  |         { type: "manual-case", description: "HANA-TC-3167" },
+  58  |         { type: "traceability", description: "AIO-36964..36968" },
+  59  |         {
+  60  |           type: "aio-discrepancy",
+  61  |           description:
+  62  |             "AIO-36968 expects the storefront <title> to read the custom SEO Meta Title. Run-verified 2026-09-28: the storefront <title> DOES reflect the custom Meta Title exactly, but propagation to the storefront head is server-cache-gated with a variable/long TTL — observed >180s, and a run-unique value still showed a stale prior value (the ?_qacb cache-bust query does not force a fresh title render). So an in-session assertion of a just-set run-unique title is non-deterministic. The spec instead keeps a STABLE Meta Title marker set on the product (idempotent, not restored), confirms it persists at the Web Admin layer, and polls the storefront <title> for that marker — deterministic against the cache. The marker never appears in the product's natural title, so its presence proves the Meta Title → storefront <title> wiring. (No teardown restore: restoring would make the storefront cross-surface check non-deterministic, since the original title never contains the marker.)",
+  63  |         },
+  64  |       );
+  65  |       const shopName = config.shopname;
+  66  |       const storefront = config.automationshop_website_url;
+  67  |       // Stable Meta Title marker (idempotent — same value each run). Kept set on
+  68  |       // the product so the storefront server-cache reliably reflects it; the
+  69  |       // storefront fetch is also cache-busted (POM). See the aio-discrepancy note.
+  70  |       const metaTitle = M.metaTitle;
+  71  | 
+  72  |       await test.step("AIO-36964 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 73  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  74  |         await loginPage.loginPageIsDisplayed();
+  75  |       });
+  76  | 
+  77  |       await test.step("AIO-36965 | Step 2: Enter valid credentials and click Login → Expected: Web Admin home / Dashboard is displayed", async () => {
+  78  |         await loginPage.loginToHanaDashboard(
+  79  |           config.username,
+  80  |           config.password,
+  81  |           config.environment,
+  82  |           config.dashboardUrl,
+  83  |         );
+  84  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  85  |       });
+  86  | 
+  87  |       await test.step("AIO-36966 | Step 3: Navigate to Configuration > Products → Expected: The Products listing page is displayed", async () => {
+  88  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  89  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  90  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  91  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  92  |         await webAdminHome.clickOnProductsMenu();
+  93  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  94  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  95  |       });
+  96  | 
+  97  |       await test.step(`AIO-36967 | Step 4: Open '${M.productName}' Edit > SEO tab and set the known Meta Title → Expected: the SEO tab stores the Meta Title text (persists on autosave)`, async () => {
+  98  |         await webAdminProducts.searchWebProduct(M.productName);
+  99  |         await webAdminProducts.openProductForEditFromGrid(M.productName);
+  100 |         await webAdminProducts.clickOnSeoTabOnProductEditPage();
+  101 |         // setMetaTitleOnSeoTabAndAutoSave blurs to fire mainProdAutoSave and
+  102 |         // asserts the field holds the value → deterministic Web Admin-layer proof.
+  103 |         await webAdminProducts.setMetaTitleOnSeoTabAndAutoSave(metaTitle);
+  104 |       });
+  105 | 
+  106 |       await test.step(`AIO-36968 | Step 5: Open the storefront PDP → Expected: the browser tab title (<title>) reflects the custom SEO Meta Title (cache-tolerant poll for the stable marker)`, async () => {
+  107 |         await webAdminProducts.verifyStorefrontPdpTitleReflectsMetaTitle(
+  108 |           storefront,
+  109 |           M.storefrontPdpPath,
+  110 |           metaTitle,
+  111 |           "PDP page title reflects custom Meta Title",
+  112 |         );
+  113 |       });
+  114 |     },
+  115 |   );
+  116 | });
+  117 | 
+```

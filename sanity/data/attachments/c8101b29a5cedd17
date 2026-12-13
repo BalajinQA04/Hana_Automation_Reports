@@ -1,0 +1,198 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T2010_WebAdmin_Products_POSIntegration_InactiveProductNotAvailableInOrderEntry_Functionality_Test.spec.ts >> Web Admin - Products - POS Integration - Inactive Product Not Available in Order Entry >> Hana_T2010 | HANA-TC-2010 | An Inactive product is NOT listed in the POS Order Entry product search
+- Location: tests\webadmin\webadminProductTestcases\Hana_T2010_WebAdmin_Products_POSIntegration_InactiveProductNotAvailableInOrderEntry_Functionality_Test.spec.ts:64:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2010 | HANA-TC-2010
+  3   |  * Web Admin > Products > Products > POS Integration > Inactive Product Not
+  4   |  * Available in POS Order Entry Product Search — Functionality.
+  5   |  *
+  6   |  * Captures an existing INACTIVE (Active = OFF) product from the Web Admin grid
+  7   |  * and confirms it is NOT listed in the POS Order Entry product search
+  8   |  * (same-DB integration — runs headless/headed). Skips with a clear message if
+  9   |  * no inactive product is found on grid page 1.
+  10  |  *
+  11  |  * NOTE: an earlier seed-based variant was reverted — inactive / non-web
+  12  |  * products are NOT deletable via the grid's action controls (the row carries
+  13  |  * no matchable Delete icon and the active-only name locator can't match it),
+  14  |  * so seeding would leave undeletable orphans. Finding an existing inactive
+  15  |  * product avoids any teardown.
+  16  |  *
+  17  |  * Source AIO range: 23946..23954.
+  18  |  *
+  19  |  * Author: Balaji N
+  20  |  */
+  21  | import { test, BrowserContext, Page } from "@playwright/test";
+  22  | import { allure } from "allure-playwright";
+  23  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  24  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  25  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  26  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  27  | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  28  | import { TestConfig } from "../../../testConfig";
+  29  | 
+  30  | let config: TestConfig;
+  31  | let posContext: BrowserContext;
+  32  | let posPage: Page;
+  33  | let loginPage: LoginPage;
+  34  | let hanaDashboardPage: HanaDashboardPage;
+  35  | let webAdminHome: webadminHomePage;
+  36  | let webAdminProducts: webadminProductPage;
+  37  | let orderEntry: phoneOrderPage;
+  38  | 
+  39  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_products"];
+  40  | 
+  41  | test.describe.configure({ mode: "serial", timeout: 900_000 });
+  42  | 
+  43  | test.describe("Web Admin - Products - POS Integration - Inactive Product Not Available in Order Entry", () => {
+  44  |   test.beforeEach(async ({ browser }) => {
+  45  |     config = new TestConfig();
+  46  |     posContext = await browser.newContext();
+  47  |     posPage = await posContext.newPage();
+  48  |     loginPage = new LoginPage(posPage);
+  49  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  50  |     webAdminHome = new webadminHomePage(posPage);
+  51  |     webAdminProducts = new webadminProductPage(posPage);
+  52  |     orderEntry = new phoneOrderPage(posPage);
+  53  |     await allure.feature("Web Admin - Products");
+  54  |     await allure.story("POS Integration - Inactive Product Not Available in POS Order Entry - Functionality");
+  55  |   });
+  56  | 
+  57  |   test.afterEach(async () => {
+  58  |     if (posContext) {
+  59  |       await posContext.close();
+  60  |       posContext = undefined as any;
+  61  |     }
+  62  |   });
+  63  | 
+  64  |   test(
+  65  |     "Hana_T2010 | HANA-TC-2010 | An Inactive product is NOT listed in the POS Order Entry product search",
+  66  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  67  |     async () => {
+  68  |       test.info().annotations.push(
+  69  |         { type: "manual-case", description: "HANA-TC-2010" },
+  70  |         { type: "traceability", description: "AIO-23946..23954" },
+  71  |       );
+  72  |       const shopName = config.shopname;
+  73  |       let inactiveProduct: string | null = null;
+  74  | 
+  75  |       await test.step("AIO-23946/23947 | Steps 1-2: Launch Hana POS and log in → Expected: Dashboard is displayed", async () => {
+> 76  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  77  |         await loginPage.loginToHanaDashboard(
+  78  |           config.username,
+  79  |           config.password,
+  80  |           config.environment,
+  81  |           config.dashboardUrl,
+  82  |         );
+  83  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  84  |       });
+  85  | 
+  86  |       await test.step("AIO-23948 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed", async () => {
+  87  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  88  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  89  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  90  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  91  |       });
+  92  | 
+  93  |       await test.step("AIO-23949/23950 | Steps 4-5: Open Products for Automation Shop → Expected: Products list is displayed", async () => {
+  94  |         await webAdminHome.clickOnProductsMenu();
+  95  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  96  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  97  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  98  |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  99  |       });
+  100 | 
+  101 |       await test.step("AIO-23951 | Step 6: Note an existing Inactive (Active = OFF) product → Expected: inactive product name captured", async () => {
+  102 |         inactiveProduct = await webAdminProducts.findInactiveProductInGrid();
+  103 |         test.skip(
+  104 |           !inactiveProduct,
+  105 |           "No Inactive (Active = OFF) product on Products grid page 1 — data precondition not met.",
+  106 |         );
+  107 |         test.info().annotations.push({
+  108 |           type: "data-evidence",
+  109 |           description: `Inactive product captured: '${inactiveProduct}'.`,
+  110 |         });
+  111 |       });
+  112 | 
+  113 |       await test.step("AIO-23952/23953 | Steps 7-8: Hover '+ New Order' and click 'Order Entry' → Expected: Order Entry form is displayed", async () => {
+  114 |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  115 |         await hanaDashboardPage.clickOnOrderEntryButton();
+  116 |         await orderEntry.waitForPageToBeStable();
+  117 |       });
+  118 | 
+  119 |       await test.step("AIO-23954 | Step 9: Search the Order Entry Products section for the inactive product → Expected: it is NOT listed", async () => {
+  120 |         await orderEntry.verifyProductNotAvailableInOrderEntrySearch(
+  121 |           1,
+  122 |           inactiveProduct as string,
+  123 |           inactiveProduct as string,
+  124 |         );
+  125 |       });
+  126 |     },
+  127 |   );
+  128 | });
+  129 | 
+```

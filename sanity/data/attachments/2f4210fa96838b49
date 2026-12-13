@@ -1,0 +1,177 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T509_delivery_recipient_section_select_option_multiselect_functionality_test.spec.ts >> Delivery Recipient Select Option Multi Select Functionality >> Hana_T509 | OLD-TC-509 | Delivery | Recipient section select option multi select functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T509_delivery_recipient_section_select_option_multiselect_functionality_test.spec.ts:57:3
+
+# Error details
+
+```
+Error: Hana_T509 execution failed while validating Delivery Recipient Select Option Multi Select functionality. Details: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  178 |         await test.step("AIO-7700 | Click Submit Order; verify Order Created Successfully page is displayed", async () => {
+  179 |           await phoneOrder.clickOnOrderConfirmationPopupSubmitButton();
+  180 |           try {
+  181 |             await orderConfirmation.verifyOrderConfirmationPageHeaderDisplayed();
+  182 |           } catch {
+  183 |             // Save Funeral occasionally re-shows the confirmation popup if a
+  184 |             // background re-validation fires; submit once more to clear it.
+  185 |             await phoneOrder.verifyOrderConfirmationPopupDisplayed();
+  186 |             await phoneOrder.clickOnOrderConfirmationPopupSubmitButton();
+  187 |             await orderConfirmation.verifyOrderConfirmationPageHeaderDisplayed();
+  188 |           }
+  189 |           invoiceNumber = await orderConfirmation.getInvoiceNumber();
+  190 | 
+  191 |           test.info().annotations.push({
+  192 |             type: "runtime-data",
+  193 |             description: `Invoice created during T509 run: ${invoiceNumber}`,
+  194 |           });
+  195 |         });
+  196 | 
+  197 |         await test.step("AIO-7701/7703 | Open Orders, search the created invoice, and open Order Details popup", async () => {
+  198 |           await hanaDashboardPage.clickOrdersMenu();
+  199 |           expect(
+  200 |             await recentOrders.verifyRecentOrdersTableGrid_IsDisplayed(),
+  201 |             "Recent Orders table grid should be displayed",
+  202 |           ).toBeVisible();
+  203 | 
+  204 |           await recentOrders.globalSearchAnyOrder(invoiceNumber);
+  205 |           expect
+  206 |             .soft(
+  207 |               await recentOrders.verifyRecentOrderInvoiceNumber(),
+  208 |               `Invoice ${invoiceNumber} should be visible in Recent Orders`,
+  209 |             )
+  210 |             .toHaveText(invoiceNumber);
+  211 |           await recentOrders.clickOnOrderDetailsCellOnRecentOrdersPage(
+  212 |             invoiceNumber,
+  213 |           );
+  214 |           expect
+  215 |             .soft(
+  216 |               await recentOrders.verifyOrderDetailsPopupDisplayed(),
+  217 |               "Order details popup should be displayed",
+  218 |             )
+  219 |             .toBeVisible();
+  220 |         });
+  221 | 
+  222 |         await test.step("AIO-7704 | Verify 'Customer requested confidentiality' message is displayed under the Customer Email", async () => {
+  223 |           await recentOrders.verifyCustomerEmailOnOrderDetailsPopup(
+  224 |             testData.customeremailid,
+  225 |           );
+  226 |           await recentOrders.verifyCustomerRequestedConfidentialityMessageOnOrderDetailsPopup(
+  227 |             testData.t508_customer_requested_confidentiality_message,
+  228 |           );
+  229 |           await recentOrders.clickOrderDetailsPopupCloseIcon();
+  230 |         });
+  231 | 
+  232 |         await test.step("AIO-7705/7709 | Open Configuration > Settings > Order Entry > Funeral Log; verify saved entry and edit-popup field values", async () => {
+  233 |           configurationSettingsTab =
+  234 |             await hanaDashboardPage.hoverOnConfigurationMenuAndClicksOnSettings();
+  235 |           configurationSettings = new configurationSettingsPage(
+  236 |             configurationSettingsTab,
+  237 |           );
+  238 |           await configurationSettings.verifyConfigurationSettingsPageIsDisplayed();
+  239 |           await configurationSettings.clickOnOrderEntryLeftMenu();
+  240 |           await configurationSettings.clickOnFuneralLogMenu();
+  241 |           await configurationSettings.verifyFuneralLogPageIsDisplayed();
+  242 | 
+  243 |           await configurationSettings.verifyFuneralLogEntryDisplayed(
+  244 |             testData.funerallog_expected_search_text,
+  245 |           );
+  246 |           await configurationSettings.clickEditIconForFuneralLogEntry(
+  247 |             testData.funerallog_expected_search_text,
+  248 |           );
+  249 |           await configurationSettings.verifyFuneralLogAddNewRecordPopupIsDisplayed();
+  250 | 
+  251 |           await configurationSettings.verifyFieldValuePopulatedInFuneralLogPopup(
+  252 |             recipientFirstName,
+  253 |             "Funeral Log Recipient First Name",
+  254 |           );
+  255 |           await configurationSettings.verifyFieldValuePopulatedInFuneralLogPopup(
+  256 |             recipientLastName,
+  257 |             "Funeral Log Recipient Last Name",
+  258 |           );
+  259 |           await configurationSettings.verifyFieldValuePopulatedInFuneralLogPopup(
+  260 |             testData.t503_addressLookup.addresslookup1_address1,
+  261 |             "Funeral Log Address 1",
+  262 |           );
+  263 |           await configurationSettings.verifyFieldValuePopulatedInFuneralLogPopup(
+  264 |             testData.t503_addressLookup.addresslookup1_city,
+  265 |             "Funeral Log City",
+  266 |           );
+  267 |         });
+  268 | 
+  269 |         await test.step("AIO-7710/7713 | Open Common Address Management and verify saved recipient address", async () => {
+  270 |           await configurationSettings.clickOnOrderEntryBreadcrumbLinkOnOrderEntrySettingsPage();
+  271 |           await configurationSettings.clickOnCommonAddressManagementMenu();
+  272 |           await configurationSettings.verifyCommonAddressManagementPageIsDisplayed();
+  273 |           await configurationSettings.verifyAddressIsDisplayedInCommonAddressManagementTable(
+  274 |             testData.commonaddressmanagement_expected_address,
+  275 |           );
+  276 |         });
+  277 |       } catch (error: any) {
+> 278 |         throw new Error(
+      |               ^ Error: Hana_T509 execution failed while validating Delivery Recipient Select Option Multi Select functionality. Details: page.goto: Timeout 60000ms exceeded.
+  279 |           `Hana_T509 execution failed while validating Delivery Recipient Select Option Multi Select functionality. Details: ${error?.message ?? error}`,
+  280 |         );
+  281 |       }
+  282 |     },
+  283 |   );
+  284 | });
+  285 | 
+```

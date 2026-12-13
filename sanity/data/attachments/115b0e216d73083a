@@ -1,0 +1,196 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: advanceDispatchTestcases\Hana_T1225_advance_dispatch_timed_order_footer_icon_test.spec.ts >> Advance Dispatch - Footer Icon Section - Timed Order >> Hana_T1225 | OLD-TC-1225 | Advance Dispatch - Footer Icon Section - Timed Order - Functionality
+- Location: tests\advanceDispatchTestcases\Hana_T1225_advance_dispatch_timed_order_footer_icon_test.spec.ts:71:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { advanceDispatchPage } from "../../pageObjects_HanaPOS/advanceDispatchPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  10  | import { placeVerifiedDeliveryOrderForDispatch } from "./helpers/placeVerifiedDeliveryOrderForDispatch";
+  11  | import { allure } from "allure-playwright";
+  12  | 
+  13  | /**
+  14  |  * OLD-TC-1225 | Advance Dispatch - Footer Icon Section - Timed Order.
+  15  |  *
+  16  |  * Seeds two Automation-Shop delivery orders with VERIFIED (geocoded) recipient
+  17  |  * addresses so both plot as map markers: one WITH a Delivery-On-Time (Exactly
+  18  |  * At 5:30 PM) and one WITHOUT. In Advance Dispatch the timed order renders the
+  19  |  * Time icon (timeFL.png) in its Pending-Deliveries cell while the non-timed one
+  20  |  * does not; clicking each order's (i) info icon highlights it on the map.
+  21  |  *
+  22  |  * Retries disabled — every retry would place fresh duplicate orders.
+  23  |  */
+  24  | 
+  25  | let testData: any;
+  26  | let config: TestConfig;
+  27  | let loginPage: LoginPage;
+  28  | let hanadashboardpage: HanaDashboardPage;
+  29  | let phoneorderpage: phoneOrderPage;
+  30  | let orderconfirmationpage: orderConfirmationPage;
+  31  | let advancedispatchpage: advanceDispatchPage;
+  32  | let playwrightbase: playwrightBaseClass;
+  33  | 
+  34  | test.describe("Advance Dispatch - Footer Icon Section - Timed Order", () => {
+  35  |   test.describe.configure({ retries: 0 });
+  36  | 
+  37  |   test.beforeAll(() => {
+  38  |     testData = DataProvider.getTestDataFromJson(
+  39  |       "testData/advanceDispatchTestData.json"
+  40  |     );
+  41  |   });
+  42  | 
+  43  |   test.beforeEach(async ({ page }) => {
+  44  |     config = new TestConfig();
+  45  |     loginPage = new LoginPage(page);
+  46  |     hanadashboardpage = new HanaDashboardPage(page);
+  47  |     phoneorderpage = new phoneOrderPage(page);
+  48  |     orderconfirmationpage = new orderConfirmationPage(page);
+  49  |     advancedispatchpage = new advanceDispatchPage(page);
+  50  |     playwrightbase = new playwrightBaseClass(page);
+  51  |     await allure.feature("Advance Dispatch");
+  52  |   });
+  53  | 
+  54  |   test.afterEach(async ({ context }) => {
+  55  |     await context.close();
+  56  |   });
+  57  | 
+  58  |   async function loginAndSelectShop(page: any): Promise<void> {
+> 59  |     await page.goto(config.appUrl);
+      |                ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  60  |     await loginPage.loginToHanaDashboard(
+  61  |       config.username,
+  62  |       config.password,
+  63  |       config.environment,
+  64  |       config.dashboardUrl
+  65  |     );
+  66  |     await hanadashboardpage.verifyHomeIconIsDisplayed();
+  67  |     await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  68  |     await hanadashboardpage.verifySelectedShop(config.shopname);
+  69  |   }
+  70  | 
+  71  |   test(
+  72  |     "Hana_T1225 | OLD-TC-1225 | Advance Dispatch - Footer Icon Section - Timed Order - Functionality",
+  73  |     { tag: ["@sanity", "@regression", "@advancedispatch"] },
+  74  |     async ({ page }) => {
+  75  |       test.info().annotations.push(
+  76  |         { type: "manual-case", description: "OLD-TC-1225" },
+  77  |         { type: "manual-case", description: "Hana_T1225" },
+  78  |         { type: "traceability", description: "AIO-16372/16378" }
+  79  |       );
+  80  | 
+  81  |       let deliverydate: string;
+  82  |       let timedInvoice: string;
+  83  |       let nonTimedInvoice: string;
+  84  | 
+  85  |       await test.step("Pre-requisite Setup: Login and place one Delivery order WITH a Delivery-On-Time and one WITHOUT (both verified addresses)", async () => {
+  86  |         await loginAndSelectShop(page);
+  87  |         deliverydate = playwrightbase.getCurrentDateInAST();
+  88  | 
+  89  |         const timed = await placeVerifiedDeliveryOrderForDispatch(
+  90  |           { hanadashboardpage, phoneorderpage, orderconfirmationpage },
+  91  |           testData,
+  92  |           {
+  93  |             recipientfulladdress: testData.t1225_timedOrder.recipientfulladdress,
+  94  |             withDeliveryTime: true,
+  95  |           },
+  96  |           deliverydate
+  97  |         );
+  98  |         timedInvoice = timed.invoiceNumber;
+  99  | 
+  100 |         const nonTimed = await placeVerifiedDeliveryOrderForDispatch(
+  101 |           { hanadashboardpage, phoneorderpage, orderconfirmationpage },
+  102 |           testData,
+  103 |           {
+  104 |             recipientfulladdress:
+  105 |               testData.t1225_nonTimedOrder.recipientfulladdress,
+  106 |             withDeliveryTime: false,
+  107 |           },
+  108 |           deliverydate
+  109 |         );
+  110 |         nonTimedInvoice = nonTimed.invoiceNumber;
+  111 |       });
+  112 | 
+  113 |       await test.step("AIO-16372 | Step 1: Login to Hana POS application -> Expected: Hana Dashboard should be displayed", async () => {
+  114 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  115 |       });
+  116 | 
+  117 |       await test.step("AIO-16373 | Step 2: Mouse hover on the Dispatch button and verify -> Expected: Quick Dispatch and Advance Dispatch options should be displayed", async () => {
+  118 |         await hanadashboardpage.hoverOnDispatchMenu();
+  119 |         await hanadashboardpage.verifyDispatchMenuOptionsDisplayed();
+  120 |       });
+  121 | 
+  122 |       await test.step("AIO-16374 | Step 3: Pre-requisite order created with Delivery-On-Time; Click on the Advance Dispatch menu -> Expected: Dispatch pop-up should be displayed", async () => {
+  123 |         await hanadashboardpage.clickOnAdvancedDispatchButton();
+  124 |         await advancedispatchpage.verifyDispatchPopupDisplayed();
+  125 |         // Pin the grid to today's delivery date (dismissing any stray
+  126 |         // invalid-address pop-up from other orders) so both seeded orders list.
+  127 |         await advancedispatchpage.dismissInvalidAddressPopupIfDisplayed();
+  128 |         await advancedispatchpage.selectDeliveryDateOnAdvancedDispatchPage(
+  129 |           deliverydate
+  130 |         );
+  131 |         await advancedispatchpage.dismissInvalidAddressPopupIfDisplayed();
+  132 |       });
+  133 | 
+  134 |       await test.step("AIO-16375 | Step 4: Click on the (i) icon for the order created with Delivery-On-Time -> Expected: Respective Order Icon should be Highlighted and displayed in the Map", async () => {
+  135 |         await advancedispatchpage.verifyInvoiceNumberDisplayedOnPendingDeliveries(
+  136 |           timedInvoice
+  137 |         );
+  138 |         await advancedispatchpage.clickInfoIconForInvoice(timedInvoice);
+  139 |         await advancedispatchpage.verifyOrderHighlightedOnMapForInvoice(
+  140 |           timedInvoice
+  141 |         );
+  142 |       });
+  143 | 
+  144 |       await test.step("AIO-16376 | Step 5: Verify whether the Time icon is displaying on the Respective order -> Expected: Time Icon should be displayed for the Respective order", async () => {
+  145 |         await advancedispatchpage.verifyTimeIconDisplayedForInvoice(
+  146 |           timedInvoice
+  147 |         );
+  148 |       });
+  149 | 
+  150 |       await test.step("AIO-16377 | Step 6: Click on any other order (not a Timed Delivery) in the Pending Deliveries section -> Expected: Respective Order Icon should be Highlighted and displayed in the Map", async () => {
+  151 |         await advancedispatchpage.verifyInvoiceNumberDisplayedOnPendingDeliveries(
+  152 |           nonTimedInvoice
+  153 |         );
+  154 |         await advancedispatchpage.clickInfoIconForInvoice(nonTimedInvoice);
+  155 |         await advancedispatchpage.verifyOrderHighlightedOnMapForInvoice(
+  156 |           nonTimedInvoice
+  157 |         );
+  158 |       });
+  159 | 
+```

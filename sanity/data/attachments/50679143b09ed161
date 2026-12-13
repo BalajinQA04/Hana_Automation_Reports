@@ -1,0 +1,251 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T574_delivery_payment_section_split_payment_functionality_test.spec.ts >> Hana_T574 | OLD-TC-574 | Delivery | Payment section Split Payment functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T574_delivery_payment_section_split_payment_functionality_test.spec.ts:45:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  6   | import { cashAndCarryPaymentPage } from "../../../pageObjects_HanaPOS/cashAndCarryPaymentPage";
+  7   | import { recentOrdersPage } from "../../../pageObjects_HanaPOS/recentOrdersPage";
+  8   | import { TestConfig } from "../../../testConfig";
+  9   | import { DataProvider } from "../../../utilities/dataprovider";
+  10  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  11  | import { generateRandomTestData as Rand } from "../../../utilities/generateRandomTestData";
+  12  | 
+  13  | let testData: any;
+  14  | let config: TestConfig;
+  15  | let loginPage: LoginPage;
+  16  | let hanaDashboardPage: HanaDashboardPage;
+  17  | let phoneOrder: phoneOrderPage;
+  18  | let CashAndCarryPaymentPage: cashAndCarryPaymentPage;
+  19  | let recentOrders: recentOrdersPage;
+  20  | let playwrightBase: playwrightBaseClass;
+  21  | 
+  22  | test.beforeAll(() => {
+  23  |   testData = DataProvider.getTestDataFromJson(
+  24  |     "testData/phoneOrderDeliveryTestData.json",
+  25  |   );
+  26  | });
+  27  | 
+  28  | test.beforeEach(async ({ page }) => {
+  29  |   config = new TestConfig();
+  30  |   loginPage = new LoginPage(page);
+  31  |   hanaDashboardPage = new HanaDashboardPage(page);
+  32  |   phoneOrder = new phoneOrderPage(page);
+  33  |   CashAndCarryPaymentPage = new cashAndCarryPaymentPage(page);
+  34  |   recentOrders = new recentOrdersPage(page);
+  35  |   playwrightBase = new playwrightBaseClass(page);
+  36  | 
+  37  |   await allure.feature("Phone Order Module - Delivery Type");
+  38  |   await allure.story("Payment Section - Split Payment - Functionality");
+  39  | });
+  40  | 
+  41  | test.afterEach(async ({ context }) => {
+  42  |   await context.close();
+  43  | });
+  44  | 
+  45  | test(
+  46  |   "Hana_T574 | OLD-TC-574 | Delivery | Payment section Split Payment functionality",
+  47  |   { tag: ["@phoneorder_deltype", "@regression", "@phoneorder", "@sanity"] },
+  48  |   async ({ page }) => {
+  49  |     const selectedPaymentMethod = testData.paymentMethods.splitPayment;
+  50  |     const splitPayment = testData.t574_split_payment;
+  51  |     const recipientFirstName = Rand.getRecipientFirstName();
+  52  |     const recipientLastName = Rand.getRecipientLastName();
+  53  |     let invoiceNumber = "";
+  54  | 
+  55  |     test.info().annotations.push(
+  56  |       {
+  57  |         type: "manual-case",
+  58  |         description: "AIO: Hana_T574 | Legacy Zephyr Key: OLD-TC-574",
+  59  |       },
+  60  |       {
+  61  |         type: "traceability",
+  62  |         description: "Manual Step IDs: 8767-8804 (AIO Steps Export)",
+  63  |       },
+  64  |       {
+  65  |         type: "condensed-coverage",
+  66  |         description:
+  67  |           "AIO-8781 (Credit Card partial), AIO-8793/8794/8795 (Finish-with-balance " +
+  68  |           "Leave alert), AIO-8796/8799 (overpayment iteration via second cash " +
+  69  |           "after Leave): condensed into a multi-method partial-payments path " +
+  70  |           "(Cash + Check + POH + Gift Card residual) that proves Split " +
+  71  |           "Payment routing, the per-method process-payment table accumulation, " +
+  72  |           "and the Orders MOP round-trip. Exhaustive overpayment-Leave " +
+  73  |           "behaviour and CC-gateway partial automation parked pending " +
+  74  |           "dedicated Split-Payment-page Card-Present and alert POM work.",
+  75  |       },
+  76  |     );
+  77  | 
+  78  |     await test.step(
+  79  |       "AIO-8767/8771 | Login, open Order Entry, select shop and salesperson",
+  80  |       async () => {
+> 81  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  82  |         await loginPage.loginToHanaDashboard(
+  83  |           config.username,
+  84  |           config.password,
+  85  |           config.environment,
+  86  |           config.dashboardUrl,
+  87  |         );
+  88  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  89  |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  90  |         await hanaDashboardPage.clickOnOrderEntryButton();
+  91  | 
+  92  |         await phoneOrder.selectShopNameDropdown(testData.shopname);
+  93  |         await phoneOrder.verifySelectedShopname(testData.shopname);
+  94  |         await phoneOrder.selectSalesPerson(testData.salesperson);
+  95  |         await phoneOrder.verifySelectedSalesPerson(testData.salesperson);
+  96  |         await phoneOrder.verifyPhoneOrderPageDisplayed();
+  97  |       },
+  98  |     );
+  99  | 
+  100 |     await test.step(
+  101 |       "AIO-8772/8775 | Switch to Delivery, fill mandatory customer/recipient/order/product fields",
+  102 |       async () => {
+  103 |         await phoneOrder.clickOnDeliveryTab();
+  104 |         await phoneOrder.verifyDeliveryTabHighlightedColor(
+  105 |           testData.t438_searchExistingCustomer.deliveryTabHighlightHex,
+  106 |         );
+  107 | 
+  108 |         await phoneOrder.searchAndSelectCustomer(testData.customername);
+  109 |         await phoneOrder.verifyCustomerFirstnameTextboxValue(
+  110 |           testData.customerfirstname,
+  111 |         );
+  112 | 
+  113 |         await phoneOrder.clickOnRecipientAddress1Textbox();
+  114 |         await playwrightBase.waitForPageToBeStable();
+  115 |         await phoneOrder.setRecipientFirstName(recipientFirstName);
+  116 |         await phoneOrder.setRecipientLastName(recipientLastName);
+  117 |         await phoneOrder.searchRecipientAddress1AndSelectFirstAutosuggestion(
+  118 |           testData.deliveryPaymentRecipientAddresses.t574,
+  119 |         );
+  120 |         await phoneOrder.selectRecipientCountryDropdown(testData.recipientcountry);
+  121 |         await phoneOrder.selectRecipientLocationDropdown(
+  122 |           testData.recipientlocation,
+  123 |         );
+  124 |         await phoneOrder.selectRecipientZoneDropdown(testData.recipientzone);
+  125 |         await phoneOrder.selectDeliveryOnTimeDropdown(
+  126 |           testData.recipientdeliveryontime,
+  127 |         );
+  128 |         await phoneOrder.setDeliveryTimeOnRecipientSection(5, 30);
+  129 |         await phoneOrder.selectTodayDeliveryDate();
+  130 |         const deliveryDate = await phoneOrder.getSelectedDeliveryDate();
+  131 | 
+  132 |         await phoneOrder.selectOccasionDropdown(testData.occasion);
+  133 |         await phoneOrder.setCardMessage(testData.cardmessage);
+  134 | 
+  135 |         await phoneOrder.searchItemCodeAndSelectItemDescriptionRow1(
+  136 |           testData.itemcode1,
+  137 |           testData.itemdescription1,
+  138 |         );
+  139 |         await phoneOrder.verifyItemcode1TextboxValue(testData.itemcode1);
+  140 |         await phoneOrder.verifyItemDescription1TextboxValue(
+  141 |           testData.itemdescription1,
+  142 |         );
+  143 |       },
+  144 |     );
+  145 | 
+  146 |     await test.step(
+  147 |       "AIO-8776 | Select Split Payment payment method",
+  148 |       async () => {
+  149 |         await phoneOrder.selectPaymentMethod(selectedPaymentMethod);
+  150 |         await phoneOrder.verifySelectedPaymentMethod(selectedPaymentMethod);
+  151 |       },
+  152 |     );
+  153 | 
+  154 |     await test.step(
+  155 |       "AIO-8777 | Select Cash Registry dropdown for Split Payment",
+  156 |       async () => {
+  157 |         await phoneOrder.selectSplitPaymentCashRegistryDropdown(
+  158 |           splitPayment.cashRegistry,
+  159 |         );
+  160 |         await phoneOrder.verifySelectedSplitPaymentCashRegistryDropdown(
+  161 |           splitPayment.cashRegistry,
+  162 |         );
+  163 |       },
+  164 |     );
+  165 | 
+  166 |     await test.step(
+  167 |       "AIO-8778/8779 | Place Order → Submit → Split Payment page is displayed",
+  168 |       async () => {
+  169 |         await phoneOrder.clicksOnPlaceOrderButton();
+  170 |         await phoneOrder.clickOnOrderConfirmationPopupSubmitButton();
+  171 |         await CashAndCarryPaymentPage.verifyCashandCarryPaymentPage_Header_IsDisplayed();
+  172 |         invoiceNumber =
+  173 |           await CashAndCarryPaymentPage.extractSplitPaymentInvoiceNumber();
+  174 |       },
+  175 |     );
+  176 | 
+  177 |     await test.step(
+  178 |       "AIO-8780 | Product summary table shows selected product + grand total",
+  179 |       async () => {
+  180 |         await CashAndCarryPaymentPage.verifyItemDescription1InTableGrid(
+  181 |           `${testData.itemcode1} - ${testData.itemdescription1} 1 X ${testData.itemprice1}`,
+```

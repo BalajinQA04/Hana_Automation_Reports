@@ -1,0 +1,221 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts:78:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { advanceDispatchPage } from "../../pageObjects_HanaPOS/advanceDispatchPage";
+  8   | import { deliveryConfirmationPage } from "../../pageObjects_HanaPOS/deliveryConfirmationPage";
+  9   | import { TestConfig } from "../../testConfig";
+  10  | import { DataProvider } from "../../utilities/dataprovider";
+  11  | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  12  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  13  | import { allure } from "allure-playwright";
+  14  | 
+  15  | let testData: any;
+  16  | let config: TestConfig;
+  17  | let loginPage: LoginPage;
+  18  | let hanadashboardpage: HanaDashboardPage;
+  19  | let phoneorderpage: phoneOrderPage;
+  20  | let orderconfirmationpage: orderConfirmationPage;
+  21  | let RecentOrdersPage: recentOrdersPage;
+  22  | let playwrightbase: playwrightBaseClass;
+  23  | let advancedispatchpage: advanceDispatchPage;
+  24  | let deliveryconfirmationpopup: deliveryConfirmationPage;
+  25  | 
+  26  | // Order / flow data
+  27  | let deliverydate: string;
+  28  | let invoicenumber: string;
+  29  | let recipientStreetAddress2: string;
+  30  | 
+  31  | // Pending-count readings captured at each milestone. Deltas are asserted
+  32  | // against the reading taken immediately BEFORE the action (not against a single
+  33  | // fixed baseline) so the assertions stay robust even if the absolute tile count
+  34  | // drifts between milestones.
+  35  | // All-shops ("All" dropdown scope) aggregate counts — must be >= the per-shop
+  36  | // counts captured for the Automation Shop below (the aggregate includes it).
+  37  | let allShopsPendingDeliveries: number;
+  38  | let allShopsPendingConfirmations: number;
+  39  | let pdBeforePlace: number; // Pending Deliveries (dashboard) before placing
+  40  | let pcBeforePlace: number; // Pending Confirmations (dashboard) before placing
+  41  | let pdAfterPlaceDashboard: number;
+  42  | let pcAfterPlaceDashboard: number;
+  43  | let pdAfterPlaceRecentOrders: number;
+  44  | let pdAfterDispatch: number;
+  45  | let pcAfterDispatch: number;
+  46  | let pcAfterConfirm: number;
+  47  | 
+  48  | // Recipient details
+  49  | const recipientFirstName = generateRandomTestData.getFirstName();
+  50  | const recipientLastName = generateRandomTestData.getlastName();
+  51  | const recipientfullname = recipientFirstName + " " + recipientLastName;
+  52  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  53  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  54  | 
+  55  | test.beforeAll(() => {
+  56  |   testData = DataProvider.getTestDataFromJson(
+  57  |     "testData/deliveryConfirmationTestData.json",
+  58  |   );
+  59  | });
+  60  | 
+  61  | test.beforeEach(async ({ page }) => {
+  62  |   config = new TestConfig();
+  63  |   loginPage = new LoginPage(page);
+  64  |   hanadashboardpage = new HanaDashboardPage(page);
+  65  |   phoneorderpage = new phoneOrderPage(page);
+  66  |   orderconfirmationpage = new orderConfirmationPage(page);
+  67  |   RecentOrdersPage = new recentOrdersPage(page);
+  68  |   playwrightbase = new playwrightBaseClass(page);
+  69  |   advancedispatchpage = new advanceDispatchPage(page);
+  70  |   deliveryconfirmationpopup = new deliveryConfirmationPage(page);
+  71  |   await allure.feature("Hana Dashboard - Pending Delivery/Confirmation Counts");
+  72  | });
+  73  | 
+  74  | test.afterEach(async ({ context }) => {
+  75  |   await context.close();
+  76  | });
+  77  | 
+  78  | test(
+  79  |   "Hana_T_Dashboard - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm",
+  80  |   { tag: ["@smoke", "@sanity", "@regression", "@dashboard", "@deliveryconfirmation"] },
+  81  |   async ({ page }) => {
+  82  |     // Business Step 1: Login into POS and verify the Hana Dashboard is displayed
+  83  |     await test.step("Login into POS and verify the Hana Dashboard is displayed", async () => {
+> 84  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  85  |       await loginPage.loginToHanaDashboard(
+  86  |         config.username,
+  87  |         config.password,
+  88  |         config.environment,
+  89  |         config.dashboardUrl,
+  90  |       );
+  91  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  92  |     });
+  93  | 
+  94  |     // Business Step 2: Verify the Pending Deliveries link + count is present, and the
+  95  |     // shop dropdown exposes the "All" aggregate option — select "All" and read the
+  96  |     // aggregate Pending Deliveries / Pending Confirmations counts across every shop.
+  97  |     await test.step("Verify Pending Deliveries tile + count is present and capture the All-shops aggregate counts", async () => {
+  98  |       expect(
+  99  |         await hanadashboardpage.isPendingDeliveriesTilePresent(),
+  100 |         "Pending Deliveries tile (with its live count) should be present on the Hana Dashboard",
+  101 |       ).toBe(true);
+  102 |       await hanadashboardpage.verifyPendingDeliveriesTileDisplayed();
+  103 | 
+  104 |       await hanadashboardpage.verifyShopDropdownContainsOption("All");
+  105 |       await hanadashboardpage.verifyShopDropdownContainsOption(
+  106 |         testData.shopname,
+  107 |       );
+  108 | 
+  109 |       // Explicitly select the "All" aggregate scope and read the all-shops
+  110 |       // counts. "All" sums every shop (including the Automation Shop), so each
+  111 |       // aggregate count must be >= the per-shop count captured in Step 3.
+  112 |       await hanadashboardpage.selectShopOnHanaDashboard("All");
+  113 |       await hanadashboardpage.verifySelectedShop("All");
+  114 |       // Dashboard summary tiles render dynamically — a tile is absent when its
+  115 |       // count is 0 — so read Pending Deliveries / Pending Confirmations via the
+  116 |       // present-or-zero capture (absent tile ⇒ 0) instead of hard-failing.
+  117 |       allShopsPendingDeliveries = (
+  118 |         await hanadashboardpage.capturePendingDeliveriesCountIfPresentOrZero()
+  119 |       ).count;
+  120 |       allShopsPendingConfirmations = (
+  121 |         await hanadashboardpage.capturePendingConfirmationsCountIfPresentOrZero()
+  122 |       ).count;
+  123 |       console.log(
+  124 |         `📊 All-shops aggregate → Pending Deliveries: ${allShopsPendingDeliveries}, Pending Confirmations: ${allShopsPendingConfirmations}`,
+  125 |       );
+  126 |     });
+  127 | 
+  128 |     // Business Step 3: Select the Automation Shop, capture the per-shop baseline
+  129 |     // counts, and assert each is <= the All-shops aggregate read above.
+  130 |     await test.step("Select the Automation Shop, capture baseline counts, and assert the All-shops counts are greater than or equal to the per-shop counts", async () => {
+  131 |       await hanadashboardpage.selectShopOnHanaDashboard(testData.shopname);
+  132 |       await hanadashboardpage.verifySelectedShop(testData.shopname);
+  133 | 
+  134 |       pdBeforePlace = (
+  135 |         await hanadashboardpage.capturePendingDeliveriesCountIfPresentOrZero()
+  136 |       ).count;
+  137 |       pcBeforePlace = (
+  138 |         await hanadashboardpage.capturePendingConfirmationsCountIfPresentOrZero()
+  139 |       ).count;
+  140 |       console.log(
+  141 |         `📊 Baseline for ${testData.shopname} → Pending Deliveries: ${pdBeforePlace}, Pending Confirmations: ${pcBeforePlace}`,
+  142 |       );
+  143 | 
+  144 |       // The "All" aggregate scope sums every shop (including this one), so each
+  145 |       // all-shops pending count must be >= the corresponding per-shop count.
+  146 |       expect(
+  147 |         allShopsPendingDeliveries,
+  148 |         `All-shops Pending Deliveries (${allShopsPendingDeliveries}) should be >= the ${testData.shopname} Pending Deliveries (${pdBeforePlace})`,
+  149 |       ).toBeGreaterThanOrEqual(pdBeforePlace);
+  150 |       expect(
+  151 |         allShopsPendingConfirmations,
+  152 |         `All-shops Pending Confirmations (${allShopsPendingConfirmations}) should be >= the ${testData.shopname} Pending Confirmations (${pcBeforePlace})`,
+  153 |       ).toBeGreaterThanOrEqual(pcBeforePlace);
+  154 |     });
+  155 | 
+  156 |     // Business Step 4: Open the phone order (Order Entry) page
+  157 |     await test.step("Mouse hover New Order button and open Order Entry (phone order) page", async () => {
+  158 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  159 |       await hanadashboardpage.clickOnOrderEntryButton();
+  160 |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  161 |     });
+  162 | 
+  163 |     // Business Step 5: Select shop + sales person on the phone order page
+  164 |     await test.step("Select and verify the shop and sales person on the phone order page", async () => {
+  165 |       await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  166 |       await phoneorderpage.verifySelectedShopname(testData.shopname);
+  167 |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  168 |       await phoneorderpage.verifySelectedSalesPerson(testData.salesperson);
+  169 |     });
+  170 | 
+  171 |     // Business Step 6: Delivery tab + select the customer
+  172 |     await test.step("Click the delivery tab and select the customer", async () => {
+  173 |       await phoneorderpage.clickOnDeliveryTab();
+  174 |       await phoneorderpage.searchAndSelectCustomer(testData.customername);
+  175 |     });
+  176 | 
+  177 |     // Business Step 7: Fill the recipient details with TODAY as the delivery date
+  178 |     await test.step("Fill the recipient section with today's delivery date", async () => {
+  179 |       recipientStreetAddress2 = generateRandomTestData.getRandomAddress();
+  180 | 
+  181 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  182 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  183 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  184 |         testData.recipientaddress01.recipientfulladdress,
+```

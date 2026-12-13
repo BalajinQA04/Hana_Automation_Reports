@@ -1,0 +1,191 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\BusinessHoursTestcases\Hana_T2663_WebAdmin_Settings_Business_Hours_Pickup_Start_End_Change_Persists_Functionality_Test.spec.ts >> Web Admin - Settings - Business Hours - Pick Up Start/End Save >> Hana_T2663 | HANA-TC-2663 | Changing Pick Up Start and End persists in the grid
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\BusinessHoursTestcases\Hana_T2663_WebAdmin_Settings_Business_Hours_Pickup_Start_End_Change_Persists_Functionality_Test.spec.ts:66:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2663 | HANA-TC-2663
+  3   |  * Web Admin > Settings > Business Hours — Pick Up Start/End change persists (Functionality)
+  4   |  *
+  5   |  * Changes the Thursday Pick Up Start to "08:00 AM" and Pick Up End to
+  6   |  * "09:00 PM", saves, verifies the success toast and that the grid PICKUP START
+  7   |  * TIME / PICKUP END TIME columns reflect the new values — then restores the
+  8   |  * original values.
+  9   |  *
+  10  |  * DESTRUCTIVE but self-restoring: both live Thursday pickup-window values are
+  11  |  * captured from the Edit modal up-front and re-applied in a guaranteed
+  12  |  * try/finally restore (confirmed live = 06:00 AM / 11:00 PM, matching the AIO
+  13  |  * precondition). Only the two pickup fields are mutated. Runs headed on live.
+  14  |  * Saving a close-date day fires the Close-Store confirmation dialog (4-digit
+  15  |  * code), which the Update helper reads, types and confirms automatically
+  16  |  * (observed live 2026-10-06).
+  17  |  *
+  18  |  * Source AIO steps: (HANA-TC-2663) Step 1..9. All locators/flows verified by a
+  19  |  * green live run 2026-10-06.
+  20  |  *
+  21  |  * Author: Balaji N
+  22  |  */
+  23  | import { test, BrowserContext, Page } from "@playwright/test";
+  24  | import { allure } from "allure-playwright";
+  25  | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  26  | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  27  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  28  | import { TestConfig } from "../../../../../testConfig";
+  29  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  30  | 
+  31  | let config: TestConfig;
+  32  | let posContext: BrowserContext;
+  33  | let posPage: Page;
+  34  | let loginPage: LoginPage;
+  35  | let hanaDashboardPage: HanaDashboardPage;
+  36  | let webAdminSettings: webadminSettingsPage;
+  37  | let testData: any;
+  38  | 
+  39  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_businesshours", "@webadmin_settings"];
+  40  | 
+  41  | test.beforeAll(() => {
+  42  |   testData = DataProvider.getTestDataFromJson(
+  43  |     "testData/webadminBusinessHoursTestData.json",
+  44  |   );
+  45  | });
+  46  | 
+  47  | test.describe("Web Admin - Settings - Business Hours - Pick Up Start/End Save", () => {
+  48  |   test.beforeEach(async ({ browser }) => {
+  49  |     config = new TestConfig();
+  50  |     posContext = await browser.newContext();
+  51  |     posPage = await posContext.newPage();
+  52  |     loginPage = new LoginPage(posPage);
+  53  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  54  |     webAdminSettings = new webadminSettingsPage(posPage);
+  55  |     await allure.feature("Web Admin - Settings - Business Hours");
+  56  |     await allure.story("Changing Pick Up Start and End persists in the grid");
+  57  |   });
+  58  | 
+  59  |   test.afterEach(async () => {
+  60  |     if (posContext) {
+  61  |       await posContext.close();
+  62  |       posContext = undefined as any;
+  63  |     }
+  64  |   });
+  65  | 
+  66  |   test(
+  67  |     "Hana_T2663 | HANA-TC-2663 | Changing Pick Up Start and End persists in the grid",
+  68  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  69  |     async () => {
+  70  |       test.info().annotations.push(
+  71  |         { type: "manual-case", description: "HANA-TC-2663" },
+  72  |         { type: "traceability", description: "HANA-TC-2663 Step 1..9" },
+  73  |       );
+  74  |       const day: string = testData.pickUpWindowDay;
+  75  |       const newStart: string = testData.pickUpStartNew;
+  76  |       const newEnd: string = testData.pickUpEndNew;
+  77  |       let originalStart = "";
+  78  |       let originalEnd = "";
+  79  | 
+  80  |       await test.step("Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 81  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  82  |         await loginPage.loginPageIsDisplayed();
+  83  |       });
+  84  | 
+  85  |       await test.step("Step 2: Enter valid credentials and click Login → Expected: Hana Dashboard is displayed", async () => {
+  86  |         await loginPage.loginToHanaDashboard(
+  87  |           config.username,
+  88  |           config.password,
+  89  |           config.environment,
+  90  |           config.dashboardUrl,
+  91  |         );
+  92  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  93  |       });
+  94  | 
+  95  |       await test.step("Step 3: Navigate to Configuration > WebAdmin > Settings > Business Hours → Expected: Business Hours page is displayed", async () => {
+  96  |         await webAdminSettings.navigateToBusinessHoursPage(config.appUrl);
+  97  |         await webAdminSettings.verifyBusinessHoursPageTableGridDisplayed();
+  98  |       });
+  99  | 
+  100 |       try {
+  101 |         await test.step(`Step 4-7: Open ${day} Edit, capture pickup window, select Start '${newStart}' + End '${newEnd}' → Expected: baseline captured, new values selected`, async () => {
+  102 |           await webAdminSettings.clickEditBusinessHoursForDay(day);
+  103 |           await webAdminSettings.verifyEditBusinessHourPopupDisplayed();
+  104 |           originalStart =
+  105 |             await webAdminSettings.getPickUpStartSelectedValueInEditModal();
+  106 |           originalEnd =
+  107 |             await webAdminSettings.getPickUpEndSelectedValueInEditModal();
+  108 |           console.log(
+  109 |             `ℹ️ Captured ${day} pickup window = Start "${originalStart}" / End "${originalEnd}"`,
+  110 |           );
+  111 |           await webAdminSettings.selectPickUpStartValueInEditModal(newStart);
+  112 |           await webAdminSettings.selectPickUpEndValueInEditModal(newEnd);
+  113 |         });
+  114 | 
+  115 |         await test.step(`Step 8: Click Update → Expected: success toast + ${day} PICKUP START TIME='${newStart}', PICKUP END TIME='${newEnd}'`, async () => {
+  116 |           await webAdminSettings.submitBusinessHoursUpdateHandlingConfirmation();
+  117 |           await webAdminSettings.verifyBusinessHoursUpdateToast(
+  118 |             testData.updateToastTitle,
+  119 |             testData.updateToastBody,
+  120 |           );
+  121 |           await webAdminSettings.navigateToBusinessHoursPage(config.appUrl);
+  122 |           await webAdminSettings.verifyBusinessHoursCellForDay(
+  123 |             day,
+  124 |             testData.pickUpStartColumn,
+  125 |             newStart,
+  126 |           );
+  127 |           await webAdminSettings.verifyBusinessHoursCellForDay(
+  128 |             day,
+  129 |             testData.pickUpEndColumn,
+  130 |             newEnd,
+  131 |           );
+  132 |         });
+  133 |       } finally {
+  134 |         await test.step(`Step 9: Cleanup / restore ${day} pickup window to the original values`, async () => {
+  135 |           await webAdminSettings.navigateToBusinessHoursPage(config.appUrl);
+  136 |           await webAdminSettings.clickEditBusinessHoursForDay(day);
+  137 |           await webAdminSettings.verifyEditBusinessHourPopupDisplayed();
+  138 |           await webAdminSettings.selectPickUpStartValueInEditModal(
+  139 |             originalStart,
+  140 |           );
+  141 |           await webAdminSettings.selectPickUpEndValueInEditModal(originalEnd);
+  142 |           await webAdminSettings.submitBusinessHoursUpdateHandlingConfirmation();
+  143 |           // Wait for the save to commit before navigating (navigating early
+  144 |           // cancels the in-flight save POST).
+  145 |           await webAdminSettings.waitForBusinessHoursUpdateCommitted();
+  146 |           console.log(
+  147 |             `✅ ${day} pickup window restored to Start "${originalStart}" / End "${originalEnd}".`,
+  148 |           );
+  149 |         });
+  150 |       }
+  151 |     },
+  152 |   );
+  153 | });
+  154 | 
+```

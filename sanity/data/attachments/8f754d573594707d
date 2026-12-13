@@ -1,0 +1,188 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2362_Footer_FuneralHomes_AddComplete_Persist_Functionality_Test.spec.ts >> Hana_T2362 | HANA-TC-2362 | Adding a complete Funeral Home record persists across reload
+- Location: tests\webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2362_Footer_FuneralHomes_AddComplete_Persist_Functionality_Test.spec.ts:54:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2362 | HANA-TC-2362
+  3   |  * Web Admin > Settings > Footer > Funeral Homes —
+  4   |  * "Add a complete record + verify persistence" — Functionality.
+  5   |  *
+  6   |  * Adds a complete Funeral Home record (Description + State), saves, reloads, and
+  7   |  * confirms the row persisted. Deletes the QA row in cleanup to restore baseline.
+  8   |  *
+  9   |  * ⚠ NOTES (MCP-verified live 2026-09-25):
+  10  |  *  - The grid save is SILENT (no success toast — "FOOTER-BUG-02"); success is
+  11  |  *    verified via the save API response (Status === 1), per the API-verification
+  12  |  *    standard.
+  13  |  *  - The State field is a Kendo dropdown bound to full state NAMES, so "Missouri"
+  14  |  *    is selected (the manual case's "MO" is the abbreviation — data note).
+  15  |  *  - Run HEADED; footer suites run --workers=1.
+  16  |  *
+  17  |  * Source AIO steps: 26777..26785.
+  18  |  * Author: Balaji N
+  19  |  */
+  20  | import { test } from "@playwright/test";
+  21  | import { allure } from "allure-playwright";
+  22  | import { LoginPage } from "../../../../pageObjects_HanaPOS/loginPage";
+  23  | import { HanaDashboardPage } from "../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  24  | import { webadminHomePage } from "../../../../pageObjects_HanaPOS/webadminHomePage";
+  25  | import { webadminSettingsPage } from "../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  26  | import { TestConfig } from "../../../../testConfig";
+  27  | import { DataProvider } from "../../../../utilities/dataprovider";
+  28  | 
+  29  | let config: TestConfig;
+  30  | let loginPage: LoginPage;
+  31  | let dashboard: HanaDashboardPage;
+  32  | let webadminhome: webadminHomePage;
+  33  | let settings: webadminSettingsPage;
+  34  | let testData: any;
+  35  | 
+  36  | test.beforeAll(() => {
+  37  |   testData = DataProvider.getTestDataFromJson("testData/footerConfigurationTestData.json");
+  38  | });
+  39  | 
+  40  | test.beforeEach(async ({ page }) => {
+  41  |   config = new TestConfig();
+  42  |   loginPage = new LoginPage(page);
+  43  |   dashboard = new HanaDashboardPage(page);
+  44  |   webadminhome = new webadminHomePage(page);
+  45  |   settings = new webadminSettingsPage(page);
+  46  |   await allure.feature("Web Admin Module - Settings - Footer");
+  47  |   await allure.story("Footer - Funeral Homes - Add complete record + persist (Functionality)");
+  48  | });
+  49  | 
+  50  | test.afterEach(async ({ context }) => {
+  51  |   await context.close();
+  52  | });
+  53  | 
+  54  | test(
+  55  |   "Hana_T2362 | HANA-TC-2362 | Adding a complete Funeral Home record persists across reload",
+  56  |   { tag: ["@regression", "@webadmin", "@sanity", "@webadmin_settings"] },
+  57  |   async ({ page }) => {
+  58  |     test.info().annotations.push(
+  59  |       { type: "manual-case", description: "HANA-TC-2362" },
+  60  |       { type: "traceability", description: "AIO-26777..26785" },
+  61  |       {
+  62  |         type: "verification-method",
+  63  |         description:
+  64  |           "Grid save is silent (no toast — FOOTER-BUG-02); success verified via the save API response (Status===1).",
+  65  |       },
+  66  |     );
+  67  |     test.setTimeout(600000);
+  68  | 
+  69  |     const name = testData.funeralHomeName as string;
+  70  |     let added = false;
+  71  | 
+  72  |     try {
+  73  |       await test.step("AIO-26777/26778 | Steps 1-2: Launch Hana POS and log in → Expected: Hana Dashboard displayed", async () => {
+> 74  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  75  |         await loginPage.loginToHanaDashboard(
+  76  |           config.username,
+  77  |           config.password,
+  78  |           config.environment,
+  79  |           config.dashboardUrl,
+  80  |         );
+  81  |         await dashboard.verifyHomeIconIsDisplayed();
+  82  |         await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  83  |         await dashboard.verifySelectedShop(testData.shopname);
+  84  |       });
+  85  | 
+  86  |       await test.step("AIO-26779 | Step 3: Navigate to Configuration > WebAdmin > Settings > Footer → Expected: Footer page displayed with all sections", async () => {
+  87  |         await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  88  |         await webadminhome.verifyWebAdminHomePageIsDisplayed();
+  89  |         await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  90  |         await settings.verifyFuneralHomesGridDisplayed();
+  91  |       });
+  92  | 
+  93  |       await test.step("AIO-26780 | Step 4: Note the current Funeral Homes grid row count → Expected: baseline recorded", async () => {
+  94  |         const baseline = await settings.getFuneralHomesRowCount();
+  95  |         console.log(`Baseline Funeral Homes row count: ${baseline}.`);
+  96  |       });
+  97  | 
+  98  |       await test.step('AIO-26781 | Step 5: Click "Add new record" → Expected: the "Add Funeral Home" dialog opens', async () => {
+  99  |         await settings.clickAddNewFuneralHomeRecord();
+  100 |         await settings.verifyFooterEditorPopupDisplayed(testData.funeralAddPopupTitle);
+  101 |       });
+  102 | 
+  103 |       await test.step(`AIO-26782 | Step 6: Enter Description "${name}" and State "${testData.recordState}" (leave the rest empty) → Expected: the entered values are visible`, async () => {
+  104 |         await settings.fillFuneralHomeForm({
+  105 |           description: name,
+  106 |           address: "",
+  107 |           city: "",
+  108 |           state: testData.recordState,
+  109 |           zipcode: "",
+  110 |           phone: "",
+  111 |         });
+  112 |         await settings.verifyFooterEditorDescriptionValue(name);
+  113 |       });
+  114 | 
+  115 |       await test.step("AIO-26783 | Step 7: Click Save → Expected: the dialog closes and the save succeeds (silent save; API Status===1)", async () => {
+  116 |         await settings.saveFuneralHomeAndReturnId();
+  117 |         added = true;
+  118 |       });
+  119 | 
+  120 |       await test.step(`AIO-26784 | Step 8: Hard-reload the page → Expected: the grid still contains the "${name}" row`, async () => {
+  121 |         await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  122 |         await settings.verifyFuneralHomeRowDisplayed(name);
+  123 |       });
+  124 |     } finally {
+  125 |       await test.step("AIO-26785 | Step 9: Cleanup — delete the QA-TEST Funeral Home row to restore baseline", async () => {
+  126 |         if (!added) return;
+  127 |         try {
+  128 |           await settings.openFooterConfigurationPage(config.dashboardUrl, testData.shopname);
+  129 |           await settings.deleteFuneralHomeByDescription(name);
+  130 |           await settings.verifyFuneralHomeRowNotDisplayed(name);
+  131 |         } catch (err: any) {
+  132 |           console.log(`⚠️ Funeral Home cleanup failed: ${err?.message || err}`);
+  133 |         }
+  134 |       });
+  135 |     }
+  136 |   },
+  137 | );
+  138 | 
+```

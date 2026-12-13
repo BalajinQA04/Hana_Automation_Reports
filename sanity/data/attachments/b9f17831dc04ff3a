@@ -1,0 +1,270 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\BusinessHoursTestcases\Hana_T1728_WebAdmin_Settings_Business_Hours_Business_Hours_Allow_Web_Delivery_As_OFF_integration_with_websiteFunctionality_Test.spec.ts >> Web Admin Module - Business Hours Test >> Hana_T1728 WebAdmin - Settings - Business Hours - Business Hours - Allow Web Delivery As OFF - integration with website - Functionality Test
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\BusinessHoursTestcases\Hana_T1728_WebAdmin_Settings_Business_Hours_Business_Hours_Allow_Web_Delivery_As_OFF_integration_with_websiteFunctionality_Test.spec.ts:106:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software"
+      - generic [ref=e33]:
+        - text: Need Help?
+        - paragraph [ref=e34]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e35] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e36] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  17  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  18  | import { addonsPage } from "../../../../../pageObjects_Website/addonsPage";
+  19  | import { checkoutPage } from "../../../../../pageObjects_Website/checkoutPage";
+  20  | import { productSummaryPage } from "../../../../../pageObjects_Website/productSummaryPage";
+  21  | import { checkoutOrderConfirmationPage } from "../../../../../pageObjects_Website/checkoutOrderConfirmationPage";
+  22  | 
+  23  | let loginpage: LoginPage;
+  24  | let hanadashboardpage: HanaDashboardPage;
+  25  | let webadminhomepage: webadminHomePage;
+  26  | let webadminsettingpage: webadminSettingsPage;
+  27  | let webadmincategoriespage: webadminCategoriesPage;
+  28  | let webadminproductpage: webadminProductPage;
+  29  | let config: TestConfig;
+  30  | let base: playwrightBaseClass;
+  31  | let context: any;
+  32  | let posPage: any;
+  33  | let homepage: homePage;
+  34  | let searchresultpage: searchResultPage;
+  35  | let productpage: productPage;
+  36  | let addonspage: addonsPage;
+  37  | let summarypage: productSummaryPage;
+  38  | let checkoutpage: checkoutPage;
+  39  | let checkoutorderconfirmationpage: checkoutOrderConfirmationPage;
+  40  | let websitePage: any;
+  41  | 
+  42  | // Generate first and last names
+  43  | const recifname = faker.person.firstName();
+  44  | const recilname = faker.person.lastName();
+  45  | 
+  46  | // Allowed prefixes
+  47  | const allowedPrefixes = ["98", "94", "77", "78", "84"];
+  48  | const prefix =
+  49  |   allowedPrefixes[Math.floor(Math.random() * allowedPrefixes.length)];
+  50  | 
+  51  | // Generate the remaining 8 digits in the format #-###-####
+  52  | const suffix = faker.string.numeric({ length: 8 });
+  53  | const formattedSuffix = `${suffix[0]}-${suffix.slice(1, 4)}-${suffix.slice(4)}`;
+  54  | 
+  55  | // Combine prefix and suffix
+  56  | const reci_phone_number1 = prefix + formattedSuffix;
+  57  | 
+  58  | // Generate random billing address test data
+  59  | const billingFirstName = generateRandomTestData.getFirstName();
+  60  | const billingLastName = generateRandomTestData.getlastName();
+  61  | const billingPhoneNumber = "987-269-7756";
+  62  | const billingStreetAddress = generateRandomTestData.getRandomAddress();
+  63  | const billingState = generateRandomTestData.getRandomState();
+  64  | const billingCity = generateRandomTestData.getRandomCity();
+  65  | let checkoutordernumber: string = "";
+  66  | let checkoutorderdateandtime: string = "";
+  67  | 
+  68  | let producttotal: string;
+  69  | let deliverycost: string;
+  70  | let totaltax: string;
+  71  | let grandtotal: string;
+  72  | 
+  73  | let itemname: string;
+  74  | let itemcode: string;
+  75  | let itemdescription: string;
+  76  | let productvariantname1: string;
+  77  | let productvariantsku1: string;
+  78  | let productvariantprice1: string;
+  79  | let productvariantcost1: string;
+  80  | let currentday: string;
+  81  | 
+  82  | test.describe("Web Admin Module - Business Hours Test", () => {
+  83  |   test.beforeEach(async ({ browser }, testInfo) => {
+  84  |     config = new TestConfig();
+  85  |     context = await browser.newContext();
+  86  |     posPage = await context.newPage();
+  87  | 
+  88  |     // Instantiate page objects using posPage
+  89  |     loginpage = new LoginPage(posPage);
+  90  |     hanadashboardpage = new HanaDashboardPage(posPage);
+  91  |     webadminhomepage = new webadminHomePage(posPage);
+  92  |     webadmincategoriespage = new webadminCategoriesPage(posPage);
+  93  |     webadminproductpage = new webadminProductPage(posPage);
+  94  |     webadminsettingpage = new webadminSettingsPage(posPage);
+  95  |     base = new playwrightBaseClass(posPage, testInfo);
+  96  | 
+  97  |     await allure.feature("Web Admin -> Settings -> Business Hours");
+  98  |   });
+  99  | 
+  100 |   test.afterEach(async () => {
+  101 |     // close browser context to cleanup created data in session
+  102 |     await context.close();
+  103 |   });
+  104 | 
+  105 | 
+  106 |   test(
+  107 |     "Hana_T1728 WebAdmin - Settings - Business Hours - Business Hours - Allow Web Delivery As OFF - integration with website - Functionality Test",
+  108 |     { tag: ["@regression", "@sanity", "@webadmin_settings"] },
+  109 |     async () => {
+  110 |       // Test data
+  111 |       const username = config.username;
+  112 |       const password = config.password;
+  113 |       const shopName = config.shopname;
+  114 | 
+  115 |       // Business Step 1: Login to Hana POS and verify dashboard is displayed
+  116 |       await test.step("Login to Hana POS and verify dashboard is displayed", async () => {
+> 117 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  118 |         // reuse existing login helper that navigates to dashboard
+  119 |         await loginpage.loginToHanaDashboard(
+  120 |           username,
+  121 |           password,
+  122 |           config.environment,
+  123 |           config.dashboardUrl,
+  124 |         );
+  125 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  126 |       });
+  127 | 
+  128 |       // Business Step 2: Select shop & open Web Admin
+  129 |       await test.step("Select shop & open Web Admin", async () => {
+  130 |         await hanadashboardpage.selectShopOnHanaDashboard(shopName);
+  131 |         await hanadashboardpage.verifySelectedShop(shopName);
+  132 | 
+  133 |         // open Web Admin from configuration/menu
+  134 |         await hanadashboardpage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  135 |         await webadminhomepage.verifyWebAdminHomePageIsDisplayed();
+  136 |       });
+  137 | 
+  138 |       // Business Step 3: Click and navigate to Website Settings page
+  139 |       await test.step("Click and navigate to Website Settings page", async () => {
+  140 |         await webadminhomepage.clickOnSettingsMenu();
+  141 |         await webadminsettingpage.verifyWebsiteAdminSettingsPageDisplayed();
+  142 |       });
+  143 | 
+  144 |       // Business Step 4: Click on Business Hours left menu
+  145 |       await test.step("Click on Business Hours left menu", async () => {
+  146 |         await webadminsettingpage.verifyBusinessHoursLeftMenuDisplayed();
+  147 |         await webadminsettingpage.clickOnBusinessHoursLeftMenu();
+  148 |         await webadminsettingpage.verifyBusinessHoursOptionDisplayed();
+  149 |         await webadminsettingpage.clickOnBusinessHoursOption();
+  150 |       });
+  151 | 
+  152 |       // Business Step 5: Verify Business Hours Table Grid is displayed
+  153 |       await test.step("Verify Business Hours Table Grid is displayed", async () => {
+  154 |         await webadminsettingpage.verifyBusinessHoursPageTableGridDisplayed();
+  155 |       });
+  156 | 
+  157 |       // Business Step 6: Click the edit icon for respective day -> Edit Business hour popup should be displayed
+  158 |       await test.step("Click the edit icon for respective day -> Edit Business hour popup should be displayed", async () => {
+  159 |         currentday = await base.getTodayWeekdayInEST();
+  160 |         await webadminsettingpage.clickEditForTodayBusinessHours(currentday);
+  161 |         await webadminsettingpage.verifyEditBusinessHourPopupDisplayed();
+  162 |       });
+  163 | 
+  164 |       // Business Step 7: Enable the Allow Web Delivery toggle and verify toggle button state
+  165 |       await test.step("Enable the Allow Web Delivery toggle and verify toggle button state", async () => {
+  166 |         await webadminsettingpage.disableAllowWebDeliveryToggle();
+  167 |          await posPage.waitForTimeout(3000);
+  168 |         await webadminsettingpage.verifyAllowWebDeliveryToggleIsDisabled();
+  169 |         await posPage.waitForTimeout(3000);
+  170 |         await webadminsettingpage.clickOnUpdateButtonOnEditBusinessHourPopup();
+  171 |         await posPage.waitForTimeout(3000);
+  172 |         if (await webadminsettingpage.isConfirmationPopupDisplayed()) {
+  173 |           let confirmationcode =
+  174 |             await webadminsettingpage.extractConfirmationCode();
+  175 |           confirmationcode = confirmationcode.trim();
+  176 |           await webadminsettingpage.setConfirmationCode(confirmationcode);
+  177 |           await posPage.waitForTimeout(3000);
+  178 |           await webadminsettingpage.clickOnYesButtonOnConfirmationPopup();
+  179 |         }
+  180 |         await posPage.waitForTimeout(7000);
+  181 |         await webadminsettingpage.clickEditForTodayBusinessHours(currentday);
+  182 |         await webadminsettingpage.verifyAllowWebDeliveryToggleIsDisabled();
+  183 |         await webadminsettingpage.clickCloseIconOnEditBusinessHourPopup();
+  184 |       });
+  185 | 
+  186 |       // Business Step 8: Mouse Hover on profile icon and open Website Page
+  187 |       await test.step("Mouse Hover on profile icon and open Website Page", async () => {
+  188 |         base = new playwrightBaseClass(posPage, test.info());
+  189 |         await hanadashboardpage.hover_Over_ProfileIcon();
+  190 |         websitePage = await base.waitAndSwitchToNewTab(() =>
+  191 |           hanadashboardpage.click_WebsiteLink(),
+  192 |         );
+  193 |         websitePage = await base.switchToTabByIndex(1);
+  194 |         await websitePage.waitForLoadState("domcontentloaded");
+  195 |         homepage = new homePage(websitePage);
+  196 |         searchresultpage = new searchResultPage(websitePage);
+  197 |         productpage = new productPage(websitePage);
+  198 |         addonspage = new addonsPage(websitePage);
+  199 |         checkoutpage = new checkoutPage(websitePage);
+  200 |         summarypage = new productSummaryPage(websitePage);
+  201 |         checkoutorderconfirmationpage = new checkoutOrderConfirmationPage(
+  202 |           websitePage,
+  203 |         );
+  204 |         base = new playwrightBaseClass(websitePage, test.info());
+  205 |         await homepage.isShopLogoDisplayed();
+  206 |       });
+  207 | 
+  208 |       // Business Step 9: Search the Product on website home page
+  209 |       await test.step("Search the Product on website home page", async () => {
+  210 |         await homepage.enterSearchText("Balaji_Test_Product");
+  211 |         await homepage.verifySearchedTextAutoSuggestionIsDisplayed();
+  212 |         await homepage.clickSearchButton();
+  213 |       });
+  214 | 
+  215 |       // Business Step 10: Verify website search results page is displayed
+  216 |       await test.step("Verify website search results page is displayed", async () => {
+  217 |         await searchresultpage.verifySearchResultPage();
+```

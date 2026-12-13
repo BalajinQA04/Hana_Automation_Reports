@@ -1,0 +1,234 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T2007_WebAdmin_Products_POSIntegration_ProductPriceUpdateReflectedInOrderEntry_Functionality_Test.spec.ts >> Web Admin - Products - POS Integration - Product Price Update Reflected in Order Entry >> Hana_T2007 | HANA-TC-2007 | A product's updated Web Admin price reflects on its POS Order Entry line
+- Location: tests\webadmin\webadminProductTestcases\Hana_T2007_WebAdmin_Products_POSIntegration_ProductPriceUpdateReflectedInOrderEntry_Functionality_Test.spec.ts:70:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2007 | HANA-TC-2007
+  3   |  * Web Admin > Products > Products > POS Integration > Product Price Updated in
+  4   |  * WebAdmin Reflected in POS Order Entry — Functionality.
+  5   |  *
+  6   |  * Seeds a product (known price), updates its price in Web Admin, then adds it
+  7   |  * to a POS Order Entry line and confirms the line's unit price reflects the
+  8   |  * updated value (same-DB integration — runs headless). Deletes the product in
+  9   |  * cleanup.
+  10  |  *
+  11  |  * Source AIO range: 23912..23922.
+  12  |  *
+  13  |  * Author: Balaji N
+  14  |  */
+  15  | import { test, BrowserContext, Page } from "@playwright/test";
+  16  | import { allure } from "allure-playwright";
+  17  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  18  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  19  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  20  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  21  | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  22  | import { TestConfig } from "../../../testConfig";
+  23  | import { DataProvider } from "../../../utilities/dataprovider";
+  24  | import {
+  25  |   createWebProduct,
+  26  |   deleteWebProduct,
+  27  |   CreatedWebProduct,
+  28  | } from "../../fixtures/productFactory";
+  29  | 
+  30  | const testData: any = DataProvider.getTestDataFromJson(
+  31  |   "testData/webAdminEditProductTestData.json",
+  32  | );
+  33  | const SHARED_TAGS = testData.common.tags as string[];
+  34  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  35  | const ORIGINAL_PRICE = "94.99";
+  36  | const UPDATED_PRICE = "99.00";
+  37  | 
+  38  | let config: TestConfig;
+  39  | let posContext: BrowserContext;
+  40  | let posPage: Page;
+  41  | let loginPage: LoginPage;
+  42  | let hanaDashboardPage: HanaDashboardPage;
+  43  | let webAdminHome: webadminHomePage;
+  44  | let webAdminProducts: webadminProductPage;
+  45  | let orderEntry: phoneOrderPage;
+  46  | 
+  47  | test.describe.configure({ mode: "serial", timeout: 900_000 });
+  48  | 
+  49  | test.describe("Web Admin - Products - POS Integration - Product Price Update Reflected in Order Entry", () => {
+  50  |   test.beforeEach(async ({ browser }) => {
+  51  |     config = new TestConfig();
+  52  |     posContext = await browser.newContext();
+  53  |     posPage = await posContext.newPage();
+  54  |     loginPage = new LoginPage(posPage);
+  55  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  56  |     webAdminHome = new webadminHomePage(posPage);
+  57  |     webAdminProducts = new webadminProductPage(posPage);
+  58  |     orderEntry = new phoneOrderPage(posPage);
+  59  |     await allure.feature("Web Admin - Products");
+  60  |     await allure.story("POS Integration - Product Price Update Reflected in POS Order Entry - Functionality");
+  61  |   });
+  62  | 
+  63  |   test.afterEach(async () => {
+  64  |     if (posContext) {
+  65  |       await posContext.close();
+  66  |       posContext = undefined as any;
+  67  |     }
+  68  |   });
+  69  | 
+  70  |   test(
+  71  |     "Hana_T2007 | HANA-TC-2007 | A product's updated Web Admin price reflects on its POS Order Entry line",
+  72  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  73  |     async () => {
+  74  |       test.info().annotations.push(
+  75  |         { type: "manual-case", description: "HANA-TC-2007" },
+  76  |         { type: "traceability", description: "AIO-23912..23922" },
+  77  |       );
+  78  |       const shopName = config.shopname;
+  79  |       let product!: CreatedWebProduct;
+  80  | 
+  81  |       await test.step("AIO-23912/23913 | Steps 1-2: Launch Hana POS and log in → Expected: Dashboard is displayed", async () => {
+> 82  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  83  |         await loginPage.loginToHanaDashboard(
+  84  |           config.username,
+  85  |           config.password,
+  86  |           config.environment,
+  87  |           config.dashboardUrl,
+  88  |         );
+  89  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  90  |       });
+  91  | 
+  92  |       await test.step("AIO-23914 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed", async () => {
+  93  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  94  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  95  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  96  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  97  |       });
+  98  | 
+  99  |       await test.step("AIO-23915/23916 | Steps 4-5: Open Products for Automation Shop → Expected: Products list is displayed", async () => {
+  100 |         await webAdminHome.clickOnProductsMenu();
+  101 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  102 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  103 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  104 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  105 |       });
+  106 | 
+  107 |       await test.step(`Precondition (added): create a throwaway product with a known price ($${ORIGINAL_PRICE})`, async () => {
+  108 |         product = await createWebProduct(webAdminProducts, {
+  109 |           baseName: "QA Price Sync Test",
+  110 |           label: "HANA-TC-2007 precondition",
+  111 |           store: true,
+  112 |           variantPrice: ORIGINAL_PRICE,
+  113 |         });
+  114 |       });
+  115 | 
+  116 |       await test.step("AIO-23917 | Step 6: Open the product for edit and note the current price → Expected: current price noted", async () => {
+  117 |         await posPage.goto(POS_PRODUCTS_URL);
+  118 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  119 |         await webAdminProducts.searchWebProduct(product.productCode);
+  120 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  121 |         await webAdminProducts.clickOnProductVariantTabOnProductEditPage();
+  122 |         await webAdminProducts.verifyFirstVariantPriceCellContains(ORIGINAL_PRICE);
+  123 |       });
+  124 | 
+  125 |       await test.step(`AIO-23918 | Step 7: Update the price to $${UPDATED_PRICE} and click Update → Expected: price updated successfully`, async () => {
+  126 |         await webAdminProducts.updateFirstVariantPriceOnProductEditPage(
+  127 |           UPDATED_PRICE,
+  128 |         );
+  129 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  130 |         await allure.attachment(
+  131 |           "Update Product API response",
+  132 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  133 |           "text/plain",
+  134 |         );
+  135 |       });
+  136 | 
+  137 |       await test.step("AIO-23919/23920 | Steps 8-9: Hover '+ New Order' and click 'Order Entry' → Expected: Order Entry form is displayed", async () => {
+  138 |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  139 |         await hanaDashboardPage.clickOnOrderEntryButton();
+  140 |         await orderEntry.waitForPageToBeStable();
+  141 |       });
+  142 | 
+  143 |       await test.step(`AIO-23921 | Step 10: Add the product to the order → Expected: the line's unit price reflects the updated $${UPDATED_PRICE}`, async () => {
+  144 |         await orderEntry.searchItemDescriptionAndSelectSuggestion(
+  145 |           1,
+  146 |           product.productName,
+  147 |           product.productName,
+  148 |         );
+  149 |         await orderEntry.verifyItemPrice1MatchesNumeric(UPDATED_PRICE);
+  150 |       });
+  151 | 
+  152 |       await test.step("AIO-23922 | Step 11: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed", async () => {
+  153 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  154 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  155 |       });
+  156 | 
+  157 |       await test.step("Cleanup (added): delete the test product", async () => {
+  158 |         await posPage.goto(POS_PRODUCTS_URL);
+  159 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  160 |         await deleteWebProduct(webAdminProducts, product);
+  161 |       });
+  162 |     },
+  163 |   );
+  164 | });
+  165 | 
+```

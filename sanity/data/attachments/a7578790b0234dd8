@@ -1,0 +1,159 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3130_WebAdmin_Products_EditProduct_FiltersTab_FlowersAssignment_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Filters Tab - Flowers Assignment - Functionality >> Hana_T3130 | HANA-TC-3130 | Rose and Lily assign to Flowers, auto-save, survive a tab round-trip, and clear back to empty
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3130_WebAdmin_Products_EditProduct_FiltersTab_FlowersAssignment_Functionality_Test.spec.ts:39:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3130 | HANA-TC-3130
+  3   |  * Web Admin > Products > Edit Product > Filters Tab > Flowers Assignment —
+  4   |  * Functionality.
+  5   |  *
+  6   |  * Assigns Rose then Lily to a product's Flowers tag list, proves each pick
+  7   |  * auto-saves and the pair survives a Basic Details ↔ Filters round-trip, then
+  8   |  * removes both chips to restore the empty baseline.
+  9   |  *
+  10  |  * Reuses the existing Filters-tab POM (setFiltersTabAttribute — Kendo widget +
+  11  |  * native bubbling change → mainProdAutoSave). MCP-verified live 2026-09-24:
+  12  |  * Rose & Lily are assignable and "Purple Mokara Orchids" ships with an empty
+  13  |  * Flowers list. Self-cleaning: the original selection is restored in teardown.
+  14  |  *
+  15  |  * Source AIO range: 36907..36914.
+  16  |  * Author: Balaji N
+  17  |  */
+  18  | import { test } from "../../fixtures/hanaPosFixtures";
+  19  | import { allure } from "allure-playwright";
+  20  | import { DataProvider } from "../../../utilities/dataprovider";
+  21  | 
+  22  | const testData: any = DataProvider.getTestDataFromJson(
+  23  |   "testData/webAdminProductFilterTestData.json",
+  24  | );
+  25  | const SHARED_TAGS = testData.common.tags as string[];
+  26  | const FA = testData.filtersAssignment;
+  27  | const FLOWERS = FA.flowers as string[]; // ["Rose", "Lily"]
+  28  | 
+  29  | test.describe("Web Admin - Products - Edit Product - Filters Tab - Flowers Assignment - Functionality", () => {
+  30  |   test.beforeEach(async () => {
+  31  |     await allure.feature("Web Admin - Products");
+  32  |     await allure.story("Edit Product - Filters Tab - Flowers Assignment - Functionality");
+  33  |   });
+  34  | 
+  35  |   test.afterEach(async ({ teardownHanaPos }) => {
+  36  |     await teardownHanaPos();
+  37  |   });
+  38  | 
+  39  |   test(
+  40  |     "Hana_T3130 | HANA-TC-3130 | Rose and Lily assign to Flowers, auto-save, survive a tab round-trip, and clear back to empty",
+  41  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  42  |     async ({
+  43  |       page,
+  44  |       config,
+  45  |       loginPage,
+  46  |       hanaDashboardPage,
+  47  |       webAdminHome,
+  48  |       webAdminProducts,
+  49  |     }) => {
+  50  |       test.info().annotations.push(
+  51  |         { type: "manual-case", description: "HANA-TC-3130" },
+  52  |         { type: "traceability", description: "AIO-36907..36914" },
+  53  |       );
+  54  |       const shopName = config.shopname;
+  55  |       let original: string[] = [];
+  56  |       let touched = false;
+  57  | 
+  58  |       await test.step("AIO-36907 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 59  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  60  |         await loginPage.loginPageIsDisplayed();
+  61  |       });
+  62  | 
+  63  |       await test.step("AIO-36908 | Step 2: Enter credentials and click Login → Expected: Web Admin home / Dashboard is displayed", async () => {
+  64  |         await loginPage.loginToHanaDashboard(
+  65  |           config.username,
+  66  |           config.password,
+  67  |           config.environment,
+  68  |           config.dashboardUrl,
+  69  |         );
+  70  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  71  |       });
+  72  | 
+  73  |       await test.step("AIO-36909 | Step 3: Navigate to Configuration > Products → Expected: Products listing is displayed", async () => {
+  74  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  75  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  76  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  77  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  78  |         await webAdminHome.clickOnProductsMenu();
+  79  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  80  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  81  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  82  |       });
+  83  | 
+  84  |       await test.step(`AIO-36910 | Step 4: Edit "${FA.productName}" and open the Filters tab → Expected: the Filters tab opens with the Flowers tag list empty`, async () => {
+  85  |         await webAdminProducts.searchProductInSearchTextbox(FA.productName);
+  86  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  87  |         await webAdminProducts.openProductForEditFromGrid(FA.productName);
+  88  |         await webAdminProducts.clickOnFiltersTabOnProductEditPage();
+  89  |         await webAdminProducts.verifyFiltersTabAttributeSelected("Flowers", original);
+  90  |       });
+  91  | 
+  92  |       try {
+  93  |         await test.step(`AIO-36911 | Step 5: Pick Rose → Expected: a Rose chip appears and the change auto-saves`, async () => {
+  94  |           touched = true;
+  95  |           await webAdminProducts.setFiltersTabAttribute("Flowers", [FLOWERS[0]]);
+  96  |         });
+  97  | 
+  98  |         await test.step(`AIO-36912 | Step 6: Pick Lily → Expected: a Lily chip is added next to Rose and the change auto-saves`, async () => {
+  99  |           await webAdminProducts.setFiltersTabAttribute("Flowers", FLOWERS);
+  100 |         });
+  101 | 
+  102 |         await test.step("AIO-36913 | Step 7: Click Basic Details, then Filters again → Expected: the Flowers list still shows Rose and Lily", async () => {
+  103 |           await webAdminProducts.clickBasicDetailsTabOnProductEditPage();
+  104 |           await webAdminProducts.clickOnFiltersTabOnProductEditPage();
+  105 |           await webAdminProducts.verifyFiltersTabAttributeSelected("Flowers", FLOWERS);
+  106 |         });
+  107 |       } finally {
+  108 |         await test.step("AIO-36914 | Step 8: Cleanup — remove the Rose and Lily chips (restore the empty Flowers list)", async () => {
+  109 |           if (touched) {
+  110 |             try {
+  111 |               await webAdminProducts.setFiltersTabAttribute("Flowers", original);
+  112 |               await webAdminProducts.verifyFiltersTabAttributeSelected("Flowers", original);
+  113 |             } catch (e) {
+  114 |               console.warn(`⚠️ Flowers cleanup: ${e instanceof Error ? e.message : e}`);
+  115 |             }
+  116 |           }
+  117 |         });
+  118 |       }
+  119 |     },
+  120 |   );
+  121 | });
+  122 | 
+```

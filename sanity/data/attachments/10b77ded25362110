@@ -1,0 +1,140 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1994_WebAdmin_Products_DeleteProduct_Functionality_Test.spec.ts >> Web Admin - Products - Delete Product >> Hana_T1994 | HANA-TC-1994 | Delete Product - code-gated confirmation deletes the product from the Products list
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1994_WebAdmin_Products_DeleteProduct_Functionality_Test.spec.ts:37:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1994 | HANA-TC-1994
+  3   |  * Web Admin > Products > Products > Delete Product — Functionality
+  4   |  *
+  5   |  * Verifies a product can be deleted: the Delete (trash) row icon opens the
+  6   |  * code-gated "Confirmation" SweetAlert, and entering the displayed code +
+  7   |  * OK removes the product from the Products list.
+  8   |  *
+  9   |  * A dedicated test product is seeded via createWebProduct (baseName "QA
+  10  |  * Delete Product Test") and removed by the delete flow under test.
+  11  |  *
+  12  |  * Source AIO range: 23799..23806.
+  13  |  *
+  14  |  * Author: Balaji N
+  15  |  */
+  16  | import { test } from "../../fixtures/hanaPosFixtures";
+  17  | import { allure } from "allure-playwright";
+  18  | import { DataProvider } from "../../../utilities/dataprovider";
+  19  | import { CreatedWebProduct } from "../../fixtures/productFactory";
+  20  | 
+  21  | const testData: any = DataProvider.getTestDataFromJson(
+  22  |   "testData/webAdminEditProductTestData.json",
+  23  | );
+  24  | const SHARED_TAGS = testData.common.tags as string[];
+  25  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  26  | 
+  27  | test.describe("Web Admin - Products - Delete Product", () => {
+  28  |   test.beforeEach(async () => {
+  29  |     await allure.feature("Web Admin - Products");
+  30  |     await allure.story("Delete Product - Functionality");
+  31  |   });
+  32  | 
+  33  |   test.afterEach(async ({ teardownHanaPos }) => {
+  34  |     await teardownHanaPos();
+  35  |   });
+  36  | 
+  37  |   test(
+  38  |     "Hana_T1994 | HANA-TC-1994 | Delete Product - code-gated confirmation deletes the product from the Products list",
+  39  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  40  |     async ({
+  41  |       page,
+  42  |       config,
+  43  |       loginPage,
+  44  |       hanaDashboardPage,
+  45  |       webAdminHome,
+  46  |       webAdminProducts,
+  47  |       createWebProduct,
+  48  |     }) => {
+  49  |       test.info().annotations.push(
+  50  |         { type: "manual-case", description: "HANA-TC-1994" },
+  51  |         { type: "traceability", description: "AIO-23799..23806" },
+  52  |       );
+  53  |       const shopName = config.shopname;
+  54  |       let product: CreatedWebProduct;
+  55  | 
+  56  |       await test.step("AIO-23799 | Step 1: Launch Hana POS application using URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 57  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  58  |         await loginPage.loginPageIsDisplayed();
+  59  |       });
+  60  | 
+  61  |       await test.step("AIO-23800 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and Hana POS Dashboard is displayed", async () => {
+  62  |         await loginPage.loginToHanaDashboard(
+  63  |           config.username,
+  64  |           config.password,
+  65  |           config.environment,
+  66  |           config.dashboardUrl,
+  67  |         );
+  68  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  69  |       });
+  70  | 
+  71  |       await test.step("AIO-23801 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed at /admin/OrderDashBoard", async () => {
+  72  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  73  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  74  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  75  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  76  |       });
+  77  | 
+  78  |       await test.step("AIO-23802 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  79  |         await webAdminHome.clickOnProductsMenu();
+  80  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  81  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  82  |       });
+  83  | 
+  84  |       await test.step("AIO-23803 | Step 5: Select 'Automation Shop' from Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  85  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  86  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  87  |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  88  |       });
+  89  | 
+  90  |       await test.step("AIO-23804 | Step 6: Create a dedicated 'QA Delete Product Test' product → Expected: the test product is created and visible in the Products list", async () => {
+  91  |         product = await createWebProduct({
+  92  |           baseName: "QA Delete Product Test",
+  93  |           label: "HANA-TC-1994 delete target",
+  94  |         });
+  95  |         await page.goto(POS_PRODUCTS_URL);
+  96  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  97  |         await webAdminProducts.searchWebProduct(product.productCode);
+  98  |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  99  |       });
+  100 | 
+  101 |       await test.step("AIO-23805 | Step 7: Click the delete (trash) icon for the product → Expected: delete confirmation dialog with a code field and OK / Cancel is displayed", async () => {
+  102 |         await webAdminProducts.clickDeleteIconForProduct(product.productName);
+  103 |         await webAdminProducts.verifyProductDeleteConfirmationPopupDisplayed();
+  104 |         await webAdminProducts.verifyDeleteConfirmationDialogElements();
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-23806 | Step 8: Enter the confirmation code and click OK → Expected: the product is deleted and no longer appears in the Products list", async () => {
+  108 |         await webAdminProducts.confirmProductDeleteWithCode();
+  109 |         await webAdminProducts.searchWebProduct(product.productCode);
+  110 |         await webAdminProducts.verifyProductDeletedFromGrid(product.productName);
+  111 |       });
+  112 |     },
+  113 |   );
+  114 | });
+  115 | 
+```

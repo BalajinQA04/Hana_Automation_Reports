@@ -1,0 +1,243 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\ContentManagementTestcases\BlogsTestcases\Hana_T2425_WebAdmin_Blogs_AddCategory_CreatesNewCategoryAndAppearsInDropdown_Functionality_Test.spec.ts >> Hana_T2425 | HANA-TC-2425 | WebAdmin Blogs | Add Category - Creates new Category and appears in dropdown - Functionality
+- Location: tests\webadmin\webadminSettingsTestcases\ContentManagementTestcases\BlogsTestcases\Hana_T2425_WebAdmin_Blogs_AddCategory_CreatesNewCategoryAndAppearsInDropdown_Functionality_Test.spec.ts:56:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software"
+        - generic [ref=e30]:
+          - text: Need Help?
+          - paragraph [ref=e31]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e32] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e33] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e34]:
+    - generic [ref=e36]:
+      - generic [ref=e37]: New Subscription
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e41]
+        - generic [ref=e42]:
+          - text: Choose Plan
+          - combobox [ref=e44]
+      - generic [ref=e46]:
+        - button "Close" [ref=e47]
+        - button "Subscribe" [ref=e48]
+  - dialog [ref=e49]:
+    - generic [ref=e51]:
+      - generic [ref=e52]:
+        - button "×" [ref=e53]
+        - heading "Subscription Alert" [level=4] [ref=e54]
+      - generic [ref=e55]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e58]
+        - generic [ref=e59]:
+          - generic [ref=e60]: Your Current Plan
+          - combobox [disabled] [ref=e62]
+          - generic [ref=e63]:
+            - button "Cancel" [ref=e64]
+            - button "Renew" [ref=e65]
+  - dialog [ref=e66]:
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - button "×" [ref=e70]
+        - heading "Subscription Alert" [level=4] [ref=e71]
+      - generic [ref=e72]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e75]
+        - generic [ref=e76]:
+          - heading "Client Portal:" [level=3] [ref=e78]
+          - heading "Click here to Make Payment" [level=3] [ref=e80]
+          - heading "Your Login Email:" [level=3] [ref=e82]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e84]
+          - heading "Click here if you already made payment online." [level=3] [ref=e86]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e89]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { webadminHomePage } from "../../../../../pageObjects_HanaPOS/webadminHomePage";
+  6   | import { webadminBlogsPage } from "../../../../../pageObjects_HanaPOS/webadminBlogsPage";
+  7   | import { TestConfig } from "../../../../../testConfig";
+  8   | import { DataProvider } from "../../../../../utilities/dataprovider";
+  9   | import { generateRandomTestData as Rand } from "../../../../../utilities/generateRandomTestData";
+  10  | 
+  11  | /**
+  12  |  * HANA-TC-2425 — Add Category: creates a new Category and it appears in the dropdown.
+  13  |  * From the Add Blog form, "Add Category" → enter a token-unique name → Save &
+  14  |  * Close: the modal closes, a green "Category Added..." success toast appears, and
+  15  |  * the new option is appended to (and selectable in) the Category dropdown.
+  16  |  *
+  17  |  * CLEANUP CAVEAT (AIO step 8): the Add Blog form exposes NO in-form delete for a
+  18  |  * category, so the token-unique "QA Spring Weddings <token>" category is a tracked
+  19  |  * RESIDUAL for manual/back-end removal. The name is QA-marked + token-unique so it
+  20  |  * is identifiable. This matches the behaviour already relied on by the Blogs suite.
+  21  |  *
+  22  |  * DOM verified live via Playwright MCP on 2026-10-26 (Automation Shop / live).
+  23  |  */
+  24  | 
+  25  | let config: TestConfig;
+  26  | let loginPage: LoginPage;
+  27  | let dashboard: HanaDashboardPage;
+  28  | let webadminhome: webadminHomePage;
+  29  | let blogs: webadminBlogsPage;
+  30  | let testData: any;
+  31  | 
+  32  | const TAGS = ["@regression", "@webadmin", "@webadmin_contentmanagement", "@webadmin_settings"];
+  33  | 
+  34  | function fillTpl(s: string, token: string): string {
+  35  |   return s.split("{TOKEN}").join(token);
+  36  | }
+  37  | 
+  38  | test.beforeAll(() => {
+  39  |   testData = DataProvider.getTestDataFromJson("testData/blogTestData.json");
+  40  | });
+  41  | 
+  42  | test.beforeEach(async ({ page }) => {
+  43  |   config = new TestConfig();
+  44  |   loginPage = new LoginPage(page);
+  45  |   dashboard = new HanaDashboardPage(page);
+  46  |   webadminhome = new webadminHomePage(page);
+  47  |   blogs = new webadminBlogsPage(page);
+  48  |   await allure.feature("Web Admin - Settings - Content Management - Blogs");
+  49  |   await allure.story("Blogs - Add Category - Creates new Category and appears in dropdown");
+  50  | });
+  51  | 
+  52  | test.afterEach(async ({ context }) => {
+  53  |   await context.close();
+  54  | });
+  55  | 
+  56  | test(
+  57  |   "Hana_T2425 | HANA-TC-2425 | WebAdmin Blogs | Add Category - Creates new Category and appears in dropdown - Functionality",
+  58  |   { tag: [...TAGS, "@sanity"] },
+  59  |   async ({ page }) => {
+  60  |     test.setTimeout(300000);
+  61  |     test.info().annotations.push(
+  62  |       { type: "manual-case", description: "HANA-TC-2425 / Hana_T2425" },
+  63  |       { type: "traceability", description: "AIO-27320..27327" },
+  64  |       { type: "screen", description: "/Admin/HanaBlogs → Add Blog form → Add Category modal (hanablogs iframe)" },
+  65  |       {
+  66  |         type: "residual-data",
+  67  |         description:
+  68  |           "AIO-27327 cleanup: no in-form delete UI exists for a blog category, so the created " +
+  69  |           "'QA Spring Weddings <token>' category is left as a tracked residual for manual/back-end removal.",
+  70  |       },
+  71  |     );
+  72  | 
+  73  |     const token = Rand.getRandomNumeric(5);
+  74  |     const newCategory = fillTpl(testData.addBlogControls.newCategory, token);
+  75  |     let categoriesBefore: string[] = [];
+  76  | 
+  77  |     await test.step("AIO-27320/27321 | Step 1-2: Launch Hana POS and log in as automationshop → Login page then Hana Dashboard displayed", async () => {
+> 78  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  79  |       await loginPage.loginToHanaDashboard(
+  80  |         config.username,
+  81  |         config.password,
+  82  |         config.environment,
+  83  |         config.dashboardUrl,
+  84  |       );
+  85  |       await dashboard.verifyHomeIconIsDisplayed();
+  86  |       await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  87  |       await dashboard.verifySelectedShop(testData.shopname);
+  88  |     });
+  89  | 
+  90  |     await test.step("AIO-27322 | Step 3: Navigate to Configuration > WebAdmin > Settings > Blogs → Blogs page displayed", async () => {
+  91  |       await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  92  |       await webadminhome.verifyWebAdminHomePageIsDisplayed();
+  93  |       await blogs.navigateToBlogs(config.dashboardUrl);
+  94  |       await blogs.verifyBlogsPageDisplayed();
+  95  |     });
+  96  | 
+  97  |     await test.step("AIO-27323 | Step 4: Click '+ Add Blog' → the Add Blog form opens", async () => {
+  98  |       await blogs.clickAddBlog();
+  99  |       await blogs.verifyAddBlogFormFieldsAndButtons();
+  100 |     });
+  101 | 
+  102 |     await test.step("AIO-27324 | Step 5: Note the current options in the Category dropdown → baseline category list noted", async () => {
+  103 |       categoriesBefore = await blogs.getCategoryOptions();
+  104 |       expect(categoriesBefore.length, "Category dropdown should list its baseline options").toBeGreaterThan(0);
+  105 |       expect(categoriesBefore, "The new category should not exist before creation").not.toContain(newCategory);
+  106 |       console.log(`ℹ️ Baseline category options: ${JSON.stringify(categoriesBefore)}`);
+  107 |     });
+  108 | 
+  109 |     await test.step(`AIO-27325 | Step 6: Add Category "${newCategory}" and Save → modal closes, 'Category Added...' success toast, new option in the dropdown`, async () => {
+  110 |       await blogs.clickAddCategory();
+  111 |       await blogs.enterCategoryName(newCategory);
+  112 |       await blogs.saveCategory();
+  113 |       await blogs.verifyCategoryAddedSuccessToast();
+  114 |       await blogs.verifyAddCategoryModalClosed();
+  115 |       await blogs.verifyCategoryInDropdown(newCategory);
+  116 |     });
+  117 | 
+  118 |     await test.step("AIO-27326 | Step 7: Open the Category dropdown again → the new option appears and is selectable", async () => {
+  119 |       await blogs.verifyCategoryInDropdown(newCategory);
+  120 |       await blogs.selectCategory(newCategory);
+  121 |     });
+  122 | 
+  123 |     await test.step("AIO-27327 | Step 8: Cleanup — no in-form delete UI; the created category is a tracked residual (see annotation). Cancel the form", async () => {
+  124 |       await blogs.cancelAddBlogForm();
+  125 |       await blogs.verifyBlogsPageDisplayed();
+  126 |       console.log(`ℹ️ RESIDUAL for manual cleanup: blog category "${newCategory}" (no in-form delete UI).`);
+  127 |     });
+  128 |   },
+  129 | );
+  130 | 
+```

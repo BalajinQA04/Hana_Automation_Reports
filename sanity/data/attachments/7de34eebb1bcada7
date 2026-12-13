@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3348_Recent_Orders_Sort_Order_Date_And_Delivery_Keys_Functionality.spec.ts >> Hana_T3348 | HANA-TC-3348 | Recent Orders -> Sort -> Order Date and Delivery keys - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3348_Recent_Orders_Sort_Order_Date_And_Delivery_Keys_Functionality.spec.ts:34:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let config: TestConfig;
+  11  | let loginPage: LoginPage;
+  12  | let hanadashboardpage: HanaDashboardPage;
+  13  | let RecentOrdersPage: recentOrdersPage;
+  14  | 
+  15  | test.beforeAll(() => {
+  16  |   testData = DataProvider.getTestDataFromJson(
+  17  |     "testData/recentOrdersTestData.json"
+  18  |   );
+  19  | });
+  20  | 
+  21  | test.beforeEach(async ({ page }) => {
+  22  |   config = new TestConfig();
+  23  |   loginPage = new LoginPage(page);
+  24  |   hanadashboardpage = new HanaDashboardPage(page);
+  25  |   RecentOrdersPage = new recentOrdersPage(page);
+  26  |   await allure.feature("Recent Orders -> Sort");
+  27  |   await allure.story("Sort - Order Date and Delivery keys - Functionality");
+  28  | });
+  29  | 
+  30  | test.afterEach(async ({ context }) => {
+  31  |   await context.close();
+  32  | });
+  33  | 
+  34  | test(
+  35  |   "Hana_T3348 | HANA-TC-3348 | Recent Orders -> Sort -> Order Date and Delivery keys - Functionality",
+  36  |   {
+  37  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@sort"],
+  38  |   },
+  39  |   async ({ page }) => {
+  40  |     test.info().annotations.push(
+  41  |       { type: "manual-case", description: "HANA-TC-3348" },
+  42  |       { type: "traceability", description: "AIO-37860..AIO-37867" }
+  43  |     );
+  44  | 
+  45  |     let orderDateSequence: string[] = [];
+  46  |     let deliveryDateSequence: string[] = [];
+  47  | 
+  48  |     // AIO-37860 | Step 1: Launch Hana POS
+  49  |     await test.step("AIO-37860 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 50  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  51  |     });
+  52  | 
+  53  |     // AIO-37861 | Step 2: Login
+  54  |     await test.step("AIO-37861 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  55  |       await loginPage.loginToHanaDashboard(
+  56  |         config.username,
+  57  |         config.password,
+  58  |         config.environment,
+  59  |         config.dashboardUrl
+  60  |       );
+  61  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  62  |     });
+  63  | 
+  64  |     // AIO-37862 | Step 3: Orders -> Recent Orders
+  65  |     await test.step("AIO-37862 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  66  |       await hanadashboardpage.clickOrdersMenu();
+  67  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  68  |     });
+  69  | 
+  70  |     // AIO-37863 | Step 4: Select shop with orders
+  71  |     await test.step(`AIO-37863 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  72  |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  73  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  74  |     });
+  75  | 
+  76  |     // AIO-37864 | Step 5: Note the default Sort by selection
+  77  |     await test.step(`AIO-37864 | Step 5: Open the "Sort by" dropdown and note the default selection → Expected: The Sort by dropdown defaults to "${testData.filter.sortKeyOrderDate}"`, async () => {
+  78  |       await RecentOrdersPage.verifySortByDropdownOnAllOrdersPageDisplayed();
+  79  |       await RecentOrdersPage.verifySortByDropdownSelectedValue(
+  80  |         testData.filter.sortKeyOrderDate
+  81  |       );
+  82  |       orderDateSequence =
+  83  |         await RecentOrdersPage.getVisibleRowInvoiceSequence();
+  84  |     });
+  85  | 
+  86  |     // AIO-37865 | Step 6: Sort by Delivery Date
+  87  |     await test.step(`AIO-37865 | Step 6: Select "${testData.filter.sortKeyDeliveryDate}" from the "Sort by" dropdown → Expected: The grid reorders by delivery date`, async () => {
+  88  |       await RecentOrdersPage.selectSortByKeyOnAllOrdersPage(
+  89  |         testData.filter.sortKeyDeliveryDate
+  90  |       );
+  91  |       await RecentOrdersPage.verifyGridRowOrderChangedFrom(orderDateSequence);
+  92  |       deliveryDateSequence =
+  93  |         await RecentOrdersPage.getVisibleRowInvoiceSequence();
+  94  |     });
+  95  | 
+  96  |     // AIO-37866 | Step 7: Sort by Delivery Type
+  97  |     await test.step(`AIO-37866 | Step 7: Select "${testData.filter.sortKeyDeliveryType}" from the "Sort by" dropdown → Expected: The grid reorders by delivery type`, async () => {
+  98  |       await RecentOrdersPage.selectSortByKeyOnAllOrdersPage(
+  99  |         testData.filter.sortKeyDeliveryType
+  100 |       );
+  101 |       await RecentOrdersPage.verifyGridRowOrderChangedFrom(deliveryDateSequence);
+  102 |     });
+  103 | 
+  104 |     // AIO-37867 | Step 8: Cleanup - reload restores default listing
+  105 |     await test.step("AIO-37867 | Step 8: Reload the Recent Orders page to clear the applied sort → Expected: The grid returns to its default unfiltered listing", async () => {
+  106 |       await RecentOrdersPage.reloadAllOrdersPageAndWaitForGrid();
+  107 |       await RecentOrdersPage.verifySortByDropdownSelectedValue(
+  108 |         testData.filter.sortKeyOrderDate
+  109 |       );
+  110 |     });
+  111 |   }
+  112 | );
+  113 | 
+```

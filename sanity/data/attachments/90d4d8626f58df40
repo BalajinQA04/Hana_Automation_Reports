@@ -1,0 +1,214 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2723_WebAdmin_Settings_Close_Store_Edit_Toggle_Web_Delivery_Functionality_Test.spec.ts >> Web Admin - Settings - Close Store - Edit Toggle Web Delivery >> Hana_T2723 | HANA-TC-2723 | Close Store edit an existing entry and toggle Allow Web Delivery
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2723_WebAdmin_Settings_Close_Store_Edit_Toggle_Web_Delivery_Functionality_Test.spec.ts:62:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2723 | HANA-TC-2723
+  3   |  * Web Admin > Settings > Business Hours > Close Store — Edit an existing entry and toggle Allow Web Delivery (Functionality)
+  4   |  *
+  5   |  * Toggles a row's Allow Web Delivery indicator via the Manage dialog, verifies
+  6   |  * the flipped state persists in the grid with a "Details Updated." toast, then
+  7   |  * reverts it. Uses a disposable provisioned row (not a real seeded holiday) to
+  8   |  * keep the live tenant unmodified.
+  9   |  *
+  10  |  * Source AIO steps: (HANA-TC-2723) Step 31132..31138. Runs on the live
+  11  |  * Automation Shop tenant (repo-default environment). Grid channel column td4 =
+  12  |  * Allow Web Delivery; update toast "Store Holiday Management" /
+  13  |  * "Details Updated." MCP-verified live 2026-10-14.
+  14  |  *
+  15  |  * Author: Balaji N
+  16  |  */
+  17  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  18  | import { allure } from "allure-playwright";
+  19  | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  20  | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  21  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  22  | import { TestConfig } from "../../../../../testConfig";
+  23  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  24  | 
+  25  | let config: TestConfig;
+  26  | let posContext: BrowserContext;
+  27  | let posPage: Page;
+  28  | let loginPage: LoginPage;
+  29  | let hanaDashboardPage: HanaDashboardPage;
+  30  | let webAdminSettings: webadminSettingsPage;
+  31  | let testData: any;
+  32  | 
+  33  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_businesshours", "@webadmin_settings"];
+  34  | 
+  35  | test.beforeAll(() => {
+  36  |   testData = DataProvider.getTestDataFromJson(
+  37  |     "testData/webadminCloseStoreTestData.json",
+  38  |   );
+  39  | });
+  40  | 
+  41  | test.describe("Web Admin - Settings - Close Store - Edit Toggle Web Delivery", () => {
+  42  |   test.beforeEach(async ({ browser }) => {
+  43  |     config = new TestConfig();
+  44  |     posContext = await browser.newContext();
+  45  |     posPage = await posContext.newPage();
+  46  |     loginPage = new LoginPage(posPage);
+  47  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  48  |     webAdminSettings = new webadminSettingsPage(posPage);
+  49  |     await allure.feature("Web Admin - Settings - Business Hours - Close Store");
+  50  |     await allure.story(
+  51  |       "Close Store editing a row's Allow Web Delivery toggle persists and can be reverted",
+  52  |     );
+  53  |   });
+  54  | 
+  55  |   test.afterEach(async () => {
+  56  |     if (posContext) {
+  57  |       await posContext.close();
+  58  |       posContext = undefined as any;
+  59  |     }
+  60  |   });
+  61  | 
+  62  |   test(
+  63  |     "Hana_T2723 | HANA-TC-2723 | Close Store edit an existing entry and toggle Allow Web Delivery",
+  64  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  65  |     async () => {
+  66  |       test.info().annotations.push(
+  67  |         { type: "manual-case", description: "HANA-TC-2723" },
+  68  |         { type: "traceability", description: "HANA-TC-2723 Step 31132..31138" },
+  69  |         {
+  70  |           type: "test-approach",
+  71  |           description:
+  72  |             "Uses a disposable provisioned row (not a real seeded holiday) as the existing row, to keep the live tenant unmodified.",
+  73  |         },
+  74  |       );
+  75  |       // LOW-TRAFFIC shop — Automation Shop's Close Store dates are saturated
+  76  |       // (app blocks duplicate dates at validation); sisterchicks stays free.
+  77  |       const shopName = config.closeStoreShopName;
+  78  |       const data = testData.validation.editToggle;
+  79  |       let wOriginal = true;
+  80  | 
+  81  |       await test.step("AIO-31132 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 82  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  83  |         await loginPage.loginPageIsDisplayed();
+  84  |       });
+  85  | 
+  86  |       await test.step("AIO-31133 | Step 2: Enter valid credentials and click Login → Expected: Hana Dashboard is displayed", async () => {
+  87  |         await loginPage.loginToHanaDashboard(
+  88  |           config.username,
+  89  |           config.password,
+  90  |           config.environment,
+  91  |           config.dashboardUrl,
+  92  |         );
+  93  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  94  |       });
+  95  | 
+  96  |       try {
+  97  |         await test.step(`AIO-31134 | Step 3: Navigate to Close Store (shop "${shopName}") and provision a disposable row → Expected: Close Store page shown with the row present`, async () => {
+  98  |           await webAdminSettings.navigateToCloseStorePage(config.appUrl);
+  99  |           await webAdminSettings.selectShopOnCloseStorePage(shopName);
+  100 |           await webAdminSettings.verifyCloseStorePageTableGridDisplayed();
+  101 |           await webAdminSettings.deleteCloseStoreIfPresent(data.description);
+  102 |           await webAdminSettings.clickAddNewCloseStoreButton();
+  103 |           await webAdminSettings.addCloseStoreHolidayWithToggles(
+  104 |             data.description,
+  105 |             {
+  106 |               webDelivery: true,
+  107 |               webPickup: true,
+  108 |               storeDelivery: true,
+  109 |               storePickup: true,
+  110 |             },
+  111 |           );
+  112 |         });
+  113 | 
+  114 |         await test.step("AIO-31135 | Step 4: Note the Allow Web Delivery indicator state (W-original) → Expected: W-original recorded", async () => {
+  115 |           wOriginal = await webAdminSettings.getCloseStoreRowChannelState(
+  116 |             data.description,
+  117 |             "web-delivery",
+  118 |           );
+  119 |         });
+  120 | 
+  121 |         await test.step("AIO-31136 | Step 5: Click Edit on the row → Expected: Manage Store Holiday dialog opens", async () => {
+  122 |           await webAdminSettings.clickEditCloseStoreByDescription(
+  123 |             data.description,
+  124 |           );
+  125 |           await webAdminSettings.verifyCloseStoreModalTitle(
+  126 |             testData.manageDialogTitle,
+  127 |           );
+  128 |         });
+  129 | 
+  130 |         await test.step('AIO-31137 | Step 6: Flip Allow Web Delivery and click Update → Expected: Dialog closes, "Details Updated." toast, grid indicator shows the opposite of W-original', async () => {
+  131 |           await webAdminSettings.setCloseStoreChannelToggle(
+  132 |             "web-delivery",
+  133 |             !wOriginal,
+  134 |           );
+  135 |           const toast = await webAdminSettings.saveCloseStore();
+  136 |           expect(
+  137 |             toast,
+  138 |             `Update should show a "${data.updateToastMessage}" toast. Actual: "${toast}".`,
+  139 |           ).toContain(data.updateToastMessage);
+  140 |           await webAdminSettings.verifyCloseStoreRowChannelStates(
+  141 |             data.description,
+  142 |             { webDelivery: !wOriginal },
+  143 |           );
+  144 |         });
+  145 | 
+  146 |         await test.step("AIO-31138 | Step 7 (restore baseline): Edit again and switch Allow Web Delivery back to W-original → Expected: \"Details Updated.\" toast and the grid shows W-original again", async () => {
+  147 |           const toast = await webAdminSettings.editCloseStoreToggle(
+  148 |             data.description,
+  149 |             "web-delivery",
+  150 |             wOriginal,
+  151 |           );
+  152 |           expect(toast).toContain(data.updateToastMessage);
+  153 |           await webAdminSettings.verifyCloseStoreRowChannelStates(
+  154 |             data.description,
+  155 |             { webDelivery: wOriginal },
+  156 |           );
+  157 |         });
+  158 |       } finally {
+  159 |         await webAdminSettings.deleteCloseStoreIfPresent(data.description);
+  160 |       }
+  161 |     },
+  162 |   );
+  163 | });
+  164 | 
+```

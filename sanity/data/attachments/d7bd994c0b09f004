@@ -1,0 +1,151 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3351_Recent_Orders_Sort_Selection_Persists_Across_Pages_Functionality.spec.ts >> Hana_T3351 | HANA-TC-3351 | Recent Orders -> Sort -> Selection persists across pages - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3351_Recent_Orders_Sort_Selection_Persists_Across_Pages_Functionality.spec.ts:34:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let config: TestConfig;
+  11  | let loginPage: LoginPage;
+  12  | let hanadashboardpage: HanaDashboardPage;
+  13  | let RecentOrdersPage: recentOrdersPage;
+  14  | 
+  15  | test.beforeAll(() => {
+  16  |   testData = DataProvider.getTestDataFromJson(
+  17  |     "testData/recentOrdersTestData.json"
+  18  |   );
+  19  | });
+  20  | 
+  21  | test.beforeEach(async ({ page }) => {
+  22  |   config = new TestConfig();
+  23  |   loginPage = new LoginPage(page);
+  24  |   hanadashboardpage = new HanaDashboardPage(page);
+  25  |   RecentOrdersPage = new recentOrdersPage(page);
+  26  |   await allure.feature("Recent Orders -> Sort");
+  27  |   await allure.story("Sort - Selection persists across pages - Functionality");
+  28  | });
+  29  | 
+  30  | test.afterEach(async ({ context }) => {
+  31  |   await context.close();
+  32  | });
+  33  | 
+  34  | test(
+  35  |   "Hana_T3351 | HANA-TC-3351 | Recent Orders -> Sort -> Selection persists across pages - Functionality",
+  36  |   {
+  37  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@sort"],
+  38  |   },
+  39  |   async ({ page }) => {
+  40  |     test.info().annotations.push(
+  41  |       { type: "manual-case", description: "HANA-TC-3351" },
+  42  |       { type: "traceability", description: "AIO-37883..AIO-37889" }
+  43  |     );
+  44  | 
+  45  |     // AIO-37883 | Step 1: Launch Hana POS
+  46  |     await test.step("AIO-37883 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 47  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  48  |     });
+  49  | 
+  50  |     // AIO-37884 | Step 2: Login
+  51  |     await test.step("AIO-37884 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  52  |       await loginPage.loginToHanaDashboard(
+  53  |         config.username,
+  54  |         config.password,
+  55  |         config.environment,
+  56  |         config.dashboardUrl
+  57  |       );
+  58  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  59  |     });
+  60  | 
+  61  |     // AIO-37885 | Step 3: Orders -> Recent Orders
+  62  |     await test.step("AIO-37885 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  63  |       await hanadashboardpage.clickOrdersMenu();
+  64  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  65  |     });
+  66  | 
+  67  |     // AIO-37886 | Step 4: Select shop with orders
+  68  |     await test.step(`AIO-37886 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  69  |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  70  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  71  |     });
+  72  | 
+  73  |     // AIO-37887 | Step 5: Sort by Invoice
+  74  |     await test.step(`AIO-37887 | Step 5: Select "${testData.filter.sortKeyInvoice}" from the "Sort by" dropdown → Expected: The grid reorders by invoice number`, async () => {
+  75  |       await RecentOrdersPage.selectSortByKeyOnAllOrdersPage(
+  76  |         testData.filter.sortKeyInvoice
+  77  |       );
+  78  |       await RecentOrdersPage.verifyVisibleInvoicesSortedDescending();
+  79  |     });
+  80  | 
+  81  |     // AIO-37888 | Step 6: Next page retains the invoice sort
+  82  |     await test.step("AIO-37888 | Step 6: Click the next-page arrow in the pager → Expected: The next page of orders is displayed AND the orders remain sorted by invoice number", async () => {
+  83  |       await RecentOrdersPage.clickNextPageOnAllOrdersGrid();
+  84  |       await RecentOrdersPage.verifyCurrentGridPageIs(2);
+  85  |       await RecentOrdersPage.verifyGridPagerInfoMatches(
+  86  |         /^26\s*-\s*50\s+of\s+[\d,]+\s+items$/i,
+  87  |         "the second page range (26 - 50 of N items)"
+  88  |       );
+  89  |       await RecentOrdersPage.verifyVisibleInvoicesSortedDescending();
+  90  |     });
+  91  | 
+  92  |     // AIO-37889 | Step 7: Cleanup - reload restores default listing
+  93  |     await test.step("AIO-37889 | Step 7: Reload the Recent Orders page to clear the applied sort → Expected: The grid returns to its default unfiltered listing", async () => {
+  94  |       await RecentOrdersPage.reloadAllOrdersPageAndWaitForGrid();
+  95  |       await RecentOrdersPage.verifySortByDropdownSelectedValue(
+  96  |         testData.filter.sortKeyOrderDate
+  97  |       );
+  98  |     });
+  99  |   }
+  100 | );
+  101 | 
+```

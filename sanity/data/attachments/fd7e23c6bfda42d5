@@ -1,0 +1,272 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminCategoryTestcases\Hana_T_WebAdmin_Category_Parent_SubCategory_Product_Storefront_E2E.spec.ts >> Web Admin - Categories - Parent → Sub → Product → Storefront E2E >> Hana_T_WebAdmin_Category_Parent_SubCategory_Product_Storefront_E2E | Create a parent category, create a sub-category under it, assign products to the sub, then verify the parent on the website /collection page and drill parent → sub → products on the storefront
+- Location: tests\webadmin\webadminCategoryTestcases\Hana_T_WebAdmin_Category_Parent_SubCategory_Product_Storefront_E2E.spec.ts:192:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link [ref=f1e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f1e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f1e10]:
+      - generic [ref=f1e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f1e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f1e16]
+        - generic [ref=f1e18]:
+          - textbox "Username" [ref=f1e20]
+          - textbox "Password" [ref=f1e22]
+          - generic [ref=f1e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f1e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f1e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f1e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f1e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f1e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f1e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f1e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f1e32]:
+        - img "Hana Software" [ref=f1e33]
+        - generic [ref=f1e34]:
+          - text: Need Help?
+          - paragraph [ref=f1e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f1e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f1e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+```
+
+# Test source
+
+```ts
+  146 |     webAdminHome = new webadminHomePage(posPage);
+  147 |     webAdminCategories = new webadminCategoriesPage(posPage);
+  148 |     webAdminAssignProduct = new webadminAssignProductPage(posPage);
+  149 |     parentCategoryName = "";
+  150 |     subCategoryName = "";
+  151 |     await allure.epic("Web Admin");
+  152 |     await allure.feature("Web Admin - Categories");
+  153 |     await allure.story(
+  154 |       "Parent → Sub → Product → Storefront header-menu end-to-end",
+  155 |     );
+  156 |   });
+  157 | 
+  158 |   test.afterEach(async () => {
+  159 |     // Cleanup safety net — delete the sub-category first (this unmaps its
+  160 |     // products), then delete the now-empty parent, so the tenant returns to
+  161 |     // baseline even if an assertion threw mid-flow. Best-effort throughout.
+  162 |     try {
+  163 |       const origin = new URL(config.dashboardUrl).origin;
+  164 |       await posPage
+  165 |         .goto(`${origin}/admin/OrderDashBoard`, {
+  166 |           waitUntil: "domcontentloaded",
+  167 |           timeout: 60000,
+  168 |         })
+  169 |         .catch(() => undefined);
+  170 |       await webAdminHome.clickCategoriesTab().catch(() => undefined);
+  171 |       await webAdminCategories.waitForPageToBeStableReadyState().catch(() => undefined);
+  172 |       for (const name of [subCategoryName, parentCategoryName]) {
+  173 |         if (!name) continue;
+  174 |         await webAdminCategories.clearSearchWebCategory().catch(() => undefined);
+  175 |         await webAdminCategories.searchWebCategory(name).catch(() => undefined);
+  176 |         await webAdminCategories.waitForPageToBeStableReadyState().catch(() => undefined);
+  177 |         await webAdminCategories.clickDeleteIconOnGrid().catch((e) =>
+  178 |           console.log(`ℹ️ Cleanup: could not delete category '${name}': ${e}`),
+  179 |         );
+  180 |         await webAdminCategories.waitForPageToBeStableReadyState().catch(() => undefined);
+  181 |       }
+  182 |     } catch (e) {
+  183 |       console.log(`ℹ️ Cleanup warning: ${e}`);
+  184 |     } finally {
+  185 |       if (posContext) {
+  186 |         await posContext.close();
+  187 |         posContext = undefined as any;
+  188 |       }
+  189 |     }
+  190 |   });
+  191 | 
+  192 |   test(
+  193 |     "Hana_T_WebAdmin_Category_Parent_SubCategory_Product_Storefront_E2E | Create a parent category, create a sub-category under it, assign products to the sub, then verify the parent on the website /collection page and drill parent → sub → products on the storefront",
+  194 |     { tag: SHARED_TAGS },
+  195 |     async () => {
+  196 |       // Bounded backstop — the webadmin legs reuse proven base-class waits and
+  197 |       // the storefront legs are each capped at a self-recovering poll (120s menu
+  198 |       // / 90s tiles), so a healthy run finishes well under this; it only guards a
+  199 |       // genuine hang.
+  200 |       test.setTimeout(420000);
+  201 |       test.info().annotations.push(
+  202 |         {
+  203 |           type: "coverage",
+  204 |           description:
+  205 |             "Create parent → create sub mapped to parent → assign products to sub → storefront /collection page shows parent → click parent → sub tile shown → click sub → mapped products shown",
+  206 |         },
+  207 |         {
+  208 |           type: "data-safety",
+  209 |           description:
+  210 |             "Self-created parent + sub only; existing products borrowed; sub then parent deleted at cleanup (afterEach).",
+  211 |         },
+  212 |       );
+  213 | 
+  214 |       const shopName = config.shopname;
+  215 |       // generateFloristCategoryName() mixes a random florist phrase with a
+  216 |       // minute-granularity timestamp, so two calls in the same minute CAN
+  217 |       // collide. Parent and sub MUST be distinct (identical names jam the grid
+  218 |       // search + duplicate-popup flow), so regenerate the sub until it differs
+  219 |       // and hard-guarantee distinctness with a suffix fallback.
+  220 |       // Strip apostrophes/quotes — a name like "Mother's Day ..." breaks the
+  221 |       // storefront tile XPath (`normalize-space(.)='Mother's ...'` — the `'`
+  222 |       // terminates the XPath string literal, so the tile can never be matched;
+  223 |       // captureSubCategoriesUnderParent filters such names out for the same
+  224 |       // reason). Sanitising before entry keeps the webadmin value and the
+  225 |       // storefront assertion identical.
+  226 |       const sanitizeCategoryName = (n: string) => n.replace(/['"]/g, "").trim();
+  227 |       parentCategoryName = sanitizeCategoryName(
+  228 |         webadminCategoriesPage.generateFloristCategoryName(),
+  229 |       );
+  230 |       subCategoryName = sanitizeCategoryName(
+  231 |         webadminCategoriesPage.generateFloristCategoryName(),
+  232 |       );
+  233 |       for (let i = 0; i < 5 && subCategoryName === parentCategoryName; i++) {
+  234 |         subCategoryName = sanitizeCategoryName(
+  235 |           webadminCategoriesPage.generateFloristCategoryName(),
+  236 |         );
+  237 |       }
+  238 |       if (subCategoryName === parentCategoryName) {
+  239 |         subCategoryName = `${subCategoryName} Sub`;
+  240 |       }
+  241 |       // Product names mapped to the sub-category in Step 7 (captured live from
+  242 |       // the Selected Products grid) — spot-checked on the storefront in Step 11.
+  243 |       let mappedProductNames: string[] = [];
+  244 | 
+  245 |       await test.step("Step 1: Launch Hana POS and verify the login page is displayed → Expected: Login page with Username and Password fields", async () => {
+> 246 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  247 |         await loginPage.loginPageIsDisplayed();
+  248 |       });
+  249 | 
+  250 |       await test.step("Step 2: Log in with valid credentials → Expected: Login succeeds and the Hana POS dashboard is displayed", async () => {
+  251 |         await loginPage.loginToHanaDashboard(
+  252 |           config.username,
+  253 |           config.password,
+  254 |           config.environment,
+  255 |           config.dashboardUrl,
+  256 |         );
+  257 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  258 |       });
+  259 | 
+  260 |       await test.step("Step 3: Select the Automation Shop and open Web Admin → Expected: Web Admin home page displayed", async () => {
+  261 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  262 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  263 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  264 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  265 |       });
+  266 | 
+  267 |       await test.step("Step 4: Open the Categories tab and confirm the Automation Shop is selected → Expected: Web Categories list page displayed for the Automation Shop", async () => {
+  268 |         await webAdminHome.clickCategoriesTab();
+  269 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  270 |         await webAdminCategories.verifyWebAdminCategoriesPageTitle(
+  271 |           "Web Categories",
+  272 |         );
+  273 |         await webAdminCategories.verifyShopSelectedOnCategoriesPage(shopName);
+  274 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  275 |       });
+  276 | 
+  277 |       await test.step(`Step 5: Create a top-level PARENT category '${parentCategoryName}' → Expected: parent category saved and listed in the grid`, async () => {
+  278 |         await webAdminCategories.clickAddNewCategoryButton();
+  279 |         await webAdminCategories.verifyAddNewCategoryFormIsDisplayed();
+  280 |         await webAdminCategories.enterCategoryName(parentCategoryName);
+  281 |         await webAdminCategories.verifyCategoryNameEntered(parentCategoryName);
+  282 |         // Top-level category — Parent dropdown left at its default (no parent).
+  283 |         // "Display In Front Page" ships OFF and MUST be turned ON so the parent
+  284 |         // is published to the storefront and renders on the /collection page.
+  285 |         // Mirrors the Hana_T1877 proven ON sequence.
+  286 |         await webAdminCategories.verifyAddNewDisplayInFrontPageToggleIsOff();
+  287 |         await webAdminCategories.clickAddNewDisplayInFrontPageToggle();
+  288 |         await webAdminCategories.verifyAddNewDisplayInFrontPageToggleIsOn();
+  289 |         // clickCreateWebCategoryButton auto-fills the required Occasions
+  290 |         // (FD-381005 gate) so the Create POST commits.
+  291 |         await webAdminCategories.clickCreateWebCategoryButton();
+  292 |         try {
+  293 |           await webAdminCategories.verifyToastMessage(
+  294 |             "Category Details Saved.",
+  295 |             "Create Parent Category",
+  296 |           );
+  297 |         } catch (e) {
+  298 |           test.info().annotations.push({
+  299 |             type: "soft-skip",
+  300 |             description: `Create toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid presence probe.`,
+  301 |           });
+  302 |         }
+  303 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  304 |         await webAdminCategories.searchWebCategory(parentCategoryName);
+  305 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  306 |         const parentNames = await webAdminCategories.getAllCategoryNamesInGrid();
+  307 |         if (!parentNames.includes(parentCategoryName)) {
+  308 |           throw new Error(
+  309 |             `Parent create failed. Expected '${parentCategoryName}' in grid, got ${JSON.stringify(parentNames).slice(0, 240)}`,
+  310 |           );
+  311 |         }
+  312 |       });
+  313 | 
+  314 |       await test.step(`Step 6: Create a SUB category '${subCategoryName}' and map it to the parent '${parentCategoryName}' → Expected: sub-category saved under the parent and listed in the grid`, async () => {
+  315 |         await webAdminCategories.clickAddNewCategoryButton();
+  316 |         await webAdminCategories.verifyAddNewCategoryFormIsDisplayed();
+  317 |         await webAdminCategories.enterCategoryName(subCategoryName);
+  318 |         await webAdminCategories.verifyCategoryNameEntered(subCategoryName);
+  319 |         await webAdminCategories.selectParentCategory(parentCategoryName);
+  320 |         await webAdminCategories.verifyParentCategorySelected(parentCategoryName);
+  321 |         await webAdminCategories.clickCreateWebCategoryButton();
+  322 |         try {
+  323 |           await webAdminCategories.verifyToastMessage(
+  324 |             "Category Details Saved.",
+  325 |             "Create Sub Category",
+  326 |           );
+  327 |         } catch (e) {
+  328 |           test.info().annotations.push({
+  329 |             type: "soft-skip",
+  330 |             description: `Create toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid presence probe.`,
+  331 |           });
+  332 |         }
+  333 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  334 |         await webAdminCategories.clearSearchWebCategory();
+  335 |         await webAdminCategories.searchWebCategory(subCategoryName);
+  336 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  337 |         const subNames = await webAdminCategories.getAllCategoryNamesInGrid();
+  338 |         if (!subNames.includes(subCategoryName)) {
+  339 |           throw new Error(
+  340 |             `Sub-category create failed. Expected '${subCategoryName}' in grid, got ${JSON.stringify(subNames).slice(0, 240)}`,
+  341 |           );
+  342 |         }
+  343 |       });
+  344 | 
+  345 |       await test.step(`Step 7: Open the sub-category's Manage Products, SELECT ALL products in the first (All Products) grid, map them to '${subCategoryName}', then Organize to publish → Expected: every selectable product in the first grid is mapped under the sub-category`, async () => {
+  346 |         // Reach the Merchandise/AssignProduct screen via the sub-category's
+```

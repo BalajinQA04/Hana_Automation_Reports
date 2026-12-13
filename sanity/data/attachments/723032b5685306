@@ -1,0 +1,194 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3368_Recent_Orders_Action_Menu_Follow_Up_Functionality.spec.ts >> Hana_T3368 | HANA-TC-3368 | Recent Orders -> Action Menu -> Follow Up - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3368_Recent_Orders_Action_Menu_Follow_Up_Functionality.spec.ts:34:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let config: TestConfig;
+  11  | let loginPage: LoginPage;
+  12  | let hanadashboardpage: HanaDashboardPage;
+  13  | let RecentOrdersPage: recentOrdersPage;
+  14  | 
+  15  | test.beforeAll(() => {
+  16  |   testData = DataProvider.getTestDataFromJson(
+  17  |     "testData/recentOrdersTestData.json"
+  18  |   );
+  19  | });
+  20  | 
+  21  | test.beforeEach(async ({ page }) => {
+  22  |   config = new TestConfig();
+  23  |   loginPage = new LoginPage(page);
+  24  |   hanadashboardpage = new HanaDashboardPage(page);
+  25  |   RecentOrdersPage = new recentOrdersPage(page);
+  26  |   await allure.feature("Recent Orders -> Action Menu");
+  27  |   await allure.story("Action Menu - Follow Up - Functionality");
+  28  | });
+  29  | 
+  30  | test.afterEach(async ({ context }) => {
+  31  |   await context.close();
+  32  | });
+  33  | 
+  34  | test(
+  35  |   "Hana_T3368 | HANA-TC-3368 | Recent Orders -> Action Menu -> Follow Up - Functionality",
+  36  |   {
+  37  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@actionmenu"],
+  38  |   },
+  39  |   async ({ page }) => {
+  40  |     test.info().annotations.push(
+  41  |       { type: "manual-case", description: "HANA-TC-3368" },
+  42  |       { type: "traceability", description: "AIO-37989..AIO-37998" },
+  43  |       {
+  44  |         type: "precondition",
+  45  |         description:
+  46  |           "Creates a follow-up event on the live calendar with a QA-marker title ('QA-TEST - do not action') per the AIO cleanup note (deletion is not automatable).",
+  47  |       }
+  48  |     );
+  49  | 
+  50  |     let targetInvoice = "";
+  51  | 
+  52  |     // AIO-37989 | Step 1: Launch Hana POS
+  53  |     await test.step("AIO-37989 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 54  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  55  |     });
+  56  | 
+  57  |     // AIO-37990 | Step 2: Login
+  58  |     await test.step("AIO-37990 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  59  |       await loginPage.loginToHanaDashboard(
+  60  |         config.username,
+  61  |         config.password,
+  62  |         config.environment,
+  63  |         config.dashboardUrl
+  64  |       );
+  65  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  66  |     });
+  67  | 
+  68  |     // AIO-37991 | Step 3: Orders -> Recent Orders
+  69  |     await test.step("AIO-37991 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  70  |       await hanadashboardpage.clickOrdersMenu();
+  71  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  72  |     });
+  73  | 
+  74  |     // AIO-37992 | Step 4: Select shop with orders
+  75  |     await test.step(`AIO-37992 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  76  |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  77  |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  78  |     });
+  79  | 
+  80  |     // AIO-37993 | Step 5: Open the order Action menu
+  81  |     await test.step("AIO-37993 | Step 5: Click the Action (bars) icon on an order row → Expected: The order Action menu opens, listing the available actions", async () => {
+  82  |       targetInvoice = await RecentOrdersPage.getFirstRowInvoiceNumber();
+  83  |       await RecentOrdersPage.clickActionMenuForTheInvoiceNumber(targetInvoice);
+  84  |       await RecentOrdersPage.verifyOrderActionMenuOpened();
+  85  |     });
+  86  | 
+  87  |     // AIO-37994 | Step 6: Follow Up window opens with the expected fields
+  88  |     await test.step(`AIO-37994 | Step 6: Click Follow Up in the Action menu → Expected: a Follow Up window opens with fields for ${testData.filter.followUpFields.join(", ")} and a Follow Up submit button`, async () => {
+  89  |       await RecentOrdersPage.clickFollowUpOnActionMenu();
+  90  |       await RecentOrdersPage.verifyFollowUpWindowDisplayed(
+  91  |         testData.filter.followUpFields
+  92  |       );
+  93  |     });
+  94  | 
+  95  |     // AIO-37995 | Step 7: Enter a QA-marker title and description
+  96  |     await test.step(`AIO-37995 | Step 7: Enter a clearly identifiable test title ("${testData.filter.followUpTitle}") and a description → Expected: the title and description are entered`, async () => {
+  97  |       await RecentOrdersPage.fillFollowUpTitleAndDescription(
+  98  |         testData.filter.followUpTitle,
+  99  |         testData.filter.followUpDescription
+  100 |       );
+  101 |     });
+  102 | 
+  103 |     // AIO-37996 | Step 8: Start/End default to today (pre-populated)
+  104 |     await test.step("AIO-37996 | Step 8: Set the start and end date and time → Expected: the start and end date and time are set (the window pre-populates today's date and time in all four fields, which is retained)", async () => {
+  105 |       await RecentOrdersPage.verifyFollowUpStartEndDateTimeSet();
+  106 |     });
+  107 | 
+  108 |     // AIO-37997 | Step 9: Submit -> follow-up saved + window closes.
+  109 |     // The save is gated by Google Calendar integration: AddEvent() early-returns
+  110 |     // (no save, window stays open) when the shop is NOT integrated. On an
+  111 |     // integrated shop the follow-up saves and the window closes.
+  112 |     await test.step("AIO-37997 | Step 9: Click the Follow Up (Create Follow Up) button → Expected: the follow-up is saved for the order and the window closes (requires a Google-Calendar-integrated shop)", async () => {
+  113 |       const integrated =
+  114 |         await RecentOrdersPage.isSelectedShopGoogleCalendarIntegrated();
+  115 |       await RecentOrdersPage.clickCreateFollowUp();
+  116 |       if (integrated) {
+  117 |         await RecentOrdersPage.verifyFollowUpWindowClosed();
+  118 |       } else {
+  119 |         // Deterministic non-integrated behaviour: the save is a verified no-op
+  120 |         // and the window remains open. Assert that reality strictly and flag the
+  121 |         // positive save+close path as requiring an integrated shop.
+  122 |         await RecentOrdersPage.verifyFollowUpWindowRemainsOpen();
+  123 |         test.info().annotations.push({
+  124 |           type: "manual-only",
+  125 |           description:
+  126 |             "AIO-37997: the 'follow-up saved + window closes' outcome requires the shop to be integrated with Google Calendar. No shop accessible to the automation login is integrated (Automation Shop 2061 IsIntegrated=false), so AddEvent() early-returns and the save is a verified no-op here. Re-validate the positive save+close path on a Google-Calendar-integrated shop.",
+  127 |         });
+  128 |       }
+  129 |     });
+  130 | 
+  131 |     // AIO-37998 | Step 10: Cleanup note
+  132 |     await test.step("AIO-37998 | Step 10: Cleanup → Expected: the test follow-up is removed, or is identifiable as a QA entry if it cannot be deleted", async () => {
+  133 |       const integrated =
+  134 |         await RecentOrdersPage.isSelectedShopGoogleCalendarIntegrated();
+  135 |       test.info().annotations.push({
+  136 |         type: "manual-only",
+  137 |         description: integrated
+  138 |           ? "AIO-37998: on an integrated shop the created follow-up is left on the calendar with the QA-marker title 'QA-TEST - do not action' — the follow-up/calendar delete UI is not automated here."
+  139 |           : "AIO-37998: no follow-up was persisted (save no-op on the non-integrated Automation Shop), so no cleanup is required.",
+  140 |       });
+  141 |     });
+  142 |   }
+  143 | );
+  144 | 
+```

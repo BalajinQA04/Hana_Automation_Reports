@@ -1,0 +1,220 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3149_WebAdmin_Products_EditProduct_ProductSourceAssignment_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Product Source Assignment - Functionality >> Hana_T3149 | HANA-TC-3149 | Assigning Product Source = Hana auto-saves, persists after re-opening the product, and restores to the original value
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3149_WebAdmin_Products_EditProduct_ProductSourceAssignment_Functionality_Test.spec.ts:39:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3149 | HANA-TC-3149
+  3   |  * Web Admin > Products > Edit Product > Basic Details > Product Source
+  4   |  * Assignment — Functionality.
+  5   |  *
+  6   |  * Selects the Product Source (#ddlProductSourceType) = "Hana", proves it saves
+  7   |  * (Update → SaveProductDetails API 200) and persists after the product is
+  8   |  * re-opened, then restores the original selection. Self-cleaning.
+  9   |  *
+  10  |  * AIO-gap: AIO-36486 expects four sources (EFNB / FSN / Hana / KFG). On the
+  11  |  * Automation Shop only "Hana" is configured, so the spec asserts the actual
+  12  |  * configured sources (which must include "Hana") rather than the fixed list of
+  13  |  * four — the missing sources are tenant data, not an app defect.
+  14  |  *
+  15  |  * Source AIO range: 36482..36489.
+  16  |  * Author: Balaji N
+  17  |  */
+  18  | import { test } from "../../fixtures/hanaPosFixtures";
+  19  | import { expect } from "@playwright/test";
+  20  | import { allure } from "allure-playwright";
+  21  | import { DataProvider } from "../../../utilities/dataprovider";
+  22  | 
+  23  | const testData: any = DataProvider.getTestDataFromJson(
+  24  |   "testData/webAdminProductFilterTestData.json",
+  25  | );
+  26  | const SHARED_TAGS = testData.common.tags as string[];
+  27  | const NEW_SOURCE = testData.productSourceAssignment.value as string;
+  28  | 
+  29  | test.describe("Web Admin - Products - Edit Product - Product Source Assignment - Functionality", () => {
+  30  |   test.beforeEach(async () => {
+  31  |     await allure.feature("Web Admin - Products");
+  32  |     await allure.story("Edit Product - Product Source Assignment - Functionality");
+  33  |   });
+  34  | 
+  35  |   test.afterEach(async ({ teardownHanaPos }) => {
+  36  |     await teardownHanaPos();
+  37  |   });
+  38  | 
+  39  |   test(
+  40  |     "Hana_T3149 | HANA-TC-3149 | Assigning Product Source = Hana auto-saves, persists after re-opening the product, and restores to the original value",
+  41  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  42  |     async ({
+  43  |       page,
+  44  |       config,
+  45  |       loginPage,
+  46  |       hanaDashboardPage,
+  47  |       webAdminHome,
+  48  |       webAdminProducts,
+  49  |     }) => {
+  50  |       test.info().annotations.push(
+  51  |         { type: "manual-case", description: "HANA-TC-3149" },
+  52  |         { type: "traceability", description: "AIO-36482..36489" },
+  53  |         {
+  54  |           type: "aio-gap",
+  55  |           description:
+  56  |             "AIO-36486 expects 4 Product Source options (EFNB/FSN/Hana/KFG). The Automation Shop has only 'Hana' configured; the spec asserts the actual configured sources include 'Hana' rather than the fixed list of four (missing sources are tenant data, not a defect).",
+  57  |         },
+  58  |       );
+  59  |       const shopName = config.shopname;
+  60  |       let productName = "";
+  61  |       let original = "";
+  62  |       let touched = false;
+  63  | 
+  64  |       await test.step("AIO-36482 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 65  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  66  |         await loginPage.loginPageIsDisplayed();
+  67  |       });
+  68  | 
+  69  |       await test.step("AIO-36483 | Step 2: Enter credentials and click Login → Expected: Web Admin home / Dashboard is displayed", async () => {
+  70  |         await loginPage.loginToHanaDashboard(
+  71  |           config.username,
+  72  |           config.password,
+  73  |           config.environment,
+  74  |           config.dashboardUrl,
+  75  |         );
+  76  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  77  |       });
+  78  | 
+  79  |       await test.step("AIO-36484 | Step 3: Navigate to Configuration > Products → Expected: Products listing is displayed", async () => {
+  80  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  81  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  82  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  83  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  84  |         await webAdminHome.clickOnProductsMenu();
+  85  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  86  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  87  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  88  |       });
+  89  | 
+  90  |       await test.step("AIO-36485 | Step 4: Edit a product and note the current Product Source for restoration → Expected: the Basic Details tab opens with the Product Source dropdown visible", async () => {
+  91  |         productName = await webAdminProducts.openFirstProductForEditFromGrid();
+  92  |         original = await webAdminProducts.getProductSourceOnBasicDetailsTab();
+  93  |         console.log(
+  94  |           `ℹ️ Editing '${productName}'; original Product Source = "${original}".`,
+  95  |         );
+  96  |       });
+  97  | 
+  98  |       await test.step("AIO-36486 | Step 5: Open the Product Source dropdown → Expected: configured sources are present and selectable (AIO expects EFNB/FSN/Hana/KFG; Automation Shop has 'Hana')", async () => {
+  99  |         const sources =
+  100 |           await webAdminProducts.getProductSourceOptionsOnBasicDetailsTab();
+  101 |         console.log(`ℹ️ Configured Product Sources: ${JSON.stringify(sources)}.`);
+  102 |         expect(sources).toContain(NEW_SOURCE);
+  103 |       });
+  104 | 
+  105 |       try {
+  106 |         await test.step(`AIO-36487 | Step 6: Select "${NEW_SOURCE}" from the list → Expected: the Product Source field shows ${NEW_SOURCE}`, async () => {
+  107 |           touched = true;
+  108 |           await webAdminProducts.selectProductSourceOnBasicDetailsTab(NEW_SOURCE);
+  109 |           await webAdminProducts.verifyProductSourceOnBasicDetailsTab(NEW_SOURCE);
+  110 |         });
+  111 | 
+  112 |         await test.step("AIO-36488 | Step 7: Click the Update button → Expected: the product saves (SaveProductDetails API 200) and the Product Source persists after the product is re-opened", async () => {
+  113 |           await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  114 |           await allure.attachment(
+  115 |             "AIO-36488 Update Product API response",
+  116 |             webAdminProducts.getLastUpdateProductApiResponse(),
+  117 |             "text/plain",
+  118 |           );
+  119 |           await webAdminHome.clickOnProductsMenu();
+  120 |           await webAdminProducts.waitForPageToBeStableReadyState();
+  121 |           await webAdminProducts.searchWebProduct(productName);
+  122 |           await webAdminProducts.openProductForEditFromGrid(productName);
+  123 |           await webAdminProducts.verifyProductSourceOnBasicDetailsTab(NEW_SOURCE);
+  124 |         });
+  125 |       } finally {
+  126 |         await test.step(`AIO-36489 | Step 8: Cleanup — restore the original Product Source ("${original}") and Update`, async () => {
+  127 |           if (touched) {
+  128 |             try {
+  129 |               await webAdminHome.clickOnProductsMenu();
+  130 |               await webAdminProducts.waitForPageToBeStableReadyState();
+  131 |               await webAdminProducts.searchWebProduct(productName);
+  132 |               await webAdminProducts.openProductForEditFromGrid(productName);
+  133 |               await webAdminProducts.selectProductSourceOnBasicDetailsTab(
+  134 |                 original,
+  135 |               );
+  136 |               await webAdminProducts.verifyProductSourceOnBasicDetailsTab(
+  137 |                 original,
+  138 |               );
+  139 |               await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  140 |             } catch (e) {
+  141 |               console.warn(
+  142 |                 `⚠️ Product Source cleanup: ${e instanceof Error ? e.message : e}`,
+  143 |               );
+  144 |             }
+  145 |           }
+  146 |         });
+  147 |       }
+  148 |     },
+  149 |   );
+  150 | });
+  151 | 
+```

@@ -1,0 +1,175 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3163_WebAdmin_Products_Storefront_PDP_VariantSelectorPriceChange_Functionality_Test.spec.ts >> Web Admin - Products - Storefront - PDP Variant Selector Price Change - Functionality >> Hana_T3163 | HANA-TC-3163 | Selecting a different variant on the storefront PDP updates the displayed price to that variant's price
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3163_WebAdmin_Products_Storefront_PDP_VariantSelectorPriceChange_Functionality_Test.spec.ts:38:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3163 | HANA-TC-3163
+  3   |  * Web Admin > Products > Storefront > PDP Variant Selector Price Change —
+  4   |  * Functionality.
+  5   |  *
+  6   |  * Verifies that a multi-variant product's storefront PDP shows a variant selector
+  7   |  * with the default variant pre-selected and its price, and that selecting a
+  8   |  * different variant updates the displayed price to that variant's Web-Admin price.
+  9   |  *
+  10  |  * Precondition: the existing web product "Test Automation" (4046632) has 3 active
+  11  |  * variants with distinct prices — Item Deluxe $95.00 / Elegant $170.00 /
+  12  |  * Wonderfull $230.00 (MCP-verified live 2026-09-25). No product creation needed.
+  13  |  * Run HEADED (storefront WAF-blocks headless).
+  14  |  *
+  15  |  * Source AIO range: 36941..36946. Author: Balaji N
+  16  |  */
+  17  | import { test } from "../../fixtures/hanaPosFixtures";
+  18  | import { allure } from "allure-playwright";
+  19  | import { DataProvider } from "../../../utilities/dataprovider";
+  20  | import { productPage } from "../../../pageObjects_Website/productPage";
+  21  | 
+  22  | const testData: any = DataProvider.getTestDataFromJson(
+  23  |   "testData/webAdminEditProductTestData.json",
+  24  | );
+  25  | const SHARED_TAGS = testData.common.tags as string[];
+  26  | const V = testData.t3163_variantPrice;
+  27  | 
+  28  | test.describe("Web Admin - Products - Storefront - PDP Variant Selector Price Change - Functionality", () => {
+  29  |   test.beforeEach(async () => {
+  30  |     await allure.feature("Web Admin - Products");
+  31  |     await allure.story("Storefront - PDP Variant Selector Price Change - Functionality");
+  32  |   });
+  33  | 
+  34  |   test.afterEach(async ({ teardownHanaPos }) => {
+  35  |     await teardownHanaPos();
+  36  |   });
+  37  | 
+  38  |   test(
+  39  |     "Hana_T3163 | HANA-TC-3163 | Selecting a different variant on the storefront PDP updates the displayed price to that variant's price",
+  40  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  41  |     async ({
+  42  |       page,
+  43  |       config,
+  44  |       loginPage,
+  45  |       hanaDashboardPage,
+  46  |       webAdminHome,
+  47  |       webAdminProducts,
+  48  |     }) => {
+  49  |       test.info().annotations.push(
+  50  |         { type: "manual-case", description: "HANA-TC-3163" },
+  51  |         { type: "traceability", description: "AIO-36941..36946" },
+  52  |       );
+  53  |       const shopName = config.shopname;
+  54  |       const storefront = config.automationshop_website_url;
+  55  |       const productObj = new productPage(page);
+  56  | 
+  57  |       await test.step("AIO-36941 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 58  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  59  |         await loginPage.loginPageIsDisplayed();
+  60  |       });
+  61  | 
+  62  |       await test.step("AIO-36942 | Step 2: Enter valid credentials and click Login → Expected: Web Admin home / Dashboard is displayed", async () => {
+  63  |         await loginPage.loginToHanaDashboard(
+  64  |           config.username,
+  65  |           config.password,
+  66  |           config.environment,
+  67  |           config.dashboardUrl,
+  68  |         );
+  69  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  70  |       });
+  71  | 
+  72  |       await test.step("AIO-36943 | Step 3: Navigate to Configuration > Products → Expected: The Products listing page is displayed", async () => {
+  73  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  74  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  75  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  76  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  77  |         await webAdminHome.clickOnProductsMenu();
+  78  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  79  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  80  |       });
+  81  | 
+  82  |       await test.step(`AIO-36944 | Step 4: Identify the multi-variant product '${V.productName}' and open its Edit form → Expected: the product opens with its variants (${V.defaultVariant} ${V.defaultPrice} / ${V.secondVariant} ${V.secondPrice})`, async () => {
+  83  |         await webAdminProducts.searchWebProduct(V.productName);
+  84  |         await webAdminProducts.openProductForEditFromGrid(V.productName);
+  85  |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(V.productName);
+  86  |       });
+  87  | 
+  88  |       await test.step(`AIO-36945 | Step 5: Open the storefront PDP → Expected: the variant selector lists the variants with the default '${V.defaultVariant}' pre-selected and price ${V.defaultPrice}`, async () => {
+  89  |         await productObj.gotoProductScreenResilient(
+  90  |           `${storefront.replace(/\/$/, "")}/${V.storefrontPdpPath}`,
+  91  |         );
+  92  |         // The selector lists the variants (default + the one we will switch to)
+  93  |         // and shows the default variant's price on load.
+  94  |         await productObj.verifyProductVariantOnProductDetailsPage(V.defaultVariant);
+  95  |         await productObj.verifyProductVariantOnProductDetailsPage(V.secondVariant);
+  96  |         await productObj.verifyProductPrice(V.defaultPrice);
+  97  |       });
+  98  | 
+  99  |       await test.step(`AIO-36946 | Step 6: Select the '${V.secondVariant}' variant → Expected: the displayed price updates to ${V.secondPrice}`, async () => {
+  100 |         await productObj.clickProductVariantOnProductDetailsPage(V.secondVariant);
+  101 |         await productObj.verifyProductPrice(V.secondPrice);
+  102 |       });
+  103 |     },
+  104 |   );
+  105 | });
+  106 | 
+```

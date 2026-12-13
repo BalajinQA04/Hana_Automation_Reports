@@ -1,0 +1,241 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1557_T1558_WebAdmin_Products_EditProduct_BestSellingOptionToggle_Suite.spec.ts >> Web Admin - Products - Edit Product - Options - Best Selling Toggle >> Hana_T1557 | OLD-TC-1557 | Edit Product - Options tab - verify Best Selling info tooltip, enable the Best Selling toggle (OFF -> ON), confirm it persists and shows the Best Seller grid badge
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1557_T1558_WebAdmin_Products_EditProduct_BestSellingOptionToggle_Suite.spec.ts:75:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  88  |         },
+  89  |       );
+  90  |       const product = await seedProductAndOpenOptions(
+  91  |         "OLD-TC-1557 precondition",
+  92  |         false, // baseline Best Selling OFF so the AIO 'enable' action is a real change
+  93  |       );
+  94  | 
+  95  |       await test.step("AIO-19390 | Step 7: Hover the info icon on the Best Selling Product option -> Expected: tooltip about the best selling products website section is displayed", async () => {
+  96  |         await webAdminProducts.hoverAndVerifyOptionsTabInfoTooltip(
+  97  |           BEST.controlId,
+  98  |           BEST.tooltip,
+  99  |           "Best Selling Product",
+  100 |         );
+  101 |       });
+  102 | 
+  103 |       await test.step("AIO-19391 | Step 8: Click the Best Selling Product toggle to enable it -> Expected: Best Selling Product toggle turns ON", async () => {
+  104 |         await webAdminProducts.setBestSellingProductToggle(true);
+  105 |         await webAdminProducts.verifyBestSellingProductToggle(true);
+  106 |       });
+  107 | 
+  108 |       await test.step("Update + persistence (added): save, reopen the grid and product -> Expected: 'Best Seller' badge shows on the row AND the toggle remains ON", async () => {
+  109 |         await saveAndReopenGrid(product);
+  110 |         await webAdminProducts.verifyProductBestSellerBadgeInGrid(
+  111 |           product.productName,
+  112 |           true,
+  113 |         );
+  114 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  115 |         await webAdminProducts.clickOnOptionsTabOnProductEditPage();
+  116 |         await webAdminProducts.verifyBestSellingProductToggle(true);
+  117 |       });
+  118 | 
+  119 |       await cleanupProduct(product);
+  120 |     },
+  121 |   );
+  122 | 
+  123 |   test(
+  124 |     "Hana_T1558 | OLD-TC-1558 | Edit Product - Options tab - verify Best Selling info tooltip, disable the Best Selling toggle (ON -> OFF), confirm it persists and the Best Seller grid badge is removed",
+  125 |     { tag: [...SHARED_TAGS, "@sanity"] },
+  126 |     async () => {
+  127 |       test.info().annotations.push(
+  128 |         { type: "manual-case", description: "OLD-TC-1558" },
+  129 |         { type: "traceability", description: "AIO-19393..19401" },
+  130 |         {
+  131 |           type: "manual-only",
+  132 |           description:
+  133 |             "AIO-19401 downstream clause 'Best Selling tag should NOT appear across the product " +
+  134 |             "on the website once the toggle is turned OFF' is a cross-surface storefront effect " +
+  135 |             "fully automated by HANA-TC-1971/1972; verified here at the Web Admin persistence + " +
+  136 |             "grid-badge level.",
+  137 |         },
+  138 |       );
+  139 |       const product = await seedProductAndOpenOptions(
+  140 |         "OLD-TC-1558 precondition",
+  141 |         true, // baseline Best Selling ON so the AIO 'disable' action is a real change
+  142 |       );
+  143 | 
+  144 |       await test.step("AIO-19399 | Step 7: Hover the info icon on the Best Selling Product option -> Expected: tooltip about the best selling products website section is displayed", async () => {
+  145 |         await webAdminProducts.hoverAndVerifyOptionsTabInfoTooltip(
+  146 |           BEST.controlId,
+  147 |           BEST.tooltip,
+  148 |           "Best Selling Product",
+  149 |         );
+  150 |       });
+  151 | 
+  152 |       await test.step("AIO-19400 | Step 8: Click the Best Selling Product toggle to disable it -> Expected: Best Selling Product toggle turns OFF", async () => {
+  153 |         await webAdminProducts.setBestSellingProductToggle(false);
+  154 |         await webAdminProducts.verifyBestSellingProductToggle(false);
+  155 |       });
+  156 | 
+  157 |       await test.step("Update + persistence (added): save, reopen the grid and product -> Expected: 'Best Seller' badge is ABSENT from the row AND the toggle remains OFF", async () => {
+  158 |         await saveAndReopenGrid(product);
+  159 |         await webAdminProducts.verifyProductBestSellerBadgeInGrid(
+  160 |           product.productName,
+  161 |           false,
+  162 |         );
+  163 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  164 |         await webAdminProducts.clickOnOptionsTabOnProductEditPage();
+  165 |         await webAdminProducts.verifyBestSellingProductToggle(false);
+  166 |       });
+  167 | 
+  168 |       await cleanupProduct(product);
+  169 |     },
+  170 |   );
+  171 | });
+  172 | 
+  173 | // ─────────────────────────────────────────────────────────────────────────────
+  174 | // Shared helpers (reference the module-level page objects assigned in beforeEach)
+  175 | // ─────────────────────────────────────────────────────────────────────────────
+  176 | 
+  177 | /** AIO steps 1-6: login, open Web Admin > Products, create a throwaway product
+  178 |  * with the requested Best Selling baseline, open it for edit and land on the
+  179 |  * Options tab with the baseline confirmed. */
+  180 | async function seedProductAndOpenOptions(
+  181 |   label: string,
+  182 |   baselineBestSelling: boolean,
+  183 | ): Promise<CreatedWebProduct> {
+  184 |   const shopName = config.shopname;
+  185 |   let product!: CreatedWebProduct;
+  186 | 
+  187 |   await test.step("AIO Steps 1-3: Launch Hana POS, log in and open Web Admin -> Expected: Web Admin Home is displayed", async () => {
+> 188 |     await posPage.goto(config.appUrl);
+      |                   ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  189 |     await loginPage.loginToHanaDashboard(
+  190 |       config.username,
+  191 |       config.password,
+  192 |       config.environment,
+  193 |       config.dashboardUrl,
+  194 |     );
+  195 |     await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  196 |     await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  197 |     await hanaDashboardPage.verifySelectedShop(shopName);
+  198 |     await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  199 |     await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  200 |   });
+  201 | 
+  202 |   await test.step(`AIO-Step 4: Open the Products page for '${shopName}' -> Expected: Products list is displayed`, async () => {
+  203 |     await webAdminHome.clickOnProductsMenu();
+  204 |     await webAdminProducts.waitForPageToBeStableReadyState();
+  205 |     await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  206 |     await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  207 |     await webAdminProducts.verifyProductGridHasMultipleRows();
+  208 |   });
+  209 | 
+  210 |   await test.step(`Precondition (added): create a throwaway product with Best Selling = ${baselineBestSelling ? "ON" : "OFF"} baseline`, async () => {
+  211 |     product = await createWebProduct(webAdminProducts, {
+  212 |       label,
+  213 |       store: true,
+  214 |       bestSelling: baselineBestSelling,
+  215 |     });
+  216 |   });
+  217 | 
+  218 |   await test.step("AIO-Step 5: Open the product for edit -> Expected: Edit Product form is displayed with Basic Details", async () => {
+  219 |     await posPage.goto(POS_PRODUCTS_URL);
+  220 |     await webAdminProducts.waitForPageToBeStableReadyState();
+  221 |     await webAdminProducts.searchWebProduct(product.productCode);
+  222 |     await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  223 |     await webAdminProducts.openProductForEditFromGrid(product.productName);
+  224 |     await webAdminProducts.verifyItemNameOnBasicDetailsTab(product.productName);
+  225 |   });
+  226 | 
+  227 |   await test.step(`AIO-Step 6: Click the Options tab -> Expected: Options panel is displayed with Best Selling = ${baselineBestSelling ? "ON" : "OFF"}`, async () => {
+  228 |     await webAdminProducts.clickOnOptionsTabOnProductEditPage();
+  229 |     await webAdminProducts.verifyBestSellingProductToggle(baselineBestSelling);
+  230 |   });
+  231 | 
+  232 |   return product;
+  233 | }
+  234 | 
+  235 | /** Saves the edit and reopens the Products grid narrowed to the product
+  236 |  * (persistence proof — the caller then asserts the grid badge + toggle). */
+  237 | async function saveAndReopenGrid(product: CreatedWebProduct): Promise<void> {
+  238 |   await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  239 |   await allure.attachment(
+  240 |     "Update Product API response",
+  241 |     webAdminProducts.getLastUpdateProductApiResponse(),
+  242 |     "text/plain",
+  243 |   );
+  244 |   await posPage.goto(POS_PRODUCTS_URL);
+  245 |   await webAdminProducts.waitForPageToBeStableReadyState();
+  246 |   await webAdminProducts.searchWebProduct(product.productCode);
+  247 |   await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  248 | }
+  249 | 
+  250 | /** Cleanup: delete the throwaway product from the grid. */
+  251 | async function cleanupProduct(product: CreatedWebProduct): Promise<void> {
+  252 |   await test.step("Cleanup (added): delete the test product", async () => {
+  253 |     await posPage.goto(POS_PRODUCTS_URL);
+  254 |     await webAdminProducts.waitForPageToBeStableReadyState();
+  255 |     await deleteWebProduct(webAdminProducts, product);
+  256 |   });
+  257 | }
+  258 | 
+```

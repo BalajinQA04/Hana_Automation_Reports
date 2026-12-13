@@ -1,0 +1,247 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminAddonTestcases\Hana_T2925_WebAdminAddOns_CreateQuantityAddon_Functionality.spec.ts >> Web Admin - Add-Ons - Create Quantity add-on >> Hana_T2925 | HANA-TC-2925 | Web Admin - Add-Ons - Create a Quantity-type add-on with one feature row
+- Location: tests\webadmin\webadminAddonTestcases\Hana_T2925_WebAdminAddOns_CreateQuantityAddon_Functionality.spec.ts:75:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2925_WebAdminAddOns_CreateQuantityAddon_Functionality
+  3   |  * Web Admin > Configuration > Add-Ons — create a Quantity-type add-on with one
+  4   |  * feature row. One testcase per class. Every AIO step ID is mirrored 1-to-1 as
+  5   |  * its own test.step (per [[feedback_aio_step_mirror_rule]] /
+  6   |  * [[feedback_aio_step_expected_result_mirror]]).
+  7   |  *
+  8   |  *   | TC         | AIO range        | Steps | Flow                                                             |
+  9   |  *   |------------|------------------|-------|------------------------------------------------------------------|
+  10  |  *   | Hana_T2925 | AIO-33259..33105 | 12    | Create Quantity add-on w/ one feature row (Standard 9.99/inv 50) |
+  11  |  *
+  12  |  * MCP-verified application facts (live, Automation Shop): Save is gated on
+  13  |  * Caption + Type + non-default image + >= 1 complete feature row (Name + Price +
+  14  |  * Item Code + SKU; Item/SKU unique within the form). Create toast = "Add-On
+  15  |  * Saved."; Deactivate toast = "Add-On Updated.". Per
+  16  |  * [[feedback_automation_shop_only]] this case uses ONLY Automation Shop; the
+  17  |  * QA-owned row is deactivated at the end.
+  18  |  *
+  19  |  * Author: Balaji N
+  20  |  * Date: 2026-06-24
+  21  |  */
+  22  | import { test, BrowserContext, Page } from "@playwright/test";
+  23  | import { allure } from "allure-playwright";
+  24  | import { faker } from "@faker-js/faker";
+  25  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  26  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  27  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  28  | import { webadminAddonsPage } from "../../../pageObjects_HanaPOS/webadminAddonsPage";
+  29  | import { TestConfig } from "../../../testConfig";
+  30  | import { DataProvider } from "../../../utilities/dataprovider";
+  31  | 
+  32  | let testData: any;
+  33  | let config: TestConfig;
+  34  | let posContext: BrowserContext;
+  35  | let posPage: Page;
+  36  | let loginPage: LoginPage;
+  37  | let hanaDashboardPage: HanaDashboardPage;
+  38  | let webAdminHome: webadminHomePage;
+  39  | let addons: webadminAddonsPage;
+  40  | 
+  41  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_addons"];
+  42  | 
+  43  | const uniqueSuffix = () => faker.number.int({ min: 10000, max: 99999 });
+  44  | const itemCode = (prefix: string) =>
+  45  |   `${prefix}${faker.string.alpha(2).toUpperCase()}${uniqueSuffix()}`;
+  46  | 
+  47  | test.describe("Web Admin - Add-Ons - Create Quantity add-on", () => {
+  48  |   test.describe.configure({ retries: 1 });
+  49  | 
+  50  |   test.beforeAll(() => {
+  51  |     testData = DataProvider.getTestDataFromJson(
+  52  |       "testData/webAdminAddonsTestData.json",
+  53  |     );
+  54  |   });
+  55  | 
+  56  |   test.beforeEach(async ({ browser }) => {
+  57  |     config = new TestConfig();
+  58  |     posContext = await browser.newContext();
+  59  |     posPage = await posContext.newPage();
+  60  |     loginPage = new LoginPage(posPage);
+  61  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  62  |     webAdminHome = new webadminHomePage(posPage);
+  63  |     addons = new webadminAddonsPage(posPage);
+  64  |     await allure.feature("Web Admin - Add-Ons");
+  65  |     await allure.owner("Balaji N");
+  66  |   });
+  67  | 
+  68  |   test.afterEach(async () => {
+  69  |     if (posContext) {
+  70  |       await posContext.close();
+  71  |       posContext = undefined as any;
+  72  |     }
+  73  |   });
+  74  | 
+  75  |   test(
+  76  |     "Hana_T2925 | HANA-TC-2925 | Web Admin - Add-Ons - Create a Quantity-type add-on with one feature row",
+  77  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  78  |     async () => {
+  79  |       test.info().annotations.push(
+  80  |         { type: "manual-case", description: "HANA-TC-2925" },
+  81  |         { type: "manual-case", description: "Hana_T2925" },
+  82  |         { type: "traceability", description: "AIO-33259..33105" },
+  83  |       );
+  84  |       test.setTimeout(300000);
+  85  |       await allure.story("Create Add-On — Quantity type with a single feature row");
+  86  | 
+  87  |       const td = testData.t2925_quantityAddon;
+  88  |       const caption = `${td.captionPrefix} ${uniqueSuffix()}`;
+  89  |       let saveApi: { status: number; body: string; result: string };
+  90  | 
+  91  |       await test.step("AIO-33259: Launch Hana-POS application (https://hanafloralpos3.com/Account/Login) — Login page should be displayed", async () => {
+> 92  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  93  |         await loginPage.loginPageIsDisplayed();
+  94  |       });
+  95  |       await test.step("AIO-33260: Enter username/password and click Login — Hana Dashboard page should be displayed", async () => {
+  96  |         await loginPage.loginToHanaDashboard(
+  97  |           config.username,
+  98  |           config.password,
+  99  |           config.environment,
+  100 |           config.dashboardUrl,
+  101 |         );
+  102 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  103 |         await hanaDashboardPage.selectShopOnHanaDashboard(config.shopname);
+  104 |         await hanaDashboardPage.verifySelectedShop(config.shopname);
+  105 |       });
+  106 |       await test.step("AIO-33099: Navigate to Configuration > WebAdmin > Add-Ons — Add-Ons page should display with listing grid and action buttons", async () => {
+  107 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  108 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  109 |         await webAdminHome.clickAddonsTab();
+  110 |         await addons.verifyAddonsListingPageReady();
+  111 |       });
+  112 |       await test.step("AIO-33100: Click the Add New button — the Add-On entry form opens", async () => {
+  113 |         await addons.clickAddNewAddonButton();
+  114 |         await addons.verifyAddNewAddonPageDisplayed();
+  115 |       });
+  116 |       await test.step(`AIO-33101: Type "${caption}" in the Caption input — the Caption field shows the typed value`, async () => {
+  117 |         await addons.enterCaption(caption);
+  118 |         await addons.verifyEnteredCaptionOnAddNewAddonPage(caption);
+  119 |       });
+  120 |       await test.step("AIO-33194: Select Quantity from the Type dropdown — the Type dropdown shows Quantity", async () => {
+  121 |         await addons.selectAddonType(td.type);
+  122 |         await addons.verifySelectedAddonType(td.type);
+  123 |       });
+  124 |       await test.step("AIO-33195: Attach the test image via the Add-On Image upload control — the image preview is displayed", async () => {
+  125 |         await addons.uploadAddonImage(testData.common.imageFile);
+  126 |         await addons.verifyAddonImagePreviewDisplayed();
+  127 |       });
+  128 |       await test.step(`AIO-33102: In the first Feature row type "${td.feature.name}" in the Name input — the Feature Name field shows the typed value`, async () => {
+  129 |         await addons.enterAddonName(td.feature.name);
+  130 |         await addons.verifyEnteredAddonNameOnAddNewAddonPage(td.feature.name);
+  131 |       });
+  132 |       await test.step(`AIO-33196: In the first Feature row type Price ${td.feature.price} and Inventory ${td.feature.inventory} — the Feature row shows the typed Price and Inventory`, async () => {
+  133 |         await addons.enterAddonPrice(td.feature.price);
+  134 |         await addons.verifyEnteredAddonPriceOnAddNewAddonPage(td.feature.price);
+  135 |         await addons.enterFeatureInventory(td.feature.inventory);
+  136 |         await addons.verifyFeatureInventory(td.feature.inventory);
+  137 |         // Framework-required to persist the feature row: Item Code (typed) +
+  138 |         // SKU Code (auto-generated by tabbing out of Item Code).
+  139 |         await addons.enterAddonItemCode(itemCode("QTY"));
+  140 |         await addons.autoGenerateSkuFromItemCode();
+  141 |       });
+  142 |       await test.step("AIO-33103: Click the Create Add-On button — toast 'Add-On Management / Add-On Saved.' appears and the listing grid is shown", async () => {
+  143 |         saveApi = await addons.clickCreateAndCaptureApi();
+  144 |         await addons.verifyToasterMessage(testData.common.toastSaved);
+  145 |         await addons.verifyAddonsListingPageReady();
+  146 |       });
+  147 |       await test.step("Capture API response (added): SaveOrUpdateFeatureDetailsV3 returns HTTP 200 with result 'S' (Saved)", async () => {
+  148 |         await addons.verifySaveOrUpdateApiResponse(saveApi, "S");
+  149 |         await allure.attachment(
+  150 |           "AIO-33103 - SaveOrUpdateFeatureDetailsV3 response",
+  151 |           saveApi.body,
+  152 |           "application/json",
+  153 |         );
+  154 |       });
+  155 |       await test.step(`AIO-33104: Verify the new row in the grid and reopen it — grid shows "${caption}" Type Quantity; edit shows Name ${td.feature.name}, Price ${td.feature.price}, Inventory ${td.feature.inventory}`, async () => {
+  156 |         await addons.selectRecordsPerPage();
+  157 |         await addons.verifyAddonCaptionPresentInGrid(caption);
+  158 |         await addons.verifyAddonTypeInGrid(caption, td.type);
+  159 |         await addons.clickEditIconForAddon(caption);
+  160 |         await addons.verifyEnteredAddonNameOnAddNewAddonPage(td.feature.name);
+  161 |         await addons.verifyEnteredAddonPriceOnAddNewAddonPage(td.feature.price);
+  162 |         await addons.verifyFeatureInventory(td.feature.inventory);
+  163 |         await addons.clickBackButton();
+  164 |       });
+  165 |       await test.step("AIO-33105: Cleanup — deactivate the QA row via the Active toggle and confirm the prompt — row leaves the active grid (toast 'Add-On Updated.')", async () => {
+  166 |         await addons.clickActiveToggleByCaption(caption);
+  167 |         await addons.verifyDeactivateConfirmationPrompt(
+  168 |           testData.common.deactivateConfirmText,
+  169 |         );
+  170 |         await addons.confirmDeactivation();
+  171 |         await addons.verifyToasterMessage(testData.common.toastUpdated);
+  172 |         await addons.verifyAddonCaptionAbsentInGrid(caption);
+  173 |       });
+  174 |     },
+  175 |   );
+  176 | });
+  177 | 
+```

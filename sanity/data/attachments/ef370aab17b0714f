@@ -1,0 +1,181 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2721_WebAdmin_Settings_Close_Store_Add_Mixed_Toggles_Functionality_Test.spec.ts >> Web Admin - Settings - Close Store - Add Mixed Toggles >> Hana_T2721 | HANA-TC-2721 | Close Store Add new entry with mixed toggle states
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2721_WebAdmin_Settings_Close_Store_Add_Mixed_Toggles_Functionality_Test.spec.ts:62:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2721 | HANA-TC-2721
+  3   |  * Web Admin > Settings > Business Hours > Close Store — Add new entry with mixed toggle states (Functionality)
+  4   |  *
+  5   |  * Opens the Add Store Holiday dialog, picks a future date, types a Description,
+  6   |  * switches the two Delivery toggles (Web + Store) OFF, leaves the two Pickup
+  7   |  * toggles ON, and saves. Verifies the dialog closes, a "Details Saved." success
+  8   |  * toast shows, and the new row shows Web Delivery + Store Delivery unchecked and
+  9   |  * Web Pickup + Store Pickup checked. Deletes the new row in cleanup.
+  10  |  *
+  11  |  * Source AIO steps: (HANA-TC-2721) Step 31120..31124. Runs on the live
+  12  |  * Automation Shop tenant (repo-default environment). Toggle→grid mapping
+  13  |  * MCP-verified live 2026-10-14.
+  14  |  *
+  15  |  * Author: Balaji N
+  16  |  */
+  17  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  18  | import { allure } from "allure-playwright";
+  19  | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  20  | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  21  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  22  | import { TestConfig } from "../../../../../testConfig";
+  23  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  24  | 
+  25  | let config: TestConfig;
+  26  | let posContext: BrowserContext;
+  27  | let posPage: Page;
+  28  | let loginPage: LoginPage;
+  29  | let hanaDashboardPage: HanaDashboardPage;
+  30  | let webAdminSettings: webadminSettingsPage;
+  31  | let testData: any;
+  32  | 
+  33  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_businesshours", "@webadmin_settings"];
+  34  | 
+  35  | test.beforeAll(() => {
+  36  |   testData = DataProvider.getTestDataFromJson(
+  37  |     "testData/webadminCloseStoreTestData.json",
+  38  |   );
+  39  | });
+  40  | 
+  41  | test.describe("Web Admin - Settings - Close Store - Add Mixed Toggles", () => {
+  42  |   test.beforeEach(async ({ browser }) => {
+  43  |     config = new TestConfig();
+  44  |     posContext = await browser.newContext();
+  45  |     posPage = await posContext.newPage();
+  46  |     loginPage = new LoginPage(posPage);
+  47  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  48  |     webAdminSettings = new webadminSettingsPage(posPage);
+  49  |     await allure.feature("Web Admin - Settings - Business Hours - Close Store");
+  50  |     await allure.story(
+  51  |       "Close Store Add with mixed channel toggle states persists each toggle exactly",
+  52  |     );
+  53  |   });
+  54  | 
+  55  |   test.afterEach(async () => {
+  56  |     if (posContext) {
+  57  |       await posContext.close();
+  58  |       posContext = undefined as any;
+  59  |     }
+  60  |   });
+  61  | 
+  62  |   test(
+  63  |     "Hana_T2721 | HANA-TC-2721 | Close Store Add new entry with mixed toggle states",
+  64  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  65  |     async () => {
+  66  |       test.info().annotations.push(
+  67  |         { type: "manual-case", description: "HANA-TC-2721" },
+  68  |         { type: "traceability", description: "HANA-TC-2721 Step 31120..31124" },
+  69  |       );
+  70  |       // LOW-TRAFFIC shop — Automation Shop's Close Store dates are saturated
+  71  |       // (app blocks duplicate dates at validation); sisterchicks stays free.
+  72  |       const shopName = config.closeStoreShopName;
+  73  |       const successToast = testData.validation.addToggles.successToast;
+  74  |       const description = testData.validation.addToggles.mixed.description;
+  75  | 
+  76  |       await test.step("AIO-31120 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 77  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  78  |         await loginPage.loginPageIsDisplayed();
+  79  |       });
+  80  | 
+  81  |       await test.step("AIO-31121 | Step 2: Enter valid credentials and click Login → Expected: Hana Dashboard is displayed", async () => {
+  82  |         await loginPage.loginToHanaDashboard(
+  83  |           config.username,
+  84  |           config.password,
+  85  |           config.environment,
+  86  |           config.dashboardUrl,
+  87  |         );
+  88  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  89  |       });
+  90  | 
+  91  |       await test.step(`AIO-31122 | Step 3: Navigate to Close Store and select shop "${shopName}" → Expected: Close Store page is displayed`, async () => {
+  92  |         await webAdminSettings.navigateToCloseStorePage(config.appUrl);
+  93  |         await webAdminSettings.selectShopOnCloseStorePage(shopName);
+  94  |         await webAdminSettings.verifyCloseStorePageTableGridDisplayed();
+  95  |         await webAdminSettings.deleteCloseStoreIfPresent(description);
+  96  |       });
+  97  | 
+  98  |       await test.step("AIO-31123 | Step 4: Click Add new → Expected: The Add Store Holiday dialog opens", async () => {
+  99  |         await webAdminSettings.clickAddNewCloseStoreButton();
+  100 |         await webAdminSettings.verifyAddStoreHolidayPopupDisplayed();
+  101 |       });
+  102 | 
+  103 |       try {
+  104 |         await test.step('AIO-31124 | Step 5: Pick a future date, type a Description, switch both Delivery toggles OFF (keep Pickup ON) and Save → Expected: Dialog closes, "Details Saved." toast, new row shows Web/Store Delivery unchecked and Web/Store Pickup checked', async () => {
+  105 |           const result =
+  106 |             await webAdminSettings.addCloseStoreHolidayWithToggles(description, {
+  107 |               webDelivery: false,
+  108 |               webPickup: true,
+  109 |               storeDelivery: false,
+  110 |               storePickup: true,
+  111 |             });
+  112 |           await webAdminSettings.verifyAddStoreHolidayDialogClosed();
+  113 |           expect(
+  114 |             result.toast,
+  115 |             `Add should succeed with a "${successToast}" toast. Actual: "${result.toast}".`,
+  116 |           ).toContain(successToast);
+  117 |           await webAdminSettings.verifyCloseStoreRowPresent(description);
+  118 |           await webAdminSettings.verifyCloseStoreRowChannelStates(description, {
+  119 |             webDelivery: false,
+  120 |             webPickup: true,
+  121 |             storeDelivery: false,
+  122 |             storePickup: true,
+  123 |           });
+  124 |         });
+  125 |       } finally {
+  126 |         await webAdminSettings.deleteCloseStoreIfPresent(description);
+  127 |       }
+  128 |     },
+  129 |   );
+  130 | });
+  131 | 
+```

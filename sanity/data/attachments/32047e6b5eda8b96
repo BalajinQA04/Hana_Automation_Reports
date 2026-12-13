@@ -1,0 +1,187 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3136_WebAdmin_Products_EditProduct_DeliveryMethodsTab_DeliveryChannelToggle_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Delivery Methods Tab - Delivery Channel Toggle - Functionality >> Hana_T3136 | HANA-TC-3136 | The Delivery toggle flips, auto-saves, survives a tab round-trip, and restores to its original state
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3136_WebAdmin_Products_EditProduct_DeliveryMethodsTab_DeliveryChannelToggle_Functionality_Test.spec.ts:37:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e10]:
+      - generic [ref=e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+        - generic [ref=e18]:
+          - textbox "Username" [ref=e20]
+          - textbox "Password" [ref=e22]
+          - generic [ref=e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e32]:
+        - img "Hana Software" [ref=e33]
+        - generic [ref=e34]:
+          - text: Need Help?
+          - paragraph [ref=e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3136 | HANA-TC-3136
+  3   |  * Web Admin > Products > Edit Product > Delivery Methods Tab > Delivery Channel
+  4   |  * Toggle — Functionality.
+  5   |  *
+  6   |  * Flips the Delivery toggle to the opposite of its current state, proves it
+  7   |  * auto-saves and survives a Basic Details ↔ Delivery Methods round-trip, then
+  8   |  * restores the original state.
+  9   |  *
+  10  |  * MCP-verified live 2026-09-24: #ChkDelivery is a mainProdAutoSave switch
+  11  |  * (label.switch > .slider); a trusted slider click flips + persists it.
+  12  |  * Self-cleaning: the captured original state is restored in teardown.
+  13  |  *
+  14  |  * Source AIO range: 37265..37271.
+  15  |  * Author: Balaji N
+  16  |  */
+  17  | import { test } from "../../fixtures/hanaPosFixtures";
+  18  | import { allure } from "allure-playwright";
+  19  | import { DataProvider } from "../../../utilities/dataprovider";
+  20  | 
+  21  | const testData: any = DataProvider.getTestDataFromJson(
+  22  |   "testData/webAdminProductFilterTestData.json",
+  23  | );
+  24  | const SHARED_TAGS = testData.common.tags as string[];
+  25  | const CHANNEL = testData.deliveryMethods.channel as string; // "Delivery"
+  26  | 
+  27  | test.describe("Web Admin - Products - Edit Product - Delivery Methods Tab - Delivery Channel Toggle - Functionality", () => {
+  28  |   test.beforeEach(async () => {
+  29  |     await allure.feature("Web Admin - Products");
+  30  |     await allure.story("Edit Product - Delivery Methods Tab - Delivery Channel Toggle - Functionality");
+  31  |   });
+  32  | 
+  33  |   test.afterEach(async ({ teardownHanaPos }) => {
+  34  |     await teardownHanaPos();
+  35  |   });
+  36  | 
+  37  |   test(
+  38  |     "Hana_T3136 | HANA-TC-3136 | The Delivery toggle flips, auto-saves, survives a tab round-trip, and restores to its original state",
+  39  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  40  |     async ({
+  41  |       page,
+  42  |       config,
+  43  |       loginPage,
+  44  |       hanaDashboardPage,
+  45  |       webAdminHome,
+  46  |       webAdminProducts,
+  47  |     }) => {
+  48  |       test.info().annotations.push(
+  49  |         { type: "manual-case", description: "HANA-TC-3136" },
+  50  |         { type: "traceability", description: "AIO-37265..37271" },
+  51  |       );
+  52  |       const shopName = config.shopname;
+  53  |       let original = true;
+  54  |       let touched = false;
+  55  | 
+  56  |       await test.step("AIO-37265 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 57  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  58  |         await loginPage.loginPageIsDisplayed();
+  59  |       });
+  60  | 
+  61  |       await test.step("AIO-37266 | Step 2: Enter credentials and click Login → Expected: Web Admin home / Dashboard is displayed", async () => {
+  62  |         await loginPage.loginToHanaDashboard(
+  63  |           config.username,
+  64  |           config.password,
+  65  |           config.environment,
+  66  |           config.dashboardUrl,
+  67  |         );
+  68  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  69  |       });
+  70  | 
+  71  |       await test.step("AIO-37267 | Step 3: Navigate to Configuration > Products → Expected: Products listing is displayed", async () => {
+  72  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  73  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  74  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  75  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  76  |         await webAdminHome.clickOnProductsMenu();
+  77  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  78  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  79  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  80  |       });
+  81  | 
+  82  |       await test.step("AIO-37268 | Step 4: Edit any product and open the Delivery Methods tab → Expected: the tab opens with the current toggle states", async () => {
+  83  |         const edited = await webAdminProducts.openFirstProductForEditFromGrid();
+  84  |         await webAdminProducts.clickOnDeliveryMethodsTabOnProductEditPage();
+  85  |         original = await webAdminProducts.getDeliveryChannelState();
+  86  |         console.log(`ℹ️ Editing '${edited}'; original ${CHANNEL} toggle = ${original ? "ON" : "OFF"}.`);
+  87  |       });
+  88  | 
+  89  |       try {
+  90  |         await test.step(`AIO-37269 | Step 5: Toggle the ${CHANNEL} switch to the opposite state → Expected: it shows the new state and auto-saves`, async () => {
+  91  |           touched = true;
+  92  |           await webAdminProducts.setDeliveryChannel(!original);
+  93  |           await webAdminProducts.verifyDeliveryChannelState(!original);
+  94  |         });
+  95  | 
+  96  |         await test.step(`AIO-37270 | Step 6: Click Basic Details, then Delivery Methods again → Expected: the ${CHANNEL} toggle still shows the new state`, async () => {
+  97  |           await webAdminProducts.clickBasicDetailsTabOnProductEditPage();
+  98  |           await webAdminProducts.clickOnDeliveryMethodsTabOnProductEditPage();
+  99  |           await webAdminProducts.verifyDeliveryChannelState(!original);
+  100 |         });
+  101 |       } finally {
+  102 |         await test.step(`AIO-37271 | Step 7: Cleanup — toggle ${CHANNEL} back to its original state (${original ? "ON" : "OFF"})`, async () => {
+  103 |           if (touched) {
+  104 |             try {
+  105 |               await webAdminProducts.setDeliveryChannel(original);
+  106 |               await webAdminProducts.verifyDeliveryChannelState(original);
+  107 |             } catch (e) {
+  108 |               console.warn(`⚠️ Delivery toggle cleanup: ${e instanceof Error ? e.message : e}`);
+  109 |             }
+  110 |           }
+  111 |         });
+  112 |       }
+  113 |     },
+  114 |   );
+  115 | });
+  116 | 
+```

@@ -1,0 +1,219 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\overrideWeekdaysTestcases\Hana_T2753_WebAdmin_Settings_Override_Weekdays_Delete_No_Keeps_Row_Functionality_Test.spec.ts >> Web Admin - Settings - Override Weekdays - Delete No Keeps Row >> Hana_T2753 | HANA-TC-2753 | Override Weekdays clicking No on the delete confirmation keeps the row
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\overrideWeekdaysTestcases\Hana_T2753_WebAdmin_Settings_Override_Weekdays_Delete_No_Keeps_Row_Functionality_Test.spec.ts:57:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2753 | HANA-TC-2753
+  3   |  * Web Admin > Settings > Business Hours > Override Weekdays — Clicking No on the delete confirmation keeps the row (Functionality)
+  4   |  *
+  5   |  * Creates a setup override, opens the delete confirmation and clicks "No";
+  6   |  * verifies the popup closes, no toast appears, and the row remains unchanged.
+  7   |  * Deletes the row (Yes) in cleanup (net-zero).
+  8   |  *
+  9   |  * Source AIO steps: (HANA-TC-2753) Step 31322..31328. Route /Admin/HolidayOverrides.
+  10  |  * Live Automation Shop tenant.
+  11  |  *
+  12  |  * Author: Balaji N
+  13  |  */
+  14  | import { test, BrowserContext, Page } from "@playwright/test";
+  15  | import { allure } from "allure-playwright";
+  16  | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  17  | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  18  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  19  | import { TestConfig } from "../../../../../testConfig";
+  20  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  21  | 
+  22  | let config: TestConfig;
+  23  | let posContext: BrowserContext;
+  24  | let posPage: Page;
+  25  | let loginPage: LoginPage;
+  26  | let hanaDashboardPage: HanaDashboardPage;
+  27  | let webAdminSettings: webadminSettingsPage;
+  28  | let testData: any;
+  29  | 
+  30  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_businesshours", "@webadmin_settings"];
+  31  | 
+  32  | test.beforeAll(() => {
+  33  |   testData = DataProvider.getTestDataFromJson(
+  34  |     "testData/webadminOverrideWeekdaysTestData.json",
+  35  |   );
+  36  | });
+  37  | 
+  38  | test.describe("Web Admin - Settings - Override Weekdays - Delete No Keeps Row", () => {
+  39  |   test.beforeEach(async ({ browser }) => {
+  40  |     config = new TestConfig();
+  41  |     posContext = await browser.newContext();
+  42  |     posPage = await posContext.newPage();
+  43  |     loginPage = new LoginPage(posPage);
+  44  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  45  |     webAdminSettings = new webadminSettingsPage(posPage);
+  46  |     await allure.feature("Web Admin - Settings - Business Hours - Override Weekdays");
+  47  |     await allure.story("Clicking No on the delete confirmation keeps the row");
+  48  |   });
+  49  | 
+  50  |   test.afterEach(async () => {
+  51  |     if (posContext) {
+  52  |       await posContext.close();
+  53  |       posContext = undefined as any;
+  54  |     }
+  55  |   });
+  56  | 
+  57  |   test(
+  58  |     "Hana_T2753 | HANA-TC-2753 | Override Weekdays clicking No on the delete confirmation keeps the row",
+  59  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  60  |     async () => {
+  61  |       test.setTimeout(240000);
+  62  |       test.info().annotations.push(
+  63  |         { type: "manual-case", description: "HANA-TC-2753" },
+  64  |         { type: "traceability", description: "HANA-TC-2753 Step 31322..31328" },
+  65  |       );
+  66  |       const data = testData.functionality.deleteNo;
+  67  | 
+  68  |       await test.step("AIO-31322 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 69  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  70  |         await loginPage.loginPageIsDisplayed();
+  71  |       });
+  72  | 
+  73  |       await test.step("AIO-31323 | Step 2: Enter valid credentials and click Login → Expected: Hana Dashboard is displayed", async () => {
+  74  |         await loginPage.loginToHanaDashboard(
+  75  |           config.username,
+  76  |           config.password,
+  77  |           config.environment,
+  78  |           config.dashboardUrl,
+  79  |         );
+  80  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  81  |       });
+  82  | 
+  83  |       await test.step("AIO-31324 | Step 3: Navigate to Override Weekdays → Expected: Override Weekdays page is displayed", async () => {
+  84  |         await webAdminSettings.navigateToOverrideWeekdaysPage(config.appUrl);
+  85  |         // LOW-TRAFFIC shop with a closed weekday — Automation Shop override
+  86  |         // dates are saturated (app blocks duplicates at validation).
+  87  |         await webAdminSettings.selectShopOnOverrideWeekdaysPage(
+  88  |           config.overrideWeekdaysShopName,
+  89  |         );
+  90  |         await webAdminSettings.deleteOverrideWeekdayIfPresent(
+  91  |           data.description,
+  92  |           data.deleteToastTitle,
+  93  |           data.deleteToastMessage,
+  94  |         );
+  95  |       });
+  96  | 
+  97  |       try {
+  98  |         await test.step(`AIO-31325 | Step 4: Create a setup override ("${data.description}") → Expected: "${data.saveToastMessage}" toast and the row appears`, async () => {
+  99  |           await webAdminSettings.clickAddNewOverrideWeekday();
+  100 |           await webAdminSettings.fillOverrideWeekdayForm({
+  101 |             description: data.description,
+  102 |             shopOpen: data.shopOpen,
+  103 |             shopClose: data.shopClose,
+  104 |             pickupStart: data.pickupStart,
+  105 |             pickupEnd: data.pickupEnd,
+  106 |             shopCutOff: data.shopCutOff,
+  107 |             webCutOff: data.webCutOff,
+  108 |           });
+  109 |           await webAdminSettings.saveOverrideWeekdayExpectingSuccess(
+  110 |             data.saveToastTitle,
+  111 |             data.saveToastMessage,
+  112 |           );
+  113 |           await webAdminSettings.verifyOverrideWeekdayRowWithDescription(
+  114 |             data.description,
+  115 |           );
+  116 |         });
+  117 | 
+  118 |         await test.step("AIO-31326 | Step 5: Click the delete icon on the new row → Expected: the SweetAlert confirmation appears", async () => {
+  119 |           await webAdminSettings.openOverrideWeekdayDeleteConfirmation(
+  120 |             data.description,
+  121 |           );
+  122 |         });
+  123 | 
+  124 |         await test.step("AIO-31327 | Step 6: Click the \"No\" button → Expected: the popup closes, no toast is shown, the row remains in the grid", async () => {
+  125 |           await webAdminSettings.cancelOverrideWeekdayDeleteNo();
+  126 |           await webAdminSettings.verifyNoOverrideWeekdayToast();
+  127 |           await webAdminSettings.verifyOverrideWeekdayRowWithDescription(
+  128 |             data.description,
+  129 |           );
+  130 |         });
+  131 | 
+  132 |         await test.step(`AIO-31328 | Step 7 (cleanup): Delete the setup row (Yes) → Expected: "${data.deleteToastMessage}" toast and the row is removed`, async () => {
+  133 |           await webAdminSettings.deleteOverrideWeekdayByDescription(
+  134 |             data.description,
+  135 |             data.deleteToastTitle,
+  136 |             data.deleteToastMessage,
+  137 |           );
+  138 |         });
+  139 |       } finally {
+  140 |         await webAdminSettings.deleteOverrideWeekdayIfPresent(
+  141 |           data.description,
+  142 |           data.deleteToastTitle,
+  143 |           data.deleteToastMessage,
+  144 |         );
+  145 |       }
+  146 |     },
+  147 |   );
+  148 | });
+  149 | 
+```

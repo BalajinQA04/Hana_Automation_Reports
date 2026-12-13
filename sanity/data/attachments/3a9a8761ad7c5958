@@ -1,0 +1,203 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1989_WebAdmin_Products_EditProduct_AddOnsAssignment_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Add-Ons Assignment >> Hana_T1989 | HANA-TC-1989 | Edit Product - assign an add-on, Update, verify it persists, then remove it and Update to restore the original state
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1989_WebAdmin_Products_EditProduct_AddOnsAssignment_Functionality_Test.spec.ts:45:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1989 | HANA-TC-1989
+  3   |  * Web Admin > Products > Edit Product > Add-Ons Assignment — Functionality
+  4   |  *
+  5   |  * Verifies the florist can ASSIGN an add-on to a product on the Edit Product
+  6   |  * Basic Details tab, that the assignment persists after Update, and that it can
+  7   |  * be removed to restore the original (no add-on) state.
+  8   |  *
+  9   |  * Live flow (MCP-verified 2026-08-07 on hanafloralpos3.com, Automation Shop):
+  10  |  * Basic Details tab → Add-Ons multiselect (div#AddonDpdnParentDiv
+  11  |  * button.multiselect) opens ul.multiselect-container; each option is a
+  12  |  * <label class="checkbox"> checkbox backed by select#lstFeature. Checking an
+  13  |  * add-on sets the summary button text to the add-on name ("None selected" when
+  14  |  * empty). "Gift Certificate" is an active tenant add-on. Update POSTs
+  15  |  * SaveProductDetails(WithVariants) (HTTP 200) and the assignment persists on
+  16  |  * reopen.
+  17  |  *
+  18  |  * The precondition product is seeded fresh via createWebProduct (which starts
+  19  |  * with NO add-on assigned) and deleted in cleanup, so the tenant is restored.
+  20  |  *
+  21  |  * Author: Balaji N
+  22  |  */
+  23  | import { test } from "../../fixtures/hanaPosFixtures";
+  24  | import { allure } from "allure-playwright";
+  25  | import { DataProvider } from "../../../utilities/dataprovider";
+  26  | import { CreatedWebProduct } from "../../fixtures/productFactory";
+  27  | 
+  28  | const testData: any = DataProvider.getTestDataFromJson(
+  29  |   "testData/webAdminEditProductTestData.json",
+  30  | );
+  31  | const SHARED_TAGS = testData.common.tags as string[];
+  32  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  33  | const ADD_ON_NAME = testData.addOnsAssignment.addOnName as string;
+  34  | 
+  35  | test.describe("Web Admin - Products - Edit Product - Add-Ons Assignment", () => {
+  36  |   test.beforeEach(async () => {
+  37  |     await allure.feature("Web Admin - Products");
+  38  |     await allure.story("Edit Product - Add-Ons Assignment - Functionality");
+  39  |   });
+  40  | 
+  41  |   test.afterEach(async ({ teardownHanaPos }) => {
+  42  |     await teardownHanaPos();
+  43  |   });
+  44  | 
+  45  |   test(
+  46  |     "Hana_T1989 | HANA-TC-1989 | Edit Product - assign an add-on, Update, verify it persists, then remove it and Update to restore the original state",
+  47  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  48  |     async ({
+  49  |       page,
+  50  |       config,
+  51  |       loginPage,
+  52  |       hanaDashboardPage,
+  53  |       webAdminHome,
+  54  |       webAdminProducts,
+  55  |       createWebProduct,
+  56  |       deleteWebProductFixture,
+  57  |     }) => {
+  58  |       test.info().annotations.push(
+  59  |         { type: "manual-case", description: "HANA-TC-1989" },
+  60  |         { type: "traceability", description: "AIO-23755..23764" },
+  61  |       );
+  62  |       const shopName = config.shopname;
+  63  |       let product: CreatedWebProduct;
+  64  | 
+  65  |       await test.step("AIO-23755 | Step 1: Launch Hana POS application using the URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 66  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  67  |         await loginPage.loginPageIsDisplayed();
+  68  |       });
+  69  | 
+  70  |       await test.step("AIO-23756 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana POS Dashboard is displayed", async () => {
+  71  |         await loginPage.loginToHanaDashboard(
+  72  |           config.username,
+  73  |           config.password,
+  74  |           config.environment,
+  75  |           config.dashboardUrl,
+  76  |         );
+  77  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  78  |       });
+  79  | 
+  80  |       await test.step("AIO-23757 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed at /admin/OrderDashBoard", async () => {
+  81  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  82  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  83  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  84  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  85  |       });
+  86  | 
+  87  |       await test.step("AIO-23758 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  88  |         await webAdminHome.clickOnProductsMenu();
+  89  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  90  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  91  |       });
+  92  | 
+  93  |       await test.step("AIO-23759 | Step 5: Select 'Automation Shop' from the Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  94  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  95  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  96  |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  97  |       });
+  98  | 
+  99  |       await test.step("Precondition (added): create a fresh Web-published test product to assign an add-on to", async () => {
+  100 |         product = await createWebProduct({ label: "HANA-TC-1989 precondition" });
+  101 |         await page.goto(POS_PRODUCTS_URL);
+  102 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  103 |         await webAdminProducts.searchWebProduct(product.productCode);
+  104 |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-23760 | Step 6: Click the edit (pencil) icon for the test product → Expected: Edit Product form is displayed", async () => {
+  108 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  109 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  110 |           product.productName,
+  111 |         );
+  112 |       });
+  113 | 
+  114 |       await test.step("AIO-23761 | Step 7: Scroll to the Add-Ons section and note the current add-on assignments → Expected: current add-on assignments are noted (none on a newly created product)", async () => {
+  115 |         await webAdminProducts.verifyNoAddonAssignedOnBasicDetailsTab();
+  116 |       });
+  117 | 
+  118 |       await test.step(`AIO-23762 | Step 8: Assign an add-on ("${ADD_ON_NAME}") to the product in the Add-Ons section → Expected: the add-on is assigned and listed in the Add-Ons section`, async () => {
+  119 |         await webAdminProducts.selectAddonsInMultiSelectDropdownOnBasicDetailsTab(
+  120 |           ADD_ON_NAME,
+  121 |         );
+  122 |         await webAdminProducts.verifyAddonAssignedOnBasicDetailsTab(
+  123 |           ADD_ON_NAME,
+  124 |         );
+  125 |       });
+  126 | 
+  127 |       await test.step("AIO-23763 | Step 9: Click the Update button → Expected: Product is updated successfully with the new add-on assignment (persists on reopen)", async () => {
+  128 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  129 |         await webAdminProducts.verifyLastUpdateProductApiSucceeded();
+  130 |         await allure.attachment(
+  131 |           "AIO-23763 Assign add-on - Update Product API response",
+  132 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  133 |           "text/plain",
+  134 |         );
+  135 |         await webAdminHome.clickOnProductsMenu();
+  136 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  137 |         await webAdminProducts.searchWebProduct(product.productCode);
+  138 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  139 |         await webAdminProducts.verifyAddonAssignedOnBasicDetailsTab(
+  140 |           ADD_ON_NAME,
+  141 |         );
+  142 |       });
+  143 | 
+  144 |       await test.step("AIO-23764 | Step 10 (revert): Remove the add-on assignment and click Update → Expected: the add-on is removed and the product is saved back to its original (no add-on) state", async () => {
+  145 |         await webAdminProducts.removeAddonInMultiSelectDropdownOnBasicDetailsTab(
+  146 |           ADD_ON_NAME,
+  147 |         );
+  148 |         await webAdminProducts.verifyNoAddonAssignedOnBasicDetailsTab();
+  149 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  150 |         await webAdminProducts.verifyLastUpdateProductApiSucceeded();
+  151 |         await allure.attachment(
+  152 |           "AIO-23764 Remove add-on - Update Product API response (revert)",
+  153 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  154 |           "text/plain",
+  155 |         );
+  156 |         await webAdminHome.clickOnProductsMenu();
+  157 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  158 |         await webAdminProducts.searchWebProduct(product.productCode);
+  159 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  160 |         await webAdminProducts.verifyNoAddonAssignedOnBasicDetailsTab();
+  161 |       });
+  162 | 
+  163 |       await test.step("Cleanup (added): delete the test product", async () => {
+  164 |         await page.goto(POS_PRODUCTS_URL);
+  165 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  166 |         await deleteWebProductFixture(product);
+```

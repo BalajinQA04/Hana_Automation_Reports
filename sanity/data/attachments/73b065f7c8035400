@@ -1,0 +1,232 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\ContentManagementTestcases\BannerSlideTestcases\Hana_T2600_WebAdmin_BannerSlider_EditUpdatePersists_Functionality_Test.spec.ts >> Web Admin - Content Management - Banner Slider - Edit persists >> Hana_T2600_BannerSlider_EditUpdatePersists - editing the Description and clicking Update shows the update toast and persists
+- Location: tests\webadmin\webadminSettingsTestcases\ContentManagementTestcases\BannerSlideTestcases\Hana_T2600_WebAdmin_BannerSlider_EditUpdatePersists_Functionality_Test.spec.ts:56:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f1e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f1e8]:
+      - generic [ref=f1e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f1e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f1e13]
+        - generic [ref=f1e15]:
+          - textbox "Username" [ref=f1e17]
+          - textbox "Password" [ref=f1e19]
+          - generic [ref=f1e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f1e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f1e23]
+          - link "Forgot UserName?" [ref=f1e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f1e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f1e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f1e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f1e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f1e29]:
+        - img "Hana Software" [ref=f1e30]
+        - generic [ref=f1e31]:
+          - text: Need Help?
+          - paragraph [ref=f1e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f1e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f1e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=f1e35]:
+    - generic [ref=f1e37]:
+      - generic [ref=f1e38]: New Subscription
+      - generic [ref=f1e39]:
+        - generic [ref=f1e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=f1e42]
+        - generic [ref=f1e43]:
+          - text: Choose Plan
+          - combobox [ref=f1e45]
+      - generic [ref=f1e47]:
+        - button "Close" [ref=f1e48]
+        - button "Subscribe" [ref=f1e49]
+  - dialog [ref=f1e50]:
+    - generic [ref=f1e52]:
+      - generic [ref=f1e53]:
+        - button "×" [ref=f1e54]
+        - heading "Subscription Alert" [level=4] [ref=f1e55]
+      - generic [ref=f1e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=f1e59]
+        - generic [ref=f1e60]:
+          - generic [ref=f1e61]: Your Current Plan
+          - combobox [disabled] [ref=f1e63]
+          - generic [ref=f1e64]:
+            - button "Cancel" [ref=f1e65]
+            - button "Renew" [ref=f1e66]
+  - dialog [ref=f1e67]:
+    - generic [ref=f1e69]:
+      - generic [ref=f1e70]:
+        - button "×" [ref=f1e71]
+        - heading "Subscription Alert" [level=4] [ref=f1e72]
+      - generic [ref=f1e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=f1e76]
+        - generic [ref=f1e77]:
+          - heading "Client Portal:" [level=3] [ref=f1e79]
+          - heading "Click here to Make Payment" [level=3] [ref=f1e81]
+          - heading "Your Login Email:" [level=3] [ref=f1e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=f1e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=f1e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=f1e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { webadminBannerSliderPage } from "../../../../../pageObjects_HanaPOS/webadminBannerSliderPage";
+  6   | import { TestConfig } from "../../../../../testConfig";
+  7   | import { DataProvider } from "../../../../../utilities/dataprovider";
+  8   | 
+  9   | /**
+  10  |  * HANA-TC-2600 — Banner Slider - Edit - Updating an existing banner persists
+  11  |  * changes and shows an update toast.
+  12  |  *
+  13  |  * Edits a seeded banner's Description, clicks Update, asserts the update toast
+  14  |  * (title "Update Feature" / body "Feature Details Updated Successfuly" — note the
+  15  |  * one-l typo, BS-BUG-04) and, after a hard reload, that the new Description
+  16  |  * persisted. Self-cleans by deleting the seeded banner.
+  17  |  *
+  18  |  * Author: Balaji N
+  19  |  */
+  20  | 
+  21  | let testData: any;
+  22  | let config: TestConfig;
+  23  | let context: BrowserContext;
+  24  | let posPage: Page;
+  25  | let loginPage: LoginPage;
+  26  | let dashboard: HanaDashboardPage;
+  27  | let bannerSlider: webadminBannerSliderPage;
+  28  | 
+  29  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_bannerslider", "@webadmin_settings"];
+  30  | 
+  31  | test.describe("Web Admin - Content Management - Banner Slider - Edit persists", () => {
+  32  |   test.describe.configure({ mode: "serial", retries: 1 });
+  33  | 
+  34  |   test.beforeAll(() => {
+  35  |     testData = DataProvider.getTestDataFromJson("testData/webadminBannerSliderTestData.json");
+  36  |   });
+  37  | 
+  38  |   test.beforeEach(async ({ browser }) => {
+  39  |     config = new TestConfig();
+  40  |     context = await browser.newContext();
+  41  |     posPage = await context.newPage();
+  42  |     loginPage = new LoginPage(posPage);
+  43  |     dashboard = new HanaDashboardPage(posPage);
+  44  |     bannerSlider = new webadminBannerSliderPage(posPage);
+  45  |     await allure.feature("Web Admin - Settings - Content Management - Banner Slider");
+  46  |     await allure.story("Banner Slider - Edit update persists + update toast");
+  47  |   });
+  48  | 
+  49  |   test.afterEach(async () => {
+  50  |     if (context) {
+  51  |       await context.close();
+  52  |       context = undefined as any;
+  53  |     }
+  54  |   });
+  55  | 
+  56  |   test(
+  57  |     "Hana_T2600_BannerSlider_EditUpdatePersists - editing the Description and clicking Update shows the update toast and persists",
+  58  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  59  |     async () => {
+  60  |       test.setTimeout(300000);
+  61  |       test.info().annotations.push({
+  62  |         type: "aio-gap",
+  63  |         description:
+  64  |           "BS-BUG-04 (assert-actual): the update success toast body reads 'Feature Details Updated Successfuly' (one 'l' in Successfuly). Verified live 2026-10-22; spec asserts the live value.",
+  65  |       });
+  66  |       const title = testData.edit.updateTitle;
+  67  | 
+  68  |       try {
+  69  |         await test.step("Test Step - 1 & 2: Launch Hana-POS and log in as automationshop", async () => {
+> 70  |           await posPage.goto(config.appUrl);
+      |                         ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  71  |           await loginPage.loginToHanaDashboard(
+  72  |             config.username,
+  73  |             config.password,
+  74  |             config.environment,
+  75  |             config.dashboardUrl,
+  76  |           );
+  77  |           await dashboard.verifyHomeIconIsDisplayed();
+  78  |         });
+  79  | 
+  80  |         await test.step("Test Step - 3 & 4: Navigate, pre-clean and seed a banner with a known Description", async () => {
+  81  |           await bannerSlider.navigateToBannerSlider(config.appUrl);
+  82  |           await bannerSlider.verifyBannerGridHasRows();
+  83  |           await bannerSlider.deleteBannersByTitle(title);
+  84  |           await bannerSlider.createBannerViaModal({
+  85  |             title,
+  86  |             description: testData.edit.origDescription,
+  87  |             active: true,
+  88  |           });
+  89  |           await bannerSlider.reloadAndSelectShop(testData.shopname);
+  90  |         });
+  91  | 
+  92  |         await test.step("Test Step - 5, 6 & 7: Edit the Description to 'yy' and Update - update toast fires", async () => {
+  93  |           await bannerSlider.openEditBannerByTitle(title);
+  94  |           await bannerSlider.setEditDescription(testData.edit.newDescription);
+  95  |           const toast = await bannerSlider.clickUpdateAndReadToast();
+  96  |           expect(toast.title, "Update toast title should be 'Update Feature'").toBe(
+  97  |             testData.edit.updateToastTitle,
+  98  |           );
+  99  |           expect(toast.body, "Update toast body should match the live value").toBe(
+  100 |             testData.edit.updateToastBody,
+  101 |           );
+  102 |         });
+  103 | 
+  104 |         await test.step("Test Step - 8: Hard-reload - the Description change persisted", async () => {
+  105 |           await bannerSlider.reloadAndSelectShop(testData.shopname);
+  106 |           await bannerSlider.verifyBannerPresent(title, 1, {
+  107 |             descriptionEquals: testData.edit.newDescription,
+  108 |           });
+  109 |         });
+  110 |       } finally {
+  111 |         await test.step("Test Step - 9: Cleanup - delete the seeded banner", async () => {
+  112 |           await bannerSlider.reloadAndSelectShop(testData.shopname).catch(() => {});
+  113 |           await bannerSlider.deleteBannersByTitle(title).catch(() => {});
+  114 |         });
+  115 |       }
+  116 |     },
+  117 |   );
+  118 | });
+  119 | 
+```

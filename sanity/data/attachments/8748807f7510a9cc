@@ -1,0 +1,282 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T3271_WebAdmin_Merchandize_OrganizeProducts_MultipleSequentialAddsOneSaveApplied_Functional_Test.spec.ts >> Web Admin - Merchandise - Organize Products - Multiple sequential adds, one save >> Hana_T3271 | HANA-TC-3271 | Multiple sequential adds with a single Save are all applied
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T3271_WebAdmin_Merchandize_OrganizeProducts_MultipleSequentialAddsOneSaveApplied_Functional_Test.spec.ts:105:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3271 | HANA-TC-3271
+  3   |  * Web Admin > Merchandise (/Admin/AssignProduct) — "Organize Products":
+  4   |  * Multiple sequential adds with a SINGLE Save are all applied. (Functional / Regression)
+  5   |  *
+  6   |  * SOURCE AIO CASE IS TITLE-ONLY — flow DERIVED from the title (aio-gap).
+  7   |  * DATA SAFETY: all staged adds removed + Saved in a finally block.
+  8   |  * LIVE-only (Automation Shop; ticket-432636 save-persist fix shipped to live 2026-10-15). Run with TEST_ENV=live.
+  9   |  *
+  10  |  * Author: Balaji N
+  11  |  */
+  12  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  13  | import { allure } from "allure-playwright";
+  14  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  15  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  16  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  17  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  18  | import { TestConfig } from "../../../testConfig";
+  19  | import { DataProvider } from "../../../utilities/dataprovider";
+  20  | 
+  21  | let config: TestConfig;
+  22  | let posContext: BrowserContext;
+  23  | let posPage: Page;
+  24  | let loginPage: LoginPage;
+  25  | let hanaDashboardPage: HanaDashboardPage;
+  26  | let webAdminHome: webadminHomePage;
+  27  | let webAdminMerchandise: webadminAssignProductPage;
+  28  | let testData: any;
+  29  | 
+  30  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  31  | 
+  32  | test.beforeAll(() => {
+  33  |   testData = DataProvider.getTestDataFromJson(
+  34  |     "testData/webadminMerchandizeOrganizeProductsTestData.json",
+  35  |   );
+  36  | });
+  37  | 
+  38  | test.describe("Web Admin - Merchandise - Organize Products - Multiple sequential adds, one save", () => {
+  39  |   test.beforeEach(async ({ browser }) => {
+  40  |     config = new TestConfig();
+  41  |     test.skip(
+  42  |       config.environment !== "live",
+  43  |       "Hana_T3271 is a LIVE-only Merchandise spec (Automation Shop; ticket-432636 save-persist fix shipped to live 2026-10-15) — run with TEST_ENV=live.",
+  44  |     );
+  45  |     posContext = await browser.newContext();
+  46  |     posPage = await posContext.newPage();
+  47  |     loginPage = new LoginPage(posPage);
+  48  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  49  |     webAdminHome = new webadminHomePage(posPage);
+  50  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  51  |     await allure.feature("WebAdmin - Merchandize");
+  52  |     await allure.story("Organize Products - Multiple sequential adds without intermediate save");
+  53  |   });
+  54  | 
+  55  |   test.afterEach(async () => {
+  56  |     if (posContext) {
+  57  |       await posContext.close();
+  58  |       posContext = undefined as any;
+  59  |     }
+  60  |   });
+  61  | 
+  62  |   async function openMerchandiseWithSandboxCategory(): Promise<void> {
+  63  |     const username = config.username;
+  64  |     const password = config.password;
+  65  |     const shopName: string = config.shopname;
+  66  |     const categoryName: string = testData.categoryName;
+  67  | 
+  68  |     await test.step("Step 1: Launch Hana POS → Expected: Login page is displayed", async () => {
+> 69  |       await posPage.goto(config.appUrl);
+      |                     ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  70  |       await loginPage.loginPageIsDisplayed();
+  71  |     });
+  72  |     await test.step("Step 2: Login with valid credentials → Expected: Hana Dashboard is displayed", async () => {
+  73  |       await loginPage.loginToHanaDashboard(
+  74  |         username,
+  75  |         password,
+  76  |         config.environment,
+  77  |         config.dashboardUrl,
+  78  |       );
+  79  |       await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  80  |     });
+  81  |     await test.step("Step 3: Navigate Configuration > WebAdmin > Merchandise → Expected: Merchandise page with Shop + Category selectors", async () => {
+  82  |       await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  83  |       await hanaDashboardPage.verifySelectedShop(shopName);
+  84  |       await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  85  |       await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  86  |       await webAdminHome.clickMerchandiseTab();
+  87  |       await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  88  |     });
+  89  |     await test.step(`Step 4: Select shop '${shopName}' then category '${categoryName}' → Expected: dual-panel layout loads`, async () => {
+  90  |       await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  91  |       await webAdminMerchandise.selectCategory(categoryName);
+  92  |       await webAdminMerchandise.verifyGridsAreLoaded();
+  93  |     });
+  94  |   }
+  95  | 
+  96  |   async function reselectSandboxCategory(): Promise<void> {
+  97  |     await webAdminMerchandise.reloadMerchandisePage();
+  98  |     await webAdminMerchandise.selectShopOnMerchandisePage(
+  99  |       config.shopname,
+  100 |     );
+  101 |     await webAdminMerchandise.selectCategory(testData.categoryName);
+  102 |     await webAdminMerchandise.verifyGridsAreLoaded();
+  103 |   }
+  104 | 
+  105 |   test(
+  106 |     "Hana_T3271 | HANA-TC-3271 | Multiple sequential adds with a single Save are all applied",
+  107 |     { tag: [...SHARED_TAGS, "@sanity"] },
+  108 |     async () => {
+  109 |       test.info().annotations.push(
+  110 |         { type: "manual-case", description: "HANA-TC-3271" },
+  111 |         {
+  112 |           type: "traceability",
+  113 |           description:
+  114 |             "HANA-TC-3271 — adding two products in sequence WITHOUT an intermediate Save, then a single Save, persists BOTH products across a reload.",
+  115 |         },
+  116 |         {
+  117 |           type: "aio-gap",
+  118 |           description:
+  119 |             "AIO HANA-TC-3271 is title-only. Flow derived: capture baseline, stage add #1 and add #2 (no Save between), single Save, reload, assert both added products persisted.",
+  120 |         },
+  121 |         {
+  122 |           type: "data-safety",
+  123 |           description:
+  124 |             "All staged adds removed + Saved in a finally block.",
+  125 |         },
+  126 |       );
+  127 | 
+  128 |       await openMerchandiseWithSandboxCategory();
+  129 | 
+  130 |       let addedCodes: string[] = [];
+  131 | 
+  132 |       try {
+  133 |         await test.step("Step 5: Stage two sequential adds (per-row ADD) WITHOUT an intermediate Save", async () => {
+  134 |           const baseline =
+  135 |             await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  136 |           const name1 =
+  137 |             await webAdminMerchandise.getFirstUnassignedProductName();
+  138 |           await webAdminMerchandise.clickAddRowButtonForProduct(name1);
+  139 |           const name2 =
+  140 |             await webAdminMerchandise.getFirstUnassignedProductName();
+  141 |           await webAdminMerchandise.clickAddRowButtonForProduct(name2);
+  142 |           const staged =
+  143 |             await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  144 |           addedCodes = staged.filter((c) => !baseline.includes(c));
+  145 |           expect(
+  146 |             addedCodes.length,
+  147 |             `Expected two staged products but the Selected grid delta was [${addedCodes.join(", ")}]. The sandbox category needs >=2 addable active products in All Products.`,
+  148 |           ).toBe(2);
+  149 |         });
+  150 | 
+  151 |         await test.step("Step 6: Click 'Save products' ONCE → Expected: the save commits and both staged adds remain in the Selected grid", async () => {
+  152 |           await webAdminMerchandise.clickSaveProductsButton();
+  153 |           const afterSave =
+  154 |             await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  155 |           const missingAfterSave = addedCodes.filter(
+  156 |             (c) => !afterSave.includes(c),
+  157 |           );
+  158 |           expect(
+  159 |             missingAfterSave,
+  160 |             `After the single Save both staged adds must remain; missing ${missingAfterSave.join(", ")}.`,
+  161 |           ).toEqual([]);
+  162 |         });
+  163 | 
+  164 |         await test.step("Step 7: Reload + re-select the category → Expected: BOTH added products persisted", async () => {
+  165 |           await reselectSandboxCategory();
+  166 |           const afterReload =
+  167 |             await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  168 |           const missing = addedCodes.filter((c) => !afterReload.includes(c));
+  169 |           expect(
+```

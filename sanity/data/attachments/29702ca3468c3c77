@@ -1,0 +1,206 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T1746_CashAndCarry_ViewPayout_NameSearch_Functionality.spec.ts >> Hana_T1746_CashAndCarry_ViewPayout_NameSearch_Functionality | HANA-TC-1746 | Cash and Carry - View Payout - Name field Search - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T1746_CashAndCarry_ViewPayout_NameSearch_Functionality.spec.ts:34:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { CashAndCarryPage } from "../../pageObjects_HanaPOS/cashAndCarryPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let config: TestConfig;
+  11  | let loginPage: LoginPage;
+  12  | let hanadashboardpage: HanaDashboardPage;
+  13  | let cashAndCarryPage: CashAndCarryPage;
+  14  | 
+  15  | test.beforeAll(() => {
+  16  |   testData = DataProvider.getTestDataFromJson(
+  17  |     "testData/cashAndCarryTestData.json",
+  18  |   );
+  19  | });
+  20  | 
+  21  | test.beforeEach(async ({ page }) => {
+  22  |   config = new TestConfig();
+  23  |   loginPage = new LoginPage(page);
+  24  |   hanadashboardpage = new HanaDashboardPage(page);
+  25  |   cashAndCarryPage = new CashAndCarryPage(page);
+  26  |   await allure.feature("Cash & Carry Orders");
+  27  |   await allure.story("Cash and Carry Page - View Payout - Functionality");
+  28  | });
+  29  | 
+  30  | test.afterEach(async ({ context }) => {
+  31  |   await context.close();
+  32  | });
+  33  | 
+  34  | test(
+  35  |   "Hana_T1746_CashAndCarry_ViewPayout_NameSearch_Functionality | HANA-TC-1746 | Cash and Carry - View Payout - Name field Search - Functionality",
+  36  |   { tag: ["@regression", "@cashandcarryorder", "@sanity"] },
+  37  |   async ({ page }) => {
+  38  |     test.info().annotations.push(
+  39  |       { type: "manual-case", description: "HANA-TC-1746" },
+  40  |       { type: "traceability", description: "AIO-21333..AIO-21348" },
+  41  |       {
+  42  |         type: "scope",
+  43  |         description:
+  44  |           "View Payout Name search: seed a Store-Expense payout with a known recipient name, open the View Payouts grid, exercise the link visibility toggle and the Cash Register filter refresh, then type the recipient name into the Name search field and assert every resulting row's Name cell contains the searched value.",
+  45  |       },
+  46  |       {
+  47  |         type: "multi-shop-precondition",
+  48  |         description:
+  49  |           "AIO precondition 'Use Multi shop Login' — runs on Automation Shop (multi-shop visibility, user-authorized). A Store-Expense payout with recipient name = searchName is seeded as a precondition so the Name search returns a deterministic match.",
+  50  |       },
+  51  |     );
+  52  |     const data = testData.t1746_viewPayoutNameSearch;
+  53  | 
+  54  |     // AIO-21333 — login → dashboard
+  55  |     await test.step("AIO-21333 | Step 1: Login to Hana POS Application → Expected: Hana POS Dashboard displayed", async () => {
+> 56  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  57  |       await loginPage.loginPageIsDisplayed();
+  58  |       await loginPage.loginToHanaDashboard(
+  59  |         config.username,
+  60  |         config.password,
+  61  |         config.environment,
+  62  |         config.dashboardUrl,
+  63  |       );
+  64  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  65  |     });
+  66  | 
+  67  |     // AIO-21334 — hover +New Order, click Cash and Carry → C&C page
+  68  |     await test.step("AIO-21334 | Step 2: Mouse hover +New Order and click Cash and Carry → Expected: Cash and Carry page displayed", async () => {
+  69  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  70  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  71  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  72  |       await hanadashboardpage.verifyOrderEntryOptionIsDisplayed();
+  73  |       await hanadashboardpage.verify_Cashandcarry_OptionIsDisplayed();
+  74  |       await hanadashboardpage.click_CashAndCarryButton();
+  75  |       expect
+  76  |         .soft(
+  77  |           await cashAndCarryPage.verifyCashAndCarryPageHeader(),
+  78  |           "Cash and Carry Page header should be visible",
+  79  |         )
+  80  |         .toBeVisible({ timeout: 15000 });
+  81  |     });
+  82  | 
+  83  |     // Precondition (not in AIO) — seed a Store-Expense payout with recipient = searchName
+  84  |     await test.step(`Precondition (not in AIO): create a Store-Expense payout (Name="${data.searchName}") on Cash Register="${testData.shop.clerkname}" so the Name search returns a deterministic match`, async () => {
+  85  |       await cashAndCarryPage.selectShopNameDropdownFieldCashandCarryPage(
+  86  |         testData.shop.shopname,
+  87  |       );
+  88  |       await cashAndCarryPage.validateSelectedShopNameDropdownFieldCashandCarryPage(
+  89  |         testData.shop.shopname,
+  90  |       );
+  91  |       await cashAndCarryPage.selectCashRegisterDropdownFieldCashandCarryPage(
+  92  |         testData.shop.clerkname,
+  93  |       );
+  94  |       await cashAndCarryPage.validateSelectedCashRegisterDropdownFieldCashandCarryPage(
+  95  |         testData.shop.clerkname,
+  96  |       );
+  97  |       await cashAndCarryPage.selectEmployeeDropdownFieldCashandCarryPage(
+  98  |         testData.shop.employeename,
+  99  |       );
+  100 |       await cashAndCarryPage.validateSelectedEmployeeDropdownFieldCashandCarryPage(
+  101 |         testData.shop.employeename,
+  102 |       );
+  103 |       await cashAndCarryPage.clickPayoutButton();
+  104 |       await cashAndCarryPage.verifyCCVerifyPasswordPopupDisplayed();
+  105 |       await cashAndCarryPage.typePasswordInVerifyPasswordPopup(
+  106 |         data.managerPassword,
+  107 |       );
+  108 |       await cashAndCarryPage.clickVerifyButtonOnVerifyPasswordPopup();
+  109 |       await cashAndCarryPage.verifyCashDrawPayoutPopupDisplayed();
+  110 |       await cashAndCarryPage.verifyCashDrawPayoutDefaultShop(
+  111 |         testData.shop.shopname,
+  112 |       );
+  113 |       await cashAndCarryPage.verifyCashRegisterIdOnPayoutPopup(
+  114 |         testData.shop.clerkname,
+  115 |       );
+  116 |       await cashAndCarryPage.selectExpenseTypeOnPayoutPopup(data.expenseType);
+  117 |       await cashAndCarryPage.verifyExpenseTypeOnPayoutPopup(data.expenseType);
+  118 |       await cashAndCarryPage.typeNameOnPayoutPopup(data.searchName);
+  119 |       await cashAndCarryPage.verifyNameOnPayoutPopup(data.searchName);
+  120 |       await cashAndCarryPage.typeReasonOnPayoutPopup(data.reasonText);
+  121 |       await cashAndCarryPage.typeSubTotalOnPayoutPopup(data.subTotalAmount);
+  122 |       await cashAndCarryPage.typeTaxOnPayoutPopup(data.taxAmount);
+  123 |       await cashAndCarryPage.clickSaveOnCashDrawPayoutPopup();
+  124 |       await cashAndCarryPage.verifyToasterContains(
+  125 |         data.successToasterPrefix,
+  126 |         `Success toaster containing "${data.successToasterPrefix}"`,
+  127 |       );
+  128 |       await cashAndCarryPage.verifyCashDrawPayoutPopupClosed();
+  129 |     });
+  130 | 
+  131 |     // AIO-21335 — select Cash Register, verify View Payout link displayed
+  132 |     await test.step(`AIO-21335 | Step 3: Select Cash Register="${testData.shop.clerkname}" and verify View Payout link → Expected: View Payout link displayed`, async () => {
+  133 |       await cashAndCarryPage.selectCashRegisterDropdownFieldCashandCarryPage(
+  134 |         testData.shop.clerkname,
+  135 |       );
+  136 |       await cashAndCarryPage.validateSelectedCashRegisterDropdownFieldCashandCarryPage(
+  137 |         testData.shop.clerkname,
+  138 |       );
+  139 |       await cashAndCarryPage.verifyViewPayoutsLinkDisplayed();
+  140 |     });
+  141 | 
+  142 |     // AIO-21336 — unselect Cash Register, verify View Payout link hidden
+  143 |     await test.step("AIO-21336 | Step 4: Unselect the Cash Register and verify View Payout link → Expected: View Payout link NOT displayed", async () => {
+  144 |       await cashAndCarryPage.unselectCashRegisterOnCashAndCarryPage();
+  145 |       await cashAndCarryPage.verifyViewPayoutsLinkHidden();
+  146 |     });
+  147 | 
+  148 |     // AIO-21337 — select Cash Register, click View Payout link → page displayed
+  149 |     await test.step(`AIO-21337 | Step 5: Select Cash Register="${testData.shop.clerkname}" and click View Payout link → Expected: View Payout page displayed`, async () => {
+  150 |       await cashAndCarryPage.selectCashRegisterDropdownFieldCashandCarryPage(
+  151 |         testData.shop.clerkname,
+  152 |       );
+  153 |       await cashAndCarryPage.validateSelectedCashRegisterDropdownFieldCashandCarryPage(
+  154 |         testData.shop.clerkname,
+  155 |       );
+  156 |       await cashAndCarryPage.clickViewPayoutsLink();
+```

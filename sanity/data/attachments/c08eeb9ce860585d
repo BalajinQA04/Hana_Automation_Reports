@@ -1,0 +1,232 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3382_Recent_Orders_Bulk_Action_Execution_And_Selection_Guard_Functionality.spec.ts >> Hana_T3382 | HANA-TC-3382 | Recent Orders -> Bulk -> Bulk action execution and selection guard - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3382_Recent_Orders_Bulk_Action_Execution_And_Selection_Guard_Functionality.spec.ts:64:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { deliveryConfirmationPage } from "../../pageObjects_HanaPOS/deliveryConfirmationPage";
+  8   | import { TestConfig } from "../../testConfig";
+  9   | import { DataProvider } from "../../utilities/dataprovider";
+  10  | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  11  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  12  | import { allure } from "allure-playwright";
+  13  | 
+  14  | // The AIO flags this case "execute MANUALLY (not via automation)... prepare
+  15  | // disposable test orders... it mutates real order status." This spec honours
+  16  | // that intent by CREATING its own disposable Invoice/House Account delivery
+  17  | // order and applying the bulk Confirm Delivery action only to that throwaway
+  18  | // order (never a real customer order).
+  19  | let testData: any;
+  20  | let orderData: any;
+  21  | let config: TestConfig;
+  22  | let loginPage: LoginPage;
+  23  | let hanadashboardpage: HanaDashboardPage;
+  24  | let phoneorderpage: phoneOrderPage;
+  25  | let orderconfirmationpage: orderConfirmationPage;
+  26  | let RecentOrdersPage: recentOrdersPage;
+  27  | let DeliveryConfirmationPage: deliveryConfirmationPage;
+  28  | let playwrightbase: playwrightBaseClass;
+  29  | 
+  30  | let deliverydate: string;
+  31  | let invoicenumber = "";
+  32  | 
+  33  | const recipientFirstName = generateRandomTestData.getFirstName();
+  34  | const recipientLastName = generateRandomTestData.getlastName();
+  35  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  36  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  37  | 
+  38  | test.beforeAll(() => {
+  39  |   testData = DataProvider.getTestDataFromJson(
+  40  |     "testData/recentOrdersTestData.json"
+  41  |   );
+  42  |   orderData = DataProvider.getTestDataFromJson(
+  43  |     "testData/makePaymentTestData.json"
+  44  |   );
+  45  | });
+  46  | 
+  47  | test.beforeEach(async ({ page }) => {
+  48  |   config = new TestConfig();
+  49  |   loginPage = new LoginPage(page);
+  50  |   hanadashboardpage = new HanaDashboardPage(page);
+  51  |   phoneorderpage = new phoneOrderPage(page);
+  52  |   orderconfirmationpage = new orderConfirmationPage(page);
+  53  |   RecentOrdersPage = new recentOrdersPage(page);
+  54  |   DeliveryConfirmationPage = new deliveryConfirmationPage(page);
+  55  |   playwrightbase = new playwrightBaseClass(page);
+  56  |   await allure.feature("Recent Orders -> Bulk");
+  57  |   await allure.story("Bulk - Bulk action execution and selection guard - Functionality");
+  58  | });
+  59  | 
+  60  | test.afterEach(async ({ context }) => {
+  61  |   await context.close();
+  62  | });
+  63  | 
+  64  | test(
+  65  |   "Hana_T3382 | HANA-TC-3382 | Recent Orders -> Bulk -> Bulk action execution and selection guard - Functionality",
+  66  |   {
+  67  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@bulk"],
+  68  |   },
+  69  |   async ({ page }) => {
+  70  |     test.info().annotations.push(
+  71  |       { type: "manual-case", description: "HANA-TC-3382" },
+  72  |       { type: "traceability", description: "AIO-38100..AIO-38108" },
+  73  |       {
+  74  |         type: "environment-note",
+  75  |         description:
+  76  |           "AIO marks this manual/disposable-order-only; automated safely by creating a fresh disposable IHA delivery order and confirming only that order (code 'Not Delivered' + driver 'LJB').",
+  77  |       }
+  78  |     );
+  79  | 
+  80  |     // AIO-38101 | Step 2: Launch Hana POS
+  81  |     await test.step("AIO-38101 | Step 2: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 82  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  83  |       await loginPage.loginPageIsDisplayed();
+  84  |     });
+  85  | 
+  86  |     // AIO-38102 | Step 3: Login
+  87  |     await test.step("AIO-38102 | Step 3: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  88  |       await loginPage.loginToHanaDashboard(
+  89  |         config.username,
+  90  |         config.password,
+  91  |         config.environment,
+  92  |         config.dashboardUrl
+  93  |       );
+  94  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  95  |     });
+  96  | 
+  97  |     // AIO-38100 | Step 1 (precondition): prepare a disposable actionable order
+  98  |     await test.step("AIO-38100 | Step 1: Prepare a disposable actionable test order (create a fresh Invoice/House Account delivery order) → Expected: Disposable test order is available for bulk-action testing", async () => {
+  99  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  100 |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  101 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  102 |       await hanadashboardpage.clickOnOrderEntryButton();
+  103 |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  104 |       await phoneorderpage.selectShopNameDropdown(orderData.shopname);
+  105 |       await phoneorderpage.selectSalesPerson(orderData.salesperson);
+  106 |       await phoneorderpage.clickOnDeliveryTab();
+  107 |       await phoneorderpage.searchAndSelectCustomer(orderData.customername);
+  108 |       await phoneorderpage.verifyCustomerFirstnameTextboxValue(
+  109 |         orderData.customerfirstname
+  110 |       );
+  111 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  112 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  113 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  114 |         orderData.recipientaddress01.recipientfulladdress
+  115 |       );
+  116 |       await phoneorderpage.setRecipientAddress2TextboxValue(
+  117 |         generateRandomTestData.getRandomAddress()
+  118 |       );
+  119 |       await phoneorderpage.setRecipientPhone1TextboxValue(recipientPhoneNumber1);
+  120 |       await phoneorderpage.setRecipientPhone2TextboxValue(recipientPhoneNumber2);
+  121 |       await phoneorderpage.selectRecipientCountryDropdown(
+  122 |         orderData.recipientcountry
+  123 |       );
+  124 |       await phoneorderpage.selectRecipientLocationDropdown(
+  125 |         orderData.recipientlocation
+  126 |       );
+  127 |       await phoneorderpage.selectRecipientZoneDropdown(orderData.recipientzone);
+  128 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  129 |         orderData.recipientdeliveryontime
+  130 |       );
+  131 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  132 |       deliverydate = playwrightbase.getCurrentDateInAST();
+  133 |       await phoneorderpage.verifyRecipientDeliveryDateTextboxValue(deliverydate);
+  134 |       await phoneorderpage.selectOccasionDropdown(orderData.occasion);
+  135 |       await phoneorderpage.setCardMessage(orderData.cardmessage);
+  136 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  137 |         orderData.itemcode1,
+  138 |         orderData.itemdescription1
+  139 |       );
+  140 |       await phoneorderpage.verifyItemPrice1TextboxValue(orderData.itemprice1);
+  141 |       await phoneorderpage.selectPaymentMethod(orderData.paymentmethodIHA);
+  142 |       await phoneorderpage.verifySelectedPaymentMethod(
+  143 |         orderData.paymentmethodIHA
+  144 |       );
+  145 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  146 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  147 |       await phoneorderpage.clickOnOrderConfirmationPopupCancelButton();
+  148 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  149 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  150 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  151 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  152 |       invoicenumber = await orderconfirmationpage.getInvoiceNumber();
+  153 |       expect(invoicenumber, "A disposable test order should exist").toMatch(
+  154 |         /\d{6,}/
+  155 |       );
+  156 |     });
+  157 | 
+  158 |     // AIO-38103 | Step 4: Orders -> Recent Orders
+  159 |     await test.step("AIO-38103 | Step 4: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  160 |       await hanadashboardpage.clickOrdersMenu();
+  161 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  162 |     });
+  163 | 
+  164 |     // AIO-38104 | Step 5: Select shop with orders
+  165 |     await test.step(`AIO-38104 | Step 5: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  166 |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  167 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  168 |     });
+  169 | 
+  170 |     // AIO-38105 | Step 6: Selection guard - no bulk action while nothing selected
+  171 |     await test.step("AIO-38105 | Step 6: Without selecting any order, look for a bulk-action control on the grid toolbar → Expected: No bulk-action control is available while no orders are selected", async () => {
+  172 |       await RecentOrdersPage.verifyConfirmDeliveryBulkActionEnabled(false);
+  173 |     });
+  174 | 
+  175 |     // AIO-38106 | Step 7: Select the order + trigger the bulk action
+  176 |     await test.step("AIO-38106 | Step 7: Select the applicable test order and trigger the corresponding bulk action (Confirm Delivery) → Expected: The bulk action opens its confirmation step for the selected order", async () => {
+  177 |       // Switch to the Pending Deliveries view (where the Confirm Delivery bulk
+  178 |       // action applies) — the just-created order sorts to the first row.
+  179 |       await RecentOrdersPage.clickPendingDeliveriesTile();
+  180 |       await RecentOrdersPage.selectInvoiceCheckboxAndClickConfirmDelivery(
+  181 |         invoicenumber
+  182 |       );
+```

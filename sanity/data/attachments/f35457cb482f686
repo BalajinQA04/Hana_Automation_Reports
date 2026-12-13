@@ -1,0 +1,1094 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1981_WebAdmin_Products_EditProduct_SizesVariants_DeleteSize_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Sizes / Variants - Delete Size >> Hana_T1981 | HANA-TC-1981 | Edit Product - add a size then delete it (DEFECT: the grid exposes no per-size Delete control)
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1981_WebAdmin_Products_EditProduct_SizesVariants_DeleteSize_Functionality_Test.spec.ts:52:3
+
+# Error details
+
+```
+Error: AIO-23677/23678 DEFECT: expected a per-size Delete control (icon + 'Are you sure to delete this product variant?' confirmation) for size "QA Delete Size", but the live Sizes / Variants grid exposes none — DeleteVariant() in ItemManagement.js is wired to no control. Logged in AutomationFindings.xlsx.
+
+expect(received).toBeGreaterThan(expected)
+
+Expected: > 0
+Received:   0
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f77e1]:
+  - generic [ref=f77e2]:
+    - generic [ref=f77e3]:
+      - generic [ref=f77e4] [cursor=pointer]:
+        - generic [ref=f77e5]: 
+        - generic [ref=f77e6]: hana
+      - list [ref=f77e8]:
+        - listitem [ref=f77e9] [cursor=pointer]:
+          - link "Orders" [ref=f77e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f77e13] [cursor=pointer]:
+          - link "Customers" [ref=f77e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f77e17] [cursor=pointer]:
+          - link "Marketing" [ref=f77e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f77e21] [cursor=pointer]:
+          - link "Configuration" [ref=f77e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f77e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f77e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f77e28]: Proposals
+            - generic [ref=f77e29]: (5)
+        - listitem [ref=f77e30] [cursor=pointer]:
+          - link "Procurement" [ref=f77e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f77e34] [cursor=pointer]:
+          - generic [ref=f77e35]: Reports
+        - listitem [ref=f77e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f77e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f77e43]:
+        - listitem [ref=f77e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f77e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f77e46]: 
+            - generic [ref=f77e47]: Punch Clock
+    - generic [ref=f77e48]:
+      - navigation [ref=f77e50]:
+        - generic [ref=f77e51]:
+          - generic [ref=f77e52]:
+            - text:   
+            - link " 34" [ref=f77e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f77e54]: 
+              - generic [ref=f77e55]: "34"
+            - link " 58" [ref=f77e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f77e58]: 
+              - generic [ref=f77e59]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f77e61]:
+          - list [ref=f77e62]:
+            - listitem [ref=f77e63]:
+              - button "New Order" [expanded] [ref=f77e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f77e67]: 
+                - text: New Order
+            - listitem [ref=f77e69]:
+              - button "Dispatch" [expanded] [ref=f77e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f77e73]: 
+                - text: Dispatch
+            - listitem [ref=f77e75]:
+              - button [expanded] [ref=f77e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f77e77]: 
+          - list [ref=f77e78]:
+            - listitem
+            - listitem [ref=f77e79]:
+              - generic [ref=f77e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f77e81]
+            - listitem [ref=f77e82]:
+              - link "" [ref=f77e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f77e85]:
+              - generic [ref=f77e87]:
+                - button "Notifications" [ref=f77e89] [cursor=pointer]:
+                  - generic [ref=f77e94]: "22"
+                - text:                                 
+            - listitem [ref=f77e95]:
+              - button [ref=f77e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f77e97]: 
+              - text:    
+            - listitem [ref=f77e98]:
+              - button [expanded] [ref=f77e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f77e100]: 
+            - listitem [ref=f77e101]:
+              - button [expanded] [ref=f77e102] [cursor=pointer]
+            - listitem [ref=f77e104]:
+              - button "" [ref=f77e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f77e107]:
+        - generic [ref=f77e110]:
+          - heading "Products" [level=2] [ref=f77e113]
+          - list [ref=f77e114]:
+            - listitem [ref=f77e115]:
+              - link "Home" [ref=f77e116] [cursor=pointer]:
+                - /url: /Admin/OrderDashBoard
+            - listitem [ref=f77e117]:
+              - link "Categories" [ref=f77e118] [cursor=pointer]:
+                - /url: /Admin/categorymanagement
+            - listitem [ref=f77e119]:
+              - link "Products" [ref=f77e120] [cursor=pointer]:
+                - /url: /Admin/ItemManagement
+            - listitem [ref=f77e121]:
+              - link "Merchandise" [ref=f77e122] [cursor=pointer]:
+                - /url: /Admin/AssignProduct
+            - listitem [ref=f77e123]:
+              - link "Add-Ons" [ref=f77e124] [cursor=pointer]:
+                - /url: /Admin/AddOnsManagement
+            - listitem [ref=f77e125]:
+              - link "Settings" [ref=f77e126] [cursor=pointer]:
+                - /url: /Admin/Settings
+        - generic [ref=f77e128]:
+          - button "Select Shop" [ref=f77e129] [cursor=pointer]
+          - button "Automation Shop" [ref=f77e130] [cursor=pointer]:
+            - combobox [ref=f77e131]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+        - generic [ref=f77e134]:
+          - generic [ref=f77e135]:
+            - button "Mass Update" [disabled] [ref=f77e136]
+            - button "Global Price Change" [ref=f77e137] [cursor=pointer]
+            - button "Inventory Update" [disabled] [ref=f77e138]
+            - button "Add New Product" [ref=f77e139] [cursor=pointer]
+          - generic [ref=f77e143]:
+            - generic: 
+            - textbox "Type at least 3 characters to search" [active] [ref=f77e144]
+          - generic [ref=f77e145]:
+            - button [ref=f77e148] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f77e149]: 
+            - generic [ref=f77e150]:
+              - button [ref=f77e152] [cursor=pointer]
+              - text: Filters |
+            - generic [ref=f77e154]:
+              - generic [aria-hidden] [ref=f77e156] [cursor=pointer]
+              - generic [ref=f77e158]: "Sort by :"
+              - combobox [ref=f77e159]:
+                - option "Updated Date" [selected]
+                - option "Price"
+                - option "Product Source"
+                - option "Item Code"
+                - option "Item Description"
+        - text:     
+        - generic [ref=f77e162]:
+          - grid [ref=f77e165]:
+            - rowgroup [ref=f77e174]:
+              - row [ref=f77e175]:
+                - columnheader [ref=f77e176]:
+                  - checkbox [ref=f77e177]
+                - columnheader "Action" [ref=f77e178]
+                - columnheader "Image" [ref=f77e179]
+                - columnheader "Description" [ref=f77e180]:
+                  - link "Description" [ref=f77e181] [cursor=pointer]:
+                    - /url: "#"
+                - columnheader "Created On" [ref=f77e182]:
+                  - link "Created On" [ref=f77e183] [cursor=pointer]:
+                    - /url: "#"
+                - columnheader "Updated On" [ref=f77e184]:
+                  - link "Updated On" [ref=f77e185] [cursor=pointer]:
+                    - /url: "#"
+                - columnheader "Active" [ref=f77e186]
+          - grid [ref=f77e188]:
+            - rowgroup [ref=f77e197]:
+              - row [ref=f77e198]:
+                - gridcell [ref=f77e199]:
+                  - checkbox
+                - gridcell [ref=f77e200]:
+                  - button "" [ref=f77e201] [cursor=pointer]
+                  - button "" [ref=f77e203] [cursor=pointer]
+                  - button "" [ref=f77e205] [cursor=pointer]
+                - gridcell [ref=f77e207]:
+                  - img "image" [ref=f77e208]
+                - gridcell "elegantw1797133321701 Elegant White Orchid Basket 1797133321701 $94.99  Web  Delivery  Pickup" [ref=f77e209]:
+                  - text: elegantw1797133321701 Elegant White Orchid Basket 1797133321701 $94.99
+                  - generic [ref=f77e210]:
+                    - generic [ref=f77e211]: 
+                    - text: Web
+                  - generic [ref=f77e212]:
+                    - generic [ref=f77e213]: 
+                    - text: Delivery
+                  - generic [ref=f77e214]:
+                    - generic [ref=f77e215]: 
+                    - text: Pickup
+                - gridcell "12/12/2026" [ref=f77e216]
+                - gridcell "12/12/2026" [ref=f77e217]
+                - gridcell "Active" [ref=f77e218]:
+                  - generic [ref=f77e219]:
+                    - text: 
+                    - generic [ref=f77e220] [cursor=pointer]: Active
+              - row [ref=f77e221]:
+                - gridcell [ref=f77e222]:
+                  - checkbox
+                - gridcell [ref=f77e223]:
+                  - button "" [ref=f77e224] [cursor=pointer]
+                  - button "" [ref=f77e226] [cursor=pointer]
+                  - button "" [ref=f77e228] [cursor=pointer]
+                - gridcell [ref=f77e230]:
+                  - img "image" [ref=f77e231]
+                - gridcell "gardenpe1797126693772 Garden Peony Medley 1797126693772 $94.99  Web  Shop  Delivery  Pickup" [ref=f77e232]:
+                  - text: gardenpe1797126693772 Garden Peony Medley 1797126693772 $94.99
+                  - generic [ref=f77e233]:
+                    - generic [ref=f77e234]: 
+                    - text: Web
+                  - generic [ref=f77e235]:
+                    - generic [ref=f77e236]: 
+                    - text: Shop
+                  - generic [ref=f77e237]:
+                    - generic [ref=f77e238]: 
+                    - text: Delivery
+                  - generic [ref=f77e239]:
+                    - generic [ref=f77e240]: 
+                    - text: Pickup
+                - gridcell "12/12/2026" [ref=f77e241]
+                - gridcell "12/12/2026" [ref=f77e242]
+                - gridcell "Active" [ref=f77e243]:
+                  - generic [ref=f77e244]:
+                    - text: 
+                    - generic [ref=f77e245] [cursor=pointer]: Active
+              - row [ref=f77e246]:
+                - gridcell [ref=f77e247]:
+                  - checkbox
+                - gridcell [ref=f77e248]:
+                  - button "" [ref=f77e249] [cursor=pointer]
+                  - button "" [ref=f77e251] [cursor=pointer]
+                  - button "" [ref=f77e253] [cursor=pointer]
+                - gridcell [ref=f77e255]:
+                  - img "image" [ref=f77e256]
+                - gridcell "autumnsu1797126637334 Autumn Sunflower Bunch 1797126637334 $94.99  Web  Shop  Delivery  Pickup" [ref=f77e257]:
+                  - text: autumnsu1797126637334 Autumn Sunflower Bunch 1797126637334 $94.99
+                  - generic [ref=f77e258]:
+                    - generic [ref=f77e259]: 
+                    - text: Web
+                  - generic [ref=f77e260]:
+                    - generic [ref=f77e261]: 
+                    - text: Shop
+                  - generic [ref=f77e262]:
+                    - generic [ref=f77e263]: 
+                    - text: Delivery
+                  - generic [ref=f77e264]:
+                    - generic [ref=f77e265]: 
+                    - text: Pickup
+                - gridcell "12/12/2026" [ref=f77e266]
+                - gridcell "12/12/2026" [ref=f77e267]
+                - gridcell "Active" [ref=f77e268]:
+                  - generic [ref=f77e269]:
+                    - text: 
+                    - generic [ref=f77e270] [cursor=pointer]: Active
+              - row [ref=f77e271]:
+                - gridcell [ref=f77e272]:
+                  - checkbox
+                - gridcell [ref=f77e273]:
+                  - button "" [ref=f77e274] [cursor=pointer]
+                  - button "" [ref=f77e276] [cursor=pointer]
+                  - button "" [ref=f77e278] [cursor=pointer]
+                - gridcell [ref=f77e280]:
+                  - img "image" [ref=f77e281]
+                - gridcell "ProteaTealhana7796 Protea Teal $180.65  Web  Shop  Delivery  Pickup" [ref=f77e282]:
+                  - text: ProteaTealhana7796 Protea Teal $180.65
+                  - generic [ref=f77e283]:
+                    - generic [ref=f77e284]: 
+                    - text: Web
+                  - generic [ref=f77e285]:
+                    - generic [ref=f77e286]: 
+                    - text: Shop
+                  - generic [ref=f77e287]:
+                    - generic [ref=f77e288]: 
+                    - text: Delivery
+                  - generic [ref=f77e289]:
+                    - generic [ref=f77e290]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e291]
+                - gridcell "12/11/2026" [ref=f77e292]
+                - gridcell "Active" [ref=f77e293]:
+                  - generic [ref=f77e294]:
+                    - text: 
+                    - generic [ref=f77e295] [cursor=pointer]: Active
+              - row [ref=f77e296]:
+                - gridcell [ref=f77e297]:
+                  - checkbox
+                - gridcell [ref=f77e298]:
+                  - button "" [ref=f77e299] [cursor=pointer]
+                  - button "" [ref=f77e301] [cursor=pointer]
+                  - button "" [ref=f77e303] [cursor=pointer]
+                - gridcell [ref=f77e305]:
+                  - img "image" [ref=f77e306]
+                - gridcell "SalviaFuchsiahana2310 Salvia Fuchsia $167.65  Web  Shop  Delivery  Pickup" [ref=f77e307]:
+                  - text: SalviaFuchsiahana2310 Salvia Fuchsia $167.65
+                  - generic [ref=f77e308]:
+                    - generic [ref=f77e309]: 
+                    - text: Web
+                  - generic [ref=f77e310]:
+                    - generic [ref=f77e311]: 
+                    - text: Shop
+                  - generic [ref=f77e312]:
+                    - generic [ref=f77e313]: 
+                    - text: Delivery
+                  - generic [ref=f77e314]:
+                    - generic [ref=f77e315]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e316]
+                - gridcell "12/11/2026" [ref=f77e317]
+                - gridcell "Active" [ref=f77e318]:
+                  - generic [ref=f77e319]:
+                    - text: 
+                    - generic [ref=f77e320] [cursor=pointer]: Active
+              - row [ref=f77e321]:
+                - gridcell [ref=f77e322]:
+                  - checkbox
+                - gridcell [ref=f77e323]:
+                  - button "" [ref=f77e324] [cursor=pointer]
+                  - button "" [ref=f77e326] [cursor=pointer]
+                  - button "" [ref=f77e328] [cursor=pointer]
+                - gridcell [ref=f77e330]:
+                  - img "image" [ref=f77e331]
+                - gridcell "HeliconiaOrangehana6057 Heliconia Orange_Updated $195.19  Web  Shop  Delivery  Pickup" [ref=f77e332]:
+                  - text: HeliconiaOrangehana6057 Heliconia Orange_Updated $195.19
+                  - generic [ref=f77e333]:
+                    - generic [ref=f77e334]: 
+                    - text: Web
+                  - generic [ref=f77e335]:
+                    - generic [ref=f77e336]: 
+                    - text: Shop
+                  - generic [ref=f77e337]:
+                    - generic [ref=f77e338]: 
+                    - text: Delivery
+                  - generic [ref=f77e339]:
+                    - generic [ref=f77e340]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e341]
+                - gridcell "12/11/2026" [ref=f77e342]
+                - gridcell "Active" [ref=f77e343]:
+                  - generic [ref=f77e344]:
+                    - text: 
+                    - generic [ref=f77e345] [cursor=pointer]: Active
+              - row [ref=f77e346]:
+                - gridcell [ref=f77e347]:
+                  - checkbox
+                - gridcell [ref=f77e348]:
+                  - button "" [ref=f77e349] [cursor=pointer]
+                  - button "" [ref=f77e351] [cursor=pointer]
+                  - button "" [ref=f77e353] [cursor=pointer]
+                - gridcell [ref=f77e355]:
+                  - img "image" [ref=f77e356]
+                - gridcell "AzaleaRusthana1794 Azalea Rust $181.99  Web  Shop  Delivery  Pickup" [ref=f77e357]:
+                  - text: AzaleaRusthana1794 Azalea Rust $181.99
+                  - generic [ref=f77e358]:
+                    - generic [ref=f77e359]: 
+                    - text: Web
+                  - generic [ref=f77e360]:
+                    - generic [ref=f77e361]: 
+                    - text: Shop
+                  - generic [ref=f77e362]:
+                    - generic [ref=f77e363]: 
+                    - text: Delivery
+                  - generic [ref=f77e364]:
+                    - generic [ref=f77e365]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e366]
+                - gridcell "12/11/2026" [ref=f77e367]
+                - gridcell "Active" [ref=f77e368]:
+                  - generic [ref=f77e369]:
+                    - text: 
+                    - generic [ref=f77e370] [cursor=pointer]: Active
+              - row [ref=f77e371]:
+                - gridcell [ref=f77e372]:
+                  - checkbox
+                - gridcell [ref=f77e373]:
+                  - button "" [ref=f77e374] [cursor=pointer]
+                  - button "" [ref=f77e376] [cursor=pointer]
+                  - button "" [ref=f77e378] [cursor=pointer]
+                - gridcell [ref=f77e380]:
+                  - img "image" [ref=f77e381]
+                - gridcell "ScabiosaBluehana7992 Scabiosa Blue $111.89  Web  Shop  Delivery  Pickup" [ref=f77e382]:
+                  - text: ScabiosaBluehana7992 Scabiosa Blue $111.89
+                  - generic [ref=f77e383]:
+                    - generic [ref=f77e384]: 
+                    - text: Web
+                  - generic [ref=f77e385]:
+                    - generic [ref=f77e386]: 
+                    - text: Shop
+                  - generic [ref=f77e387]:
+                    - generic [ref=f77e388]: 
+                    - text: Delivery
+                  - generic [ref=f77e389]:
+                    - generic [ref=f77e390]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e391]
+                - gridcell "12/11/2026" [ref=f77e392]
+                - gridcell "Active" [ref=f77e393]:
+                  - generic [ref=f77e394]:
+                    - text: 
+                    - generic [ref=f77e395] [cursor=pointer]: Active
+              - row [ref=f77e396]:
+                - gridcell [ref=f77e397]:
+                  - checkbox
+                - gridcell [ref=f77e398]:
+                  - button "" [ref=f77e399] [cursor=pointer]
+                  - button "" [ref=f77e401] [cursor=pointer]
+                  - button "" [ref=f77e403] [cursor=pointer]
+                - gridcell [ref=f77e405]:
+                  - img "image" [ref=f77e406]
+                - gridcell "AzaleaSlatehana2471 Azalea Slate $126.90  Web  Shop  Delivery  Pickup" [ref=f77e407]:
+                  - text: AzaleaSlatehana2471 Azalea Slate $126.90
+                  - generic [ref=f77e408]:
+                    - generic [ref=f77e409]: 
+                    - text: Web
+                  - generic [ref=f77e410]:
+                    - generic [ref=f77e411]: 
+                    - text: Shop
+                  - generic [ref=f77e412]:
+                    - generic [ref=f77e413]: 
+                    - text: Delivery
+                  - generic [ref=f77e414]:
+                    - generic [ref=f77e415]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e416]
+                - gridcell "12/11/2026" [ref=f77e417]
+                - gridcell "Active" [ref=f77e418]:
+                  - generic [ref=f77e419]:
+                    - text: 
+                    - generic [ref=f77e420] [cursor=pointer]: Active
+              - row [ref=f77e421]:
+                - gridcell [ref=f77e422]:
+                  - checkbox
+                - gridcell [ref=f77e423]:
+                  - button "" [ref=f77e424] [cursor=pointer]
+                  - button "" [ref=f77e426] [cursor=pointer]
+                  - button "" [ref=f77e428] [cursor=pointer]
+                - gridcell [ref=f77e430]:
+                  - img "image" [ref=f77e431]
+                - gridcell "Hana134 Purple Mokara Orchids $104.99  Web  Delivery  Pickup" [ref=f77e432]:
+                  - text: Hana134 Purple Mokara Orchids $104.99
+                  - generic [ref=f77e433]:
+                    - generic [ref=f77e434]: 
+                    - text: Web
+                  - generic [ref=f77e435]:
+                    - generic [ref=f77e436]: 
+                    - text: Delivery
+                  - generic [ref=f77e437]:
+                    - generic [ref=f77e438]: 
+                    - text: Pickup
+                - gridcell "03/25/2025" [ref=f77e439]
+                - gridcell "12/11/2026" [ref=f77e440]
+                - gridcell "Active" [ref=f77e441]:
+                  - generic [ref=f77e442]:
+                    - text: 
+                    - generic [ref=f77e443] [cursor=pointer]: Active
+              - row [ref=f77e444]:
+                - gridcell [ref=f77e445]:
+                  - checkbox
+                - gridcell [ref=f77e446]:
+                  - button "" [ref=f77e447] [cursor=pointer]
+                  - button "" [ref=f77e449] [cursor=pointer]
+                  - button "" [ref=f77e451] [cursor=pointer]
+                - gridcell [ref=f77e453]:
+                  - img "image" [ref=f77e454]
+                - gridcell "PansyBeigehana2120 Pansy Beige $190.59  Web  Shop  Delivery  Pickup" [ref=f77e455]:
+                  - text: PansyBeigehana2120 Pansy Beige $190.59
+                  - generic [ref=f77e456]:
+                    - generic [ref=f77e457]: 
+                    - text: Web
+                  - generic [ref=f77e458]:
+                    - generic [ref=f77e459]: 
+                    - text: Shop
+                  - generic [ref=f77e460]:
+                    - generic [ref=f77e461]: 
+                    - text: Delivery
+                  - generic [ref=f77e462]:
+                    - generic [ref=f77e463]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e464]
+                - gridcell "12/11/2026" [ref=f77e465]
+                - gridcell "Active" [ref=f77e466]:
+                  - generic [ref=f77e467]:
+                    - text: 
+                    - generic [ref=f77e468] [cursor=pointer]: Active
+              - row [ref=f77e469]:
+                - gridcell [ref=f77e470]:
+                  - checkbox
+                - gridcell [ref=f77e471]:
+                  - button "" [ref=f77e472] [cursor=pointer]
+                  - button "" [ref=f77e474] [cursor=pointer]
+                  - button "" [ref=f77e476] [cursor=pointer]
+                - gridcell [ref=f77e478]:
+                  - img "image" [ref=f77e479]
+                - gridcell "LavenderForestGreenhana1656 Lavender Forest Green $184.80  Web  Shop  Delivery  Pickup" [ref=f77e480]:
+                  - text: LavenderForestGreenhana1656 Lavender Forest Green $184.80
+                  - generic [ref=f77e481]:
+                    - generic [ref=f77e482]: 
+                    - text: Web
+                  - generic [ref=f77e483]:
+                    - generic [ref=f77e484]: 
+                    - text: Shop
+                  - generic [ref=f77e485]:
+                    - generic [ref=f77e486]: 
+                    - text: Delivery
+                  - generic [ref=f77e487]:
+                    - generic [ref=f77e488]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e489]
+                - gridcell "12/11/2026" [ref=f77e490]
+                - gridcell "Active" [ref=f77e491]:
+                  - generic [ref=f77e492]:
+                    - text: 
+                    - generic [ref=f77e493] [cursor=pointer]: Active
+              - row [ref=f77e494]:
+                - gridcell [ref=f77e495]:
+                  - checkbox
+                - gridcell [ref=f77e496]:
+                  - button "" [ref=f77e497] [cursor=pointer]
+                  - button "" [ref=f77e499] [cursor=pointer]
+                  - button "" [ref=f77e501] [cursor=pointer]
+                - gridcell [ref=f77e503]:
+                  - img "image" [ref=f77e504]
+                - gridcell "PeonyLilachana7687 Peony Lilac $104.89  Web  Shop  Delivery  Pickup" [ref=f77e505]:
+                  - text: PeonyLilachana7687 Peony Lilac $104.89
+                  - generic [ref=f77e506]:
+                    - generic [ref=f77e507]: 
+                    - text: Web
+                  - generic [ref=f77e508]:
+                    - generic [ref=f77e509]: 
+                    - text: Shop
+                  - generic [ref=f77e510]:
+                    - generic [ref=f77e511]: 
+                    - text: Delivery
+                  - generic [ref=f77e512]:
+                    - generic [ref=f77e513]: 
+                    - text: Pickup
+                - gridcell "12/11/2026" [ref=f77e514]
+                - gridcell "12/11/2026" [ref=f77e515]
+                - gridcell "Active" [ref=f77e516]:
+                  - generic [ref=f77e517]:
+                    - text: 
+                    - generic [ref=f77e518] [cursor=pointer]: Active
+              - row [ref=f77e519]:
+                - gridcell [ref=f77e520]:
+                  - checkbox
+                - gridcell [ref=f77e521]:
+                  - button "" [ref=f77e522] [cursor=pointer]
+                  - button "" [ref=f77e524] [cursor=pointer]
+                  - button "" [ref=f77e526] [cursor=pointer]
+                - gridcell [ref=f77e528]:
+                  - img "image" [ref=f77e529]
+                - gridcell "sweethea1796939739246 Sweetheart Pink Tulips 1796939739246 $94.99  Web  Delivery  Pickup" [ref=f77e530]:
+                  - text: sweethea1796939739246 Sweetheart Pink Tulips 1796939739246 $94.99
+                  - generic [ref=f77e531]:
+                    - generic [ref=f77e532]: 
+                    - text: Web
+                  - generic [ref=f77e533]:
+                    - generic [ref=f77e534]: 
+                    - text: Delivery
+                  - generic [ref=f77e535]:
+                    - generic [ref=f77e536]: 
+                    - text: Pickup
+                - gridcell "12/10/2026" [ref=f77e537]
+                - gridcell "12/10/2026" [ref=f77e538]
+                - gridcell "Active" [ref=f77e539]:
+                  - generic [ref=f77e540]:
+                    - text: 
+                    - generic [ref=f77e541] [cursor=pointer]: Active
+              - row [ref=f77e542]:
+                - gridcell [ref=f77e543]:
+                  - checkbox
+                - gridcell [ref=f77e544]:
+                  - button "" [ref=f77e545] [cursor=pointer]
+                  - button "" [ref=f77e547] [cursor=pointer]
+                  - button "" [ref=f77e549] [cursor=pointer]
+                - gridcell [ref=f77e551]:
+                  - img "image" [ref=f77e552]
+                - gridcell "tropical1796939623290 Tropical Bird of Paradise 1796939623290 $94.99  Web  Delivery  Pickup" [ref=f77e553]:
+                  - text: tropical1796939623290 Tropical Bird of Paradise 1796939623290 $94.99
+                  - generic [ref=f77e554]:
+                    - generic [ref=f77e555]: 
+                    - text: Web
+                  - generic [ref=f77e556]:
+                    - generic [ref=f77e557]: 
+                    - text: Delivery
+                  - generic [ref=f77e558]:
+                    - generic [ref=f77e559]: 
+                    - text: Pickup
+                - gridcell "12/10/2026" [ref=f77e560]
+                - gridcell "12/10/2026" [ref=f77e561]
+                - gridcell "Active" [ref=f77e562]:
+                  - generic [ref=f77e563]:
+                    - text: 
+                    - generic [ref=f77e564] [cursor=pointer]: Active
+              - row [ref=f77e565]:
+                - gridcell [ref=f77e566]:
+                  - checkbox
+                - gridcell [ref=f77e567]:
+                  - button "" [ref=f77e568] [cursor=pointer]
+                  - button "" [ref=f77e570] [cursor=pointer]
+                  - button "" [ref=f77e572] [cursor=pointer]
+                - gridcell [ref=f77e574]:
+                  - img "image" [ref=f77e575]
+                - gridcell "sunlittu1796933884016 Sunlit Tulip Arrangement 1796933884016 $94.99  Web  Delivery  Pickup" [ref=f77e576]:
+                  - text: sunlittu1796933884016 Sunlit Tulip Arrangement 1796933884016 $94.99
+                  - generic [ref=f77e577]:
+                    - generic [ref=f77e578]: 
+                    - text: Web
+                  - generic [ref=f77e579]:
+                    - generic [ref=f77e580]: 
+                    - text: Delivery
+                  - generic [ref=f77e581]:
+                    - generic [ref=f77e582]: 
+                    - text: Pickup
+                - gridcell "12/10/2026" [ref=f77e583]
+                - gridcell "12/10/2026" [ref=f77e584]
+                - gridcell "Active" [ref=f77e585]:
+                  - generic [ref=f77e586]:
+                    - text: 
+                    - generic [ref=f77e587] [cursor=pointer]: Active
+              - row [ref=f77e588]:
+                - gridcell [ref=f77e589]:
+                  - checkbox
+                - gridcell [ref=f77e590]:
+                  - button "" [ref=f77e591] [cursor=pointer]
+                  - button "" [ref=f77e593] [cursor=pointer]
+                  - button "" [ref=f77e595] [cursor=pointer]
+                - gridcell [ref=f77e597]:
+                  - img "image" [ref=f77e598]
+                - gridcell "blushing1796933761503 Blushing Carnation Posy 1796933761503 $94.99  Web  Delivery  Pickup" [ref=f77e599]:
+                  - text: blushing1796933761503 Blushing Carnation Posy 1796933761503 $94.99
+                  - generic [ref=f77e600]:
+                    - generic [ref=f77e601]: 
+                    - text: Web
+                  - generic [ref=f77e602]:
+                    - generic [ref=f77e603]: 
+                    - text: Delivery
+                  - generic [ref=f77e604]:
+                    - generic [ref=f77e605]: 
+                    - text: Pickup
+                - gridcell "12/10/2026" [ref=f77e606]
+                - gridcell "12/10/2026" [ref=f77e607]
+                - gridcell "Active" [ref=f77e608]:
+                  - generic [ref=f77e609]:
+                    - text: 
+                    - generic [ref=f77e610] [cursor=pointer]: Active
+              - row [ref=f77e611]:
+                - gridcell [ref=f77e612]:
+                  - checkbox
+                - gridcell [ref=f77e613]:
+                  - button "" [ref=f77e614] [cursor=pointer]
+                  - button "" [ref=f77e616] [cursor=pointer]
+                  - button "" [ref=f77e618] [cursor=pointer]
+                - gridcell [ref=f77e620]:
+                  - img "image" [ref=f77e621]
+                - gridcell "PansyFuchsiahana0698 Pansy Fuchsia $144.75  Web  Shop  Delivery  Pickup" [ref=f77e622]:
+                  - text: PansyFuchsiahana0698 Pansy Fuchsia $144.75
+                  - generic [ref=f77e623]:
+                    - generic [ref=f77e624]: 
+                    - text: Web
+                  - generic [ref=f77e625]:
+                    - generic [ref=f77e626]: 
+                    - text: Shop
+                  - generic [ref=f77e627]:
+                    - generic [ref=f77e628]: 
+                    - text: Delivery
+                  - generic [ref=f77e629]:
+                    - generic [ref=f77e630]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e631]
+                - gridcell "12/10/2026" [ref=f77e632]
+                - gridcell "Active" [ref=f77e633]:
+                  - generic [ref=f77e634]:
+                    - text: 
+                    - generic [ref=f77e635] [cursor=pointer]: Active
+              - row [ref=f77e636]:
+                - gridcell [ref=f77e637]:
+                  - checkbox
+                - gridcell [ref=f77e638]:
+                  - button "" [ref=f77e639] [cursor=pointer]
+                  - button "" [ref=f77e641] [cursor=pointer]
+                  - button "" [ref=f77e643] [cursor=pointer]
+                - gridcell [ref=f77e645]:
+                  - img "image" [ref=f77e646]
+                - gridcell "SnapdragonMustardhana0650 Snapdragon Mustard $192.19  Web  Shop  Delivery  Pickup" [ref=f77e647]:
+                  - text: SnapdragonMustardhana0650 Snapdragon Mustard $192.19
+                  - generic [ref=f77e648]:
+                    - generic [ref=f77e649]: 
+                    - text: Web
+                  - generic [ref=f77e650]:
+                    - generic [ref=f77e651]: 
+                    - text: Shop
+                  - generic [ref=f77e652]:
+                    - generic [ref=f77e653]: 
+                    - text: Delivery
+                  - generic [ref=f77e654]:
+                    - generic [ref=f77e655]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e656]
+                - gridcell "12/09/2026" [ref=f77e657]
+                - gridcell "Active" [ref=f77e658]:
+                  - generic [ref=f77e659]:
+                    - text: 
+                    - generic [ref=f77e660] [cursor=pointer]: Active
+              - row [ref=f77e661]:
+                - gridcell [ref=f77e662]:
+                  - checkbox
+                - gridcell [ref=f77e663]:
+                  - button "" [ref=f77e664] [cursor=pointer]
+                  - button "" [ref=f77e666] [cursor=pointer]
+                  - button "" [ref=f77e668] [cursor=pointer]
+                - gridcell [ref=f77e670]:
+                  - img "image" [ref=f77e671]
+                - gridcell "CarnationLilachana0044 Carnation Lilac_Updated $174.30  Web  Shop  Delivery  Pickup" [ref=f77e672]:
+                  - text: CarnationLilachana0044 Carnation Lilac_Updated $174.30
+                  - generic [ref=f77e673]:
+                    - generic [ref=f77e674]: 
+                    - text: Web
+                  - generic [ref=f77e675]:
+                    - generic [ref=f77e676]: 
+                    - text: Shop
+                  - generic [ref=f77e677]:
+                    - generic [ref=f77e678]: 
+                    - text: Delivery
+                  - generic [ref=f77e679]:
+                    - generic [ref=f77e680]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e681]
+                - gridcell "12/09/2026" [ref=f77e682]
+                - gridcell "Active" [ref=f77e683]:
+                  - generic [ref=f77e684]:
+                    - text: 
+                    - generic [ref=f77e685] [cursor=pointer]: Active
+              - row [ref=f77e686]:
+                - gridcell [ref=f77e687]:
+                  - checkbox
+                - gridcell [ref=f77e688]:
+                  - button "" [ref=f77e689] [cursor=pointer]
+                  - button "" [ref=f77e691] [cursor=pointer]
+                  - button "" [ref=f77e693] [cursor=pointer]
+                - gridcell [ref=f77e695]:
+                  - img "image" [ref=f77e696]
+                - gridcell "StaticePeachhana2064 Statice Peach $126.37  Web  Shop  Delivery  Pickup" [ref=f77e697]:
+                  - text: StaticePeachhana2064 Statice Peach $126.37
+                  - generic [ref=f77e698]:
+                    - generic [ref=f77e699]: 
+                    - text: Web
+                  - generic [ref=f77e700]:
+                    - generic [ref=f77e701]: 
+                    - text: Shop
+                  - generic [ref=f77e702]:
+                    - generic [ref=f77e703]: 
+                    - text: Delivery
+                  - generic [ref=f77e704]:
+                    - generic [ref=f77e705]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e706]
+                - gridcell "12/09/2026" [ref=f77e707]
+                - gridcell "Active" [ref=f77e708]:
+                  - generic [ref=f77e709]:
+                    - text: 
+                    - generic [ref=f77e710] [cursor=pointer]: Active
+              - row [ref=f77e711]:
+                - gridcell [ref=f77e712]:
+                  - checkbox
+                - gridcell [ref=f77e713]:
+                  - button "" [ref=f77e714] [cursor=pointer]
+                  - button "" [ref=f77e716] [cursor=pointer]
+                  - button "" [ref=f77e718] [cursor=pointer]
+                - gridcell [ref=f77e720]:
+                  - img "image" [ref=f77e721]
+                - gridcell "GladiolusTanhana4179 Gladiolus Tan $184.25  Web  Shop  Delivery  Pickup" [ref=f77e722]:
+                  - text: GladiolusTanhana4179 Gladiolus Tan $184.25
+                  - generic [ref=f77e723]:
+                    - generic [ref=f77e724]: 
+                    - text: Web
+                  - generic [ref=f77e725]:
+                    - generic [ref=f77e726]: 
+                    - text: Shop
+                  - generic [ref=f77e727]:
+                    - generic [ref=f77e728]: 
+                    - text: Delivery
+                  - generic [ref=f77e729]:
+                    - generic [ref=f77e730]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e731]
+                - gridcell "12/09/2026" [ref=f77e732]
+                - gridcell "Active" [ref=f77e733]:
+                  - generic [ref=f77e734]:
+                    - text: 
+                    - generic [ref=f77e735] [cursor=pointer]: Active
+              - row [ref=f77e736]:
+                - gridcell [ref=f77e737]:
+                  - checkbox
+                - gridcell [ref=f77e738]:
+                  - button "" [ref=f77e739] [cursor=pointer]
+                  - button "" [ref=f77e741] [cursor=pointer]
+                  - button "" [ref=f77e743] [cursor=pointer]
+                - gridcell [ref=f77e745]:
+                  - img "image" [ref=f77e746]
+                - gridcell "MorningGloryCopperhana5928 Morning Glory Copper $162.69  Web  Shop  Delivery  Pickup" [ref=f77e747]:
+                  - text: MorningGloryCopperhana5928 Morning Glory Copper $162.69
+                  - generic [ref=f77e748]:
+                    - generic [ref=f77e749]: 
+                    - text: Web
+                  - generic [ref=f77e750]:
+                    - generic [ref=f77e751]: 
+                    - text: Shop
+                  - generic [ref=f77e752]:
+                    - generic [ref=f77e753]: 
+                    - text: Delivery
+                  - generic [ref=f77e754]:
+                    - generic [ref=f77e755]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e756]
+                - gridcell "12/09/2026" [ref=f77e757]
+                - gridcell "Active" [ref=f77e758]:
+                  - generic [ref=f77e759]:
+                    - text: 
+                    - generic [ref=f77e760] [cursor=pointer]: Active
+              - row [ref=f77e761]:
+                - gridcell [ref=f77e762]:
+                  - checkbox
+                - gridcell [ref=f77e763]:
+                  - button "" [ref=f77e764] [cursor=pointer]
+                  - button "" [ref=f77e766] [cursor=pointer]
+                  - button "" [ref=f77e768] [cursor=pointer]
+                - gridcell [ref=f77e770]:
+                  - img "image" [ref=f77e771]
+                - gridcell "PansySeaGreenhana9303 Pansy Sea Green $112.79  Web  Shop  Delivery  Pickup" [ref=f77e772]:
+                  - text: PansySeaGreenhana9303 Pansy Sea Green $112.79
+                  - generic [ref=f77e773]:
+                    - generic [ref=f77e774]: 
+                    - text: Web
+                  - generic [ref=f77e775]:
+                    - generic [ref=f77e776]: 
+                    - text: Shop
+                  - generic [ref=f77e777]:
+                    - generic [ref=f77e778]: 
+                    - text: Delivery
+                  - generic [ref=f77e779]:
+                    - generic [ref=f77e780]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e781]
+                - gridcell "12/09/2026" [ref=f77e782]
+                - gridcell "Active" [ref=f77e783]:
+                  - generic [ref=f77e784]:
+                    - text: 
+                    - generic [ref=f77e785] [cursor=pointer]: Active
+              - row [ref=f77e786]:
+                - gridcell [ref=f77e787]:
+                  - checkbox
+                - gridcell [ref=f77e788]:
+                  - button "" [ref=f77e789] [cursor=pointer]
+                  - button "" [ref=f77e791] [cursor=pointer]
+                  - button "" [ref=f77e793] [cursor=pointer]
+                - gridcell [ref=f77e795]:
+                  - img "image" [ref=f77e796]
+                - gridcell "BegoniaAquahana8600 Begonia Aqua $177.95  Web  Shop  Delivery  Pickup" [ref=f77e797]:
+                  - text: BegoniaAquahana8600 Begonia Aqua $177.95
+                  - generic [ref=f77e798]:
+                    - generic [ref=f77e799]: 
+                    - text: Web
+                  - generic [ref=f77e800]:
+                    - generic [ref=f77e801]: 
+                    - text: Shop
+                  - generic [ref=f77e802]:
+                    - generic [ref=f77e803]: 
+                    - text: Delivery
+                  - generic [ref=f77e804]:
+                    - generic [ref=f77e805]: 
+                    - text: Pickup
+                - gridcell "12/09/2026" [ref=f77e806]
+                - gridcell "12/09/2026" [ref=f77e807]
+                - gridcell "Active" [ref=f77e808]:
+                  - generic [ref=f77e809]:
+                    - text: 
+                    - generic [ref=f77e810] [cursor=pointer]: Active
+          - generic [ref=f77e811]:
+            - link "Go to the first page" [ref=f77e812]:
+              - /url: "#"
+              - generic [ref=f77e813]: 
+            - link "Go to the previous page" [ref=f77e814]:
+              - /url: "#"
+              - generic [ref=f77e815]: 
+            - list [ref=f77e816]:
+              - listitem [ref=f77e817]:
+                - generic [ref=f77e818] [cursor=pointer]: "1"
+              - listitem [ref=f77e819]:
+                - link "2" [ref=f77e820] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e821]:
+                - link "3" [ref=f77e822] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e823]:
+                - link "4" [ref=f77e824] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e825]:
+                - link "5" [ref=f77e826] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e827]:
+                - link "6" [ref=f77e828] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e829]:
+                - link "7" [ref=f77e830] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e831]:
+                - link "8" [ref=f77e832] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e833]:
+                - link "9" [ref=f77e834] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e835]:
+                - link "10" [ref=f77e836] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=f77e837]:
+                - link "..." [ref=f77e838] [cursor=pointer]:
+                  - /url: "#"
+            - link "Go to the next page" [ref=f77e839] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f77e840]: 
+            - link "Go to the last page" [ref=f77e841] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f77e842]: 
+            - listbox [ref=f77e844] [cursor=pointer]:
+              - generic [ref=f77e845]:
+                - generic [ref=f77e846]: "25"
+                - generic "select" [ref=f77e847]: 
+            - generic [ref=f77e849]: 1 - 25 of 1466 items
+        - text:      OFF         write some tags        OFF OFF OFF OFF  OFF  OFF         OFF  OFF  OFF  OFF  OFF  OFF   OFF  OFF  OFF               OFF  OFF  OFF         
+        - generic:  OFF
+        - generic: 
+        - generic:   
+        - text: OFF OFF OFF  write some tags    OFF  OFF  OFF        OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f77e850]:
+    - generic [ref=f77e851]:
+      - strong [ref=f77e852]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f77e853]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f77e854]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f77e855]
+  - status [ref=f77e856]
+  - status [ref=f77e857]
+  - iframe [ref=f77e859]:
+    - button "Open chat" [ref=f94e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  72  |             "DeleteVariant() + confirm 'Are you sure to delete this product " +
+  73  |             "variant?' exist in ItemManagement.js but nothing invokes them " +
+  74  |             "(page-wide [onclick*=DeleteVariant] search = empty). The row " +
+  75  |             "'Remove Recipe' anchor removes a recipe reference, not the size. " +
+  76  |             "Logged in AutomationFindings.xlsx.",
+  77  |         },
+  78  |       );
+  79  |       const shopName = config.shopname;
+  80  |       let product: CreatedWebProduct;
+  81  | 
+  82  |       await test.step("AIO-23670 | Step 1: Launch Hana POS application using the URL → Expected: Login page is displayed with Username and Password fields", async () => {
+  83  |         await page.goto(config.appUrl);
+  84  |         await loginPage.loginPageIsDisplayed();
+  85  |       });
+  86  | 
+  87  |       await test.step("AIO-23671 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana POS Dashboard is displayed", async () => {
+  88  |         await loginPage.loginToHanaDashboard(
+  89  |           config.username,
+  90  |           config.password,
+  91  |           config.environment,
+  92  |           config.dashboardUrl,
+  93  |         );
+  94  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  95  |       });
+  96  | 
+  97  |       await test.step("AIO-23672 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed at /admin/OrderDashBoard", async () => {
+  98  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  99  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  100 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  101 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  102 |       });
+  103 | 
+  104 |       await test.step("AIO-23673 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  105 |         await webAdminHome.clickOnProductsMenu();
+  106 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  107 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  108 |       });
+  109 | 
+  110 |       await test.step("AIO-23674 | Step 5: Select 'Automation Shop' from the Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  111 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  112 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  113 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  114 |       });
+  115 | 
+  116 |       await test.step("Precondition (added): create a fresh Web-published test product to add and then delete a test size", async () => {
+  117 |         product = await createWebProduct({ label: "HANA-TC-1981 precondition" });
+  118 |         await page.goto(POS_PRODUCTS_URL);
+  119 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  120 |         await webAdminProducts.searchWebProduct(product.productCode);
+  121 |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  122 |       });
+  123 | 
+  124 |       await test.step("AIO-23675 | Step 6: Click the edit (pencil) icon for the test product → Expected: Edit Product form is displayed", async () => {
+  125 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  126 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  127 |           product.productName,
+  128 |         );
+  129 |         await webAdminProducts.clickOnProductVariantTabOnProductEditPage();
+  130 |         await webAdminProducts.verifySizesVariantsSectionDisplayed();
+  131 |       });
+  132 | 
+  133 |       await test.step(`AIO-23676 | Step 7 (pre-requisite): Add a test size "${DELETE_SIZE_NAME}" with price $${DELETE_SIZE_PRICE} → Expected: the test size is added to the Sizes / Variants list`, async () => {
+  134 |         await webAdminProducts.clickAddPriceVariantButton();
+  135 |         await webAdminProducts.verifyAddEditVariantPopupDisplayed(
+  136 |           "Add New Variant",
+  137 |         );
+  138 |         await webAdminProducts.enterVariantSizeName(DELETE_SIZE_NAME);
+  139 |         await webAdminProducts.enterVariantSizePrice(DELETE_SIZE_PRICE);
+  140 |         await webAdminProducts.clickSaveInAddVariantPopupAndVerifyToast();
+  141 |         await webAdminProducts.verifyVariantRowInGrid(
+  142 |           DELETE_SIZE_NAME,
+  143 |           DELETE_SIZE_PRICE,
+  144 |         );
+  145 |       });
+  146 | 
+  147 |       await test.step(`AIO-23677 | Step 8: Click the delete icon for the test size "${DELETE_SIZE_NAME}" → Expected: a confirmation dialog is displayed [DEFECT: no per-size Delete control exists]`, async () => {
+  148 |         const deleteControlCount =
+  149 |           await webAdminProducts.getPerSizeDeleteControlCountByName(
+  150 |             DELETE_SIZE_NAME,
+  151 |           );
+  152 |         await allure.attachment(
+  153 |           "AIO-23677 per-size Delete control probe",
+  154 |           `Genuine per-size Delete controls found for "${DELETE_SIZE_NAME}": ` +
+  155 |             `${deleteControlCount}\n\nCONFIRMED DEFECT: the Sizes / Variants grid ` +
+  156 |             `renders no per-size Delete control. DeleteVariant() + its confirm ` +
+  157 |             `dialog exist in ItemManagement.js but nothing invokes them. The row ` +
+  158 |             `'Remove Recipe' anchor removes a recipe reference, not the size.`,
+  159 |           "text/plain",
+  160 |         );
+  161 |         // Soft-assert so the whole flow still executes and the spec is marked
+  162 |         // FAILED at the end, documenting the missing Delete functionality.
+  163 |         expect
+  164 |           .soft(
+  165 |             deleteControlCount,
+  166 |             "AIO-23677/23678 DEFECT: expected a per-size Delete control (icon + " +
+  167 |               "'Are you sure to delete this product variant?' confirmation) for " +
+  168 |               `size "${DELETE_SIZE_NAME}", but the live Sizes / Variants grid ` +
+  169 |               "exposes none — DeleteVariant() in ItemManagement.js is wired to no " +
+  170 |               "control. Logged in AutomationFindings.xlsx.",
+  171 |           )
+> 172 |           .toBeGreaterThan(0);
+      |            ^ Error: AIO-23677/23678 DEFECT: expected a per-size Delete control (icon + 'Are you sure to delete this product variant?' confirmation) for size "QA Delete Size", but the live Sizes / Variants grid exposes none — DeleteVariant() in ItemManagement.js is wired to no control. Logged in AutomationFindings.xlsx.
+  173 |       });
+  174 | 
+  175 |       await test.step("Cleanup (added): delete the test product (reverts the added size, restoring the tenant)", async () => {
+  176 |         await page.goto(POS_PRODUCTS_URL);
+  177 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  178 |         await deleteWebProductFixture(product);
+  179 |       });
+  180 |     },
+  181 |   );
+  182 | });
+  183 | 
+```

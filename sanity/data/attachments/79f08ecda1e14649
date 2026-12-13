@@ -1,0 +1,281 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T556_delivery_products_section_create_recipe_functionality_test.spec.ts >> Hana_T556 | OLD-TC-556 | Delivery | Products Section Create Recipe Functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T556_delivery_products_section_create_recipe_functionality_test.spec.ts:40:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software"
+        - generic [ref=e30]:
+          - text: Need Help?
+          - paragraph [ref=e31]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e32] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e33] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e34]:
+    - generic [ref=e36]:
+      - generic [ref=e37]: New Subscription
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e41]
+        - generic [ref=e42]:
+          - text: Choose Plan
+          - combobox [ref=e44]
+      - generic [ref=e46]:
+        - button "Close" [ref=e47]
+        - button "Subscribe" [ref=e48]
+  - dialog [ref=e49]:
+    - generic [ref=e51]:
+      - generic [ref=e52]:
+        - button "×" [ref=e53]
+        - heading "Subscription Alert" [level=4] [ref=e54]
+      - generic [ref=e55]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e58]
+        - generic [ref=e59]:
+          - generic [ref=e60]: Your Current Plan
+          - combobox [disabled] [ref=e62]
+          - generic [ref=e63]:
+            - button "Cancel" [ref=e64]
+            - button "Renew" [ref=e65]
+  - dialog [ref=e66]:
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - button "×" [ref=e70]
+        - heading "Subscription Alert" [level=4] [ref=e71]
+      - generic [ref=e72]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e75]
+        - generic [ref=e76]:
+          - heading "Client Portal:" [level=3] [ref=e78]
+          - heading "Click here to Make Payment" [level=3] [ref=e80]
+          - heading "Your Login Email:" [level=3] [ref=e82]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e84]
+          - heading "Click here if you already made payment online." [level=3] [ref=e86]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e89]
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import path from "path";
+  4   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  5   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  6   | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  7   | import { TestConfig } from "../../../testConfig";
+  8   | import { DataProvider } from "../../../utilities/dataprovider";
+  9   | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  10  | import { generateRandomTestData as Rand } from "../../../utilities/generateRandomTestData";
+  11  | 
+  12  | let testData: any;
+  13  | let config: TestConfig;
+  14  | let loginPage: LoginPage;
+  15  | let hanaDashboardPage: HanaDashboardPage;
+  16  | let phoneOrder: phoneOrderPage;
+  17  | let playwrightBase: playwrightBaseClass;
+  18  | 
+  19  | test.beforeAll(() => {
+  20  |   testData = DataProvider.getTestDataFromJson(
+  21  |     "testData/phoneOrderDeliveryTestData.json",
+  22  |   );
+  23  | });
+  24  | 
+  25  | test.beforeEach(async ({ page }) => {
+  26  |   config = new TestConfig();
+  27  |   loginPage = new LoginPage(page);
+  28  |   hanaDashboardPage = new HanaDashboardPage(page);
+  29  |   phoneOrder = new phoneOrderPage(page);
+  30  |   playwrightBase = new playwrightBaseClass(page);
+  31  | 
+  32  |   await allure.feature("Phone Order Module - Delivery Type");
+  33  |   await allure.story("Products Section - Create Recipe - Functionality");
+  34  | });
+  35  | 
+  36  | test.afterEach(async ({ context }) => {
+  37  |   await context.close();
+  38  | });
+  39  | 
+  40  | test(
+  41  |   "Hana_T556 | OLD-TC-556 | Delivery | Products Section Create Recipe Functionality",
+  42  |   { tag: ["@phoneorder_deltype", "@regression", "@phoneorder", "@sanity"] },
+  43  |   async ({ page }) => {
+  44  |     const t = testData.t556_create_recipe_functionality;
+  45  | 
+  46  |     // Random-suffix the new recipe name so repeated runs of the Save As
+  47  |     // sub-popup (AIO-8512) do not collide on the product-level recipe store.
+  48  |     const newRecipeName = `${t.newRecipeNamePrefix}_${Rand.getRandomNumeric(4)}`;
+  49  |     const recipientFirstName = Rand.getRecipientFirstName();
+  50  |     const recipientLastName = Rand.getRecipientLastName();
+  51  |     const photoAbsolutePath = path.resolve("testFiles", t.photoFileName);
+  52  |     let componentLabel = "";
+  53  | 
+  54  |     test.info().annotations.push(
+  55  |       {
+  56  |         type: "manual-case",
+  57  |         description: "AIO: Hana_T556 | Legacy Zephyr Key: OLD-TC-556",
+  58  |       },
+  59  |       {
+  60  |         type: "traceability",
+  61  |         description: "Manual Step IDs: 8493-8514 (AIO Steps Export)",
+  62  |       },
+  63  |     );
+  64  | 
+  65  |     await test.step(
+  66  |       "AIO-8493/8497 | Launch POS, login, open Order Entry and verify Products section",
+  67  |       async () => {
+> 68  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  69  |         await loginPage.loginToHanaDashboard(
+  70  |           config.username,
+  71  |           config.password,
+  72  |           config.environment,
+  73  |           config.dashboardUrl,
+  74  |         );
+  75  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  76  |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  77  |         await hanaDashboardPage.verifyOrderEntryOptionIsDisplayed();
+  78  |         await hanaDashboardPage.verify_Cashandcarry_OptionIsDisplayed();
+  79  |         await hanaDashboardPage.clickOnOrderEntryButton();
+  80  | 
+  81  |         await phoneOrder.selectShopNameDropdown(testData.shopname);
+  82  |         await phoneOrder.verifySelectedShopname(testData.shopname);
+  83  |         await phoneOrder.selectSalesPerson(testData.salesperson);
+  84  |         await phoneOrder.verifySelectedSalesPerson(testData.salesperson);
+  85  |         await phoneOrder.verifyPhoneOrderPageDisplayed();
+  86  |         await phoneOrder.verifyProductsSectionDisplayed();
+  87  |       },
+  88  |     );
+  89  | 
+  90  |     await test.step(
+  91  |       "AIO-8498 | Switch to Delivery and verify blue highlight",
+  92  |       async () => {
+  93  |         await phoneOrder.clickOnDeliveryTab();
+  94  |         await phoneOrder.verifyDeliveryTabHighlightedColor(
+  95  |           testData.t438_searchExistingCustomer.deliveryTabHighlightHex,
+  96  |         );
+  97  |       },
+  98  |     );
+  99  | 
+  100 |     await test.step(
+  101 |       "AIO-8499/8501 | Fill customer, recipient and order details mandatory fields",
+  102 |       async () => {
+  103 |         await phoneOrder.searchAndSelectCustomer(testData.customername);
+  104 |         await phoneOrder.verifyCustomerFirstnameTextboxValue(
+  105 |           testData.customerfirstname,
+  106 |         );
+  107 | 
+  108 |         await phoneOrder.clickOnRecipientAddress1Textbox();
+  109 |         await playwrightBase.waitForPageToBeStable();
+  110 |         await phoneOrder.setRecipientFirstName(recipientFirstName);
+  111 |         await phoneOrder.setRecipientLastName(recipientLastName);
+  112 |         await phoneOrder.searchRecipientAddress1AndSelectAutosuggestion(
+  113 |           testData.t503_addressLookup.fulladdresslookup1,
+  114 |         );
+  115 |         await phoneOrder.selectRecipientCountryDropdown(testData.recipientcountry);
+  116 |         await phoneOrder.selectRecipientLocationDropdown(testData.recipientlocation);
+  117 |         await phoneOrder.selectRecipientZoneDropdown(testData.recipientzone);
+  118 |         await phoneOrder.selectDeliveryOnTimeDropdown(testData.recipientdeliveryontime);
+  119 |         await phoneOrder.setDeliveryTimeOnRecipientSection(5, 30);
+  120 |         await phoneOrder.selectTodayDeliveryDate();
+  121 |         const deliveryDate = await phoneOrder.getSelectedDeliveryDate();
+  122 | 
+  123 |         await phoneOrder.selectOccasionDropdown(testData.occasion);
+  124 |         await phoneOrder.verifySelectedOccasionDropdownValue(testData.occasion);
+  125 |         await phoneOrder.setCardMessage(testData.cardmessage);
+  126 |       },
+  127 |     );
+  128 | 
+  129 |     await test.step(
+  130 |       "AIO-8502/8503 | Search item description and add Row 1 product (Item, Description, Price, Ext Price populated)",
+  131 |       async () => {
+  132 |         await phoneOrder.searchItemCodeAndSelectItemDescriptionRow1(
+  133 |           testData.itemcode1,
+  134 |           testData.itemdescription1,
+  135 |         );
+  136 |         await phoneOrder.verifyItemcode1TextboxValue(testData.itemcode1);
+  137 |         await phoneOrder.verifyItemDescription1TextboxValue(
+  138 |           testData.itemdescription1,
+  139 |         );
+  140 |         await phoneOrder.verifyItemPrice1TextboxValue(testData.itemprice1);
+  141 |         await phoneOrder.verifyItemExtPrice1TextboxValue(
+  142 |           testData.itemextendprice1,
+  143 |         );
+  144 |       },
+  145 |     );
+  146 | 
+  147 |     await test.step(
+  148 |       "AIO-8504 | Verify Recipe flower icon is displayed on Row 1",
+  149 |       async () => {
+  150 |         await phoneOrder.verifyRecipeIconRow1IsDisplayed();
+  151 |       },
+  152 |     );
+  153 | 
+  154 |     await test.step(
+  155 |       "AIO-8505 | Click Recipe flower icon and verify Create Recipe popup opens",
+  156 |       async () => {
+  157 |         await phoneOrder.clickRecipeIconRow1();
+  158 |         await phoneOrder.verifyCreateRecipePopupDisplayed();
+  159 |       },
+  160 |     );
+  161 | 
+  162 |     await test.step(
+  163 |       `AIO-8506 | Select gallery '${t.galleryType}', search '${t.componentSearchText}', click component → added to Components table`,
+  164 |       async () => {
+  165 |         await phoneOrder.selectComponentGalleryType(t.galleryType);
+  166 |         await phoneOrder.verifySelectedComponentGalleryType(t.galleryType);
+  167 |         await phoneOrder.searchComponentInGallery(t.componentSearchText);
+  168 |         await phoneOrder.pressEnterOnComponentGallerySearch();
+```

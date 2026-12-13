@@ -1,0 +1,301 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T173_Cash_and_Carry_Page_Select_Gift_Card_Type_eGift_Card_Select_Gift_Card_Design_Gift_Card_Sale_Preview_Functionality.spec.ts >> Hana_T173_Cash_and_Carry_Page_Select_Gift_Card_Type_eGift_Card_Select_Gift_Card_Design_Gift_Card_Sale_Preview_Functionality | OLD-TC-173 | Cash and Carry Page - Select Gift Card Type - eGift Card - Select Gift Card Design - Gift Card Sale Preview - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T173_Cash_and_Carry_Page_Select_Gift_Card_Type_eGift_Card_Select_Gift_Card_Design_Gift_Card_Sale_Preview_Functionality.spec.ts:73:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { CashAndCarryPage } from "../../pageObjects_HanaPOS/cashAndCarryPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let caseData: any;
+  11  | let config: TestConfig;
+  12  | let loginPage: LoginPage;
+  13  | let hanadashboardpage: HanaDashboardPage;
+  14  | let cashAndCarryPage: CashAndCarryPage;
+  15  | 
+  16  | test.beforeAll(() => {
+  17  |   testData = DataProvider.getTestDataFromJson(
+  18  |     "testData/cashAndCarryTestData.json",
+  19  |   );
+  20  |   caseData = testData.t173_eGiftCardGiftCardSalePreviewFunctionality;
+  21  | });
+  22  | 
+  23  | test.beforeEach(async ({ page }) => {
+  24  |   config = new TestConfig();
+  25  |   loginPage = new LoginPage(page);
+  26  |   hanadashboardpage = new HanaDashboardPage(page);
+  27  |   cashAndCarryPage = new CashAndCarryPage(page);
+  28  |   await allure.feature("Cash & Carry Orders");
+  29  |   await allure.story(
+  30  |     "Cash and Carry Page - eGift Card - Gift Card Sale Preview - Functionality",
+  31  |   );
+  32  | });
+  33  | 
+  34  | test.afterEach(async ({ context }) => {
+  35  |   await context.close();
+  36  | });
+  37  | 
+  38  | /**
+  39  |  * Repeats the in-popup flow starting from the Cash & Carry page
+  40  |  * (already logged in + shop selected). Used for T173 AIO-2320
+  41  |  * "Repeat the step 6 to 13" — must NOT re-login because the session
+  42  |  * is already authenticated and `appUrl` redirects straight to the
+  43  |  * dashboard once authenticated.
+  44  |  */
+  45  | async function repeatEGiftFlowUpToPreview() {
+  46  |   await cashAndCarryPage.clickGiftCardTile();
+  47  |   await cashAndCarryPage.selectEGiftCardType();
+  48  |   await cashAndCarryPage.clickGiftCardTypeNextButton();
+  49  |   await cashAndCarryPage.searchAndSelectCustomerOnPhysicalGiftCardPopup(
+  50  |     caseData.customerFullName,
+  51  |   );
+  52  |   await cashAndCarryPage.setRecipientNameOnEGCpopup(caseData.recipientName);
+  53  |   await cashAndCarryPage.setRecipientEmailOnEGCpopup(caseData.recipientEmail);
+  54  |   await cashAndCarryPage.clickAmountDenominationButton(
+  55  |     caseData.instantDenomination,
+  56  |   );
+  57  |   await cashAndCarryPage.setProcessingFeeOnEGCpopup(caseData.processingFee);
+  58  |   await cashAndCarryPage.setMessageOnEGCpopup(caseData.messageText);
+  59  |   await cashAndCarryPage.clickNextButtonOnEGiftCardDetailsPopup();
+  60  |   await cashAndCarryPage.verifySelectGiftCardDesignPopupDisplayed(
+  61  |     caseData.selectGiftCardDesignPopupTitle,
+  62  |   );
+  63  |   await cashAndCarryPage.selectOccasionOnSelectGiftCardDesignPopup(
+  64  |     caseData.occasionToPick,
+  65  |   );
+  66  |   await cashAndCarryPage.selectFirstGiftCardStyleOnSelectGiftCardDesignPopup();
+  67  |   await cashAndCarryPage.clickOnPreviewButtonOnEGCpopup();
+  68  |   await cashAndCarryPage.verifyEGiftCardSalePreviewPopupDisplayed(
+  69  |     caseData.giftCardSalePreviewPopupTitle,
+  70  |   );
+  71  | }
+  72  | 
+  73  | test(
+  74  |   "Hana_T173_Cash_and_Carry_Page_Select_Gift_Card_Type_eGift_Card_Select_Gift_Card_Design_Gift_Card_Sale_Preview_Functionality | OLD-TC-173 | Cash and Carry Page - Select Gift Card Type - eGift Card - Select Gift Card Design - Gift Card Sale Preview - Functionality",
+  75  |   { tag: ["@regression", "@cashandcarryorder", "@sanity"] },
+  76  |   async ({ page }) => {
+  77  |     test.info().annotations.push(
+  78  |       { type: "manual-case", description: "OLD-TC-173" },
+  79  |       { type: "traceability", description: "AIO-2307..AIO-2320" },
+  80  |       {
+  81  |         type: "scope",
+  82  |         description:
+  83  |           "End-to-end Gift Card Sale Preview popup functionality: verify all entered details echo on the Preview popup, close (X) dismisses the popup, then repeats the full flow and clicks Submit to confirm the eGift card row is added to the Cash & Carry product/sales-review grid with a success toaster.",
+  84  |       },
+  85  |     );
+  86  | 
+  87  |     await test.step("AIO-2307 | Step 1: Launch Hana POS → Login page displayed", async () => {
+> 88  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  89  |       await loginPage.loginPageIsDisplayed();
+  90  |     });
+  91  |     await test.step("AIO-2308 | Step 2: Enter credentials and click Login → Dashboard displayed", async () => {
+  92  |       await loginPage.loginToHanaDashboard(
+  93  |         config.username,
+  94  |         config.password,
+  95  |         config.environment,
+  96  |         config.dashboardUrl,
+  97  |       );
+  98  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  99  |     });
+  100 |     await test.step("AIO-2309 | Step 3: Hover +New Order and click Cash & Carry → C&C page displayed", async () => {
+  101 |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  102 |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  103 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  104 |       await hanadashboardpage.click_CashAndCarryButton();
+  105 |       expect
+  106 |         .soft(
+  107 |           await cashAndCarryPage.verifyCashAndCarryPageHeader(),
+  108 |           "Cash and Carry Page header should be visible",
+  109 |         )
+  110 |         .toBeVisible({ timeout: 15000 });
+  111 |     });
+  112 | 
+  113 |     await test.step("AIO-2310 | Step 4: Verify Gift Card tile on left product grid → Expected: Gift Card tile visible", async () => {
+  114 |       await cashAndCarryPage.verifyGiftCardTileDisplayed();
+  115 |     });
+  116 | 
+  117 |     await test.step(`AIO-2311 | Step 5: Click Gift Card icon → Expected: "${caseData.selectGiftCardTypePopupTitle}" popup displayed`, async () => {
+  118 |       await cashAndCarryPage.clickGiftCardTile();
+  119 |       await cashAndCarryPage.verifyGiftCardTypePopupDisplayed();
+  120 |     });
+  121 | 
+  122 |     await test.step("AIO-2312 | Step 6: Click eGift Card → Expected: eGift Card radio is checked", async () => {
+  123 |       await cashAndCarryPage.selectEGiftCardType();
+  124 |       await cashAndCarryPage.verifyEGiftCardTypeIsSelected();
+  125 |     });
+  126 | 
+  127 |     await test.step(`AIO-2313 | Step 7: Click Next → Expected: "${caseData.enterGiftCardDetailsPopupTitle}" popup displayed`, async () => {
+  128 |       await cashAndCarryPage.clickGiftCardTypeNextButton();
+  129 |       await cashAndCarryPage.verifyEnterGiftCardDetailsPopupDisplayed();
+  130 |     });
+  131 | 
+  132 |     await test.step(`AIO-2314 | Step 8: Fill Customer/Recipient/Amount/ProcessingFee/Message and click Next → Expected: "${caseData.selectGiftCardDesignPopupTitle}" popup displayed`, async () => {
+  133 |       await cashAndCarryPage.searchAndSelectCustomerOnPhysicalGiftCardPopup(
+  134 |         caseData.customerFullName,
+  135 |       );
+  136 |       await cashAndCarryPage.setRecipientNameOnEGCpopup(caseData.recipientName);
+  137 |       await cashAndCarryPage.setRecipientEmailOnEGCpopup(
+  138 |         caseData.recipientEmail,
+  139 |       );
+  140 |       await cashAndCarryPage.clickAmountDenominationButton(
+  141 |         caseData.instantDenomination,
+  142 |       );
+  143 |       await cashAndCarryPage.setProcessingFeeOnEGCpopup(caseData.processingFee);
+  144 |       await cashAndCarryPage.setMessageOnEGCpopup(caseData.messageText);
+  145 |       await cashAndCarryPage.clickNextButtonOnEGiftCardDetailsPopup();
+  146 |       await cashAndCarryPage.verifySelectGiftCardDesignPopupDisplayed(
+  147 |         caseData.selectGiftCardDesignPopupTitle,
+  148 |       );
+  149 |     });
+  150 | 
+  151 |     await test.step(`AIO-2315 | Step 9: Select Occasion="${caseData.occasionToPick}" → Expected: selected value displayed + Choose-your-Gift-Card-style section + style tiles + View More`, async () => {
+  152 |       await cashAndCarryPage.selectOccasionOnSelectGiftCardDesignPopup(
+  153 |         caseData.occasionToPick,
+  154 |       );
+  155 |       await cashAndCarryPage.verifySelectedOccasionOnSelectGiftCardDesignPopup(
+  156 |         caseData.occasionToPick,
+  157 |       );
+  158 |       await cashAndCarryPage.verifyChooseGiftCardStyleSectionDisplayed({
+  159 |         chooseStyleSectionHeading: "Choose your Gift Card style",
+  160 |         viewMoreButtonText: "View More",
+  161 |       });
+  162 |     });
+  163 | 
+  164 |     await test.step("AIO-2316 | Step 10: Select a Gift Card style → Expected: Selected badge appears on the chosen tile", async () => {
+  165 |       await cashAndCarryPage.selectFirstGiftCardStyleOnSelectGiftCardDesignPopup();
+  166 |       await cashAndCarryPage.verifySelectedBadgeOnChosenGiftCardStyleTile();
+  167 |     });
+  168 | 
+  169 |     await test.step(`AIO-2317 | Step 11: Click Preview → Expected: "${caseData.giftCardSalePreviewPopupTitle}" popup displayed`, async () => {
+  170 |       await cashAndCarryPage.clickOnPreviewButtonOnEGCpopup();
+  171 |       await cashAndCarryPage.verifyEGiftCardSalePreviewPopupDisplayed(
+  172 |         caseData.giftCardSalePreviewPopupTitle,
+  173 |       );
+  174 |     });
+  175 | 
+  176 |     await test.step("AIO-2318 | Step 12: Verify entered details echo on Preview popup → Expected: Customer + Recipient + Email + Amount + Processing Fee + Total + Message + Selected Occasion echo the values entered in the Enter Gift Card Details popup", async () => {
+  177 |       await cashAndCarryPage.verifySelectedCustomerOnEGiftCardPreviewPopup(
+  178 |         caseData.customerFullName,
+  179 |       );
+  180 |       await cashAndCarryPage.verifyRecipientNameOnEGiftCardPreviewPopup(
+  181 |         caseData.recipientName,
+  182 |       );
+  183 |       await cashAndCarryPage.verifyRecipientEmailOnEGiftCardPreviewPopup(
+  184 |         caseData.recipientEmail,
+  185 |       );
+  186 |       await cashAndCarryPage.verifyGiftAmountOnEGiftCardPreviewPopup(
+  187 |         caseData.expectedAmount,
+  188 |       );
+```

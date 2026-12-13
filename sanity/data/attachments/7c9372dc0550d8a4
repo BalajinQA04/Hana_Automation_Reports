@@ -1,0 +1,228 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminCategoryTestcases\Hana_T1912_WebAdmin_Categories_DeleteCategory_Functionality_Test.spec.ts >> Web Admin - Categories - Delete Category Functionality >> Hana_T1912 | HANA-TC-1912 | Web Admin > Categories > Delete > Click trash, confirm Yes, row disappears from grid
+- Location: tests\webadmin\webadminCategoryTestcases\Hana_T1912_WebAdmin_Categories_DeleteCategory_Functionality_Test.spec.ts:66:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1912 | HANA-TC-1912
+  3   |  * Web Admin > Products > Categories > Delete Category — Functionality.
+  4   |  *
+  5   |  * Owns its fixture — creates a dedicated test category ("QA Delete
+  6   |  * Category Test") on the Automation Shop tenant, then mirrors the
+  7   |  * AIO flow:
+  8   |  *   1. Click the delete (trash) icon for the fixture row.
+  9   |  *   2. Assert the SweetAlert confirmation dialog appears with the
+  10  |  *      live application's body text "Are you sure, you want to
+  11  |  *      delete this record?" + a Yes and a No button.
+  12  |  *   3. Click "Yes" (the live `button.confirm`) — Hana removes the
+  13  |  *      category from the grid and fires the "Category Deleted."
+  14  |  *      toast.
+  15  |  *   4. Assert the deleted category no longer appears in the grid.
+  16  |  *
+  17  |  * NOTE: the AIO step copy mentions a "confirmation code field" — the
+  18  |  * live Hana app (verified 2026-06-19 via MCP probe) shows a
+  19  |  * SweetAlert popup with an optional empty-placeholder input field
+  20  |  * but no code requirement; clicking "Yes" with the field empty
+  21  |  * completes the deletion. The asserted dialog body matches the live
+  22  |  * copy, not the AIO paraphrase.
+  23  |  *
+  24  |  * Source AIO range: 22995..23001.
+  25  |  *
+  26  |  * Author: Balaji N
+  27  |  */
+  28  | import { test, BrowserContext, Page } from "@playwright/test";
+  29  | import { allure } from "allure-playwright";
+  30  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  31  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  32  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  33  | import { webadminCategoriesPage } from "../../../pageObjects_HanaPOS/webadminCategoriesPage";
+  34  | import { TestConfig } from "../../../testConfig";
+  35  | 
+  36  | let config: TestConfig;
+  37  | let posContext: BrowserContext;
+  38  | let posPage: Page;
+  39  | let loginPage: LoginPage;
+  40  | let hanaDashboardPage: HanaDashboardPage;
+  41  | let webAdminHome: webadminHomePage;
+  42  | let webAdminCategories: webadminCategoriesPage;
+  43  | 
+  44  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmincategories"];
+  45  | 
+  46  | test.describe("Web Admin - Categories - Delete Category Functionality", () => {
+  47  |   test.beforeEach(async ({ browser }) => {
+  48  |     config = new TestConfig();
+  49  |     posContext = await browser.newContext();
+  50  |     posPage = await posContext.newPage();
+  51  |     loginPage = new LoginPage(posPage);
+  52  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  53  |     webAdminHome = new webadminHomePage(posPage);
+  54  |     webAdminCategories = new webadminCategoriesPage(posPage);
+  55  |     await allure.feature("Web Admin - Categories");
+  56  |     await allure.story("Delete Category - Functionality");
+  57  |   });
+  58  | 
+  59  |   test.afterEach(async () => {
+  60  |     if (posContext) {
+  61  |       await posContext.close();
+  62  |       posContext = undefined as any;
+  63  |     }
+  64  |   });
+  65  | 
+  66  |   test(
+  67  |     "Hana_T1912 | HANA-TC-1912 | Web Admin > Categories > Delete > Click trash, confirm Yes, row disappears from grid",
+  68  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  69  |     async () => {
+  70  |       const shopName = config.shopname;
+  71  |       // Owned fixture name — generated suffix keeps parallel runs from
+  72  |       // colliding while still being unambiguously a delete fixture.
+  73  |       const categoryName = `QA Delete Category Test ${Date.now()}`;
+  74  | 
+  75  |       await test.step("AIO-22995 | Step 1: Launch Hana POS application using URL → Expected: Login page displayed with Username and Password fields", async () => {
+> 76  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  77  |         await loginPage.loginPageIsDisplayed();
+  78  |       });
+  79  | 
+  80  |       await test.step("AIO-22996 | Step 2: Enter valid credentials and click Login → Expected: Login successful, Hana POS Dashboard displayed", async () => {
+  81  |         await loginPage.loginToHanaDashboard(
+  82  |           config.username,
+  83  |           config.password,
+  84  |           config.environment,
+  85  |           config.dashboardUrl,
+  86  |         );
+  87  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  88  |       });
+  89  | 
+  90  |       await test.step("AIO-22997 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed at /admin/OrderDashBoard", async () => {
+  91  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  92  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  93  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  94  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  95  |       });
+  96  | 
+  97  |       await test.step("AIO-22998 | Step 4: Click 'Categories' tab → Expected: Web Categories list page at /Admin/categorymanagement", async () => {
+  98  |         await webAdminHome.clickCategoriesTab();
+  99  |         await webAdminCategories.waitForPageToBeStableReadyState();
+  100 |         await webAdminCategories.verifyWebAdminCategoriesPageTitle(
+  101 |           "Web Categories",
+  102 |         );
+  103 |       });
+  104 | 
+  105 |       await test.step("AIO-22999 | Step 5: Select 'Automation Shop' from Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  106 |         await webAdminCategories.verifyShopSelectedOnCategoriesPage(shopName);
+  107 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  108 |       });
+  109 | 
+  110 |       await test.step(`AIO-23000 | Step 6: Create '${categoryName}' as the dedicated delete-test category and click the delete (trash) icon → Expected: Delete confirmation dialog displayed with confirmation body, OK / Cancel buttons`, async () => {
+  111 |         // PRE-REQUISITE portion of AIO-23000 — fixture creation.
+  112 |         await webAdminCategories.clickAddNewCategoryButton();
+  113 |         await webAdminCategories.verifyAddNewCategoryFormIsDisplayed();
+  114 |         await webAdminCategories.enterCategoryName(categoryName);
+  115 |         await webAdminCategories.verifyCategoryNameEntered(categoryName);
+  116 |         await webAdminCategories.clickCreateWebCategoryButton();
+  117 |         try {
+  118 |           await webAdminCategories.verifyToastMessage(
+  119 |             "Category Details Saved.",
+  120 |             "Create Category",
+  121 |           );
+  122 |         } catch (e) {
+  123 |           test.info().annotations.push({
+  124 |             type: "soft-skip",
+  125 |             description: `Create toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid presence probe.`,
+  126 |           });
+  127 |         }
+  128 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  129 |         await webAdminCategories.waitForCategoryInGridAfterCreate(
+  130 |           categoryName,
+  131 |         );
+  132 |         // Verification portion of AIO-23000 — click trash, dialog shown.
+  133 |         await webAdminCategories.clickDeleteTrashIconOnly();
+  134 |         await webAdminCategories.verifyDeleteConfirmDialogIsDisplayed();
+  135 |       });
+  136 | 
+  137 |       await test.step(`AIO-23001 | Step 7: Click the Yes (confirm) button on the dialog → Expected: '${categoryName}' deleted successfully, success message displayed, deleted category no longer appears in the Web Categories list`, async () => {
+  138 |         await webAdminCategories.clickYesOnDeleteConfirmDialog();
+  139 |         try {
+  140 |           await webAdminCategories.verifyToastMessage(
+  141 |             "Category Deleted.",
+  142 |             "Delete Category",
+  143 |           );
+  144 |         } catch (e) {
+  145 |           test.info().annotations.push({
+  146 |             type: "soft-skip",
+  147 |             description: `Delete toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid not-found probe.`,
+  148 |           });
+  149 |         }
+  150 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  151 |         await webAdminCategories.clearSearchWebCategory();
+  152 |         await webAdminCategories.searchWebCategory(categoryName);
+  153 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  154 |         await webAdminCategories.verifyCategoryNotFoundInGrid(categoryName);
+  155 |       });
+  156 |     },
+  157 |   );
+  158 | });
+  159 | 
+```

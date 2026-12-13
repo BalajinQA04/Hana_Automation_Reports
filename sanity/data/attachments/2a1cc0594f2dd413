@@ -1,0 +1,314 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: website_Testcases\paymentTypeTestcases\checkoutPage_PickupType_PayAtPickup_Payment_FunctionalityTest.spec.ts >> Checkout Page - Pickup Type Pay At Pickup Payment Functionality >> Checkout Page Pickup Type - Pay At Pickup Payment End to End Functionality Test
+- Location: tests\website_Testcases\paymentTypeTestcases\checkoutPage_PickupType_PayAtPickup_Payment_FunctionalityTest.spec.ts:112:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  18  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  19  | import { generateRandomTestData } from "../../../utilities/generateRandomTestData";
+  20  | import { faker } from "@faker-js/faker";
+  21  | import { allure } from "allure-playwright";
+  22  | 
+  23  | let loginpage: LoginPage;
+  24  | let hanadashboardpage: HanaDashboardPage;
+  25  | let RecentOrdersPage: recentOrdersPage;
+  26  | let webadminhomepage: webadminHomePage;
+  27  | let viewweborderspage: viewWebOrdersPage;
+  28  | 
+  29  | let config: TestConfig;
+  30  | let homepage: homePage;
+  31  | let searchresultpage: searchResultPage;
+  32  | let productpage: productPage;
+  33  | let addonspage: addonsPage;
+  34  | let productsummarypage: productSummaryPage;
+  35  | let checkoutpage: checkoutPage;
+  36  | let checkoutorderconfirmationpage: checkoutOrderConfirmationPage;
+  37  | let orchestrator: PostOrderFlowOrchestrator;
+  38  | 
+  39  | let deliverydate: string;
+  40  | let shopaddress: {
+  41  |   address1: string;
+  42  |   address2: string;
+  43  |   city: string;
+  44  |   state: string;
+  45  |   zipcode: string;
+  46  | };
+  47  | let formattedAddress: string;
+  48  | let pickupAddress_OrderConfirmationPage: string;
+  49  | let pickuptime: string;
+  50  | 
+  51  | // Generate first and last names
+  52  | const recifname = faker.person.firstName();
+  53  | const recilname = faker.person.lastName();
+  54  | 
+  55  | // Allowed prefixes
+  56  | const allowedPrefixes = ["98", "94", "77", "78", "84"];
+  57  | const prefix =
+  58  |   allowedPrefixes[Math.floor(Math.random() * allowedPrefixes.length)];
+  59  | 
+  60  | // Generate the remaining 8 digits in the format #-###-####
+  61  | const suffix = faker.string.numeric({ length: 8 });
+  62  | const formattedSuffix = `${suffix[0]}-${suffix.slice(1, 4)}-${suffix.slice(4)}`;
+  63  | 
+  64  | // Combine prefix and suffix
+  65  | const reci_phone_number1 = prefix + formattedSuffix;
+  66  | 
+  67  | // Generate random billing address test data
+  68  | const billingFirstName = generateRandomTestData.getFirstName();
+  69  | const billingLastName = generateRandomTestData.getlastName();
+  70  | const billingPhoneNumber = "987-269-7756";
+  71  | const billingStreetAddress = generateRandomTestData.getRandomAddress();
+  72  | const billingState = generateRandomTestData.getRandomState();
+  73  | const billingCity = generateRandomTestData.getRandomCity();
+  74  | let checkoutordernumber: string = "";
+  75  | let checkoutorderdateandtime: string = "";
+  76  | 
+  77  | let base: playwrightBaseClass;
+  78  | let context: BrowserContext;
+  79  | let posPage: Page;
+  80  | let websitePage: Page;
+  81  | 
+  82  | let producttotal: string;
+  83  | let deliverycost: string;
+  84  | let totaltax: string;
+  85  | let grandtotal: string;
+  86  | 
+  87  | test.describe("Checkout Page - Pickup Type Pay At Pickup Payment Functionality", () => {
+  88  |   // Baseline CC-processor data. These Stripe specs assert the shop is on the
+  89  |   // Stripe processor; the precondition in the first step sets it explicitly so
+  90  |   // the run is deterministic no matter which processor a prior run left set.
+  91  |   const ccProcessorData = DataProvider.getTestDataFromJson(
+  92  |     "testData/paymentProcessorTestData.json",
+  93  |   );
+  94  | 
+  95  |   test.beforeEach(async ({ browser }) => {
+  96  |     config = new TestConfig();
+  97  |     context = await browser.newContext();
+  98  |     posPage = await context.newPage();
+  99  |     loginpage = new LoginPage(posPage);
+  100 |     hanadashboardpage = new HanaDashboardPage(posPage);
+  101 |     RecentOrdersPage = new recentOrdersPage(posPage);
+  102 |     webadminhomepage = new webadminHomePage(posPage);
+  103 |     viewweborderspage = new viewWebOrdersPage(posPage);
+  104 |     await allure.feature("Checkout Page - Payments");
+  105 |   });
+  106 | 
+  107 |   test.afterEach(async () => {
+  108 |     await context.close();
+  109 |   });
+  110 | 
+  111 | 
+  112 |   test(
+  113 |     "Checkout Page Pickup Type - Pay At Pickup Payment End to End Functionality Test",
+  114 |    { tag: ["@sanity","@smoke","@regression", "@checkout"] }, //"@smoke",
+  115 |     async () => {
+  116 |       // Business Step 1: Login into POS and verify the order details
+  117 |       await test.step("Login into POS and verify the order details", async () => {
+> 118 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  119 |         await loginpage.loginToHanaDashboard(
+  120 |           config.username,
+  121 |           config.password,
+  122 |           config.environment,
+  123 |           config.dashboardUrl
+  124 |         );
+  125 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  126 |       });
+  127 | 
+  128 |       // Business Step 2: Select shopname option on Hana Dashboard
+  129 |       await test.step("Select shopname option on Hana Dashboard", async () => {
+  130 |         await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  131 |         await hanadashboardpage.verifySelectedShop(config.shopname);
+  132 | 
+  133 |         // Precondition: ensure this shop's POS + Web CC processor is set to Stripe
+  134 |         // on the Credit Card Settings page — the baseline these Stripe specs assume —
+  135 |         // so the run is deterministic regardless of which processor a prior
+  136 |         // per-processor run left configured. Then return to the dashboard.
+  137 |         await test.step("Precondition - Ensure CC Processor is Stripe on Credit Card Settings", async () => {
+  138 |           const ccSettings = new configurationSettingsPage(posPage);
+  139 |           await ccSettings.navigateToCreditCardSettingsPage();
+  140 |           await ccSettings.selectShopOnCreditCardSettingsPage(config.shopname);
+  141 |           await ccSettings.setCCProcessorType(
+  142 |             ccProcessorData.revertBaseline.posProcessor,
+  143 |             ccProcessorData.revertBaseline.webProcessor,
+  144 |           );
+  145 |           await ccSettings.saveCreditCardSettings();
+  146 |           await posPage.goto(config.dashboardUrl);
+  147 |           await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  148 |           await hanadashboardpage.verifySelectedShop(config.shopname);
+  149 |         });
+  150 |       });
+  151 | 
+  152 |       // Business Step 3: Mouse Hover on profile icon and open Website Page
+  153 |       await test.step("Mouse Hover on profile icon and open Website Page", async () => {
+  154 |         base = new playwrightBaseClass(posPage, test.info());
+  155 |         await hanadashboardpage.hover_Over_ProfileIcon();
+  156 |         websitePage = await base.waitAndSwitchToNewTab(() =>
+  157 |           hanadashboardpage.click_WebsiteLink()
+  158 |         );
+  159 |         websitePage = await base.switchToTabByIndex(1);
+  160 |         await websitePage.waitForLoadState("domcontentloaded");
+  161 | 
+  162 |         homepage = new homePage(websitePage);
+  163 |         searchresultpage = new searchResultPage(websitePage);
+  164 |         productpage = new productPage(websitePage);
+  165 |         addonspage = new addonsPage(websitePage);
+  166 |         productsummarypage = new productSummaryPage(websitePage);
+  167 |         orchestrator = new PostOrderFlowOrchestrator(websitePage, {
+  168 |           productPage: productpage,
+  169 |           addonsPage: addonspage,
+  170 |           productSummaryPage: productsummarypage,
+  171 |         });
+  172 |         checkoutpage = new checkoutPage(websitePage);
+  173 |         checkoutorderconfirmationpage = new checkoutOrderConfirmationPage(
+  174 |           websitePage
+  175 |         );
+  176 | 
+  177 |         base = new playwrightBaseClass(websitePage, test.info());
+  178 | 
+  179 |         await homepage.isShopLogoDisplayed();
+  180 |       });
+  181 | 
+  182 |       // Business Step 4: Search the Product on website home page
+  183 |       await test.step("Search the Product on website home page", async () => {
+  184 |         await homepage.enterSearchText(config.ecommerce_product);
+  185 |         await homepage.verifySearchedTextAutoSuggestionIsDisplayed();
+  186 |         await homepage.clickSearchButton();
+  187 |       });
+  188 | 
+  189 |       // Business Step 5: Verify website search results page is displayed
+  190 |       await test.step("Verify website search results page is displayed", async () => {
+  191 |         await searchresultpage.verifySearchResultPage();
+  192 |       });
+  193 | 
+  194 |       // Business Step 6: Verify the displayed product name
+  195 |       await test.step("Verify the displayed product name", async () => {
+  196 |         await searchresultpage.verifyDisplayedProductName(
+  197 |           config.ecommerce_product
+  198 |         );
+  199 |       });
+  200 | 
+  201 |       // Business Step 7: Click on displayed product name on search result page
+  202 |       await test.step("Click on displayed product name on search result page", async () => {
+  203 |         await websitePage.waitForLoadState("domcontentloaded");
+  204 |         await websitePage.waitForTimeout(3000);
+  205 |         await searchresultpage.clickOnDisplayedProductName();
+  206 |       });
+  207 | 
+  208 |       // Business Step 8: Verify product details page is displayed with correct product name
+  209 |       await test.step("Verify product details page is displayed with correct product name", async () => {
+  210 |         await websitePage.waitForLoadState("domcontentloaded");
+  211 |         if (await productpage.isProductNameVisible()) {
+  212 |           await productpage.verifyProductDetailSectionIsVisible();
+  213 |           await productpage.verifyProductNameOnProductDetailsPage(
+  214 |             config.ecommerce_product
+  215 |           );
+  216 |         }
+  217 |       });
+  218 | 
+```

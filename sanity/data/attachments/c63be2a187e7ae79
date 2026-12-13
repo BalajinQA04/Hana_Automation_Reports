@@ -1,0 +1,217 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3160_WebAdmin_Products_EditProduct_PricingTab_DeleteLastVariantGuard_Validation_Test.spec.ts >> Web Admin - Products - Edit Product - Pricing Tab - Delete Last Variant Guard - Validation >> Hana_T3160 | HANA-TC-3160 | No per-variant delete control exists; a variant is inactivated instead and its Inactive state verified
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3160_WebAdmin_Products_EditProduct_PricingTab_DeleteLastVariantGuard_Validation_Test.spec.ts:51:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3160 | HANA-TC-3160
+  3   |  * Web Admin > Products > Edit Product > Pricing Tab > Delete Last Variant Guard —
+  4   |  * Validation.
+  5   |  *
+  6   |  * Intent: validate the variant lifecycle control available on the Pricing tab.
+  7   |  *
+  8   |  * Design note (approved deviation): the Pricing (Sizes / Variants) grid renders
+  9   |  * NO per-variant DELETE control on this build (MCP-verified live 2026-09-25 on a
+  10  |  * single-variant AND a 3-variant product — the only "✖ Remove" is the hidden
+  11  |  * recipe-reference remove, and DeleteVariant() has no DOM trigger). So the AIO's
+  12  |  * "delete the last variant → guard blocks it" flow is not exercisable. The only
+  13  |  * variant lifecycle control the grid exposes is the Status (Active/Inactive)
+  14  |  * toggle, so this spec instead validates that a variant can be INACTIVATED and
+  15  |  * its Inactive state verified — after first asserting (and documenting) that no
+  16  |  * delete control is present.
+  17  |  *
+  18  |  * Live flow: create a fresh Web-published product → re-open via the grid Edit
+  19  |  * (pencil) icon → open the Pricing tab → assert no per-variant delete control →
+  20  |  * add a 2nd (non-default) variant (the default variant's Status toggle is
+  21  |  * disabled) → enable it to Active → toggle its Status to Inactive (accepting the
+  22  |  * "Are you sure to disable this product variant?" confirmation) → verify the
+  23  |  * Inactive state (input.IsActiveInGrid unchecked). The throwaway product is
+  24  |  * deleted in cleanup.
+  25  |  *
+  26  |  * Source AIO range: 36565..36570. Author: Balaji N
+  27  |  */
+  28  | import { test } from "../../fixtures/hanaPosFixtures";
+  29  | import { allure } from "allure-playwright";
+  30  | import { DataProvider } from "../../../utilities/dataprovider";
+  31  | import { CreatedWebProduct } from "../../fixtures/productFactory";
+  32  | 
+  33  | const testData: any = DataProvider.getTestDataFromJson(
+  34  |   "testData/webAdminEditProductTestData.json",
+  35  | );
+  36  | const SHARED_TAGS = testData.common.tags as string[];
+  37  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  38  | const VARIANT_NAME = testData.statusInactive.variantName as string;
+  39  | const VARIANT_PRICE = testData.statusInactive.variantPrice as string;
+  40  | 
+  41  | test.describe("Web Admin - Products - Edit Product - Pricing Tab - Delete Last Variant Guard - Validation", () => {
+  42  |   test.beforeEach(async () => {
+  43  |     await allure.feature("Web Admin - Products");
+  44  |     await allure.story("Edit Product - Pricing Tab - Delete Last Variant Guard - Validation");
+  45  |   });
+  46  | 
+  47  |   test.afterEach(async ({ teardownHanaPos }) => {
+  48  |     await teardownHanaPos();
+  49  |   });
+  50  | 
+  51  |   test(
+  52  |     "Hana_T3160 | HANA-TC-3160 | No per-variant delete control exists; a variant is inactivated instead and its Inactive state verified",
+  53  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  54  |     async ({
+  55  |       page,
+  56  |       config,
+  57  |       loginPage,
+  58  |       hanaDashboardPage,
+  59  |       webAdminHome,
+  60  |       webAdminProducts,
+  61  |       createWebProduct,
+  62  |       deleteWebProductFixture,
+  63  |     }) => {
+  64  |       test.info().annotations.push(
+  65  |         { type: "manual-case", description: "HANA-TC-3160" },
+  66  |         { type: "traceability", description: "AIO-36565..36570" },
+  67  |         {
+  68  |           type: "aio-discrepancy",
+  69  |           description:
+  70  |             "HANA-TC-3160 manual steps are INCORRECT for this build: they assume a per-variant Delete control and a 'cannot delete the last variant' guard, but the Pricing (Sizes / Variants) grid renders NO per-variant delete control at all (MCP-verified live 2026-09-25 on single- AND multi-variant products; the page-script DeleteVariant() has no DOM trigger). Recommended AIO correction: replace the delete + last-variant-guard steps with variant INACTIVATION via the Status (Active/Inactive) toggle and verify the Inactive state — the only variant lifecycle control the grid exposes, as automated here.",
+  71  |         },
+  72  |       );
+  73  |       const shopName = config.shopname;
+  74  |       let product: CreatedWebProduct;
+  75  | 
+  76  |       await test.step("AIO-36565 | Step 1: Launch Hana POS application using the URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 77  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  78  |         await loginPage.loginPageIsDisplayed();
+  79  |       });
+  80  | 
+  81  |       await test.step("AIO-36566 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana POS Dashboard is displayed", async () => {
+  82  |         await loginPage.loginToHanaDashboard(
+  83  |           config.username,
+  84  |           config.password,
+  85  |           config.environment,
+  86  |           config.dashboardUrl,
+  87  |         );
+  88  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  89  |       });
+  90  | 
+  91  |       await test.step("AIO-36567 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed", async () => {
+  92  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  93  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  94  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  95  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  96  |       });
+  97  | 
+  98  |       await test.step("AIO-36568 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  99  |         await webAdminHome.clickOnProductsMenu();
+  100 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  101 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  102 |       });
+  103 | 
+  104 |       await test.step("Precondition (added): create a fresh Web-published product and re-open it on the Pricing tab", async () => {
+  105 |         product = await createWebProduct({ label: "HANA-TC-3160 precondition" });
+  106 |         await page.goto(POS_PRODUCTS_URL);
+  107 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  108 |         await webAdminProducts.searchWebProduct(product.productCode);
+  109 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  110 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  111 |           product.productName,
+  112 |         );
+  113 |         await webAdminProducts.clickOnProductVariantTabOnProductEditPage();
+  114 |         await webAdminProducts.verifySizesVariantsSectionDisplayed();
+  115 |       });
+  116 | 
+  117 |       await test.step("AIO-36569 | Step 5: Attempt to delete a variant → Expected: no per-variant delete control is rendered on this build (guard not exercisable via the UI)", async () => {
+  118 |         await webAdminProducts.verifyNoVariantDeleteControlInGrid();
+  119 |       });
+  120 | 
+  121 |       await test.step(`AIO-36570 | Step 6: Inactivate a variant and verify the state → Expected: the '${VARIANT_NAME}' variant Status reads Inactive`, async () => {
+  122 |         // The default variant's Status toggle is disabled, so add a 2nd
+  123 |         // (non-default) variant whose Status toggle is enabled.
+  124 |         await webAdminProducts.clickAddPriceVariantButton();
+  125 |         await webAdminProducts.verifyAddEditVariantPopupDisplayed("Add New Variant");
+  126 |         await webAdminProducts.enterVariantSizeName(VARIANT_NAME);
+  127 |         await webAdminProducts.enterVariantSizePrice(VARIANT_PRICE);
+  128 |         await webAdminProducts.clickSaveInAddVariantPopupAndVerifyToast();
+  129 |         await webAdminProducts.verifyVariantRowInGrid(VARIANT_NAME, VARIANT_PRICE);
+  130 |         // A newly added variant starts INACTIVE — enable it to Active first to
+  131 |         // establish the baseline, then inactivate it and verify the state.
+  132 |         await webAdminProducts.verifyVariantStatusActiveByName(VARIANT_NAME, false);
+  133 |         await webAdminProducts.setVariantStatusWithConfirm(VARIANT_NAME, true);
+  134 |         await webAdminProducts.verifyVariantStatusActiveByName(VARIANT_NAME, true);
+  135 |         await webAdminProducts.setVariantStatusWithConfirm(VARIANT_NAME, false);
+  136 |         await webAdminProducts.verifyVariantStatusActiveByName(VARIANT_NAME, false);
+  137 |       });
+  138 | 
+  139 |       await test.step("Cleanup (added): delete the throwaway test product", async () => {
+  140 |         await page.goto(POS_PRODUCTS_URL);
+  141 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  142 |         await deleteWebProductFixture(product);
+  143 |       });
+  144 |     },
+  145 |   );
+  146 | });
+  147 | 
+```

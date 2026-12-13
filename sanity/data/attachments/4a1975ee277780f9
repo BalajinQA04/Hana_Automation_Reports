@@ -1,0 +1,183 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T166_Cash_and_Carry_Page_Physical_Gift_Card_Enter_Gift_Card_details_Gift_card_sale_preview_Functionality.spec.ts >> Hana_T166_Cash_and_Carry_Page_Physical_Gift_Card_Enter_Gift_Card_details_Gift_card_sale_preview_Functionality | OLD-TC-166 | Cash and Carry Page - Physical Gift Card - Enter Gift Card details - Gift card sale preview - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T166_Cash_and_Carry_Page_Physical_Gift_Card_Enter_Gift_Card_details_Gift_card_sale_preview_Functionality.spec.ts:38:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { CashAndCarryPage } from "../../pageObjects_HanaPOS/cashAndCarryPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | 
+  9   | let testData: any;
+  10  | let caseData: any;
+  11  | let config: TestConfig;
+  12  | let loginPage: LoginPage;
+  13  | let hanadashboardpage: HanaDashboardPage;
+  14  | let cashAndCarryPage: CashAndCarryPage;
+  15  | 
+  16  | test.beforeAll(() => {
+  17  |   testData = DataProvider.getTestDataFromJson(
+  18  |     "testData/cashAndCarryTestData.json",
+  19  |   );
+  20  |   caseData = testData.t166_physicalGiftCardSalePreviewFunctionality;
+  21  | });
+  22  | 
+  23  | test.beforeEach(async ({ page }) => {
+  24  |   config = new TestConfig();
+  25  |   loginPage = new LoginPage(page);
+  26  |   hanadashboardpage = new HanaDashboardPage(page);
+  27  |   cashAndCarryPage = new CashAndCarryPage(page);
+  28  |   await allure.feature("Cash & Carry Orders");
+  29  |   await allure.story(
+  30  |     "Cash and Carry Page - Physical Gift Card - Gift Card Sale Preview - Functionality",
+  31  |   );
+  32  | });
+  33  | 
+  34  | test.afterEach(async ({ context }) => {
+  35  |   await context.close();
+  36  | });
+  37  | 
+  38  | test(
+  39  |   "Hana_T166_Cash_and_Carry_Page_Physical_Gift_Card_Enter_Gift_Card_details_Gift_card_sale_preview_Functionality | OLD-TC-166 | Cash and Carry Page - Physical Gift Card - Enter Gift Card details - Gift card sale preview - Functionality",
+  40  |   { tag: ["@regression", "@cashandcarryorder", "@sanity"] },
+  41  |   async ({ page }) => {
+  42  |     const runStamp = Date.now().toString().slice(-6);
+  43  |     const uniqueCardNumber = `${caseData.validCardNumberPrefix}${runStamp}`;
+  44  | 
+  45  |     test.info().annotations.push(
+  46  |       { type: "manual-case", description: "OLD-TC-166" },
+  47  |       { type: "traceability", description: "AIO-2226..AIO-2234" },
+  48  |       {
+  49  |         type: "scope",
+  50  |         description:
+  51  |           "Functional coverage of the Physical Gift Card Sale Preview popup: navigate through Gift Card tile → Select Type → Physical → Next → Enter Gift Card Details → Preview → assert preview popup structure → click Previous (back to Enter Gift Card Details) → click Submit on preview → success toaster.",
+  52  |       },
+  53  |     );
+  54  | 
+  55  |     // AIO-2226..AIO-2228 — login + Cash and Carry
+  56  |     await test.step("AIO-2226 | Step 1: Launch Hana POS application → Expected: Hana-POS Login page displayed", async () => {
+> 57  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  58  |       await loginPage.loginPageIsDisplayed();
+  59  |     });
+  60  |     await test.step("AIO-2227 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page displayed", async () => {
+  61  |       await loginPage.loginToHanaDashboard(
+  62  |         config.username,
+  63  |         config.password,
+  64  |         config.environment,
+  65  |         config.dashboardUrl,
+  66  |       );
+  67  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  68  |     });
+  69  |     await test.step("AIO-2228 | Step 3: Mouse hover +New Order and click Cash & Carry → Expected: Cash and Carry page displayed", async () => {
+  70  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  71  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  72  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  73  |       await hanadashboardpage.click_CashAndCarryButton();
+  74  |       expect
+  75  |         .soft(
+  76  |           await cashAndCarryPage.verifyCashAndCarryPageHeader(),
+  77  |           "Cash and Carry Page header should be visible",
+  78  |         )
+  79  |         .toBeVisible({ timeout: 15000 });
+  80  |     });
+  81  | 
+  82  |     // AIO-2229 — Gift Card tile displayed
+  83  |     await test.step("AIO-2229 | Step 4: Verify Gift Card tile displayed on left product grid → Expected: Gift Card tile visible", async () => {
+  84  |       await cashAndCarryPage.verifyGiftCardTileDisplayed();
+  85  |     });
+  86  | 
+  87  |     // AIO-2230 — Click Gift Card tile → Select Gift Card Type popup
+  88  |     await test.step(`AIO-2230 | Step 5: Click Gift Card tile → Expected: "${caseData.selectGiftCardTypePopupTitle}" popup displayed`, async () => {
+  89  |       await cashAndCarryPage.clickGiftCardTile();
+  90  |       await cashAndCarryPage.verifyGiftCardTypePopupDisplayed();
+  91  |       await cashAndCarryPage.verifyGiftCardTypePopupTitle(
+  92  |         caseData.selectGiftCardTypePopupTitle,
+  93  |       );
+  94  |     });
+  95  | 
+  96  |     // AIO-2231 — Select Physical + Next → Enter Gift Card Details popup
+  97  |     await test.step(`AIO-2231 | Step 6: Select Physical Gift Card and click Next → Expected: "${caseData.enterGiftCardDetailsPopupTitle}" popup displayed`, async () => {
+  98  |       await cashAndCarryPage.selectPhysicalGiftCardRadio();
+  99  |       await cashAndCarryPage.clickGiftCardTypeNextButton();
+  100 |       await cashAndCarryPage.verifyEnterGiftCardDetailsPopupDisplayed();
+  101 |       await cashAndCarryPage.verifyEnterGiftCardDetailsPopupTitle(
+  102 |         caseData.enterGiftCardDetailsPopupTitle,
+  103 |       );
+  104 |     });
+  105 | 
+  106 |     // AIO-2232 — Enter all details + click Preview → preview popup with all disabled fields + buttons
+  107 |     await test.step("AIO-2232 | Step 7: Enter all details and click Preview → Expected: Gift Card Sale Preview popup with Title + 5 disabled textboxes (Amount, Processing Fee, Card Number, Customer Name, Total) + Previous + Submit + close (X)", async () => {
+  108 |       await cashAndCarryPage.clickAmountDenominationButton(
+  109 |         caseData.instantDenomination,
+  110 |       );
+  111 |       await cashAndCarryPage.setGiftCardAmountOnPhysicalGCpopup(
+  112 |         caseData.customAmount,
+  113 |       );
+  114 |       await cashAndCarryPage.setProcessingFeeOnPhysicalGCpopup(
+  115 |         caseData.processingFee,
+  116 |       );
+  117 |       await cashAndCarryPage.setCardNumberOnPhysicalGCpopup(uniqueCardNumber);
+  118 |       await cashAndCarryPage.searchAndSelectCustomerOnPhysicalGiftCardPopup(
+  119 |         caseData.customerFullName,
+  120 |       );
+  121 |       await cashAndCarryPage.clickOnPreviewButtonOnPhysicalGCpopup();
+  122 |       await cashAndCarryPage.verifyGiftCardSalePreviewPopupFieldsDisplayed();
+  123 |     });
+  124 | 
+  125 |     // AIO-2233 — Click Previous → Enter Gift Card Details popup re-displayed
+  126 |     await test.step("AIO-2233 | Step 8: Click Previous button on Preview popup → Expected: Enter Gift Card Details popup re-displayed", async () => {
+  127 |       await cashAndCarryPage.clickPreviousButtonOnGiftCardSalePreview();
+  128 |       await cashAndCarryPage.verifyEnterGiftCardDetailsPopupDisplayed();
+  129 |       await cashAndCarryPage.verifyEnterGiftCardDetailsPopupTitle(
+  130 |         caseData.enterGiftCardDetailsPopupTitle,
+  131 |       );
+  132 |     });
+  133 | 
+  134 |     // AIO-2234 — Click Preview again + Submit → success toaster
+  135 |     await test.step(`AIO-2234 | Step 9: Re-open Preview and click Submit → Expected: success toaster "${caseData.successToaster}"`, async () => {
+  136 |       await cashAndCarryPage.clickOnPreviewButtonOnPhysicalGCpopup();
+  137 |       await cashAndCarryPage.verifyGiftCardSalePreviewPopupFieldsDisplayed();
+  138 |       await cashAndCarryPage.clickOnSubmitButtonOnPhysicalGCpopup();
+  139 |       await cashAndCarryPage.verifyToasterContains(
+  140 |         caseData.successToaster,
+  141 |         `Success toaster containing "${caseData.successToaster}"`,
+  142 |       );
+  143 |     });
+  144 |   },
+  145 | );
+  146 | 
+```

@@ -1,0 +1,135 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\checkOutSpecialMessageTestcases\Hana_T2307_WebAdmin_CheckoutSpecialMessage_EditChangeDatePersists_Functionality_Test.spec.ts >> Web Admin - Website Options - Check-out Special Message - Edit change date >> Hana_T2307_CheckoutSpecialMessage_EditChangeDatePersists - editing a row's delivery date to an unused date persists; only the date changes
+- Location: tests\webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\checkOutSpecialMessageTestcases\Hana_T2307_WebAdmin_CheckoutSpecialMessage_EditChangeDatePersists_Functionality_Test.spec.ts:61:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  22  | let testData: any;
+  23  | let config: TestConfig;
+  24  | let posContext: BrowserContext;
+  25  | let posPage: Page;
+  26  | let loginPage: LoginPage;
+  27  | let dashboard: HanaDashboardPage;
+  28  | let webadminHome: webadminHomePage;
+  29  | let settings: webadminSettingsPage;
+  30  | 
+  31  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_settings"];
+  32  | 
+  33  | test.describe("Web Admin - Website Options - Check-out Special Message - Edit change date", () => {
+  34  |   test.describe.configure({ mode: "serial", retries: 1 });
+  35  | 
+  36  |   test.beforeAll(() => {
+  37  |     testData = DataProvider.getTestDataFromJson(
+  38  |       "testData/webAdminSpecialMessageTestData.json",
+  39  |     );
+  40  |   });
+  41  | 
+  42  |   test.beforeEach(async ({ browser }) => {
+  43  |     config = new TestConfig();
+  44  |     posContext = await browser.newContext();
+  45  |     posPage = await posContext.newPage();
+  46  |     loginPage = new LoginPage(posPage);
+  47  |     dashboard = new HanaDashboardPage(posPage);
+  48  |     webadminHome = new webadminHomePage(posPage);
+  49  |     settings = new webadminSettingsPage(posPage);
+  50  |     await allure.feature("Web Admin - Settings - Website Options");
+  51  |     await allure.story("Check-out Special Message - Edit a message and change the date");
+  52  |   });
+  53  | 
+  54  |   test.afterEach(async () => {
+  55  |     if (posContext) {
+  56  |       await posContext.close();
+  57  |       posContext = undefined as any;
+  58  |     }
+  59  |   });
+  60  | 
+  61  |   test(
+  62  |     "Hana_T2307_CheckoutSpecialMessage_EditChangeDatePersists - editing a row's delivery date to an unused date persists; only the date changes",
+  63  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  64  |     async () => {
+  65  |       test.setTimeout(420000);
+  66  | 
+  67  |       const d1 = await settings.getFutureWeekdayDateESTasString(6);
+  68  |       let d2 = "";
+  69  |       for (let off = 9; off < 30; off++) {
+  70  |         const d = await settings.getFutureWeekdayDateESTasString(off);
+  71  |         if (d !== d1) {
+  72  |           d2 = d;
+  73  |           break;
+  74  |         }
+  75  |       }
+  76  |       const short = testData.editDate.short;
+  77  |       const long = testData.editDate.long;
+  78  | 
+  79  |       try {
+  80  |         await test.step("Test Step - 1 & 2: Launch Hana-POS and log in as automationshop", async () => {
+  81  |           await posPage.goto(config.appUrl);
+  82  |           await loginPage.loginToHanaDashboard(
+  83  |             config.username,
+  84  |             config.password,
+  85  |             config.environment,
+  86  |             config.dashboardUrl,
+  87  |           );
+  88  |           await dashboard.verifyHomeIconIsDisplayed();
+  89  |           await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  90  |         });
+  91  | 
+  92  |         await test.step("Test Step - 3 & 4 & 5: Open Check-out Special Message and seed a row on date D1", async () => {
+  93  |           await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  94  |           await settings.navigateToSpecialMessagesPage(config.dashboardUrl);
+  95  |           await settings.selectShopOnSpecialMessagesPage(testData.shopname);
+  96  |           await settings.deleteSpecialMessageRowsByDates([d1, d2]);
+  97  |           await settings.clickAddNewSpecialMessage();
+  98  |           await settings.fillSpecialMessageForm({ date: d1, short, long });
+  99  |           await settings.saveSpecialMessage("insert");
+  100 |           await settings.verifySpecialMessageRowDisplayed(d1, short, long);
+  101 |         });
+  102 | 
+  103 |         await test.step("Test Step - 6 & 7: Open the Edit dialog for the D1 row (pre-filled)", async () => {
+  104 |           await settings.clickEditSpecialMessageByDate(d1);
+  105 |           await settings.verifySpecialMessageModalValues(d1, short, long);
+  106 |         });
+  107 | 
+  108 |         await test.step("Test Step - 8 & 9: Change ONLY the date to an unused future date D2 and Save (update succeeds)", async () => {
+  109 |           await settings.setSpecialMessageDate(d2);
+  110 |           await settings.saveSpecialMessage("update");
+  111 |         });
+  112 | 
+  113 |         await test.step("Test Step - 10 & 11: Hard reload - the row now shows D2 with Short/Long unchanged; D1 is gone", async () => {
+  114 |           await settings.reloadSpecialMessagesPage(testData.shopname);
+  115 |           await settings.verifySpecialMessageRowDisplayed(d2, short, long);
+  116 |           await settings.verifySpecialMessageCellText(d2, "short", short);
+  117 |           await settings.verifySpecialMessageCellText(d2, "long", long);
+  118 |           await settings.verifySpecialMessageRowNotDisplayed(d1);
+  119 |         });
+  120 |       } finally {
+  121 |         await test.step("Test Step - 12 & 13: Cleanup - remove the test rows (D1/D2)", async () => {
+> 122 |           await posPage.goto(config.appUrl);
+      |                         ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  123 |           await settings.navigateToSpecialMessagesPage(config.dashboardUrl);
+  124 |           await settings.selectShopOnSpecialMessagesPage(testData.shopname);
+  125 |           await settings.deleteSpecialMessageRowsByDates([d1, d2]);
+  126 |         });
+  127 |       }
+  128 |     },
+  129 |   );
+  130 | });
+  131 | 
+```

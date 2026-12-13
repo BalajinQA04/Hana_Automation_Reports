@@ -1,0 +1,187 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3159_WebAdmin_Products_EditProduct_PricingTab_SaveVariantsButton_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Pricing Tab - Save Variants Button - Functionality >> Hana_T3159 | HANA-TC-3159 | Change a variant's price on the Pricing tab and verify the variant-save API success response persists it
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3159_WebAdmin_Products_EditProduct_PricingTab_SaveVariantsButton_Functionality_Test.spec.ts:52:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3159 | HANA-TC-3159
+  3   |  * Web Admin > Products > Edit Product > Pricing Tab > Save Variants Button —
+  4   |  * Functionality.
+  5   |  *
+  6   |  * Intent: prove a florist can change a product variant's price on the Pricing
+  7   |  * tab and have that change PERSIST via the variant-save service call.
+  8   |  *
+  9   |  * Design note (approved deviation): the AIO's dedicated "Save Variants" button
+  10  |  * (#SaveVariants) belongs to the attribute-based ("Generic POS") variant builder
+  11  |  * which is turned OFF shop-wide on this build (#SaveVariants renders disabled +
+  12  |  * hidden inside div.row.genericPOSControl — re-verified live 2026-09-25). The
+  13  |  * SAME variant-save handler that button would invoke is reachable through the
+  14  |  * Edit Variant popup Save (#SaveAddEditVariant), which POSTs "SaveProductVariant"
+  15  |  * on the Hana admin web service. This spec therefore validates variant-price
+  16  |  * persistence via that Edit Variant popup Save and asserts the API-based success
+  17  |  * response (IsSuccess:true) as the deterministic proof — the functional outcome
+  18  |  * the "Save Variants" button is meant to achieve.
+  19  |  *
+  20  |  * Live flow: create a fresh Web-published product (variant price $94.99) →
+  21  |  * re-open it via the grid Edit (pencil) icon (lands on Basic Details) → open the
+  22  |  * Pricing / Product Variant tab → edit the first variant's price to $129.99 via
+  23  |  * the Edit Variant popup → Save → capture the SaveProductVariant round-trip and
+  24  |  * assert IsSuccess:true (+ the grid Price cell reflects the new value). The
+  25  |  * throwaway product is deleted in cleanup.
+  26  |  *
+  27  |  * Source AIO range: 36557..36564. Author: Balaji N
+  28  |  */
+  29  | import { test } from "../../fixtures/hanaPosFixtures";
+  30  | import { allure } from "allure-playwright";
+  31  | import { DataProvider } from "../../../utilities/dataprovider";
+  32  | import { CreatedWebProduct } from "../../fixtures/productFactory";
+  33  | 
+  34  | const testData: any = DataProvider.getTestDataFromJson(
+  35  |   "testData/webAdminEditProductTestData.json",
+  36  | );
+  37  | const SHARED_TAGS = testData.common.tags as string[];
+  38  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  39  | const ORIGINAL_PRICE = testData.sizesVariants.editSize.originalPrice as string;
+  40  | const UPDATED_PRICE = testData.sizesVariants.editSize.updatedPrice as string;
+  41  | 
+  42  | test.describe("Web Admin - Products - Edit Product - Pricing Tab - Save Variants Button - Functionality", () => {
+  43  |   test.beforeEach(async () => {
+  44  |     await allure.feature("Web Admin - Products");
+  45  |     await allure.story("Edit Product - Pricing Tab - Save Variants Button - Functionality");
+  46  |   });
+  47  | 
+  48  |   test.afterEach(async ({ teardownHanaPos }) => {
+  49  |     await teardownHanaPos();
+  50  |   });
+  51  | 
+  52  |   test(
+  53  |     "Hana_T3159 | HANA-TC-3159 | Change a variant's price on the Pricing tab and verify the variant-save API success response persists it",
+  54  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  55  |     async ({
+  56  |       page,
+  57  |       config,
+  58  |       loginPage,
+  59  |       hanaDashboardPage,
+  60  |       webAdminHome,
+  61  |       webAdminProducts,
+  62  |       createWebProduct,
+  63  |       deleteWebProductFixture,
+  64  |     }) => {
+  65  |       test.info().annotations.push(
+  66  |         { type: "manual-case", description: "HANA-TC-3159" },
+  67  |         { type: "traceability", description: "AIO-36557..36564" },
+  68  |         {
+  69  |           type: "note",
+  70  |           description:
+  71  |             "AIO's dedicated 'Save Variants' button (#SaveVariants) is disabled + hidden shop-wide (attribute 'Generic POS' variant builder OFF, re-verified live 2026-09-25). Variant-price persistence is validated via the Edit Variant popup Save (#SaveAddEditVariant) which invokes the SAME SaveProductVariant service call — asserted here via the API IsSuccess:true response.",
+  72  |         },
+  73  |       );
+  74  |       const shopName = config.shopname;
+  75  |       let product: CreatedWebProduct;
+  76  | 
+  77  |       await test.step("AIO-36557 | Step 1: Launch Hana POS application using the URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 78  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  79  |         await loginPage.loginPageIsDisplayed();
+  80  |       });
+  81  | 
+  82  |       await test.step("AIO-36558 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana POS Dashboard is displayed", async () => {
+  83  |         await loginPage.loginToHanaDashboard(
+  84  |           config.username,
+  85  |           config.password,
+  86  |           config.environment,
+  87  |           config.dashboardUrl,
+  88  |         );
+  89  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  90  |       });
+  91  | 
+  92  |       await test.step("AIO-36559 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed", async () => {
+  93  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  94  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  95  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  96  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  97  |       });
+  98  | 
+  99  |       await test.step("AIO-36560 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  100 |         await webAdminHome.clickOnProductsMenu();
+  101 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  102 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  103 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  104 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-36561 | Step 5: Create a new product (Add New Product popup — variant price $94.99) → Expected: the product is created and published", async () => {
+  108 |         product = await createWebProduct({ label: "HANA-TC-3159 precondition" });
+  109 |         await page.goto(POS_PRODUCTS_URL);
+  110 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  111 |         await webAdminProducts.searchWebProduct(product.productCode);
+  112 |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  113 |       });
+  114 | 
+  115 |       await test.step("AIO-36562 | Step 6: Click the edit (pencil) icon for the new product → Expected: Edit Product form opens on the Basic Details tab", async () => {
+  116 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  117 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  118 |           product.productName,
+  119 |         );
+  120 |       });
+  121 | 
+  122 |       await test.step("AIO-36563 | Step 7: Open the Pricing tab and note the first variant's current price → Expected: Pricing / Sizes-Variants section is displayed with the variant at $94.99", async () => {
+  123 |         await webAdminProducts.clickOnProductVariantTabOnProductEditPage();
+  124 |         await webAdminProducts.verifySizesVariantsSectionDisplayed();
+  125 |         await webAdminProducts.verifyFirstVariantPriceCellContains(
+  126 |           ORIGINAL_PRICE,
+  127 |         );
+  128 |       });
+  129 | 
+  130 |       await test.step(`AIO-36564 | Step 8: Change the variant price to $${UPDATED_PRICE} and Save → Expected: the variant-save API returns success (IsSuccess:true) and the change persists`, async () => {
+  131 |         const apiEvidence =
+  132 |           await webAdminProducts.updateFirstVariantPriceAndVerifyApiSuccess(
+  133 |             UPDATED_PRICE,
+  134 |           );
+  135 |         await allure.attachment(
+  136 |           "AIO-36564 SaveProductVariant API response",
+  137 |           apiEvidence,
+  138 |           "text/plain",
+  139 |         );
+  140 |       });
+  141 | 
+  142 |       await test.step("Cleanup (added): delete the throwaway test product", async () => {
+  143 |         await page.goto(POS_PRODUCTS_URL);
+  144 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  145 |         await deleteWebProductFixture(product);
+  146 |       });
+  147 |     },
+  148 |   );
+  149 | });
+  150 | 
+```

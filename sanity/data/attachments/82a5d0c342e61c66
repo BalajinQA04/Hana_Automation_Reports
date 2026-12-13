@@ -1,0 +1,208 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3329_Recent_Orders_Filter_Order_Date_Range_Preset_Functionality.spec.ts >> Hana_T3329 | HANA-TC-3329 | Recent Orders -> Filter -> Order Date range preset - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3329_Recent_Orders_Filter_Order_Date_Range_Preset_Functionality.spec.ts:50:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  10  | import { allure } from "allure-playwright";
+  11  | 
+  12  | let testData: any;
+  13  | let config: TestConfig;
+  14  | let loginPage: LoginPage;
+  15  | let hanadashboardpage: HanaDashboardPage;
+  16  | let phoneorderpage: phoneOrderPage;
+  17  | let orderconfirmationpage: orderConfirmationPage;
+  18  | let RecentOrdersPage: recentOrdersPage;
+  19  | 
+  20  | let invoiceNumber: string;
+  21  | let unfilteredCount: number;
+  22  | let filteredCount: number;
+  23  | 
+  24  | const recipientFirstName = generateRandomTestData.getFirstName();
+  25  | const recipientLastName = generateRandomTestData.getlastName();
+  26  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  27  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  28  | 
+  29  | test.beforeAll(() => {
+  30  |   testData = DataProvider.getTestDataFromJson(
+  31  |     "testData/recentOrdersTestData.json"
+  32  |   );
+  33  | });
+  34  | 
+  35  | test.beforeEach(async ({ page }) => {
+  36  |   config = new TestConfig();
+  37  |   loginPage = new LoginPage(page);
+  38  |   hanadashboardpage = new HanaDashboardPage(page);
+  39  |   phoneorderpage = new phoneOrderPage(page);
+  40  |   orderconfirmationpage = new orderConfirmationPage(page);
+  41  |   RecentOrdersPage = new recentOrdersPage(page);
+  42  |   await allure.feature("Recent Orders -> Filter");
+  43  |   await allure.story("Filter - Order Date range preset - Functionality");
+  44  | });
+  45  | 
+  46  | test.afterEach(async ({ context }) => {
+  47  |   await context.close();
+  48  | });
+  49  | 
+  50  | test(
+  51  |   "Hana_T3329 | HANA-TC-3329 | Recent Orders -> Filter -> Order Date range preset - Functionality",
+  52  |   {
+  53  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@filter"],
+  54  |   },
+  55  |   async ({ page }) => {
+  56  |     test.info().annotations.push(
+  57  |       { type: "manual-case", description: "HANA-TC-3329" },
+  58  |       { type: "traceability", description: "AIO-37714..AIO-37721" }
+  59  |     );
+  60  | 
+  61  |     // Order Date default range is "Last 90 Days"; the preset under test
+  62  |     // ("Last 7 days") narrows that window. On Automation Shop every order is
+  63  |     // recent, so the total count does NOT necessarily drop — the deterministic
+  64  |     // proof is that every listed row's order date falls inside the app-computed
+  65  |     // window (captured below), not a coincidental count reduction.
+  66  |     const rangePreset = testData.filter.orderDateRangePreset; // "Last 7 days"
+  67  |     let orderDateWindow: { start: string; end: string };
+  68  | 
+  69  |     // AIO-37714 | Step 1: Launch Hana POS
+  70  |     await test.step("AIO-37714 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 71  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  72  |     });
+  73  | 
+  74  |     // AIO-37715 | Step 2: Login
+  75  |     await test.step("AIO-37715 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  76  |       await loginPage.loginToHanaDashboard(
+  77  |         config.username,
+  78  |         config.password,
+  79  |         config.environment,
+  80  |         config.dashboardUrl
+  81  |       );
+  82  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  83  |     });
+  84  | 
+  85  |     // Precondition (NOT an AIO step): create an order today for the seeded
+  86  |     // "notify" customer Rosalind Ashford so its order date falls within the
+  87  |     // "Last 7 days" range and it sorts newest-first onto page 1.
+  88  |     await test.step(`Precondition: Create an order today for customer "${testData.notifyCustomer.fullname}" so the "Last 7 days" Order-Date preset has a known match`, async () => {
+  89  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  90  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  91  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  92  |       await hanadashboardpage.clickOnOrderEntryButton();
+  93  |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  94  |       await phoneorderpage.clickOnDeliveryTab();
+  95  |       await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  96  |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  97  |       await phoneorderpage.searchAndSelectCustomer(
+  98  |         testData.notifyCustomer.fullname
+  99  |       );
+  100 | 
+  101 |       const recipientStreetAddress2 = generateRandomTestData.getRandomAddress();
+  102 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  103 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  104 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  105 |         testData.recipientaddress01.recipientfulladdress
+  106 |       );
+  107 |       await phoneorderpage.setRecipientAddress2TextboxValue(
+  108 |         recipientStreetAddress2
+  109 |       );
+  110 |       await phoneorderpage.setRecipientPhone1TextboxValue(recipientPhoneNumber1);
+  111 |       await phoneorderpage.setRecipientPhone2TextboxValue(recipientPhoneNumber2);
+  112 |       await phoneorderpage.selectRecipientCountryDropdown(
+  113 |         testData.recipientcountry
+  114 |       );
+  115 |       await phoneorderpage.selectRecipientLocationDropdown(
+  116 |         testData.recipientlocation
+  117 |       );
+  118 |       await phoneorderpage.selectRecipientZoneDropdown(testData.recipientzone);
+  119 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  120 |         testData.recipientdeliveryontime
+  121 |       );
+  122 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  123 |       await phoneorderpage.selectOccasionDropdown(testData.occasion);
+  124 |       await phoneorderpage.setCardMessage(testData.cardmessage);
+  125 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  126 |         testData.itemcode1,
+  127 |         testData.itemdescription1
+  128 |       );
+  129 |       await phoneorderpage.selectPaymentMethod(testData.paymentmethodCOD);
+  130 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  131 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  132 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  133 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  134 |       invoiceNumber = await orderconfirmationpage.getInvoiceNumber();
+  135 |       expect(invoiceNumber, "Invoice number should be captured").toBeTruthy();
+  136 |     });
+  137 | 
+  138 |     // AIO-37716 | Step 3: Orders -> Recent Orders
+  139 |     await test.step("AIO-37716 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  140 |       await hanadashboardpage.clickOrdersMenu();
+  141 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  142 |     });
+  143 | 
+  144 |     // AIO-37717 | Step 4: Select shop with orders (+ capture baseline)
+  145 |     await test.step(`AIO-37717 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  146 |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  147 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  148 |       unfilteredCount = await RecentOrdersPage.getGridTotalItemsCount();
+  149 |     });
+  150 | 
+  151 |     // AIO-37718 | Step 5: Click Filters
+  152 |     await test.step("AIO-37718 | Step 5: Click the Filters button → Expected: The Filters panel is displayed", async () => {
+  153 |       await RecentOrdersPage.clickFilterIconOnAllOrdersPage();
+  154 |       await RecentOrdersPage.verifyFiltersSidebarDisplayed();
+  155 |     });
+  156 | 
+  157 |     // AIO-37719 | Step 6: Select "Last 7 days" preset in Order Date range -> Apply enabled
+  158 |     await test.step(`AIO-37719 | Step 6: In the Order Date range dropdown select the preset "${rangePreset}" → Expected: The preset is selected in the Order Date dropdown`, async () => {
+  159 |       await RecentOrdersPage.selectOrderDateRangeFilterValue(rangePreset);
+  160 |       await RecentOrdersPage.verifySelectedOrderDateRangeFilterValue(rangePreset);
+  161 |       // Capture the concrete date window the app computes for the preset so the
+  162 |       // row-level assertion validates against the exact bounds the backend queries.
+  163 |       orderDateWindow = await RecentOrdersPage.getOrderDateFilterWindow();
+  164 |       await RecentOrdersPage.verifyApplyFilterButtonEnabledOnAllOrdersPage();
+  165 |     });
+  166 | 
+  167 |     // AIO-37720 | Step 7: Apply -> only in-range orders listed + count not grown
+  168 |     await test.step("AIO-37720 | Step 7: Click Apply → Expected: The grid lists only orders whose order date falls in the selected range AND the pager updates to the (reduced) count", async () => {
+  169 |       await RecentOrdersPage.clickApplyFilterButtonOnAllOrdersPage();
+  170 |       // Primary AIO pass criterion: every listed row's order date is inside the
+  171 |       // selected window — the deterministic proof the filter is applied.
+```

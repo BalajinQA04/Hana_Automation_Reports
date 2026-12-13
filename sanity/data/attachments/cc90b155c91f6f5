@@ -1,0 +1,238 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T563_delivery_payment_section_american_express_functionality_test.spec.ts >> Hana_T563 | OLD-TC-563 | Delivery | Payment section American Express functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T563_delivery_payment_section_american_express_functionality_test.spec.ts:45:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software"
+      - generic [ref=e33]:
+        - text: Need Help?
+        - paragraph [ref=e34]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e35] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e36] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  6   | import { orderConfirmationPage } from "../../../pageObjects_HanaPOS/orderConfirmationPage";
+  7   | import { recentOrdersPage } from "../../../pageObjects_HanaPOS/recentOrdersPage";
+  8   | import { TestConfig } from "../../../testConfig";
+  9   | import { DataProvider } from "../../../utilities/dataprovider";
+  10  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  11  | import { generateRandomTestData as Rand } from "../../../utilities/generateRandomTestData";
+  12  | 
+  13  | let testData: any;
+  14  | let config: TestConfig;
+  15  | let loginPage: LoginPage;
+  16  | let hanaDashboardPage: HanaDashboardPage;
+  17  | let phoneOrder: phoneOrderPage;
+  18  | let orderConfirmation: orderConfirmationPage;
+  19  | let recentOrders: recentOrdersPage;
+  20  | let playwrightBase: playwrightBaseClass;
+  21  | 
+  22  | test.beforeAll(() => {
+  23  |   testData = DataProvider.getTestDataFromJson(
+  24  |     "testData/phoneOrderDeliveryTestData.json",
+  25  |   );
+  26  | });
+  27  | 
+  28  | test.beforeEach(async ({ page }) => {
+  29  |   config = new TestConfig();
+  30  |   loginPage = new LoginPage(page);
+  31  |   hanaDashboardPage = new HanaDashboardPage(page);
+  32  |   phoneOrder = new phoneOrderPage(page);
+  33  |   orderConfirmation = new orderConfirmationPage(page);
+  34  |   recentOrders = new recentOrdersPage(page);
+  35  |   playwrightBase = new playwrightBaseClass(page);
+  36  | 
+  37  |   await allure.feature("Phone Order Module - Delivery Type");
+  38  |   await allure.story("Payment Section - American Express - Functionality");
+  39  | });
+  40  | 
+  41  | test.afterEach(async ({ context }) => {
+  42  |   await context.close();
+  43  | });
+  44  | 
+  45  | test(
+  46  |   "Hana_T563 | OLD-TC-563 | Delivery | Payment section American Express functionality",
+  47  |   { tag: ["@phoneorder_deltype", "@regression", "@phoneorder", "@sanity"] },
+  48  |   async ({ page }) => {
+  49  |     const selectedPaymentMethod = testData.paymentMethods.americanExpress;
+  50  |     const amexPayment = testData.t563_american_express_payment;
+  51  |     const recipientFirstName = Rand.getRecipientFirstName();
+  52  |     const recipientLastName = Rand.getRecipientLastName();
+  53  |     let invoiceNumber = "";
+  54  | 
+  55  |     test.info().annotations.push(
+  56  |       {
+  57  |         type: "manual-case",
+  58  |         description: "AIO: Hana_T563 | Legacy Zephyr Key: OLD-TC-563",
+  59  |       },
+  60  |       {
+  61  |         type: "traceability",
+  62  |         description: "Manual Step IDs: 8601-8616 (AIO Steps Export)",
+  63  |       },
+  64  |     );
+  65  | 
+  66  |     await test.step(
+  67  |       "AIO-8601/8605 | Login, open Order Entry, select shop and salesperson",
+  68  |       async () => {
+> 69  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  70  |         await loginPage.loginToHanaDashboard(
+  71  |           config.username,
+  72  |           config.password,
+  73  |           config.environment,
+  74  |           config.dashboardUrl,
+  75  |         );
+  76  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  77  |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  78  |         await hanaDashboardPage.clickOnOrderEntryButton();
+  79  | 
+  80  |         await phoneOrder.selectShopNameDropdown(testData.shopname);
+  81  |         await phoneOrder.verifySelectedShopname(testData.shopname);
+  82  |         await phoneOrder.selectSalesPerson(testData.salesperson);
+  83  |         await phoneOrder.verifySelectedSalesPerson(testData.salesperson);
+  84  |         await phoneOrder.verifyPhoneOrderPageDisplayed();
+  85  |       },
+  86  |     );
+  87  | 
+  88  |     await test.step(
+  89  |       "AIO-8606/8609 | Switch to Delivery, fill mandatory customer/recipient/order/product fields",
+  90  |       async () => {
+  91  |         await phoneOrder.clickOnDeliveryTab();
+  92  |         await phoneOrder.verifyDeliveryTabHighlightedColor(
+  93  |           testData.t438_searchExistingCustomer.deliveryTabHighlightHex,
+  94  |         );
+  95  | 
+  96  |         await phoneOrder.searchAndSelectCustomer(testData.customername);
+  97  |         await phoneOrder.verifyCustomerFirstnameTextboxValue(
+  98  |           testData.customerfirstname,
+  99  |         );
+  100 | 
+  101 |         await phoneOrder.clickOnRecipientAddress1Textbox();
+  102 |         await playwrightBase.waitForPageToBeStable();
+  103 |         await phoneOrder.setRecipientFirstName(recipientFirstName);
+  104 |         await phoneOrder.setRecipientLastName(recipientLastName);
+  105 |         await phoneOrder.searchRecipientAddress1AndSelectFirstAutosuggestion(
+  106 |           testData.deliveryPaymentRecipientAddresses.t563,
+  107 |         );
+  108 |         await phoneOrder.selectRecipientCountryDropdown(testData.recipientcountry);
+  109 |         await phoneOrder.selectRecipientLocationDropdown(
+  110 |           testData.recipientlocation,
+  111 |         );
+  112 |         await phoneOrder.selectRecipientZoneDropdown(testData.recipientzone);
+  113 |         await phoneOrder.selectDeliveryOnTimeDropdown(
+  114 |           testData.recipientdeliveryontime,
+  115 |         );
+  116 |         await phoneOrder.setDeliveryTimeOnRecipientSection(5, 30);
+  117 |         await phoneOrder.selectTodayDeliveryDate();
+  118 |         const deliveryDate = await phoneOrder.getSelectedDeliveryDate();
+  119 | 
+  120 |         await phoneOrder.selectOccasionDropdown(testData.occasion);
+  121 |         await phoneOrder.setCardMessage(testData.cardmessage);
+  122 | 
+  123 |         await phoneOrder.searchItemCodeAndSelectItemDescriptionRow1(
+  124 |           testData.itemcode1,
+  125 |           testData.itemdescription1,
+  126 |         );
+  127 |         await phoneOrder.verifyItemcode1TextboxValue(testData.itemcode1);
+  128 |         await phoneOrder.verifyItemDescription1TextboxValue(
+  129 |           testData.itemdescription1,
+  130 |         );
+  131 |       },
+  132 |     );
+  133 | 
+  134 |     await test.step(
+  135 |       "AIO-8610 | Select American Express from the payment method dropdown",
+  136 |       async () => {
+  137 |         await phoneOrder.selectPaymentMethod(selectedPaymentMethod);
+  138 |         await phoneOrder.verifySelectedPaymentMethod(selectedPaymentMethod);
+  139 |       },
+  140 |     );
+  141 | 
+  142 |     await test.step(
+  143 |       "AIO-8611/8614 | Click Place Order, submit, and verify Payment type = American Express on Order Created page",
+  144 |       async () => {
+  145 |         await phoneOrder.clicksOnPlaceOrderButton();
+  146 |         await phoneOrder.verifyOrderConfirmationPopupDisplayed();
+  147 |         await phoneOrder.clickOnOrderConfirmationPopupSubmitButton();
+  148 |         await orderConfirmation.verifyOrderConfirmationPageHeaderDisplayed();
+  149 |         await orderConfirmation.verifyPaymentType(selectedPaymentMethod);
+  150 |         invoiceNumber = await orderConfirmation.getInvoiceNumber();
+  151 |       },
+  152 |     );
+  153 | 
+  154 |     await test.step(
+  155 |       "AIO-8615/8616 | Open Orders menu and verify the invoice + MOP = American Express on Recent Orders",
+  156 |       async () => {
+  157 |         await hanaDashboardPage.clickOrdersMenu();
+  158 |         expect(
+  159 |           await recentOrders.verifyRecentOrdersTableGrid_IsDisplayed(),
+  160 |           "Recent Orders grid must be visible",
+  161 |         ).toBeVisible();
+  162 |         await recentOrders.globalSearchAnyOrder(invoiceNumber);
+  163 |         expect
+  164 |           .soft(await recentOrders.verifyRecentOrderInvoiceNumber())
+  165 |           .toHaveText(invoiceNumber);
+  166 |         expect
+  167 |           .soft(await recentOrders.get_MOPLocatorOnRecentOrdersPage(invoiceNumber))
+  168 |           .toContainText(amexPayment.expectedMopOnRecentOrders);
+  169 |       },
+```

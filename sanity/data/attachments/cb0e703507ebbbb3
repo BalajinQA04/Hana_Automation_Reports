@@ -1,0 +1,229 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\BusinessHoursTestcases\Hana_T1738_WebAdmin_Settings_Business_Hours_CloseStore_Add_New_Functionality_Test.spec.ts >> Web Admin Module - Business Hours Test >> HANA-TC-1738: WebAdmin - Settings - Business Hours - Close store - Add New - Functionality Test
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\BusinessHoursTestcases\Hana_T1738_WebAdmin_Settings_Business_Hours_CloseStore_Add_New_Functionality_Test.spec.ts:72:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | // Hana_T1242_Webadmin_Categories_Add_New_Categories_Functionality.spec.ts
+  2   | import test, { expect } from "@playwright/test";
+  3   | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { webadminHomePage } from "../../../../../pageObjects_HanaPOS/webadminHomePage";
+  6   | import { webadminCategoriesPage } from "../../../../../pageObjects_HanaPOS/webadminCategoriesPage";
+  7   | import { webadminProductPage } from "../../../../../pageObjects_HanaPOS/webadminProductPage";
+  8   | import { TestConfig } from "../../../../../testConfig";
+  9   | import { playwrightBaseClass } from "../../../../../utilities/playwrightBaseClass";
+  10  | 
+  11  | import { allure } from "allure-playwright";
+  12  | import { generateRandomTestData } from "../../../../../utilities/generateRandomTestData";
+  13  | import { faker } from "@faker-js/faker";
+  14  | import { productPage } from "../../../../../pageObjects_Website/productPage";
+  15  | import { searchResultPage } from "../../../../../pageObjects_Website/searchResultPage";
+  16  | import { homePage } from "../../../../../pageObjects_Website/homePage";
+  17  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  18  | import { addonsPage } from "../../../../../pageObjects_Website/addonsPage";
+  19  | import { checkoutPage } from "../../../../../pageObjects_Website/checkoutPage";
+  20  | import { productSummaryPage } from "../../../../../pageObjects_Website/productSummaryPage";
+  21  | 
+  22  | let loginpage: LoginPage;
+  23  | let hanadashboardpage: HanaDashboardPage;
+  24  | let webadminhomepage: webadminHomePage;
+  25  | let webadminsettingpage: webadminSettingsPage;
+  26  | let webadmincategoriespage: webadminCategoriesPage;
+  27  | let webadminproductpage: webadminProductPage;
+  28  | let config: TestConfig;
+  29  | let base: playwrightBaseClass;
+  30  | let context: any;
+  31  | let posPage: any;
+  32  | let homepage: homePage;
+  33  | let searchresultpage: searchResultPage;
+  34  | let productpage: productPage;
+  35  | let addonspage: addonsPage;
+  36  | let summarypage: productSummaryPage;
+  37  | let checkoutpage: checkoutPage;
+  38  | let websitePage: any;
+  39  | 
+  40  | let itemname: string;
+  41  | let itemcode: string;
+  42  | let itemdescription: string;
+  43  | let productvariantname1: string;
+  44  | let productvariantsku1: string;
+  45  | let productvariantprice1: string;
+  46  | let productvariantcost1: string;
+  47  | 
+  48  | test.describe("Web Admin Module - Business Hours Test", () => {
+  49  |   test.beforeEach(async ({ browser }, testInfo) => {
+  50  |     config = new TestConfig();
+  51  |     context = await browser.newContext();
+  52  |     posPage = await context.newPage();
+  53  | 
+  54  |     // Instantiate page objects using posPage
+  55  |     loginpage = new LoginPage(posPage);
+  56  |     hanadashboardpage = new HanaDashboardPage(posPage);
+  57  |     webadminhomepage = new webadminHomePage(posPage);
+  58  |     webadmincategoriespage = new webadminCategoriesPage(posPage);
+  59  |     webadminproductpage = new webadminProductPage(posPage);
+  60  |     webadminsettingpage = new webadminSettingsPage(posPage);
+  61  |     base = new playwrightBaseClass(posPage, testInfo);
+  62  | 
+  63  |     await allure.feature("Web Admin -> Settings -> Business Hours -> Close Store");
+  64  |   });
+  65  | 
+  66  |   test.afterEach(async () => {
+  67  |     // close browser context to cleanup created data in session
+  68  |     await context.close();
+  69  |   });
+  70  | 
+  71  | 
+  72  |   test(
+  73  |     "HANA-TC-1738: WebAdmin - Settings - Business Hours - Close store - Add New - Functionality Test",
+  74  |     { tag: ["@regression", "@sanity", "@webadmin_settings"] },
+  75  |     async () => {
+  76  |       // Test data
+  77  |       const username = config.username;
+  78  |       const password = config.password;
+  79  |       // LOW-TRAFFIC shop — Automation Shop's Close Store dates are saturated
+  80  |       // (app blocks duplicate dates at validation); sisterchicks stays free.
+  81  |       const shopName = config.closeStoreShopName;
+  82  | 
+  83  |       // Business Step 1: Login to Hana POS and verify dashboard is displayed
+  84  |       await test.step("Login to Hana POS and verify dashboard is displayed", async () => {
+> 85  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  86  |         // reuse existing login helper that navigates to dashboard
+  87  |         await loginpage.loginToHanaDashboard(
+  88  |           username,
+  89  |           password,
+  90  |           config.environment,
+  91  |           config.dashboardUrl
+  92  |         );
+  93  |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  94  |       });
+  95  | 
+  96  |       // Business Step 2: Select shop & open Web Admin
+  97  |       await test.step("Select shop & open Web Admin", async () => {
+  98  |         await hanadashboardpage.selectShopOnHanaDashboard(shopName);
+  99  |         await hanadashboardpage.verifySelectedShop(shopName);
+  100 | 
+  101 |         // open Web Admin from configuration/menu
+  102 |         await hanadashboardpage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  103 |         await webadminhomepage.verifyWebAdminHomePageIsDisplayed();
+  104 |       });
+  105 | 
+  106 |       // Business Step 3: Click and navigate to Website Settings page
+  107 |       await test.step("Click and navigate to Website Settings page", async () => {
+  108 |         await webadminhomepage.clickOnSettingsMenu();
+  109 |         await webadminsettingpage.verifyWebsiteAdminSettingsPageDisplayed();
+  110 |       });
+  111 | 
+  112 |       // Business Step 4: Click on Business Hours left menu
+  113 |       await test.step("Click on Business Hours left menu", async () => {
+  114 |         await webadminsettingpage.verifyBusinessHoursLeftMenuDisplayed();
+  115 |         await webadminsettingpage.clickOnBusinessHoursLeftMenu();
+  116 |         await webadminsettingpage.verifyCloseStoreOptionDisplayed();
+  117 |         await webadminsettingpage.clickOnCloseStoreOption();
+  118 |       });
+  119 | 
+  120 |       // Business Step 5: Verify Close Store Table Grid is displayed
+  121 |       await test.step("Verify Close Store Table Grid is displayed", async () => {
+  122 |         await webadminsettingpage.verifyCloseStorePageTableGridDisplayed();
+  123 |       });
+  124 | 
+  125 |       // Business Step 6: Click the Add New Close Store button
+  126 |       await test.step("Click the Add New Close Store button", async () => {
+  127 |         await webadminsettingpage.clickAddNewCloseStoreButton();
+  128 |         await webadminsettingpage.verifyAddStoreHolidayPopupDisplayed();
+  129 |       });
+  130 | 
+  131 |       // Business Step 7: Enable the Allow Web Delivery toggle and verify toggle button state
+  132 |       await test.step("Enable the Allow Web Delivery toggle and verify toggle button state", async () => {
+  133 |         // The four channel toggles default ON when the Add dialog opens — verify
+  134 |         // that default state before saving (independent of the chosen date).
+  135 |         await webadminsettingpage.verifyAllowWebDeliveryToggleIsEnabledOnAddStoreHoliday();
+  136 |         await webadminsettingpage.verifyAllowStorePickupToggleIsEnabledOnAddStoreHoliday();
+  137 |         await webadminsettingpage.verifyAllowStoreDeliveryToggleIsEnabledOnAddStoreHoliday();
+  138 |         await webadminsettingpage.verifyAllowWebPickupToggleIsEnabledOnAddStoreHoliday();
+  139 |         let descriptionText = "Automated Test - Close Store Holiday - " +
+  140 |           (await base.getCurrentDateInMMDDYYYYTime());
+  141 |         // Add on a FREE future date — TODAY is already booked on the shared
+  142 |         // tenant, and the app blocks a duplicate date at validation (so the save
+  143 |         // never fires). This robust add picks a non-colliding date and drives the
+  144 |         // real validate→save flow, retrying past already-used dates.
+  145 |         await webadminsettingpage.addCloseStoreHolidayWithPickedDate(
+  146 |           descriptionText,
+  147 |           30,
+  148 |         );
+  149 |         //Details Updated.
+  150 |         await webadminsettingpage.verifyHolidayAddedInCloseStorePage(descriptionText);
+  151 |       
+  152 |         // To avoid junk...
+  153 |         await webadminsettingpage.clickOnDeleteIconOnCloseStorePage(descriptionText);
+  154 |         await webadminsettingpage.clickOnYesButtonInAlertConfirmationPopup();
+  155 |       });
+  156 |     }
+  157 |   );
+  158 | });
+  159 | 
+```

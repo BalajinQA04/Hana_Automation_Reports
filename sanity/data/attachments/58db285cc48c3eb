@@ -1,0 +1,281 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T3086_WebAdmin_Merchandize_ToastVerification_BulkCheckboxAddFiresToast_Functionality_Test.spec.ts >> Web Admin - Merchandise - Toast Verification - Bulk checkbox Add >> Hana_T3086 | HANA-TC-3086 | Bulk checkbox Add DOES fire a 'Products added to Category.' toast (discrepancy vs AIO) and the product appears in the right panel
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T3086_WebAdmin_Merchandize_ToastVerification_BulkCheckboxAddFiresToast_Functionality_Test.spec.ts:74:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3086 | HANA-TC-3086
+  3   |  * Web Admin > Merchandise > Toast Verification — Functionality
+  4   |  *
+  5   |  * The AIO claims the bulk checkbox Add (#BtnAddProductToCategory) is SILENT (no
+  6   |  * toast) and success is confirmed only by visual presence in the right panel.
+  7   |  *
+  8   |  * AIO-DISCREPANCY (MCP-verified live 2026-10-06): the bulk checkbox Add DOES
+  9   |  * fire a green toast — title "Category Management", body "Products added to
+  10  |  * Category." — AND the add PERSISTS server-side (not a staged client move). This
+  11  |  * spec asserts the ACTUAL behaviour (toast appears + product visually present)
+  12  |  * and flags the discrepancy.
+  13  |  *
+  14  |  * DATA-SAFETY DEVIATION: the AIO targets "Birthday", but because the bulk add
+  15  |  * persists and a regular category has no persistent single-product removal
+  16  |  * (the per-row REMOVE is a non-persisted staged move; Save Products is an
+  17  |  * upsert), this spec runs against the small disposable category
+  18  |  * (testData.destructiveClearCategoryName) and guarantee-restores by Clear +
+  19  |  * re-add-baseline + Save in a finally block.
+  20  |  *
+  21  |  * Source AIO steps: (HANA-TC-3086) Step 1..6. Runs on the live Automation Shop
+  22  |  * tenant (repo-default environment).
+  23  |  *
+  24  |  * Author: Balaji N
+  25  |  */
+  26  | import { test, BrowserContext, Page, expect } from "@playwright/test";
+  27  | import { allure } from "allure-playwright";
+  28  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  29  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  30  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  31  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  32  | import { TestConfig } from "../../../testConfig";
+  33  | import { DataProvider } from "../../../utilities/dataprovider";
+  34  | 
+  35  | let config: TestConfig;
+  36  | let posContext: BrowserContext;
+  37  | let posPage: Page;
+  38  | let loginPage: LoginPage;
+  39  | let hanaDashboardPage: HanaDashboardPage;
+  40  | let webAdminHome: webadminHomePage;
+  41  | let webAdminMerchandise: webadminAssignProductPage;
+  42  | let testData: any;
+  43  | 
+  44  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  45  | 
+  46  | test.beforeAll(() => {
+  47  |   testData = DataProvider.getTestDataFromJson(
+  48  |     "testData/webadminMerchandizeSortTestData.json",
+  49  |   );
+  50  | });
+  51  | 
+  52  | test.describe("Web Admin - Merchandise - Toast Verification - Bulk checkbox Add", () => {
+  53  |   test.beforeEach(async ({ browser }) => {
+  54  |     config = new TestConfig();
+  55  |     posContext = await browser.newContext();
+  56  |     posPage = await posContext.newPage();
+  57  |     loginPage = new LoginPage(posPage);
+  58  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  59  |     webAdminHome = new webadminHomePage(posPage);
+  60  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  61  |     await allure.feature("Web Admin - Merchandise");
+  62  |     await allure.story(
+  63  |       "Toast Verification - Bulk checkbox Add behaviour (AIO expects silent; live fires a toast)",
+  64  |     );
+  65  |   });
+  66  | 
+  67  |   test.afterEach(async () => {
+  68  |     if (posContext) {
+  69  |       await posContext.close();
+  70  |       posContext = undefined as any;
+  71  |     }
+  72  |   });
+  73  | 
+  74  |   test(
+  75  |     "Hana_T3086 | HANA-TC-3086 | Bulk checkbox Add DOES fire a 'Products added to Category.' toast (discrepancy vs AIO) and the product appears in the right panel",
+  76  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  77  |     async () => {
+  78  |       test.info().annotations.push(
+  79  |         { type: "manual-case", description: "HANA-TC-3086" },
+  80  |         { type: "traceability", description: "HANA-TC-3086 Step 1..6" },
+  81  |         {
+  82  |           type: "data-safety",
+  83  |           description:
+  84  |             "DESTRUCTIVE: bulk Add persists server-side. Run against a SMALL disposable category (not Birthday), restored by Clear + re-add-baseline + Save in a guaranteed finally block (a regular category has no persistent single-product removal).",
+  85  |         },
+  86  |         {
+  87  |           type: "aio-discrepancy",
+  88  |           description:
+  89  |             "AIO HANA-TC-3086 expects NO toast on bulk Add. Live (MCP-verified 2026-10-06) fires toast 'Category Management' / 'Products added to Category.' AND persists the add. The spec asserts the actual toast + visual presence and flags the discrepancy. Also deviated from Birthday to testData.destructiveClearCategoryName for restorable data safety.",
+  90  |         },
+  91  |       );
+  92  |       const shopName = config.shopname;
+  93  |       const categoryName: string = testData.destructiveClearCategoryName;
+  94  |       const expectedToastBody: string = testData.bulkAddActualToastBody;
+  95  | 
+  96  |       let baselineCodes: string[] = [];
+  97  |       let baselineCount = 0;
+  98  | 
+  99  |       await test.step("Step 1: Launch Hana POS application → Expected: Login page is displayed with Username and Password fields", async () => {
+> 100 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  101 |         await loginPage.loginPageIsDisplayed();
+  102 |       });
+  103 | 
+  104 |       await test.step("Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana Dashboard is displayed", async () => {
+  105 |         await loginPage.loginToHanaDashboard(
+  106 |           config.username,
+  107 |           config.password,
+  108 |           config.environment,
+  109 |           config.dashboardUrl,
+  110 |         );
+  111 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  112 |       });
+  113 | 
+  114 |       await test.step("Step 3: Navigate to Configuration > WebAdmin > Merchandise → Expected: The Merchandise page is displayed with the Shop selector and Category selector visible in the top bar", async () => {
+  115 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  116 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  117 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  118 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  119 |         await webAdminHome.clickMerchandiseTab();
+  120 |         await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  121 |       });
+  122 | 
+  123 |       await test.step(`Step 4: Select '${shopName}' then the test category '${categoryName}' → Expected: The dual-panel layout loads`, async () => {
+  124 |         await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  125 |         await webAdminMerchandise.selectCategory(categoryName);
+  126 |         await webAdminMerchandise.verifyGridsAreLoaded();
+  127 |         baselineCount =
+  128 |           await webAdminMerchandise.getSelectedProductsTotalCount();
+  129 |         baselineCodes = await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  130 |       });
+  131 | 
+  132 |       try {
+  133 |         await test.step('Step 5: Check a product row checkbox in the All Products grid, click the Add button, and observe for a toast → Expected (actual): a toast fires — body "Products added to Category." (AIO expected NO toast — discrepancy) — and the checked product appears in the Selected Products panel', async () => {
+  134 |           const productName =
+  135 |             await webAdminMerchandise.getFirstUnassignedProductName();
+  136 |           await webAdminMerchandise.tickProductCheckbox(productName);
+  137 |           const toastText =
+  138 |             await webAdminMerchandise.clickAddCaptureToastAndSettle();
+  139 |           expect(
+  140 |             toastText,
+  141 |             "AIO-DISCREPANCY: bulk checkbox Add should fire a toast (AIO wrongly claims it is silent)",
+  142 |           ).toContain(expectedToastBody);
+  143 |           // Clause 1: the checked product is visually present in the right panel.
+  144 |           await webAdminMerchandise.verifyProductInSelectedList(productName);
+  145 |         });
+  146 |       } finally {
+  147 |         await test.step("Step 6: Cleanup/restore baseline — remove the added product so the test category returns to its pre-test state → Expected: The category is restored to its original product set", async () => {
+  148 |           // Regular categories have no persistent single-remove; wipe via Clear
+  149 |           // (persisted) then re-add the captured baseline + Save.
+  150 |           await webAdminMerchandise.clickClearButton();
+  151 |           const code = await webAdminMerchandise.getClearConfirmationCode();
+  152 |           await webAdminMerchandise.enterClearConfirmationCodeAndCaptureToast(
+  153 |             code,
+  154 |           );
+  155 |           const restored =
+  156 |             await webAdminMerchandise.restoreSelectedProductsByCodes(
+  157 |               baselineCodes,
+  158 |             );
+  159 |           expect(
+  160 |             restored,
+  161 |             `Guaranteed restore: the test category must be returned to its ${baselineCount}-product baseline (restored=${restored})`,
+  162 |           ).toBe(baselineCount);
+  163 |         });
+  164 |       }
+  165 |     },
+  166 |   );
+  167 | });
+  168 | 
+```

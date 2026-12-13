@@ -1,0 +1,274 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts:78:1
+
+# Error details
+
+```
+Error: Failed to select shop 'Automation Shop' on Hana Dashboard after 3 attempts. Error: locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('select#ddlShop') to be visible
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f82e1]:
+  - generic [ref=f82e3]:
+    - generic [ref=f82e4]:
+      - link [ref=f82e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f82e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f82e10]:
+      - generic [ref=f82e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f82e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f82e16]
+        - generic [ref=f82e18]:
+          - textbox "Username" [ref=f82e20]
+          - textbox "Password" [ref=f82e22]
+          - generic [ref=f82e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f82e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f82e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f82e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f82e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f82e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f82e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f82e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f82e32]:
+        - img "Hana Software" [ref=f82e33]
+        - generic [ref=f82e34]:
+          - text: Need Help?
+          - paragraph [ref=f82e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f82e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f82e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+  - iframe [ref=f82e39]:
+    - button "Open chat" [ref=f84e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  383 |     } catch (error: any) {
+  384 |       throw new Error(
+  385 |         `Failed to click on Hana Logo on Hana Dashboard Page. Error: ${error.message}`
+  386 |       );
+  387 |     }
+  388 |   }
+  389 | 
+  390 |   /**
+  391 |    * Verifies Order Entry Option Is Displayed on the page.
+  392 |    */
+  393 |   async verifyOrderEntryOptionIsDisplayed(): Promise<void> {
+  394 |     try {
+  395 |       await this.verifyVisibility(
+  396 |         this.orderentry,
+  397 |         "Order entry option on new order button"
+  398 |       );
+  399 |     } catch (error: any) {
+  400 |       throw new Error(
+  401 |         `Unable to verify the 'Order entry' option on the New Order button. Please ensure it is visible on Hana Dashboard. Details: ${error.message}`
+  402 |       );
+  403 |     }
+  404 |   }
+  405 | 
+  406 |   /**
+  407 |    * Verifies Cashandcarry Option Is Displayed on the page.
+  408 |    */
+  409 |   async verify_Cashandcarry_OptionIsDisplayed(): Promise<void> {
+  410 |     try {
+  411 |       await this.verifyVisibility(
+  412 |         this.cashandcarrybutton,
+  413 |         "Cash and carry option on new order button"
+  414 |       );
+  415 |     } catch (error: any) {
+  416 |       throw new Error(
+  417 |         `Unable to verify the 'Cash and carry' option on the New Order button. Please ensure it is visible on Hana Dashboard. Details: ${error.message}`
+  418 |       );
+  419 |     }
+  420 |   }
+  421 | 
+  422 |   /**
+  423 |    * Verifies Hana Dashboard Page Home Icon on the page.
+  424 |    */
+  425 |   async verifyHanaDashboardPageHomeIcon(): Promise<void> {
+  426 |     try {
+  427 |       await this.page.waitForLoadState("networkidle", { timeout: 120000 });
+  428 |       await this.verifyVisibility(
+  429 |         this.hanaLogo,
+  430 |         "Home Icon on Hana Dashboard Page Section"
+  431 |       );
+  432 |     } catch (error: any) {
+  433 |       throw new Error(
+  434 |         `Failed to verify home icon on Hana Dashboard page. Error: ${error.message}`
+  435 |       );
+  436 |     }
+  437 |   }
+  438 | 
+  439 |   /**
+  440 |    * Selects Shop On Hana Dashboard on the page.
+  441 |    * @param shopName - Name value used for this action.
+  442 |    */
+  443 |   async selectShopOnHanaDashboard(shopName: string): Promise<void> {
+  444 |     const MAX_ATTEMPTS = 3;
+  445 |     let lastError: any;
+  446 | 
+  447 |     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  448 |       try {
+  449 |         await this.page
+  450 |           .locator("div.blockUI.blockOverlay")
+  451 |           .first()
+  452 |           .waitFor({ state: "hidden", timeout: 15000 })
+  453 |           .catch(() => {});
+  454 | 
+  455 |         await this.shopdropdownfield.waitFor({
+  456 |           state: "visible",
+  457 |           timeout: 30000,
+  458 |         });
+  459 | 
+  460 |         await this.selectDropdownByText(
+  461 |           this.shopdropdownfield,
+  462 |           shopName,
+  463 |           "Select shopname dropdown field on Hana Dashboard page"
+  464 |         );
+  465 | 
+  466 |         if (attempt > 1) {
+  467 |           console.log(
+  468 |             `✅ Shop '${shopName}' selected on attempt ${attempt}/${MAX_ATTEMPTS}.`
+  469 |           );
+  470 |         }
+  471 |         return;
+  472 |       } catch (error: any) {
+  473 |         lastError = error;
+  474 |         console.warn(
+  475 |           `⚠️ Attempt ${attempt}/${MAX_ATTEMPTS} to select shop '${shopName}' failed: ${error?.message}`
+  476 |         );
+  477 |         if (attempt < MAX_ATTEMPTS) {
+  478 |           await this.page.waitForTimeout(1500);
+  479 |         }
+  480 |       }
+  481 |     }
+  482 | 
+> 483 |     throw new Error(
+      |           ^ Error: Failed to select shop 'Automation Shop' on Hana Dashboard after 3 attempts. Error: locator.waitFor: Timeout 30000ms exceeded.
+  484 |       `Failed to select shop '${shopName}' on Hana Dashboard after ${MAX_ATTEMPTS} attempts. Error: ${
+  485 |         lastError?.message ?? lastError
+  486 |       }`
+  487 |     );
+  488 |   }
+  489 | 
+  490 |   /**
+  491 |    * Selects a shop in the dashboard shop selector (#ddlShop) and returns the
+  492 |    * settled View Drafts count from the navbar badge (#lblDraftcnt) for that
+  493 |    * scope. On the dashboard the badge correctly reflects #ddlShop — including
+  494 |    * the "All" option, which returns the real all-shops draft total (the
+  495 |    * order-entry View Drafts modal's "All" option is defective and returns 0).
+  496 |    * Waits for the dashboard reload (blockUI overlay) the shop change triggers,
+  497 |    * then polls the badge until its integer value holds steady (the badge is
+  498 |    * re-rendered via AJAX and is briefly empty during the reload).
+  499 |    * @param shopName - Shop selector option ("All", "Automation Shop", …).
+  500 |    */
+  501 |   async getViewDraftsCountForShop(shopName: string): Promise<number> {
+  502 |     await this.selectShopOnHanaDashboard(shopName);
+  503 |     // Absorb the dashboard reload the shop change triggers (overlay in → out).
+  504 |     const overlay = this.page.locator("div.blockUI.blockOverlay").first();
+  505 |     await overlay.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  506 |     await overlay.waitFor({ state: "hidden", timeout: 30000 }).catch(() => {});
+  507 |     await this.viewdraftscountbadge.waitFor({
+  508 |       state: "attached",
+  509 |       timeout: 15000,
+  510 |     });
+  511 |     let prev = -1;
+  512 |     let stable = 0;
+  513 |     let last = -1;
+  514 |     const deadline = Date.now() + 20000;
+  515 |     while (Date.now() < deadline) {
+  516 |       const raw = (
+  517 |         await this.viewdraftscountbadge.innerText().catch(() => "")
+  518 |       ).trim();
+  519 |       const parsed =
+  520 |         raw === "" ? NaN : parseInt(raw.replace(/[^\d-]/g, ""), 10);
+  521 |       if (!Number.isNaN(parsed)) {
+  522 |         last = parsed;
+  523 |         if (parsed === prev) {
+  524 |           if (++stable >= 3) return parsed;
+  525 |         } else {
+  526 |           stable = 1;
+  527 |         }
+  528 |         prev = parsed;
+  529 |       }
+  530 |       await this.page.waitForTimeout(300);
+  531 |     }
+  532 |     if (last < 0) {
+  533 |       throw new Error(
+  534 |         "View Drafts count badge (#lblDraftcnt) never rendered a numeric value on the dashboard.",
+  535 |       );
+  536 |     }
+  537 |     return last;
+  538 |   }
+  539 | 
+  540 |   /**
+  541 |    * Selects Shop By Value on the page.
+  542 |    * @param value - Input value used by this operation.
+  543 |    */
+  544 |   async selectShopByValue(value: string): Promise<void> {
+  545 |     try {
+  546 |       await this.shopdropdownfield.waitFor({ state: "visible" });
+  547 |       await this.shopdropdownfield.selectOption(value);
+  548 |       console.log(`✅ Selected shop by value '${value}' on Hana Dashboard`);
+  549 |     } catch (error: any) {
+  550 |       throw new Error(
+  551 |         `Failed to select shop by value '${value}' on Hana Dashboard. Error: ${error.message}`
+  552 |       );
+  553 |     }
+  554 |   }
+  555 | 
+  556 |   /**
+  557 |    * Verifies Selected Shop on the page.
+  558 |    * @param expectedshopname - Name value used for this action.
+  559 |    */
+  560 |   async verifySelectedShop(expectedshopname: string): Promise<void> {
+  561 |     try {
+  562 |       await this.page.waitForLoadState("domcontentloaded", { timeout: 120000 });
+  563 |       await this.verifyDropdownValue(
+  564 |         this.shopdropdownfield,
+  565 |         expectedshopname,
+  566 |         "Select Shopname dropdown field on hana dashboard page"
+  567 |       );
+  568 |     } catch (error) {
+  569 |       throw new Error(
+  570 |         `❌ Failed to verify the selected shop name on Hana Dashboard. Reason: ${error}`
+  571 |       );
+  572 |     }
+  573 |   }
+  574 | 
+  575 |   /**
+  576 |    * Performs Hover Over Profile Icon on the page.
+  577 |    */
+  578 |   async hover_Over_ProfileIcon(): Promise<void> {
+  579 |     try {
+  580 |       await this.hoverOnElement(
+  581 |         this.profileicon,
+  582 |         "Profile Icon on Hana Dashboard"
+  583 |       );
+```

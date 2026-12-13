@@ -1,0 +1,287 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminCategoryTestcases\Hana_T1913_WebAdmin_Categories_DeleteCategory_Confirmation_Functionality_Test.spec.ts >> Web Admin - Categories - Delete Category - Confirmation Functionality >> Hana_T1913 | HANA-TC-1913 | Web Admin > Categories > Delete > Cancel dismisses dialog and Yes-with-empty-input behaviour annotated
+- Location: tests\webadmin\webadminCategoryTestcases\Hana_T1913_WebAdmin_Categories_DeleteCategory_Confirmation_Functionality_Test.spec.ts:65:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1913 | HANA-TC-1913
+  3   |  * Web Admin > Products > Categories > Delete Category - Confirmation
+  4   |  * — Functionality.
+  5   |  *
+  6   |  * Owns its fixture — creates a category that can be safely cancelled
+  7   |  * out of, then mirrors the AIO flow:
+  8   |  *   1. Click delete trash → assert the SweetAlert confirmation
+  9   |  *      dialog is displayed.
+  10  |  *   2. Click "No" (cancel) → dialog dismisses, category remains in
+  11  |  *      the grid.
+  12  |  *   3. Click delete trash again → assert dialog is back.
+  13  |  *   4. Click "Yes" WITHOUT entering anything in the dialog input.
+  14  |  *
+  15  |  * AIO step 23009 expects a "Please enter the confirmation code"
+  16  |  * validation message. The live Hana app (verified 2026-06-19 via
+  17  |  * MCP probe) does NOT enforce a code on this dialog — clicking
+  18  |  * "Yes" with the input empty completes the deletion. This is a
+  19  |  * documented application/spec divergence; the test mirrors the AIO
+  20  |  * step but observes the actual behaviour and annotates the
+  21  |  * mismatch as a `manual-only` finding for product review.
+  22  |  *
+  23  |  * Source AIO range: 23002..23009.
+  24  |  *
+  25  |  * Author: Balaji N
+  26  |  */
+  27  | import { test, BrowserContext, Page } from "@playwright/test";
+  28  | import { allure } from "allure-playwright";
+  29  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  30  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  31  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  32  | import { webadminCategoriesPage } from "../../../pageObjects_HanaPOS/webadminCategoriesPage";
+  33  | import { TestConfig } from "../../../testConfig";
+  34  | 
+  35  | let config: TestConfig;
+  36  | let posContext: BrowserContext;
+  37  | let posPage: Page;
+  38  | let loginPage: LoginPage;
+  39  | let hanaDashboardPage: HanaDashboardPage;
+  40  | let webAdminHome: webadminHomePage;
+  41  | let webAdminCategories: webadminCategoriesPage;
+  42  | 
+  43  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmincategories"];
+  44  | 
+  45  | test.describe("Web Admin - Categories - Delete Category - Confirmation Functionality", () => {
+  46  |   test.beforeEach(async ({ browser }) => {
+  47  |     config = new TestConfig();
+  48  |     posContext = await browser.newContext();
+  49  |     posPage = await posContext.newPage();
+  50  |     loginPage = new LoginPage(posPage);
+  51  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  52  |     webAdminHome = new webadminHomePage(posPage);
+  53  |     webAdminCategories = new webadminCategoriesPage(posPage);
+  54  |     await allure.feature("Web Admin - Categories");
+  55  |     await allure.story("Delete Category - Confirmation - Functionality");
+  56  |   });
+  57  | 
+  58  |   test.afterEach(async () => {
+  59  |     if (posContext) {
+  60  |       await posContext.close();
+  61  |       posContext = undefined as any;
+  62  |     }
+  63  |   });
+  64  | 
+  65  |   test(
+  66  |     "Hana_T1913 | HANA-TC-1913 | Web Admin > Categories > Delete > Cancel dismisses dialog and Yes-with-empty-input behaviour annotated",
+  67  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  68  |     async () => {
+  69  |       const shopName = config.shopname;
+  70  |       const categoryName =
+  71  |         webadminCategoriesPage.generateFloristCategoryName();
+  72  | 
+  73  |       await test.step("AIO-23002 | Step 1: Launch Hana POS application using URL → Expected: Login page displayed with Username and Password fields", async () => {
+> 74  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  75  |         await loginPage.loginPageIsDisplayed();
+  76  |       });
+  77  | 
+  78  |       await test.step("AIO-23003 | Step 2: Enter valid credentials and click Login → Expected: Login successful, Hana POS Dashboard displayed", async () => {
+  79  |         await loginPage.loginToHanaDashboard(
+  80  |           config.username,
+  81  |           config.password,
+  82  |           config.environment,
+  83  |           config.dashboardUrl,
+  84  |         );
+  85  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  86  |       });
+  87  | 
+  88  |       await test.step("AIO-23004 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed at /admin/OrderDashBoard", async () => {
+  89  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  90  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  91  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  92  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  93  |       });
+  94  | 
+  95  |       await test.step("AIO-23005 | Step 4: Click 'Categories' tab → Expected: Web Categories list page at /Admin/categorymanagement", async () => {
+  96  |         await webAdminHome.clickCategoriesTab();
+  97  |         await webAdminCategories.waitForPageToBeStableReadyState();
+  98  |         await webAdminCategories.verifyWebAdminCategoriesPageTitle(
+  99  |           "Web Categories",
+  100 |         );
+  101 |       });
+  102 | 
+  103 |       await test.step("AIO-23006 | Step 5: Select 'Automation Shop' from Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  104 |         await webAdminCategories.verifyShopSelectedOnCategoriesPage(shopName);
+  105 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  106 |       });
+  107 | 
+  108 |       await test.step(`PRECONDITION (non-AIO addition): Create category '${categoryName}' so the cancel + empty-confirm flow does not touch a real tenant row → Expected: row appears in grid`, async () => {
+  109 |         await webAdminCategories.clickAddNewCategoryButton();
+  110 |         await webAdminCategories.verifyAddNewCategoryFormIsDisplayed();
+  111 |         await webAdminCategories.enterCategoryName(categoryName);
+  112 |         await webAdminCategories.verifyCategoryNameEntered(categoryName);
+  113 |         await webAdminCategories.clickCreateWebCategoryButton();
+  114 |         try {
+  115 |           await webAdminCategories.verifyToastMessage(
+  116 |             "Category Details Saved.",
+  117 |             "Create Category",
+  118 |           );
+  119 |         } catch (e) {
+  120 |           test.info().annotations.push({
+  121 |             type: "soft-skip",
+  122 |             description: `Create toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid presence probe.`,
+  123 |           });
+  124 |         }
+  125 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  126 |         await webAdminCategories.searchWebCategory(categoryName);
+  127 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  128 |         const gridName =
+  129 |           await webAdminCategories.getCategoryNameOnTableGrid();
+  130 |         if (gridName !== categoryName) {
+  131 |           throw new Error(
+  132 |             `Fixture create failed. Expected '${categoryName}' in grid, got '${gridName}'`,
+  133 |           );
+  134 |         }
+  135 |       });
+  136 | 
+  137 |       await test.step(`AIO-23007 | Step 6: Click the delete (trash) icon for '${categoryName}' → Expected: Delete confirmation dialog displayed with confirmation body, OK / Cancel buttons`, async () => {
+  138 |         await webAdminCategories.clickDeleteTrashIconOnly();
+  139 |         await webAdminCategories.verifyDeleteConfirmDialogIsDisplayed();
+  140 |       });
+  141 | 
+  142 |       await test.step(`AIO-23008 | Step 7: Click the No (cancel) button on the dialog → Expected: Confirmation dialog closes, category is NOT deleted, '${categoryName}' still appears in the Web Categories list`, async () => {
+  143 |         await webAdminCategories.clickNoOnDeleteConfirmDialog();
+  144 |         // Dialog must dismiss within the standard SweetAlert close window.
+  145 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  146 |         const stillPresent =
+  147 |           await webAdminCategories.isAlertPopupDisplayed();
+  148 |         if (stillPresent) {
+  149 |           throw new Error(
+  150 |             "Delete confirmation dialog did not dismiss after clicking 'No'.",
+  151 |           );
+  152 |         }
+  153 |         // Re-search so we read the grid state freshly.
+  154 |         await webAdminCategories.clearSearchWebCategory();
+  155 |         await webAdminCategories.searchWebCategory(categoryName);
+  156 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  157 |         const persistedName =
+  158 |           await webAdminCategories.getCategoryNameOnTableGrid();
+  159 |         if (persistedName !== categoryName) {
+  160 |           throw new Error(
+  161 |             `Cancel must preserve the row.\n  Expected grid row: '${categoryName}'\n  Actual grid row:   '${persistedName}'`,
+  162 |           );
+  163 |         }
+  164 |       });
+  165 | 
+  166 |       await test.step(`AIO-23009 | Step 8: Click delete icon again and click OK without entering anything → Expected (per AIO): "Please enter the confirmation code" validation message`, async () => {
+  167 |         await webAdminCategories.clickDeleteTrashIconOnly();
+  168 |         await webAdminCategories.verifyDeleteConfirmDialogIsDisplayed();
+  169 |         await webAdminCategories.clickYesOnDeleteConfirmDialog();
+  170 |         // The AIO expects a validation banner. The live Hana app
+  171 |         // (probed 2026-06-19) does not enforce a confirmation code on
+  172 |         // this dialog; clicking "Yes" with the input empty closes the
+  173 |         // popup and deletes the row. Capture which behaviour actually
+  174 |         // shipped so the run record is auditable.
+```

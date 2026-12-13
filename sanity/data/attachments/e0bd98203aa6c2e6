@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: employeeManagementTestcases\Hana_Employee_Management_Lifecycle_SalesRep_Designer_Driver.spec.ts >> Employee Management - Created Employee Lifecycle >> Employee created as Sales Rep + Designer + Driver flows through order, designer assignment and dispatch
+- Location: tests\employeeManagementTestcases\Hana_Employee_Management_Lifecycle_SalesRep_Designer_Driver.spec.ts:102:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  8   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  9   | import { assignDesignerPage } from "../../pageObjects_HanaPOS/assignDesignerPage";
+  10  | import { advanceDispatchPage } from "../../pageObjects_HanaPOS/advanceDispatchPage";
+  11  | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  12  | import { TestConfig } from "../../testConfig";
+  13  | import { DataProvider } from "../../utilities/dataprovider";
+  14  | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  15  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  16  | import { placeVerifiedDeliveryOrderForDispatch } from "../advanceDispatchTestcases/helpers/placeVerifiedDeliveryOrderForDispatch";
+  17  | import { allure } from "allure-playwright";
+  18  | 
+  19  | /**
+  20  |  * Employee Management — end-to-end lifecycle of a single created employee across
+  21  |  * every role surface it feeds (Automation Shop, live).
+  22  |  *
+  23  |  * Flow:
+  24  |  *   1. Create an employee (Configuration → Employee Management). Designer /
+  25  |  *      Driver / Sales Rep default ON, so one record feeds all three roles.
+  26  |  *   2. Verify the employee's driver name shows in Drivers Management.
+  27  |  *   3. Place a Delivery Phone Order selecting the created employee as the Sales
+  28  |  *      Rep (`#drpShopUser`), and place it.
+  29  |  *   4. Assign the created employee as the order's Designer.
+  30  |  *   5. Advance Dispatch: assign the created employee as the Driver and Save.
+  31  |  *   6. Open the Order Details popup and verify Sold By = the employee (sales rep)
+  32  |  *      and Driver = the employee.
+  33  |  *
+  34  |  * Retries disabled — every retry would create a duplicate employee + order.
+  35  |  */
+  36  | 
+  37  | let testData: any;
+  38  | let config: TestConfig;
+  39  | let loginPage: LoginPage;
+  40  | let hanadashboardpage: HanaDashboardPage;
+  41  | let employeemanagementpage: employeeManagementPage;
+  42  | let driversmanagementpage: driversManagementPage;
+  43  | let punchclockpage: punchClockPage;
+  44  | let phoneorderpage: phoneOrderPage;
+  45  | let orderconfirmationpage: orderConfirmationPage;
+  46  | let assigndesignerpage: assignDesignerPage;
+  47  | let advancedispatchpage: advanceDispatchPage;
+  48  | let recentorderspage: recentOrdersPage;
+  49  | let playwrightbase: playwrightBaseClass;
+  50  | 
+  51  | // Created-employee identity (unique per run so re-runs never collide).
+  52  | // Name fields strip non-letters (e.g. hyphens/apostrophes) and cap length, so
+  53  | // sanitize faker output to letters-only, capped, before typing — otherwise the
+  54  | // strict verify-after-type would mismatch a transformed value.
+  55  | const safeName = (raw: string, fallback: string): string => {
+  56  |   const cleaned = raw.replace(/[^A-Za-z]/g, "").slice(0, 10);
+  57  |   return cleaned.length >= 2 ? cleaned : fallback;
+  58  | };
+  59  | const empFirstName = safeName(generateRandomTestData.getFirstName(), "Autofirst");
+  60  | const empLastName = safeName(generateRandomTestData.getlastName(), "Autolast");
+  61  | const empInitial = generateRandomTestData.getRandomAlphanumeric(3).toUpperCase();
+  62  | const empMobileUsername = generateRandomTestData.getUsername();
+  63  | 
+  64  | // How the employee renders on each downstream surface:
+  65  | const salesRepFullName = `${empFirstName} ${empLastName}`; // #drpShopUser option + "Sold By"
+  66  | const designerName = `${empFirstName} ${empLastName}`; // #ddlDesigner option + "Designer : <name>"
+  67  | const driverDropdownName = `${empInitial} ${empFirstName} ${empLastName}`; // #ddlAdvanceDispatchDriver option
+  68  | const driverNameOnOrderDetails = `${empInitial} - ${empFirstName} ${empLastName}`; // order-details "Driver"
+  69  | 
+  70  | let invoiceNumber: string;
+  71  | let deliverydate: string;
+  72  | 
+  73  | test.describe("Employee Management - Created Employee Lifecycle", () => {
+  74  |   test.describe.configure({ retries: 0 });
+  75  | 
+  76  |   test.beforeAll(() => {
+  77  |     testData = DataProvider.getTestDataFromJson(
+  78  |       "testData/employeeManagementTestData.json"
+  79  |     );
+  80  |   });
+  81  | 
+  82  |   test.beforeEach(async ({ page }) => {
+  83  |     config = new TestConfig();
+  84  |     loginPage = new LoginPage(page);
+  85  |     hanadashboardpage = new HanaDashboardPage(page);
+  86  |     employeemanagementpage = new employeeManagementPage(page);
+  87  |     driversmanagementpage = new driversManagementPage(page);
+  88  |     punchclockpage = new punchClockPage(page);
+  89  |     phoneorderpage = new phoneOrderPage(page);
+  90  |     orderconfirmationpage = new orderConfirmationPage(page);
+  91  |     assigndesignerpage = new assignDesignerPage(page);
+  92  |     advancedispatchpage = new advanceDispatchPage(page);
+  93  |     recentorderspage = new recentOrdersPage(page);
+  94  |     playwrightbase = new playwrightBaseClass(page);
+  95  |     await allure.feature("Employee Management");
+  96  |   });
+  97  | 
+  98  |   test.afterEach(async ({ context }) => {
+  99  |     await context.close();
+  100 |   });
+  101 | 
+  102 |   test(
+  103 |     "Employee created as Sales Rep + Designer + Driver flows through order, designer assignment and dispatch",
+  104 |     { tag: ["@sanity","@regression", "@employeemanagement"] },
+  105 |     async ({ page }) => {
+  106 |       // Step 1: Login and select the Automation Shop.
+  107 |       await test.step("Login to Hana POS and select the shop", async () => {
+> 108 |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  109 |         await loginPage.loginToHanaDashboard(
+  110 |           config.username,
+  111 |           config.password,
+  112 |           config.environment,
+  113 |           config.dashboardUrl
+  114 |         );
+  115 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  116 |         await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  117 |         await hanadashboardpage.verifySelectedShop(config.shopname);
+  118 |       });
+  119 | 
+  120 |       // Step 2: Create the employee (Designer / Driver / Sales Rep default ON).
+  121 |       await test.step(`Create employee '${salesRepFullName}' (initial ${empInitial}) with Designer, Driver and Sales Rep roles`, async () => {
+  122 |         await employeemanagementpage.navigateToEmployeeManagementPage();
+  123 |         await employeemanagementpage.createEmployee({
+  124 |           firstName: empFirstName,
+  125 |           lastName: empLastName,
+  126 |           initial: empInitial,
+  127 |           mobileUsername: empMobileUsername,
+  128 |           password: testData.employeePassword,
+  129 |         });
+  130 |       });
+  131 | 
+  132 |       // Step 3: Verify the driver name shows in Drivers Management.
+  133 |       await test.step(`Verify driver '${salesRepFullName}' (initial ${empInitial}) is displayed in Drivers Management`, async () => {
+  134 |         await driversmanagementpage.navigateToDriversManagementPage();
+  135 |         await driversmanagementpage.verifyDriverDisplayedInGrid(
+  136 |           empFirstName,
+  137 |           empLastName,
+  138 |           empInitial
+  139 |         );
+  140 |       });
+  141 | 
+  142 |       // Step 3b: Punch the employee IN then OUT via Punch Clock using the
+  143 |       // employee's own password; each punch is validated at the API level
+  144 |       // (RecordPunchDetails → OperationStatus=true + OperationMessage).
+  145 |       await test.step(`Punch Clock: clock '${empFirstName}' IN then OUT using the employee password (validate RecordPunchDetails API)`, async () => {
+  146 |         await punchclockpage.navigateToPunchClockPage();
+  147 |         await punchclockpage.verifyEmployeeReadyToPunchIn(empFirstName);
+  148 |         await punchclockpage.punchInEmployee(
+  149 |           empFirstName,
+  150 |           testData.employeePassword
+  151 |         );
+  152 |         await punchclockpage.punchOutEmployee(
+  153 |           empFirstName,
+  154 |           testData.employeePassword
+  155 |         );
+  156 |       });
+  157 | 
+  158 |       // Step 4: Place a Delivery Phone Order selecting the employee as Sales Rep.
+  159 |       await test.step(`Place a Delivery Phone Order selecting '${salesRepFullName}' as the Sales Rep`, async () => {
+  160 |         await page.goto(config.dashboardUrl);
+  161 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  162 |         // Use tomorrow (not today) — the delivery-date picker can disable
+  163 |         // same-day delivery past the shop's same-day cutoff, which would leave
+  164 |         // today's cell unselectable. Advance Dispatch is driven with this same
+  165 |         // date explicitly, and Assign Designers stages the order by invoice scan.
+  166 |         deliverydate = playwrightbase.getFutureDateInAST(1);
+  167 | 
+  168 |         // The helper selects (and verifies) testData.salesperson in the Sales Rep
+  169 |         // dropdown — inject the created employee so it is chosen there.
+  170 |         const orderTestData = { ...testData, salesperson: salesRepFullName };
+  171 |         const placed = await placeVerifiedDeliveryOrderForDispatch(
+  172 |           { hanadashboardpage, phoneorderpage, orderconfirmationpage },
+  173 |           orderTestData,
+  174 |           {
+  175 |             recipientfulladdress: testData.recipientfulladdress,
+  176 |             withDeliveryTime: false,
+  177 |           },
+  178 |           deliverydate
+  179 |         );
+  180 |         invoiceNumber = placed.invoiceNumber;
+  181 |         expect(
+  182 |           invoiceNumber,
+  183 |           "An invoice number should be generated for the placed order"
+  184 |         ).toBeTruthy();
+  185 |       });
+  186 | 
+  187 |       // Step 5: Assign the created employee as the order's Designer.
+  188 |       await test.step(`Assign '${designerName}' as the Designer for invoice ${invoiceNumber}`, async () => {
+  189 |         await page.goto(config.dashboardUrl);
+  190 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  191 |         await hanadashboardpage.openAssignDesignersModal();
+  192 |         await assigndesignerpage.verifyAssignDesignersModalDisplayed();
+  193 |         await assigndesignerpage.selectShopOnAssignDesignersModal(
+  194 |           config.shopname
+  195 |         );
+  196 |         await assigndesignerpage.verifySelectedShopOnAssignDesignersModal(
+  197 |           config.shopname
+  198 |         );
+  199 |         // The order is placed for a future date, so point the Unassigned Orders
+  200 |         // date filter at that date before staging the invoice.
+  201 |         await assigndesignerpage.setUnassignedOrdersDeliveryDate(deliverydate);
+  202 |         await assigndesignerpage.verifyInvoiceInUnassignedOrders(invoiceNumber);
+  203 |         await assigndesignerpage.scanOrderForAssignment(invoiceNumber);
+  204 |         await assigndesignerpage.selectDesignerOnAssignDesignersModal(
+  205 |           designerName
+  206 |         );
+  207 |         await assigndesignerpage.verifySelectedDesignerOnAssignDesignersModal(
+  208 |           designerName
+```

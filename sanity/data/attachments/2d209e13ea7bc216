@@ -1,0 +1,231 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T2004_WebAdmin_Products_WebsiteIntegration_PdpDataMatches_Functionality_Test.spec.ts >> Web Admin - Products - Website Integration - PDP Data Matches WebAdmin >> Hana_T2004 | HANA-TC-2004 | The storefront PDP name, price and image match the Web Admin product configuration
+- Location: tests\webadmin\webadminProductTestcases\Hana_T2004_WebAdmin_Products_WebsiteIntegration_PdpDataMatches_Functionality_Test.spec.ts:67:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2004 | HANA-TC-2004
+  3   |  * Web Admin > Products > Products > Website Integration > Product Detail Page
+  4   |  * Data Matches WebAdmin Configuration — Functionality.
+  5   |  *
+  6   |  * Captures an existing Active + Web product (name + price) from the Web Admin
+  7   |  * grid, opens its storefront product detail page, and asserts the PDP name and
+  8   |  * price match Web Admin and the product image renders.
+  9   |  *
+  10  |  * ── ENVIRONMENT NOTE ──
+  11  |  * Storefront (www.hanawebsites.com) WAF-blocks HEADLESS automation — run in the
+  12  |  * HEADED project (as HANA-TC-1997..2001).
+  13  |  *
+  14  |  * ── SCOPE NOTE ──
+  15  |  * Product NAME + PRICE are deterministic and asserted hard. Exact-text match of
+  16  |  * DESCRIPTION and SIZES across surfaces on an arbitrary existing product is
+  17  |  * data-dependent (many products have an empty description / a single size), so
+  18  |  * those exact-match clauses are annotated manual-only; the image is asserted to
+  19  |  * render.
+  20  |  *
+  21  |  * Source AIO range: 23883..23890. AIO cites automationshop.hanawebsites.com
+  22  |  * (dead); the live storefront is www.hanawebsites.com.
+  23  |  *
+  24  |  * Author: Balaji N
+  25  |  */
+  26  | import { test, BrowserContext, Page } from "@playwright/test";
+  27  | import { allure } from "allure-playwright";
+  28  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  29  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  30  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  31  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  32  | import { homePage } from "../../../pageObjects_Website/homePage";
+  33  | import { productPage } from "../../../pageObjects_Website/productPage";
+  34  | import { TestConfig } from "../../../testConfig";
+  35  | 
+  36  | let config: TestConfig;
+  37  | let posContext: BrowserContext;
+  38  | let posPage: Page;
+  39  | let loginPage: LoginPage;
+  40  | let hanaDashboardPage: HanaDashboardPage;
+  41  | let webAdminHome: webadminHomePage;
+  42  | let webAdminProducts: webadminProductPage;
+  43  | 
+  44  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_products"];
+  45  | const AUTOMATION_SHOP_STOREFRONT = "https://www.hanawebsites.com/";
+  46  | 
+  47  | test.describe("Web Admin - Products - Website Integration - PDP Data Matches WebAdmin", () => {
+  48  |   test.beforeEach(async ({ browser }) => {
+  49  |     config = new TestConfig();
+  50  |     posContext = await browser.newContext();
+  51  |     posPage = await posContext.newPage();
+  52  |     loginPage = new LoginPage(posPage);
+  53  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  54  |     webAdminHome = new webadminHomePage(posPage);
+  55  |     webAdminProducts = new webadminProductPage(posPage);
+  56  |     await allure.feature("Web Admin - Products");
+  57  |     await allure.story("Website Integration - PDP Data Matches WebAdmin Configuration - Functionality");
+  58  |   });
+  59  | 
+  60  |   test.afterEach(async () => {
+  61  |     if (posContext) {
+  62  |       await posContext.close();
+  63  |       posContext = undefined as any;
+  64  |     }
+  65  |   });
+  66  | 
+  67  |   test(
+  68  |     "Hana_T2004 | HANA-TC-2004 | The storefront PDP name, price and image match the Web Admin product configuration",
+  69  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  70  |     async () => {
+  71  |       test.info().annotations.push(
+  72  |         { type: "manual-case", description: "HANA-TC-2004" },
+  73  |         { type: "traceability", description: "AIO-23883..23890" },
+  74  |         {
+  75  |           type: "manual-only",
+  76  |           description:
+  77  |             "AIO-23890 exact-text match of DESCRIPTION and SIZES across surfaces is data-dependent " +
+  78  |             "(arbitrary existing product) and verified manually; automation asserts name + price " +
+  79  |             "match and the image renders.",
+  80  |         },
+  81  |         {
+  82  |           type: "environment",
+  83  |           description:
+  84  |             "Storefront WAF blocks headless — run in the HEADED project (as HANA-TC-1997..2001).",
+  85  |         },
+  86  |       );
+  87  |       const shopName = config.shopname;
+  88  |       let productName = "";
+  89  |       let productPriceText = "";
+  90  | 
+  91  |       await test.step("AIO-23883/23884 | Steps 1-2: Launch Hana POS and log in → Expected: Dashboard is displayed", async () => {
+> 92  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  93  |         await loginPage.loginToHanaDashboard(
+  94  |           config.username,
+  95  |           config.password,
+  96  |           config.environment,
+  97  |           config.dashboardUrl,
+  98  |         );
+  99  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  100 |       });
+  101 | 
+  102 |       await test.step("AIO-23885 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed", async () => {
+  103 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  104 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  105 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  106 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  107 |       });
+  108 | 
+  109 |       await test.step("AIO-23886/23887 | Steps 4-5: Open Products for Automation Shop → Expected: Products list is displayed", async () => {
+  110 |         await webAdminHome.clickOnProductsMenu();
+  111 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  112 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  113 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  114 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  115 |       });
+  116 | 
+  117 |       await test.step("AIO-23888 | Step 6: Note an existing Active + Web product's name and price → Expected: details captured", async () => {
+  118 |         const found = await webAdminProducts.findActiveWebProductInGrid();
+  119 |         if (!found) {
+  120 |           throw new Error(
+  121 |             "No Active + Web-channel product found on the Products grid page 1 to use for the PDP-match probe.",
+  122 |           );
+  123 |         }
+  124 |         productName = found.name;
+  125 |         productPriceText = found.priceText;
+  126 |         test.info().annotations.push({
+  127 |           type: "data-evidence",
+  128 |           description: `Captured product '${productName}' with price '${productPriceText}'.`,
+  129 |         });
+  130 |       });
+  131 | 
+  132 |       let websitePage: Page;
+  133 |       await test.step(`AIO-23889 | Step 7: Open the storefront (${AUTOMATION_SHOP_STOREFRONT}) and open the product's detail page → Expected: PDP is displayed`, async () => {
+  134 |         websitePage = await posContext.newPage();
+  135 |         await websitePage.goto(`${AUTOMATION_SHOP_STOREFRONT}?_=${Date.now()}`);
+  136 |         await websitePage.waitForLoadState("networkidle").catch(() => undefined);
+  137 |         const storefront = new homePage(websitePage);
+  138 |         await storefront.isShopLogoDisplayed();
+  139 |         await storefront.verifyProductInStorefrontSearch(
+  140 |           AUTOMATION_SHOP_STOREFRONT,
+  141 |           productName,
+  142 |           true,
+  143 |         );
+  144 |         await storefront.openStorefrontProductPdpByName(
+  145 |           AUTOMATION_SHOP_STOREFRONT,
+  146 |           productName,
+  147 |         );
+  148 |       });
+  149 | 
+  150 |       await test.step("AIO-23890 | Step 8: Verify the PDP name, price and image match the Web Admin configuration → Expected: name + price match, image renders", async () => {
+  151 |         const pdp = new productPage(websitePage);
+  152 |         await pdp.verifyProductNameOnProductDetailsPage(productName);
+  153 |         if (productPriceText) {
+  154 |           await pdp.verifyProductPrice(productPriceText);
+  155 |         }
+  156 |         await pdp.verifyProductImageIsDisplayed();
+  157 |       });
+  158 |     },
+  159 |   );
+  160 | });
+  161 | 
+```

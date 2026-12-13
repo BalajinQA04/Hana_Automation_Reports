@@ -1,0 +1,194 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\MenuEditorTestcases\Hana_T3813_MenuEditor_EditMenuItem_Functionality_Test.spec.ts >> Hana_T3813 | HANA-TC-3813 | An existing menu item can be edited and the new name is saved
+- Location: tests\webadmin\webadminSettingsTestcases\MenuEditorTestcases\Hana_T3813_MenuEditor_EditMenuItem_Functionality_Test.spec.ts:51:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3813 | HANA-TC-3813
+  3   |  * Web Admin > Settings > Menu Editor —
+  4   |  * "An existing menu item can be edited and saved" — Functionality.
+  5   |  *
+  6   |  * Creates a disposable menu item, edits its name and saves, verifies the new name,
+  7   |  * and deletes it in cleanup.
+  8   |  *
+  9   |  * ⚠ NOTE: for tenant safety a DISPOSABLE item is created and edited (rather than
+  10  |  *   renaming a pre-existing production menu item), so a failed restore cannot
+  11  |  *   corrupt a real menu item. Save verified via POST /WebAdmin/SaveOrUpdateMenu (200).
+  12  |  * Run HEADED; --workers=1.
+  13  |  *
+  14  |  * Source AIO steps: 42419..42425.
+  15  |  * Author: Balaji N
+  16  |  */
+  17  | import { test } from "@playwright/test";
+  18  | import { allure } from "allure-playwright";
+  19  | import { LoginPage } from "../../../../pageObjects_HanaPOS/loginPage";
+  20  | import { HanaDashboardPage } from "../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  21  | import { webadminHomePage } from "../../../../pageObjects_HanaPOS/webadminHomePage";
+  22  | import { webadminSettingsPage } from "../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  23  | import { TestConfig } from "../../../../testConfig";
+  24  | import { DataProvider } from "../../../../utilities/dataprovider";
+  25  | 
+  26  | let config: TestConfig;
+  27  | let loginPage: LoginPage;
+  28  | let dashboard: HanaDashboardPage;
+  29  | let webadminhome: webadminHomePage;
+  30  | let settings: webadminSettingsPage;
+  31  | let testData: any;
+  32  | 
+  33  | test.beforeAll(() => {
+  34  |   testData = DataProvider.getTestDataFromJson("testData/menuEditorTestData.json");
+  35  | });
+  36  | 
+  37  | test.beforeEach(async ({ page }) => {
+  38  |   config = new TestConfig();
+  39  |   loginPage = new LoginPage(page);
+  40  |   dashboard = new HanaDashboardPage(page);
+  41  |   webadminhome = new webadminHomePage(page);
+  42  |   settings = new webadminSettingsPage(page);
+  43  |   await allure.feature("Web Admin Module - Settings - Menu Editor");
+  44  |   await allure.story("Menu Editor - Edit menu item (Functionality)");
+  45  | });
+  46  | 
+  47  | test.afterEach(async ({ context }) => {
+  48  |   await context.close();
+  49  | });
+  50  | 
+  51  | test(
+  52  |   "Hana_T3813 | HANA-TC-3813 | An existing menu item can be edited and the new name is saved",
+  53  |   { tag: ["@regression", "@webadmin", "@sanity", "@webadmin_settings"] },
+  54  |   async ({ page }) => {
+  55  |     test.info().annotations.push(
+  56  |       { type: "manual-case", description: "HANA-TC-3813" },
+  57  |       { type: "traceability", description: "AIO-42419..42425" },
+  58  |       {
+  59  |         type: "aio-note",
+  60  |         description:
+  61  |           "A disposable item is created and edited (not a pre-existing production menu item) so a failed restore " +
+  62  |           "cannot corrupt real menu data. Save verified via SaveOrUpdateMenu 200.",
+  63  |       },
+  64  |     );
+  65  |     test.setTimeout(600000);
+  66  | 
+  67  |     const original = testData.editMenuOriginalName as string;
+  68  |     const updated = testData.editMenuNewName as string;
+  69  |     let created = false;
+  70  | 
+  71  |     try {
+  72  |       await test.step("AIO-42419/42420 | Steps 1-2: Launch Hana POS and log in → Expected: Hana Dashboard displayed", async () => {
+> 73  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  74  |         await loginPage.loginToHanaDashboard(
+  75  |           config.username,
+  76  |           config.password,
+  77  |           config.environment,
+  78  |           config.dashboardUrl,
+  79  |         );
+  80  |         await dashboard.verifyHomeIconIsDisplayed();
+  81  |         await dashboard.selectShopOnHanaDashboard(testData.shopname);
+  82  |         await dashboard.verifySelectedShop(testData.shopname);
+  83  |       });
+  84  | 
+  85  |       await test.step("AIO-42421/42422 | Steps 3-4: Navigate to Menu Editor and select the shop → Expected: the shop's menu is displayed with the tabs", async () => {
+  86  |         await dashboard.hoverOnConfigurationMenuAndClicksWebAdmin();
+  87  |         await webadminhome.verifyWebAdminHomePageIsDisplayed();
+  88  |         await settings.openMenuEditorPageForShop(config.dashboardUrl, testData.shopname);
+  89  |         await settings.verifyMenuEditorTabsDisplayed();
+  90  |       });
+  91  | 
+  92  |       await test.step(`AIO-42423 | Step 5: Create the item to edit ("${original}") and open its edit form → Expected: the Edit Menu form shows its current details`, async () => {
+  93  |         await settings.addTopLevelMenuItemAndVerifySave(
+  94  |           original,
+  95  |           testData.targetType,
+  96  |           testData.targetCategory,
+  97  |           testData.openIn,
+  98  |         );
+  99  |         created = true;
+  100 |         await settings.verifyMenuItemDisplayed(original);
+  101 |         await settings.editParentMenuInMenuEditorPage(original);
+  102 |         await settings.verifyMenuItemTitleInMenuEditorPopup(original);
+  103 |       });
+  104 | 
+  105 |       await test.step(`AIO-42424 | Step 6: Change the name to "${updated}" and Save → Expected: the item is shown with the new name`, async () => {
+  106 |         await settings.setMenuItemTitleInMenuEditorPopup(updated);
+  107 |         await settings.clickMenuPopupSaveAndVerifyApi();
+  108 |         await settings.verifyMenuItemDisplayed(updated);
+  109 |       });
+  110 |     } finally {
+  111 |       await test.step("AIO-42425 | Step 7: Cleanup — delete the disposable item to restore baseline", async () => {
+  112 |         if (!created) return;
+  113 |         try {
+  114 |           await settings.openMenuEditorPageForShop(config.dashboardUrl, testData.shopname);
+  115 |           await settings.deleteMenuItemFully(updated).catch(async () => {
+  116 |             await settings.deleteMenuItemFully(original);
+  117 |           });
+  118 |         } catch (err: any) {
+  119 |           console.log(`⚠️ Menu item edit-cleanup note: ${err?.message || err}`);
+  120 |         }
+  121 |       });
+  122 |     }
+  123 |   },
+  124 | );
+  125 | 
+```

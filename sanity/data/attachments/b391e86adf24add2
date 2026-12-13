@@ -1,0 +1,270 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\websiteConfigurationTestcases\Hana_T2238_WebsiteConfig_CheckoutMessages_PickupMessageStorefront_Integration_Test.spec.ts >> Web Admin - Settings - Website Configuration - Checkout Messages - Pickup message storefront integration >> Hana_T2238 | HANA-TC-2238 | Website Configurations - Checkout Messages - Storefront integration - pickup message reflected on checkout
+- Location: tests\webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\websiteConfigurationTestcases\Hana_T2238_WebsiteConfig_CheckoutMessages_PickupMessageStorefront_Integration_Test.spec.ts:109:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  31  | import { searchResultPage } from "../../../../../pageObjects_Website/searchResultPage";
+  32  | import { productPage } from "../../../../../pageObjects_Website/productPage";
+  33  | import { addonsPage } from "../../../../../pageObjects_Website/addonsPage";
+  34  | import { productSummaryPage } from "../../../../../pageObjects_Website/productSummaryPage";
+  35  | import { checkoutPage } from "../../../../../pageObjects_Website/checkoutPage";
+  36  | import { playwrightBaseClass } from "../../../../../utilities/playwrightBaseClass";
+  37  | import { TestConfig } from "../../../../../testConfig";
+  38  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  39  | 
+  40  | let testData: any;
+  41  | let config: TestConfig;
+  42  | let posContext: BrowserContext;
+  43  | let posPage: Page;
+  44  | let loginPage: LoginPage;
+  45  | let hanaDashboardPage: HanaDashboardPage;
+  46  | let webAdminHome: webadminHomePage;
+  47  | let webAdminSettings: webadminSettingsPage;
+  48  | let websitePage: Page;
+  49  | let base: playwrightBaseClass;
+  50  | let homepage: homePage;
+  51  | let searchresultpage: searchResultPage;
+  52  | let productpage: productPage;
+  53  | let addonspage: addonsPage;
+  54  | let productsummarypage: productSummaryPage;
+  55  | let checkoutpage: checkoutPage;
+  56  | let originalPickupMessage = "";
+  57  | let originalShowAddedToCart = true;
+  58  | let originalSeparateAddOn = true;
+  59  | 
+  60  | const SHARED_TAGS = ["@sanity",
+  61  |   "@regression",
+  62  |   "@webadmin",
+  63  |   "@webadmin_websiteconfig",
+  64  |   "@checkoutmessages",
+  65  |   "@checkout", "@webadmin_settings"];
+  66  | 
+  67  | test.describe("Web Admin - Settings - Website Configuration - Checkout Messages - Pickup message storefront integration", () => {
+  68  |   test.describe.configure({ mode: "serial", retries: 1 });
+  69  | 
+  70  |   test.beforeAll(() => {
+  71  |     testData = DataProvider.getTestDataFromJson(
+  72  |       "testData/webAdminWebsiteConfigurationTestData.json",
+  73  |     );
+  74  |   });
+  75  | 
+  76  |   test.beforeEach(async ({ browser }) => {
+  77  |     config = new TestConfig();
+  78  |     posContext = await browser.newContext();
+  79  |     posPage = await posContext.newPage();
+  80  |     loginPage = new LoginPage(posPage);
+  81  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  82  |     webAdminHome = new webadminHomePage(posPage);
+  83  |     webAdminSettings = new webadminSettingsPage(posPage);
+  84  |     await allure.feature("Web Admin - Settings - Website Configuration");
+  85  |   });
+  86  | 
+  87  |   test.afterEach(async () => {
+  88  |     try {
+  89  |       if (originalPickupMessage) {
+  90  |         await posPage.bringToFront();
+  91  |         await webAdminSettings.setCheckoutPickupMessage(originalPickupMessage);
+  92  |         await webAdminSettings.setSeparateAddOnToggleStateOnWebsiteConfigurationPage(
+  93  |           originalSeparateAddOn,
+  94  |         );
+  95  |         await webAdminSettings.setShowAddedToCartPageToggleStateOnWebsiteConfigurationPage(
+  96  |           originalShowAddedToCart,
+  97  |         );
+  98  |         await webAdminSettings.clickOnUpdateButtonOnWebsiteConfigurationPage();
+  99  |       }
+  100 |     } catch (e) {
+  101 |       /* best-effort restore */
+  102 |     }
+  103 |     if (posContext) {
+  104 |       await posContext.close();
+  105 |       posContext = undefined as any;
+  106 |     }
+  107 |   });
+  108 | 
+  109 |   test(
+  110 |     "Hana_T2238 | HANA-TC-2238 | Website Configurations - Checkout Messages - Storefront integration - pickup message reflected on checkout",
+  111 |     { tag: SHARED_TAGS },
+  112 |     async () => {
+  113 |       test.info().annotations.push(
+  114 |         { type: "manual-case", description: "HANA-TC-2238" },
+  115 |         { type: "manual-case", description: "Hana_T2238" },
+  116 |         { type: "traceability", description: "AIO-25516..25521" },
+  117 |         {
+  118 |           type: "aio-discrepancy",
+  119 |           description:
+  120 |             "The saved Checkout Page PickUp Message renders on the storefront checkout recipient section after switching to Pick Up (span#pickupTimeMessage), reachable without placing an order — not a separate post-payment order-confirmation page.",
+  121 |         },
+  122 |       );
+  123 |       test.setTimeout(600000);
+  124 |       await allure.story(
+  125 |         "Checkout Messages — a pickup sentinel saved in admin is reflected on the storefront checkout pickup (recipient) section.",
+  126 |       );
+  127 | 
+  128 |       const sentinel: string = testData.t2238.pickupSentinel;
+  129 | 
+  130 |       await test.step("AIO-25516: Launch POS — Login page", async () => {
+> 131 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  132 |         await loginPage.loginPageIsDisplayed();
+  133 |       });
+  134 |       await test.step("AIO-25517: Login — Dashboard", async () => {
+  135 |         await loginPage.loginToHanaDashboard(
+  136 |           config.username,
+  137 |           config.password,
+  138 |           config.environment,
+  139 |           config.dashboardUrl,
+  140 |         );
+  141 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  142 |       });
+  143 |       await test.step("AIO-25518: Navigate to Website Configurations — page with all sections", async () => {
+  144 |         await hanaDashboardPage.selectShopOnHanaDashboard(config.shopname);
+  145 |         await hanaDashboardPage.verifySelectedShop(config.shopname);
+  146 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  147 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  148 |         await webAdminHome.clickOnSettingsMenu();
+  149 |         await posPage.waitForLoadState("domcontentloaded");
+  150 |         await webAdminSettings.verifyWebsiteConfigurationSectionDisplayed();
+  151 |         await webAdminSettings.clickOnWebsiteConfigurationSection();
+  152 |         await webAdminSettings.verifyWebsiteConfigurationPageDisplayed();
+  153 |         await webAdminSettings.verifyAllSectionsRenderedOnWebsiteConfigurationPage();
+  154 |       });
+  155 |       await test.step("AIO-25519: Save a unique pickup sentinel in the Checkout Page PickUp Message field — value persisted in POS", async () => {
+  156 |         originalPickupMessage =
+  157 |           await webAdminSettings.getCheckoutPickupMessageValueOnWebsiteConfigurationPage();
+  158 |         // Precondition (MCP-verified 2026-11-02): the storefront renders the
+  159 |         // Add-on page and the Product-Summary interstitial as separate pages ONLY
+  160 |         // when BOTH "Separate Add on" (input#SeparateAddOn) and "Show Added to
+  161 |         // Cart page" (input#SummaryPage) are ON. With these ON the cart-drive
+  162 |         // reliably reaches the checkout recipient section (where the pickup
+  163 |         // message label lives). Both captured + restored.
+  164 |         originalSeparateAddOn =
+  165 |           await webAdminSettings.getSeparateAddOnToggleStateOnWebsiteConfigurationPage();
+  166 |         originalShowAddedToCart =
+  167 |           await webAdminSettings.getShowAddedToCartPageToggleStateOnWebsiteConfigurationPage();
+  168 |         await webAdminSettings.setSeparateAddOnToggleStateOnWebsiteConfigurationPage(true);
+  169 |         await webAdminSettings.setShowAddedToCartPageToggleStateOnWebsiteConfigurationPage(true);
+  170 |         await webAdminSettings.setCheckoutPickupMessage(sentinel);
+  171 |         await webAdminSettings.clickOnUpdateButtonOnWebsiteConfigurationPage();
+  172 |         await webAdminSettings.verifySaveToasterDisplayedOnWebsiteConfigurationPage(
+  173 |           testData.common.savedToasterMessageBroadRegex as string,
+  174 |           "AIO-25519",
+  175 |           "Pickup sentinel saved",
+  176 |         );
+  177 |         await webAdminSettings.reloadWebsiteConfigurationPage();
+  178 |         const persisted =
+  179 |           await webAdminSettings.getCheckoutPickupMessageValueOnWebsiteConfigurationPage();
+  180 |         if (persisted !== sentinel) {
+  181 |           throw new Error(
+  182 |             `❌ Pickup sentinel did not persist in POS. Expected "${sentinel}", got "${persisted}".`,
+  183 |           );
+  184 |         }
+  185 |       });
+  186 |       await test.step("AIO-25520: Launch storefront — should load successfully", async () => {
+  187 |         base = new playwrightBaseClass(posPage, test.info());
+  188 |         await hanaDashboardPage.hover_Over_ProfileIcon();
+  189 |         websitePage = await base.waitAndSwitchToNewTabEvent(() =>
+  190 |           hanaDashboardPage.click_WebsiteLink(),
+  191 |         );
+  192 |         homepage = new homePage(websitePage);
+  193 |         searchresultpage = new searchResultPage(websitePage);
+  194 |         productpage = new productPage(websitePage);
+  195 |         addonspage = new addonsPage(websitePage);
+  196 |         productsummarypage = new productSummaryPage(websitePage);
+  197 |         checkoutpage = new checkoutPage(websitePage);
+  198 |         base = new playwrightBaseClass(websitePage, test.info());
+  199 |         await homepage.isShopLogoDisplayed();
+  200 |       });
+  201 |       await test.step("AIO-25521: Drive cart → checkout → Prefer to Pickup and verify the pickup message reflects the saved sentinel", async () => {
+  202 |         await homepage.enterSearchText(config.ecommerce_product);
+  203 |         await homepage.verifySearchTextboxValue(config.ecommerce_product);
+  204 |         await homepage.verifySearchedTextAutoSuggestionIsDisplayed();
+  205 |         await homepage.clickSearchButton();
+  206 |         await searchresultpage.verifySearchResultPage();
+  207 |         await searchresultpage.verifyDisplayedProductName(config.ecommerce_product);
+  208 |         await base.waitForPageLoadToBeStable();
+  209 |         await searchresultpage.clickOnDisplayedProductName();
+  210 |         await base.waitForPageLoadToBeStable();
+  211 |         if (await productpage.isProductNameVisible()) {
+  212 |           await productpage.verifyProductDetailSectionIsVisible();
+  213 |           await productpage.verifyProductNameOnProductDetailsPage(config.ecommerce_product);
+  214 |         }
+  215 |         await productpage.verifyProductVariantOnProductDetailsPage(config.productvariant1);
+  216 |         await productpage.clickProductVariantOnProductDetailsPage(config.productvariant1);
+  217 |         await productpage.verifyProductPrice(config.expected_price);
+  218 |         if (await productpage.isDeliveryTabDisplayed()) {
+  219 |           await productpage.clickOnDeliveryTab();
+  220 |           await productpage.verifyDeliveryTabIsVisible();
+  221 |         }
+  222 |         if (await productpage.isDeliveryDateButtonDisplayed()) {
+  223 |           await productpage.clickOnFirstAvailableDeliveryDate();
+  224 |         }
+  225 |         if (await productpage.isZipcodeTextboxVisible()) {
+  226 |           await productpage.enterZipCode(config.zipcode1);
+  227 |           await productpage.clickCheckZipCodeButton();
+  228 |           await productpage.verifyZipCodeMessage(config.zipcode_confirmation1);
+  229 |         }
+  230 |         await productpage.clickOnOrderButton();
+  231 |         await base.waitForPageInternetLoadToBeStable();
+```

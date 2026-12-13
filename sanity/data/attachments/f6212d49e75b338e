@@ -1,0 +1,200 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T2006_WebAdmin_Products_POSIntegration_ProductNameUpdateReflectedInOrderEntry_Functionality_Test.spec.ts >> Web Admin - Products - POS Integration - Product Name Update Reflected in Order Entry >> Hana_T2006 | HANA-TC-2006 | A product renamed in Web Admin is searchable by its new name in POS Order Entry
+- Location: tests\webadmin\webadminProductTestcases\Hana_T2006_WebAdmin_Products_POSIntegration_ProductNameUpdateReflectedInOrderEntry_Functionality_Test.spec.ts:68:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e6]:
+  - heading "This site can’t be reached" [level=1] [ref=e7]
+  - paragraph [ref=e8]:
+    - text: The webpage at
+    - strong [ref=e9]: https://hanafloralpos3.com/Account/Login
+    - text: might be temporarily down or it may have moved permanently to a new web address.
+  - generic [ref=e10]: ERR_SOCKET_NOT_CONNECTED
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2006 | HANA-TC-2006
+  3   |  * Web Admin > Products > Products > POS Integration > Product Name Updated in
+  4   |  * WebAdmin Reflected in POS Order Entry — Functionality.
+  5   |  *
+  6   |  * Seeds a product, renames it in Web Admin (append "_Renamed") and confirms
+  7   |  * the UPDATED name is searchable in the POS Order Entry Products section
+  8   |  * (same-DB integration — no storefront, runs headless). Deletes the product
+  9   |  * (by code, name-agnostic) in cleanup.
+  10  |  *
+  11  |  * Source AIO range: 23901..23911.
+  12  |  *
+  13  |  * Author: Balaji N
+  14  |  */
+  15  | import { test, BrowserContext, Page } from "@playwright/test";
+  16  | import { allure } from "allure-playwright";
+  17  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  18  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  19  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  20  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  21  | import { phoneOrderPage } from "../../../pageObjects_HanaPOS/phoneOrderPage";
+  22  | import { TestConfig } from "../../../testConfig";
+  23  | import { DataProvider } from "../../../utilities/dataprovider";
+  24  | import {
+  25  |   createWebProduct,
+  26  |   deleteWebProduct,
+  27  |   CreatedWebProduct,
+  28  | } from "../../fixtures/productFactory";
+  29  | 
+  30  | const testData: any = DataProvider.getTestDataFromJson(
+  31  |   "testData/webAdminEditProductTestData.json",
+  32  | );
+  33  | const SHARED_TAGS = testData.common.tags as string[];
+  34  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  35  | 
+  36  | let config: TestConfig;
+  37  | let posContext: BrowserContext;
+  38  | let posPage: Page;
+  39  | let loginPage: LoginPage;
+  40  | let hanaDashboardPage: HanaDashboardPage;
+  41  | let webAdminHome: webadminHomePage;
+  42  | let webAdminProducts: webadminProductPage;
+  43  | let orderEntry: phoneOrderPage;
+  44  | 
+  45  | test.describe.configure({ mode: "serial", timeout: 900_000 });
+  46  | 
+  47  | test.describe("Web Admin - Products - POS Integration - Product Name Update Reflected in Order Entry", () => {
+  48  |   test.beforeEach(async ({ browser }) => {
+  49  |     config = new TestConfig();
+  50  |     posContext = await browser.newContext();
+  51  |     posPage = await posContext.newPage();
+  52  |     loginPage = new LoginPage(posPage);
+  53  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  54  |     webAdminHome = new webadminHomePage(posPage);
+  55  |     webAdminProducts = new webadminProductPage(posPage);
+  56  |     orderEntry = new phoneOrderPage(posPage);
+  57  |     await allure.feature("Web Admin - Products");
+  58  |     await allure.story("POS Integration - Product Name Update Reflected in POS Order Entry - Functionality");
+  59  |   });
+  60  | 
+  61  |   test.afterEach(async () => {
+  62  |     if (posContext) {
+  63  |       await posContext.close();
+  64  |       posContext = undefined as any;
+  65  |     }
+  66  |   });
+  67  | 
+  68  |   test(
+  69  |     "Hana_T2006 | HANA-TC-2006 | A product renamed in Web Admin is searchable by its new name in POS Order Entry",
+  70  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  71  |     async () => {
+  72  |       test.info().annotations.push(
+  73  |         { type: "manual-case", description: "HANA-TC-2006" },
+  74  |         { type: "traceability", description: "AIO-23901..23911" },
+  75  |       );
+  76  |       const shopName = config.shopname;
+  77  |       let product!: CreatedWebProduct;
+  78  |       let updatedName = "";
+  79  | 
+  80  |       await test.step("AIO-23901/23902 | Steps 1-2: Launch Hana POS, log in → Expected: Hana POS Dashboard is displayed", async () => {
+> 81  |         await posPage.goto(config.appUrl);
+      |                       ^ Error: page.goto: net::ERR_SOCKET_NOT_CONNECTED at https://hanafloralpos3.com/Account/Login
+  82  |         await loginPage.loginToHanaDashboard(
+  83  |           config.username,
+  84  |           config.password,
+  85  |           config.environment,
+  86  |           config.dashboardUrl,
+  87  |         );
+  88  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  89  |       });
+  90  | 
+  91  |       await test.step("AIO-23903 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed", async () => {
+  92  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  93  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  94  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  95  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  96  |       });
+  97  | 
+  98  |       await test.step("AIO-23904/23905 | Steps 4-5: Open Products for Automation Shop → Expected: Products list is displayed", async () => {
+  99  |         await webAdminHome.clickOnProductsMenu();
+  100 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  101 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  102 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  103 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  104 |       });
+  105 | 
+  106 |       await test.step("Precondition (added): create a throwaway product to rename", async () => {
+  107 |         product = await createWebProduct(webAdminProducts, {
+  108 |           baseName: "QA POS Rename Test",
+  109 |           label: "HANA-TC-2006 precondition",
+  110 |           store: true,
+  111 |         });
+  112 |       });
+  113 | 
+  114 |       await test.step("AIO-23906 | Step 6: Open the product for edit and note the current product name → Expected: current name noted", async () => {
+  115 |         await posPage.goto(POS_PRODUCTS_URL);
+  116 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  117 |         await webAdminProducts.searchWebProduct(product.productCode);
+  118 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  119 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(product.productName);
+  120 |       });
+  121 | 
+  122 |       await test.step("AIO-23907 | Step 7: Update the Product Name (append '_Renamed') and click Update → Expected: name updated successfully", async () => {
+  123 |         updatedName = `${product.productName}_Renamed`;
+  124 |         await webAdminProducts.setProductNameOnBasicDetailsTab(updatedName);
+  125 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  126 |         await allure.attachment(
+  127 |           "Update Product API response",
+  128 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  129 |           "text/plain",
+  130 |         );
+  131 |       });
+  132 | 
+  133 |       await test.step("AIO-23908/23909 | Steps 8-9: Hover '+ New Order' and click 'Order Entry' → Expected: Order Entry form is displayed", async () => {
+  134 |         await hanaDashboardPage.mouseHover_NewOrderButton();
+  135 |         await hanaDashboardPage.clickOnOrderEntryButton();
+  136 |         await orderEntry.waitForPageToBeStable();
+  137 |       });
+  138 | 
+  139 |       await test.step("AIO-23910 | Step 10: Search for the UPDATED product name in Order Entry → Expected: the updated name appears in the product search", async () => {
+  140 |         await orderEntry.verifyProductAvailableInOrderEntrySearch(
+  141 |           1,
+  142 |           updatedName,
+  143 |           updatedName,
+  144 |         );
+  145 |       });
+  146 | 
+  147 |       await test.step("AIO-23911 | Step 11: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed", async () => {
+  148 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  149 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  150 |       });
+  151 | 
+  152 |       await test.step("Cleanup (added): delete the test product (by code, using the updated name)", async () => {
+  153 |         await posPage.goto(POS_PRODUCTS_URL);
+  154 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  155 |         await deleteWebProduct(webAdminProducts, {
+  156 |           productName: updatedName,
+  157 |           productCode: product.productCode,
+  158 |         });
+  159 |       });
+  160 |     },
+  161 |   );
+  162 | });
+  163 | 
+```

@@ -1,0 +1,200 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3116_WebAdmin_Products_EditProduct_HolidayPricingTab_StorefrontPriceReflectsDelta_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Holiday Pricing Tab - Storefront Price Reflects Delta - Functionality >> Hana_T3116 | HANA-TC-3116 | Storefront PDP price reflects base + Holiday Pricing delta for an in-window delivery date and restores on clear
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3116_WebAdmin_Products_EditProduct_HolidayPricingTab_StorefrontPriceReflectsDelta_Functionality_Test.spec.ts:49:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T3116 | HANA-TC-3116
+  3   |  * Web Admin > Products > Edit Product > Holiday Pricing Tab > Storefront Price
+  4   |  * Reflects Delta — Functionality.
+  5   |  *
+  6   |  * Sets a Holiday Pricing window (today .. today+N, +$delta) on a storefront-
+  7   |  * visible product and verifies the storefront charges base + delta, then clears
+  8   |  * the window and verifies the price returns to base.
+  9   |  *
+  10  |  * aio-gaps (MCP-verified live 2026-09-23):
+  11  |  *  1. The AIO storefront URL "automationshop.hanawebsites.com" is wrong
+  12  |  *     (ERR_TOO_MANY_REDIRECTS). The real storefront is
+  13  |  *     config.automationshop_website_url (www.hanawebsites.com); run HEADED
+  14  |  *     (storefront WAF-blocks headless).
+  15  |  *  2. Oracle: the storefront PDP DISPLAYED price (.pprice) already reflects the
+  16  |  *     Holiday delta for a delivery date inside the window (the window starts
+  17  |  *     today, so the near-term default delivery date is in-window). The spec
+  18  |  *     asserts the PDP price = base + delta rather than driving the full
+  19  |  *     add-to-cart-with-delivery-date flow — same observable outcome, and the
+  20  |  *     change reflects immediately (no cache lag).
+  21  |  *
+  22  |  * Pinned to "Purple Mokara Orchids" (a web-visible product). Self-cleaning: the
+  23  |  * Holiday window is cleared in a guaranteed teardown and the PDP price is
+  24  |  * confirmed back at base.
+  25  |  *
+  26  |  * Source AIO range: 37212..37218.
+  27  |  * Author: Balaji N
+  28  |  */
+  29  | import { test } from "../../fixtures/hanaPosFixtures";
+  30  | import { allure } from "allure-playwright";
+  31  | import { DataProvider } from "../../../utilities/dataprovider";
+  32  | 
+  33  | const testData: any = DataProvider.getTestDataFromJson(
+  34  |   "testData/webAdminProductFilterTestData.json",
+  35  | );
+  36  | const SHARED_TAGS = testData.common.tags as string[];
+  37  | const HS = testData.holidayPricingStorefront;
+  38  | 
+  39  | test.describe("Web Admin - Products - Edit Product - Holiday Pricing Tab - Storefront Price Reflects Delta - Functionality", () => {
+  40  |   test.beforeEach(async () => {
+  41  |     await allure.feature("Web Admin - Products");
+  42  |     await allure.story("Edit Product - Holiday Pricing Tab - Storefront Price Reflects Delta - Functionality");
+  43  |   });
+  44  | 
+  45  |   test.afterEach(async ({ teardownHanaPos }) => {
+  46  |     await teardownHanaPos();
+  47  |   });
+  48  | 
+  49  |   test(
+  50  |     "Hana_T3116 | HANA-TC-3116 | Storefront PDP price reflects base + Holiday Pricing delta for an in-window delivery date and restores on clear",
+  51  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  52  |     async ({
+  53  |       page,
+  54  |       config,
+  55  |       loginPage,
+  56  |       hanaDashboardPage,
+  57  |       webAdminHome,
+  58  |       webAdminProducts,
+  59  |     }) => {
+  60  |       test.info().annotations.push(
+  61  |         { type: "manual-case", description: "HANA-TC-3116" },
+  62  |         { type: "traceability", description: "AIO-37212..37218" },
+  63  |         {
+  64  |           type: "aio-gap",
+  65  |           description:
+  66  |             "AIO-37217: the AIO storefront URL is wrong (ERR_TOO_MANY_REDIRECTS) — corrected to config.automationshop_website_url (www.hanawebsites.com), run headed. Oracle: the storefront PDP price (.pprice) reflects the Holiday delta for the in-window near-term delivery date, so the spec asserts PDP price = base + delta instead of driving the full add-to-cart-with-date flow (same observable outcome).",
+  67  |         },
+  68  |       );
+  69  |       const shopName = config.shopname;
+  70  |       const storefront = config.automationshop_website_url;
+  71  |       const delta = parseFloat(HS.priceChange);
+  72  |       let basePrice = -1;
+  73  |       let windowSet = false;
+  74  | 
+  75  |       await test.step("AIO-37212 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 76  |         await page.goto(config.appUrl);
+      |                    ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  77  |         await loginPage.loginPageIsDisplayed();
+  78  |       });
+  79  | 
+  80  |       await test.step("AIO-37213 | Step 2: Enter credentials and click Login → Expected: Web Admin home / Dashboard is displayed", async () => {
+  81  |         await loginPage.loginToHanaDashboard(
+  82  |           config.username,
+  83  |           config.password,
+  84  |           config.environment,
+  85  |           config.dashboardUrl,
+  86  |         );
+  87  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  88  |       });
+  89  | 
+  90  |       await test.step("AIO-37214 | Step 3: Navigate to Configuration > Products → Expected: Products listing is displayed", async () => {
+  91  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  92  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  93  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  94  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  95  |         await webAdminHome.clickOnProductsMenu();
+  96  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  97  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  98  |       });
+  99  | 
+  100 |       await test.step(`AIO-37215 | Step 4: Edit '${HS.productName}', open the Holiday Pricing tab, and note the current storefront base price → Expected: the Holiday Pricing tab opens`, async () => {
+  101 |         await webAdminProducts.searchWebProduct(HS.productName);
+  102 |         await webAdminProducts.openProductForEditFromGrid(HS.productName);
+  103 |         await webAdminProducts.clickOnHolidayPricingTabOnProductEditPage();
+  104 |         basePrice = await webAdminProducts.getStorefrontPdpPrice(storefront, HS.pdpPath);
+  105 |         console.log(`ℹ️ Storefront base price for '${HS.productName}' = $${basePrice.toFixed(2)}.`);
+  106 |       });
+  107 | 
+  108 |       try {
+  109 |         await test.step(`AIO-37216 | Step 5: Set From = today, To = today + ${HS.spanDays}, Price Change = ${HS.priceChange} → Expected: the fields show the values and auto-save`, async () => {
+  110 |           await webAdminProducts.setHolidayPricingWindowCoveringToday(HS.spanDays, HS.priceChange);
+  111 |           // The window does NOT auto-save on blur — persist it explicitly
+  112 |           // (Update + confirmation-code popup) so the storefront reflects it.
+  113 |           await webAdminProducts.saveHolidayPricingWindow();
+  114 |           windowSet = true;
+  115 |         });
+  116 | 
+  117 |         await test.step(`AIO-37217 | Step 6: Open the storefront PDP → Expected: the price reflects the +$${HS.priceChange} Holiday delta (base + delta) for the in-window delivery date`, async () => {
+  118 |           await webAdminProducts.verifyStorefrontPdpPrice(
+  119 |             storefront,
+  120 |             HS.pdpPath,
+  121 |             basePrice + delta,
+  122 |             `Holiday delta applied (base $${basePrice.toFixed(2)} + $${delta.toFixed(2)})`,
+  123 |           );
+  124 |         });
+  125 |       } finally {
+  126 |         await test.step("AIO-37218 | Step 7: Cleanup — clear the Holiday Pricing window and confirm the storefront PDP price returns to base", async () => {
+  127 |           if (windowSet) {
+  128 |             try {
+  129 |               await webAdminProducts.clearHolidayPricingFields();
+  130 |               await webAdminProducts.verifyHolidayPricingFieldsEmpty();
+  131 |               // Clearing also must be saved to persist (same Update + popup).
+  132 |               await webAdminProducts.saveHolidayPricingWindow();
+  133 |               if (basePrice > 0) {
+  134 |                 await webAdminProducts.verifyStorefrontPdpPrice(
+  135 |                   storefront,
+  136 |                   HS.pdpPath,
+  137 |                   basePrice,
+  138 |                   "Holiday window cleared — price back to base",
+  139 |                 );
+  140 |               }
+  141 |             } catch (e) {
+  142 |               console.warn(`⚠️ Holiday storefront cleanup: ${e instanceof Error ? e.message : e}`);
+  143 |             }
+  144 |           }
+  145 |         });
+  146 |       }
+  147 |     },
+  148 |   );
+  149 | });
+  150 | 
+```

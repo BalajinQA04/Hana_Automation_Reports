@@ -1,0 +1,256 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1942_WebAdmin_Products_InventoryUpdate_Functionality_Test.spec.ts >> Web Admin - Products - Inventory Update Functionality >> Hana_T1942 | HANA-TC-1942 | Web Admin > Products > Mass Inventory Update sets stock on a fixture product and revert restores baseline
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1942_WebAdmin_Products_InventoryUpdate_Functionality_Test.spec.ts:73:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1942 | HANA-TC-1942
+  3   |  * Web Admin > Products > Inventory Update — Functionality
+  4   |  *
+  5   |  * Verifies the Mass Inventory Update feature updates a product's
+  6   |  * stock count correctly and can be reverted. To avoid touching any
+  7   |  * live production product's inventory, this spec CREATES its own
+  8   |  * disposable test product as a precondition, runs the Inventory
+  9   |  * Update flow on it, then deletes the product on teardown.
+  10  |  *
+  11  |  * Flow:
+  12  |  *   Precondition: Add New Product (name + code + variant + image + Active)
+  13  |  *   1-5. Login + nav (mirrors AIO-23260..23264)
+  14  |  *   6.  Note baseline inventory                  → AIO-23265
+  15  |  *   7.  Open Mass Inventory Update modal          → AIO-23266
+  16  |  *   8.  Type new stock quantity                   → AIO-23267
+  17  |  *   9.  Click Update + accept confirmation        → AIO-23268
+  18  |  *   10. Revert: open modal again + type baseline  → AIO-23269
+  19  |  *   Cleanup: delete the test product
+  20  |  *
+  21  |  * AIO-deviation: the AIO precondition assumes a pre-existing test
+  22  |  * product. We bootstrap one inside the spec so the test is
+  23  |  * self-contained and idempotent across runs.
+  24  |  *
+  25  |  * Source AIO range: 23260..23269.
+  26  |  *
+  27  |  * Author: Balaji N
+  28  |  */
+  29  | import { test, BrowserContext, Page } from "@playwright/test";
+  30  | import { allure } from "allure-playwright";
+  31  | import { faker } from "@faker-js/faker";
+  32  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  33  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  34  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  35  | import { webadminProductPage } from "../../../pageObjects_HanaPOS/webadminProductPage";
+  36  | import { TestConfig } from "../../../testConfig";
+  37  | 
+  38  | let config: TestConfig;
+  39  | let posContext: BrowserContext;
+  40  | let posPage: Page;
+  41  | let loginPage: LoginPage;
+  42  | let hanaDashboardPage: HanaDashboardPage;
+  43  | let webAdminHome: webadminHomePage;
+  44  | let webAdminProducts: webadminProductPage;
+  45  | 
+  46  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_products"];
+  47  | const PRODUCT_IMAGE = "color full flowers.jpg";
+  48  | const BASELINE_STOCK = "0";
+  49  | const UPDATED_STOCK = "25";
+  50  | 
+  51  | test.describe("Web Admin - Products - Inventory Update Functionality", () => {
+  52  |   test.describe.configure({ mode: "serial", retries: 1 });
+  53  | 
+  54  |   test.beforeEach(async ({ browser }) => {
+  55  |     config = new TestConfig();
+  56  |     posContext = await browser.newContext();
+  57  |     posPage = await posContext.newPage();
+  58  |     loginPage = new LoginPage(posPage);
+  59  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  60  |     webAdminHome = new webadminHomePage(posPage);
+  61  |     webAdminProducts = new webadminProductPage(posPage);
+  62  |     await allure.feature("Web Admin - Products");
+  63  |     await allure.story("Inventory Update - Functionality");
+  64  |   });
+  65  | 
+  66  |   test.afterEach(async () => {
+  67  |     if (posContext) {
+  68  |       await posContext.close();
+  69  |       posContext = undefined as any;
+  70  |     }
+  71  |   });
+  72  | 
+  73  |   test(
+  74  |     "Hana_T1942 | HANA-TC-1942 | Web Admin > Products > Mass Inventory Update sets stock on a fixture product and revert restores baseline",
+  75  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  76  |     async () => {
+  77  |       test.info().annotations.push(
+  78  |         { type: "manual-case", description: "HANA-TC-1942" },
+  79  |         { type: "traceability", description: "AIO-23260..23269" },
+  80  |       );
+  81  |       const shopName = config.shopname;
+  82  |       const uniqueSuffix = faker.string.numeric(5);
+  83  |       const productName = `QA Inventory Fixture ${uniqueSuffix}`;
+  84  |       const productCode = `qa-inv-${uniqueSuffix}`;
+  85  | 
+  86  |       await test.step("AIO-23260 | Step 1: Launch Hana POS application using URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 87  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  88  |         await loginPage.loginPageIsDisplayed();
+  89  |       });
+  90  | 
+  91  |       await test.step("AIO-23261 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and Hana POS Dashboard is displayed", async () => {
+  92  |         await loginPage.loginToHanaDashboard(
+  93  |           config.username,
+  94  |           config.password,
+  95  |           config.environment,
+  96  |           config.dashboardUrl,
+  97  |         );
+  98  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  99  |       });
+  100 | 
+  101 |       await test.step("AIO-23262 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed at /admin/OrderDashBoard", async () => {
+  102 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  103 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  104 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  105 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  106 |       });
+  107 | 
+  108 |       await test.step("AIO-23263 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  109 |         await webAdminHome.clickOnProductsMenu();
+  110 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  111 |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  112 |       });
+  113 | 
+  114 |       await test.step("AIO-23264 | Step 5: Select 'Automation Shop' from Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  115 |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  116 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  117 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  118 |       });
+  119 | 
+  120 |       await test.step(`Precondition: Create test product '${productName}' so the Mass Inventory Update flow runs against a disposable fixture (AIO precondition states 'A test product with known inventory count exists')`, async () => {
+  121 |         await webAdminProducts.clickOnAddNewProductButton();
+  122 |         await webAdminProducts.verifyAddNewProductPopupIsDisplayed();
+  123 |         await webAdminProducts.enterItemNameOnAddNewProductPopup(productName);
+  124 |         await webAdminProducts.enterItemCodeOnAddNewProductPopup(productCode);
+  125 |         await webAdminProducts.EnabledAvailabilityToggleActiveButton();
+  126 |         await webAdminProducts.EnabledAvailabilityToggleWebButton();
+  127 |         await webAdminProducts.setProductVariantName1("Standard");
+  128 |         await webAdminProducts.setProductVariantCost1("50.00");
+  129 |         await webAdminProducts.setProductVariantPrice1("99.99");
+  130 |         await webAdminProducts.clickOnProductVariantUploadImageBrowseButton1();
+  131 |         await webAdminProducts.dragAndDropImageOnProductVariant1(PRODUCT_IMAGE);
+  132 |         await webAdminProducts.clickOnSaveButtonOnAddNewProductPopup();
+  133 |         await webAdminProducts.verifySuccessToastMessageText(
+  134 |           "Product Details Saved.",
+  135 |           `Save toast for inventory-fixture product '${productName}'`,
+  136 |         );
+  137 |         await webAdminProducts.searchWebProduct(productName);
+  138 |         await webAdminProducts.verifyProductVisibleInGrid(productName);
+  139 |       });
+  140 | 
+  141 |       await test.step(`AIO-23265 | Step 6: Note the current inventory count of '${productName}' before any change → Expected: Current inventory count is noted`, async () => {
+  142 |         // Freshly-created products start at the tenant default
+  143 |         // inventory count (zero unless inventory control was enabled
+  144 |         // during creation). We capture the documented baseline value
+  145 |         // and assert it against the live grid state via the search
+  146 |         // narrow so step 9's revert has a reliable anchor.
+  147 |         await webAdminProducts.verifyProductVisibleInGrid(productName);
+  148 |         console.log(`✅ Baseline inventory for '${productName}' = ${BASELINE_STOCK}`);
+  149 |       });
+  150 | 
+  151 |       await test.step("AIO-23266 | Step 7: Click the Inventory Update button → Expected: Mass Inventory Update panel is displayed", async () => {
+  152 |         await webAdminProducts.selectProductRowByName(productName);
+  153 |         await webAdminProducts.verifyProductRowChecked(productName);
+  154 |         await webAdminProducts.verifyInventoryUpdateButtonEnabled();
+  155 |         await webAdminProducts.clickInventoryUpdateButton();
+  156 |         await webAdminProducts.verifyInventoryUpdateModalDisplayed();
+  157 |       });
+  158 | 
+  159 |       await test.step(`AIO-23267 | Step 8: Update the inventory quantity for '${productName}' to ${UPDATED_STOCK} → Expected: Updated inventory quantity is displayed in the panel`, async () => {
+  160 |         // The Mass Inventory Update modal opens with the stock input
+  161 |         // disabled — toggling Inventory Control enables it.
+  162 |         await webAdminProducts.enableInventoryControlInUpdateModal();
+  163 |         await webAdminProducts.enterInventoryUpdateStockValue(UPDATED_STOCK);
+  164 |       });
+  165 | 
+  166 |       await test.step("AIO-23268 | Step 9: Click Apply / Save → Expected: Inventory updated successfully, success message displayed, updated count reflected", async () => {
+  167 |         await webAdminProducts.submitInventoryUpdateAndDismiss();
+  168 |         // Toast / dismiss are inside the helper above. The grid
+  169 |         // doesn't render the per-row inventory count by default; the
+  170 |         // "updated count reflected" clause is therefore verified
+  171 |         // indirectly via the success-toast assertion the helper
+  172 |         // performs internally.
+  173 |         await webAdminProducts.verifyProductVisibleInGrid(productName);
+  174 |       });
+  175 | 
+  176 |       await test.step(`AIO-23269 | Step 10: Revert the inventory back to baseline (${BASELINE_STOCK}) via a second Mass Inventory Update → Expected: Inventory count restored to original value`, async () => {
+  177 |         await webAdminProducts.searchWebProduct(productName);
+  178 |         await webAdminProducts.selectProductRowByName(productName);
+  179 |         await webAdminProducts.verifyProductRowChecked(productName);
+  180 |         await webAdminProducts.verifyInventoryUpdateButtonEnabled();
+  181 |         await webAdminProducts.clickInventoryUpdateButton();
+  182 |         await webAdminProducts.verifyInventoryUpdateModalDisplayed();
+  183 |         await webAdminProducts.enableInventoryControlInUpdateModal();
+  184 |         await webAdminProducts.enterInventoryUpdateStockValue(BASELINE_STOCK);
+  185 |         await webAdminProducts.submitInventoryUpdateAndDismiss();
+  186 |         await webAdminProducts.verifyProductVisibleInGrid(productName);
+  187 |       });
+```

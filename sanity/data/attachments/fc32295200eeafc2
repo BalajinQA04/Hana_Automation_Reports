@@ -1,0 +1,271 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: website_Testcases\paymentTypeTestcases\checkoutPage_DeliveryType_CashOnDelivery_Payment_FunctionalityTest.spec.ts >> Checkout Page - Delivery Type Cash On Delivery Payment Functionality >> Checkout Page Delivery Type - Payment Section as COD Functionality Test
+- Location: tests\website_Testcases\paymentTypeTestcases\checkoutPage_DeliveryType_CashOnDelivery_Payment_FunctionalityTest.spec.ts:101:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  13  | import { productPage } from "../../../pageObjects_Website/productPage";
+  14  | import { addonsPage } from "../../../pageObjects_Website/addonsPage";
+  15  | import { productSummaryPage } from "../../../pageObjects_Website/productSummaryPage";
+  16  | import { checkoutPage } from "../../../pageObjects_Website/checkoutPage";
+  17  | import { checkoutOrderConfirmationPage } from "../../../pageObjects_Website/checkoutOrderConfirmationPage";
+  18  | import { playwrightBaseClass } from "../../../utilities/playwrightBaseClass";
+  19  | import { generateRandomTestData } from "../../../utilities/generateRandomTestData";
+  20  | import { faker } from "@faker-js/faker";
+  21  | import { allure } from "allure-playwright";
+  22  | 
+  23  | let loginpage: LoginPage;
+  24  | let hanadashboardpage: HanaDashboardPage;
+  25  | let RecentOrdersPage: recentOrdersPage;
+  26  | let webadminhomepage: webadminHomePage;
+  27  | let viewweborderspage: viewWebOrdersPage;
+  28  | 
+  29  | let config: TestConfig;
+  30  | let homepage: homePage;
+  31  | let searchresultpage: searchResultPage;
+  32  | let productpage: productPage;
+  33  | let addonspage: addonsPage;
+  34  | let productsummarypage: productSummaryPage;
+  35  | let checkoutpage: checkoutPage;
+  36  | let checkoutorderconfirmationpage: checkoutOrderConfirmationPage;
+  37  | let orchestrator: PostOrderFlowOrchestrator;
+  38  | 
+  39  | let deliverydate: string;
+  40  | 
+  41  | // Generate first and last names
+  42  | const recifname = faker.person.firstName();
+  43  | const recilname = faker.person.lastName();
+  44  | 
+  45  | // Allowed prefixes
+  46  | const allowedPrefixes = ["98", "94", "77", "78", "84"];
+  47  | const prefix =
+  48  |   allowedPrefixes[Math.floor(Math.random() * allowedPrefixes.length)];
+  49  | 
+  50  | // Generate the remaining 8 digits in the format #-###-####
+  51  | const suffix = faker.string.numeric({ length: 8 });
+  52  | const formattedSuffix = `${suffix[0]}-${suffix.slice(1, 4)}-${suffix.slice(4)}`;
+  53  | 
+  54  | // Combine prefix and suffix
+  55  | const reci_phone_number1 = prefix + formattedSuffix;
+  56  | 
+  57  | // Generate random billing address test data
+  58  | const billingFirstName = generateRandomTestData.getFirstName();
+  59  | const billingLastName = generateRandomTestData.getlastName();
+  60  | const billingPhoneNumber = "987-269-7756";
+  61  | const billingStreetAddress = generateRandomTestData.getRandomAddress();
+  62  | const billingState = generateRandomTestData.getRandomState();
+  63  | const billingCity = generateRandomTestData.getRandomCity();
+  64  | let checkoutordernumber: string = "";
+  65  | let checkoutorderdateandtime: string = "";
+  66  | 
+  67  | let base: playwrightBaseClass;
+  68  | let context: BrowserContext;
+  69  | let posPage: Page;
+  70  | let websitePage: Page;
+  71  | let amount: string;
+  72  | let producttotal: string;
+  73  | let deliverycost: string;
+  74  | let totaltax: string;
+  75  | let grandtotal: string;
+  76  | 
+  77  | test.describe("Checkout Page - Delivery Type Cash On Delivery Payment Functionality", () => {
+  78  |   // Baseline CC-processor data. These Stripe specs assert the shop is on the
+  79  |   // Stripe processor; the precondition in the first step sets it explicitly so
+  80  |   // the run is deterministic no matter which processor a prior run left set.
+  81  |   const ccProcessorData = DataProvider.getTestDataFromJson(
+  82  |     "testData/paymentProcessorTestData.json",
+  83  |   );
+  84  | 
+  85  |   test.beforeEach(async ({ browser }) => {
+  86  |     config = new TestConfig();
+  87  |     context = await browser.newContext();
+  88  |     posPage = await context.newPage();
+  89  |     loginpage = new LoginPage(posPage);
+  90  |     hanadashboardpage = new HanaDashboardPage(posPage);
+  91  |     RecentOrdersPage = new recentOrdersPage(posPage);
+  92  |     webadminhomepage = new webadminHomePage(posPage);
+  93  |     viewweborderspage = new viewWebOrdersPage(posPage);
+  94  |     await allure.feature("Checkout Page - Payments");
+  95  |   });
+  96  | 
+  97  |   test.afterEach(async () => {
+  98  |     await context.close();
+  99  |   });
+  100 | 
+  101 |   test(
+  102 |     "Checkout Page Delivery Type - Payment Section as COD Functionality Test",
+  103 |     { tag: ["@sanity", "@smoke", "@regression", "@checkout"] },
+  104 |     async () => {
+  105 |       // The storefront disables delivery dates per a server-side (ET) rule, so
+  106 |       // the exact selectable date depends on run time. Capture the first ENABLED
+  107 |       // date actually chosen and reuse it for every downstream date assertion so
+  108 |       // SELECT == VERIFY regardless of which dates the shop has disabled.
+  109 |       let pickedDeliveryDate: Date;
+  110 | 
+  111 |       // Business Step 1: Login into POS and verify the order details
+  112 |       await test.step("Login into POS and verify the order details", async () => {
+> 113 |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  114 |         await loginpage.loginToHanaDashboard(
+  115 |           config.username,
+  116 |           config.password,
+  117 |           config.environment,
+  118 |           config.dashboardUrl,
+  119 |         );
+  120 |         await hanadashboardpage.verifyHomeIconIsDisplayed();
+  121 |       });
+  122 | 
+  123 |       // Business Step 2: Select shopname option on Hana Dashboard
+  124 |       await test.step("Select shopname option on Hana Dashboard", async () => {
+  125 |         await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  126 |         await hanadashboardpage.verifySelectedShop(config.shopname);
+  127 | 
+  128 |         // Precondition: ensure this shop's POS + Web CC processor is set to Stripe
+  129 |         // on the Credit Card Settings page — the baseline these Stripe specs assume —
+  130 |         // so the run is deterministic regardless of which processor a prior
+  131 |         // per-processor run left configured. Then return to the dashboard.
+  132 |         await test.step("Precondition - Ensure CC Processor is Stripe on Credit Card Settings", async () => {
+  133 |           const ccSettings = new configurationSettingsPage(posPage);
+  134 |           await ccSettings.navigateToCreditCardSettingsPage();
+  135 |           await ccSettings.selectShopOnCreditCardSettingsPage(config.shopname);
+  136 |           await ccSettings.setCCProcessorType(
+  137 |             ccProcessorData.revertBaseline.posProcessor,
+  138 |             ccProcessorData.revertBaseline.webProcessor,
+  139 |           );
+  140 |           await ccSettings.saveCreditCardSettings();
+  141 |           await posPage.goto(config.dashboardUrl);
+  142 |           await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  143 |           await hanadashboardpage.verifySelectedShop(config.shopname);
+  144 |         });
+  145 |       });
+  146 | 
+  147 |       // Business Step 3: Mouse Hover on profile icon and open Website Page
+  148 |       await test.step("Mouse Hover on profile icon and open Website Page", async () => {
+  149 |         base = new playwrightBaseClass(posPage, test.info());
+  150 |         await hanadashboardpage.hover_Over_ProfileIcon();
+  151 |         websitePage = await base.waitAndSwitchToNewTab(() =>
+  152 |           hanadashboardpage.click_WebsiteLink(),
+  153 |         );
+  154 |         websitePage = await base.switchToTabByIndex(1);
+  155 |         await websitePage.waitForLoadState("domcontentloaded");
+  156 | 
+  157 |         homepage = new homePage(websitePage);
+  158 |         searchresultpage = new searchResultPage(websitePage);
+  159 |         productpage = new productPage(websitePage);
+  160 |         // Instantiate addonsPage / productSummaryPage BEFORE the
+  161 |         // orchestrator — the orchestrator's constructor captures them
+  162 |         // by reference and dereferences them downstream via
+  163 |         // `addonPagePOM.waitForNextPage()`. Earlier ordering passed
+  164 |         // `undefined` for both, triggering the
+  165 |         // `Cannot read properties of undefined (reading 'waitForNextPage')`
+  166 |         // runtime error that broke the whole COD spec.
+  167 |         addonspage = new addonsPage(websitePage);
+  168 |         productsummarypage = new productSummaryPage(websitePage);
+  169 |         orchestrator = new PostOrderFlowOrchestrator(websitePage, {
+  170 |           productPage: productpage,
+  171 |           addonsPage: addonspage,
+  172 |           productSummaryPage: productsummarypage,
+  173 |         });
+  174 |         checkoutpage = new checkoutPage(websitePage);
+  175 |         checkoutorderconfirmationpage = new checkoutOrderConfirmationPage(
+  176 |           websitePage,
+  177 |         );
+  178 | 
+  179 |         base = new playwrightBaseClass(websitePage, test.info());
+  180 | 
+  181 |         await homepage.isShopLogoDisplayed();
+  182 |       });
+  183 | 
+  184 |       // Business Step 4: Search the Product on website home page
+  185 |       await test.step("Search the Product on website home page", async () => {
+  186 |         await homepage.enterSearchText(config.ecommerce_product);
+  187 |         await homepage.verifySearchedTextAutoSuggestionIsDisplayed();
+  188 |         await homepage.clickSearchButton();
+  189 |       });
+  190 | 
+  191 |       // Business Step 5: Verify website search results page is displayed
+  192 |       await test.step("Verify website search results page is displayed", async () => {
+  193 |         await searchresultpage.verifySearchResultPage();
+  194 |       });
+  195 | 
+  196 |       // Business Step 6: Verify the displayed product name
+  197 |       await test.step("Verify the displayed product name", async () => {
+  198 |         await searchresultpage.verifyDisplayedProductName(
+  199 |           config.ecommerce_product,
+  200 |         );
+  201 |       });
+  202 | 
+  203 |       // Business Step 7: Click on displayed product name on search result page
+  204 |       await test.step("Click on displayed product name on search result page", async () => {
+  205 |         await base.waitForPageLoadToBeStable();
+  206 |         await searchresultpage.clickOnDisplayedProductName();
+  207 |       });
+  208 | 
+  209 |       // Business Step 8: Verify product details page is displayed with correct product name
+  210 |       await test.step("Verify product details page is displayed with correct product name", async () => {
+  211 |         await base.waitForPageLoadToBeStable();
+  212 |         if (await productpage.isProductNameVisible()) {
+  213 |           await productpage.verifyProductDetailSectionIsVisible();
+```

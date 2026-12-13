@@ -1,0 +1,235 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T1990_WebAdmin_Products_EditProduct_UpdateButton_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Update Button >> Hana_T1990 | HANA-TC-1990 | Edit Product - change the Description, click Update, verify success + persistence, then revert the Description and Update
+- Location: tests\webadmin\webadminProductTestcases\Hana_T1990_WebAdmin_Products_EditProduct_UpdateButton_Functionality_Test.spec.ts:45:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1990 | HANA-TC-1990
+  3   |  * Web Admin > Products > Edit Product > Update Button — Functionality
+  4   |  *
+  5   |  * Verifies the Edit Product Update button commits a change and reports success.
+  6   |  * The AIO exercises the button via a minor Description edit: note the current
+  7   |  * Description, change it, click Update (success), then revert.
+  8   |  *
+  9   |  * Field truth (MCP-verified 2026-08-07 on hanafloralpos3.com, Automation Shop):
+  10  |  * the "Description" field on Basic Details is textarea#txtShortDescription (the
+  11  |  * legacy-named #txtDescription actually holds the product NAME). Update POSTs
+  12  |  * SaveProductDetails(WithVariants) and returns HTTP 200 — the deterministic
+  13  |  * success proof (the toastr success toast is fleeting), corroborated by the
+  14  |  * changed value persisting on reopen.
+  15  |  *
+  16  |  * The precondition product is seeded fresh via createWebProduct (Description
+  17  |  * starts empty, which is the "original" state reverted to) and deleted in
+  18  |  * cleanup, so the tenant is restored.
+  19  |  *
+  20  |  * Author: Balaji N
+  21  |  */
+  22  | import { test } from "../../fixtures/hanaPosFixtures";
+  23  | import { allure } from "allure-playwright";
+  24  | import { DataProvider } from "../../../utilities/dataprovider";
+  25  | import { CreatedWebProduct } from "../../fixtures/productFactory";
+  26  | 
+  27  | const testData: any = DataProvider.getTestDataFromJson(
+  28  |   "testData/webAdminEditProductTestData.json",
+  29  | );
+  30  | const SHARED_TAGS = testData.common.tags as string[];
+  31  | const POS_PRODUCTS_URL = testData.common.posProductsUrl as string;
+  32  | const ORIGINAL_DESCRIPTION = testData.updateButton.originalDescription as string;
+  33  | const UPDATED_DESCRIPTION = testData.updateButton.updatedDescription as string;
+  34  | 
+  35  | test.describe("Web Admin - Products - Edit Product - Update Button", () => {
+  36  |   test.beforeEach(async () => {
+  37  |     await allure.feature("Web Admin - Products");
+  38  |     await allure.story("Edit Product - Update Button - Functionality");
+  39  |   });
+  40  | 
+  41  |   test.afterEach(async ({ teardownHanaPos }) => {
+  42  |     await teardownHanaPos();
+  43  |   });
+  44  | 
+  45  |   test(
+  46  |     "Hana_T1990 | HANA-TC-1990 | Edit Product - change the Description, click Update, verify success + persistence, then revert the Description and Update",
+  47  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  48  |     async ({
+  49  |       page,
+  50  |       config,
+  51  |       loginPage,
+  52  |       hanaDashboardPage,
+  53  |       webAdminHome,
+  54  |       webAdminProducts,
+  55  |       createWebProduct,
+  56  |       deleteWebProductFixture,
+  57  |     }) => {
+  58  |       test.info().annotations.push(
+  59  |         { type: "manual-case", description: "HANA-TC-1990" },
+  60  |         { type: "traceability", description: "AIO-23765..23774" },
+  61  |       );
+  62  |       const shopName = config.shopname;
+  63  |       let product: CreatedWebProduct;
+  64  | 
+  65  |       await test.step("AIO-23765 | Step 1: Launch Hana POS application using the URL → Expected: Login page is displayed with Username and Password fields", async () => {
+> 66  |         await page.goto(config.appUrl);
+      |                    ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  67  |         await loginPage.loginPageIsDisplayed();
+  68  |       });
+  69  | 
+  70  |       await test.step("AIO-23766 | Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana POS Dashboard is displayed", async () => {
+  71  |         await loginPage.loginToHanaDashboard(
+  72  |           config.username,
+  73  |           config.password,
+  74  |           config.environment,
+  75  |           config.dashboardUrl,
+  76  |         );
+  77  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  78  |       });
+  79  | 
+  80  |       await test.step("AIO-23767 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page is displayed at /admin/OrderDashBoard", async () => {
+  81  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  82  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  83  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  84  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  85  |       });
+  86  | 
+  87  |       await test.step("AIO-23768 | Step 4: Click 'Products' tab → Expected: Web Products list page is displayed at /admin/ItemManagement", async () => {
+  88  |         await webAdminHome.clickOnProductsMenu();
+  89  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  90  |         await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  91  |       });
+  92  | 
+  93  |       await test.step("AIO-23769 | Step 5: Select 'Automation Shop' from the Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  94  |         await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  95  |         await webAdminProducts.waitForPageToBeStableReadyState();
+  96  |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  97  |       });
+  98  | 
+  99  |       await test.step("Precondition (added): create a fresh Web-published test product to edit", async () => {
+  100 |         product = await createWebProduct({ label: "HANA-TC-1990 precondition" });
+  101 |         await page.goto(POS_PRODUCTS_URL);
+  102 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  103 |         await webAdminProducts.searchWebProduct(product.productCode);
+  104 |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  105 |       });
+  106 | 
+  107 |       await test.step("AIO-23770 | Step 6: Click the edit (pencil) icon for the test product → Expected: Edit Product form is displayed with existing product data pre-filled", async () => {
+  108 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  109 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  110 |           product.productName,
+  111 |         );
+  112 |       });
+  113 | 
+  114 |       await test.step("AIO-23771 | Step 7: Note the current Description value before making any changes → Expected: current Description is noted (empty on a newly created product)", async () => {
+  115 |         await webAdminProducts.verifyProductDescriptionOnBasicDetailsTab(
+  116 |           ORIGINAL_DESCRIPTION,
+  117 |         );
+  118 |       });
+  119 | 
+  120 |       await test.step("AIO-23772 | Step 8: Make a minor change to the Description field → Expected: the modified description is displayed in the Description field", async () => {
+  121 |         await webAdminProducts.setProductDescriptionOnBasicDetailsTab(
+  122 |           UPDATED_DESCRIPTION,
+  123 |         );
+  124 |         await webAdminProducts.verifyProductDescriptionOnBasicDetailsTab(
+  125 |           UPDATED_DESCRIPTION,
+  126 |         );
+  127 |       });
+  128 | 
+  129 |       await test.step("AIO-23773 | Step 9: Click the Update button → Expected: Update is clickable, product is updated successfully, and a success (HTTP 200) response is returned (change persists on reopen)", async () => {
+  130 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  131 |         await webAdminProducts.verifyLastUpdateProductApiSucceeded();
+  132 |         await allure.attachment(
+  133 |           "AIO-23773 Update Product API response",
+  134 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  135 |           "text/plain",
+  136 |         );
+  137 |         await webAdminHome.clickOnProductsMenu();
+  138 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  139 |         await webAdminProducts.searchWebProduct(product.productCode);
+  140 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  141 |         await webAdminProducts.verifyProductDescriptionOnBasicDetailsTab(
+  142 |           UPDATED_DESCRIPTION,
+  143 |         );
+  144 |       });
+  145 | 
+  146 |       await test.step("AIO-23774 | Step 10 (revert): Revert the Description back to the original value and click Update → Expected: Description is restored to the original value and the product is saved successfully", async () => {
+  147 |         await webAdminProducts.setProductDescriptionOnBasicDetailsTab(
+  148 |           ORIGINAL_DESCRIPTION,
+  149 |         );
+  150 |         await webAdminProducts.verifyProductDescriptionOnBasicDetailsTab(
+  151 |           ORIGINAL_DESCRIPTION,
+  152 |         );
+  153 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  154 |         await webAdminProducts.verifyLastUpdateProductApiSucceeded();
+  155 |         await allure.attachment(
+  156 |           "AIO-23774 Update Product API response (revert)",
+  157 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  158 |           "text/plain",
+  159 |         );
+  160 |       });
+  161 | 
+  162 |       await test.step("Cleanup (added): delete the test product", async () => {
+  163 |         await page.goto(POS_PRODUCTS_URL);
+  164 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  165 |         await deleteWebProductFixture(product);
+  166 |       });
+```

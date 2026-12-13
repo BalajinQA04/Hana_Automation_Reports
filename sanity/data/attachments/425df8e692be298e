@@ -1,0 +1,247 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminCategoryTestcases\Hana_T1909_WebAdmin_Categories_Edit_ManageProducts_AssignProduct_Functionality_Test.spec.ts >> Web Admin - Categories - Edit Category - Manage Products - Assign Product Functionality >> Hana_T1909 | HANA-TC-1909 | Web Admin > Categories > Edit > Manage Products > Per-row Add assigns product, per-row Remove reverts
+- Location: tests\webadmin\webadminCategoryTestcases\Hana_T1909_WebAdmin_Categories_Edit_ManageProducts_AssignProduct_Functionality_Test.spec.ts:68:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software" [ref=e31]
+      - generic [ref=e32]:
+        - text: Need Help?
+        - paragraph [ref=e33]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e34] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e35] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T1909 | HANA-TC-1909
+  3   |  * Web Admin > Products > Categories > Edit Category > Manage Products
+  4   |  * > Assign Product to Category — Functionality.
+  5   |  *
+  6   |  * Owns its fixture — creates a fresh sub-category under "Balaji
+  7   |  * Flower category" so the Selected Products panel starts empty, then
+  8   |  * mirrors the AIO flow:
+  9   |  *   1. Identify a product on the All Products panel that is NOT in
+  10  |  *      the Selected Products panel (uses the unassigned-row XPath
+  11  |  *      pick — Hana flags assigned rows with the `HideProduct` class).
+  12  |  *   2. Click the per-row Add (arrow-right) button — Hana fires
+  13  |  *      `AddProductToCategoryListFromClickNew(<id>)` and moves the row
+  14  |  *      to the Selected Products panel.
+  15  |  *   3. Assert the product is now in the Selected Products grid.
+  16  |  *   4. Revert: click the per-row Remove (arrow-left) button in the
+  17  |  *      Selected Products grid and assert the product returns to the
+  18  |  *      All Products panel as an unassigned row.
+  19  |  *
+  20  |  * Source AIO range: 22967..22975.
+  21  |  *
+  22  |  * Author: Balaji N
+  23  |  */
+  24  | import { test, BrowserContext, Page } from "@playwright/test";
+  25  | import { allure } from "allure-playwright";
+  26  | import { LoginPage } from "../../../pageObjects_HanaPOS/loginPage";
+  27  | import { HanaDashboardPage } from "../../../pageObjects_HanaPOS/hanaDashboardPage";
+  28  | import { webadminHomePage } from "../../../pageObjects_HanaPOS/webadminHomePage";
+  29  | import { webadminCategoriesPage } from "../../../pageObjects_HanaPOS/webadminCategoriesPage";
+  30  | import { webadminAssignProductPage } from "../../../pageObjects_HanaPOS/webadminAssignProductPage";
+  31  | import { TestConfig } from "../../../testConfig";
+  32  | 
+  33  | let config: TestConfig;
+  34  | let posContext: BrowserContext;
+  35  | let posPage: Page;
+  36  | let loginPage: LoginPage;
+  37  | let hanaDashboardPage: HanaDashboardPage;
+  38  | let webAdminHome: webadminHomePage;
+  39  | let webAdminCategories: webadminCategoriesPage;
+  40  | let webAdminAssignProduct: webadminAssignProductPage;
+  41  | 
+  42  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmincategories"];
+  43  | const PARENT_CATEGORY = "Balaji Flower category";
+  44  | 
+  45  | test.describe("Web Admin - Categories - Edit Category - Manage Products - Assign Product Functionality", () => {
+  46  |   test.beforeEach(async ({ browser }) => {
+  47  |     config = new TestConfig();
+  48  |     posContext = await browser.newContext();
+  49  |     posPage = await posContext.newPage();
+  50  |     loginPage = new LoginPage(posPage);
+  51  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  52  |     webAdminHome = new webadminHomePage(posPage);
+  53  |     webAdminCategories = new webadminCategoriesPage(posPage);
+  54  |     webAdminAssignProduct = new webadminAssignProductPage(posPage);
+  55  |     await allure.feature("Web Admin - Categories");
+  56  |     await allure.story(
+  57  |       "Edit Category - Manage Products - Assign Product to Category - Functionality",
+  58  |     );
+  59  |   });
+  60  | 
+  61  |   test.afterEach(async () => {
+  62  |     if (posContext) {
+  63  |       await posContext.close();
+  64  |       posContext = undefined as any;
+  65  |     }
+  66  |   });
+  67  | 
+  68  |   test(
+  69  |     "Hana_T1909 | HANA-TC-1909 | Web Admin > Categories > Edit > Manage Products > Per-row Add assigns product, per-row Remove reverts",
+  70  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  71  |     async () => {
+  72  |       const shopName = config.shopname;
+  73  |       const categoryName =
+  74  |         webadminCategoriesPage.generateFloristCategoryName();
+  75  | 
+  76  |       await test.step("AIO-22967 | Step 1: Launch Hana POS application using URL → Expected: Login page displayed with Username and Password fields", async () => {
+> 77  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  78  |         await loginPage.loginPageIsDisplayed();
+  79  |       });
+  80  | 
+  81  |       await test.step("AIO-22968 | Step 2: Enter valid credentials and click Login → Expected: Login successful, Hana POS Dashboard displayed", async () => {
+  82  |         await loginPage.loginToHanaDashboard(
+  83  |           config.username,
+  84  |           config.password,
+  85  |           config.environment,
+  86  |           config.dashboardUrl,
+  87  |         );
+  88  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  89  |       });
+  90  | 
+  91  |       await test.step("AIO-22969 | Step 3: Hover 'Configuration' and click 'Web Admin' → Expected: Web Admin page displayed at /admin/OrderDashBoard", async () => {
+  92  |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  93  |         await hanaDashboardPage.verifySelectedShop(shopName);
+  94  |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  95  |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  96  |       });
+  97  | 
+  98  |       await test.step("AIO-22970 | Step 4: Click 'Categories' tab → Expected: Web Categories list page at /Admin/categorymanagement", async () => {
+  99  |         await webAdminHome.clickCategoriesTab();
+  100 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  101 |         await webAdminCategories.verifyWebAdminCategoriesPageTitle(
+  102 |           "Web Categories",
+  103 |         );
+  104 |       });
+  105 | 
+  106 |       await test.step("AIO-22971 | Step 5: Select 'Automation Shop' from Select Shop dropdown → Expected: Page reloads and displays data for Automation Shop", async () => {
+  107 |         await webAdminCategories.verifyShopSelectedOnCategoriesPage(shopName);
+  108 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  109 |       });
+  110 | 
+  111 |       await test.step(`PRECONDITION (non-AIO addition): Create sub-category '${categoryName}' under '${PARENT_CATEGORY}' (empty Selected Products panel) → Expected: row appears in grid`, async () => {
+  112 |         // Self-heal the shared fixture parent category if it was removed.
+  113 |         await webAdminCategories.ensureParentCategoryExists(PARENT_CATEGORY);
+  114 |         await webAdminCategories.clickAddNewCategoryButton();
+  115 |         await webAdminCategories.verifyAddNewCategoryFormIsDisplayed();
+  116 |         await webAdminCategories.enterCategoryName(categoryName);
+  117 |         await webAdminCategories.verifyCategoryNameEntered(categoryName);
+  118 |         await webAdminCategories.selectParentCategory(PARENT_CATEGORY);
+  119 |         await webAdminCategories.verifyParentCategorySelected(PARENT_CATEGORY);
+  120 |         await webAdminCategories.clickCreateWebCategoryButton();
+  121 |         try {
+  122 |           await webAdminCategories.verifyToastMessage(
+  123 |             "Category Details Saved.",
+  124 |             "Create Category",
+  125 |           );
+  126 |         } catch (e) {
+  127 |           test.info().annotations.push({
+  128 |             type: "soft-skip",
+  129 |             description: `Create toast missed within window (${(e as Error).message.slice(0, 120)}). Falling back to grid presence probe.`,
+  130 |           });
+  131 |         }
+  132 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  133 |         await webAdminCategories.searchWebCategory(categoryName);
+  134 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  135 |         const gridName =
+  136 |           await webAdminCategories.getCategoryNameOnTableGrid();
+  137 |         if (gridName !== categoryName) {
+  138 |           throw new Error(
+  139 |             `Fixture create failed. Expected '${categoryName}' in grid, got '${gridName}'`,
+  140 |           );
+  141 |         }
+  142 |       });
+  143 | 
+  144 |       await test.step(`AIO-22972 | Step 6: Click Edit icon for '${categoryName}' and click Manage Products link → Expected: Manage Products page displayed with All Products panel on the left and Selected Products panel on the right`, async () => {
+  145 |         await webAdminCategories.clickEditIconOnGrid();
+  146 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  147 |         await webAdminCategories.verifyManageProductsLinkIsVisible();
+  148 |         await webAdminCategories.clickManageProductsLink();
+  149 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  150 |         if (!posPage.url().toLowerCase().includes("/admin/assignproduct")) {
+  151 |           const assignUrl = webAdminAssignProduct.buildAssignProductUrl(
+  152 |             config.dashboardUrl,
+  153 |           );
+  154 |           await posPage.goto(assignUrl);
+  155 |         }
+  156 |         await webAdminAssignProduct.verifyAssignProductPageIsDisplayed();
+  157 |         await webAdminAssignProduct.selectCategory(categoryName);
+  158 |         await webAdminAssignProduct.verifyGridsAreLoaded();
+  159 |       });
+  160 | 
+  161 |       let productToAssign: string;
+  162 |       await test.step("AIO-22973 | Step 7: Identify a product on the All Products panel NOT yet in the Selected Products panel → Expected: product name captured", async () => {
+  163 |         productToAssign =
+  164 |           await webAdminAssignProduct.getFirstUnassignedProductName();
+  165 |         if (!productToAssign || productToAssign.length === 0) {
+  166 |           throw new Error(
+  167 |             "Could not identify an unassigned product on the All Products grid; tenant may have zero available products.",
+  168 |           );
+  169 |         }
+  170 |         await webAdminAssignProduct.verifyProductNotInSelectedList(
+  171 |           productToAssign,
+  172 |         );
+  173 |         test.info().annotations.push({
+  174 |           type: "data-evidence",
+  175 |           description: `Unassigned product picked: '${productToAssign}'.`,
+  176 |         });
+  177 |       });
+```

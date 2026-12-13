@@ -1,0 +1,235 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3331_Recent_Orders_Filter_Zone_Functionality.spec.ts >> Hana_T3331 | HANA-TC-3331 | Recent Orders -> Filter -> Zone - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3331_Recent_Orders_Filter_Zone_Functionality.spec.ts:50:1
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link:
+        - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e8]:
+    - generic [ref=e11]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e13]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e14]
+      - generic [ref=e16]:
+        - textbox "Username" [ref=e18]
+        - textbox "Password" [ref=e20]
+        - generic [ref=e22]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e23] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e24] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e25] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e26] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e27]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e28] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e29]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e30]:
+      - img "Hana Software"
+      - generic [ref=e31]:
+        - text: Need Help?
+        - paragraph [ref=e32]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e33] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  10  | import { allure } from "allure-playwright";
+  11  | 
+  12  | let testData: any;
+  13  | let config: TestConfig;
+  14  | let loginPage: LoginPage;
+  15  | let hanadashboardpage: HanaDashboardPage;
+  16  | let phoneorderpage: phoneOrderPage;
+  17  | let orderconfirmationpage: orderConfirmationPage;
+  18  | let RecentOrdersPage: recentOrdersPage;
+  19  | 
+  20  | let invoiceNumber: string;
+  21  | let unfilteredCount: number;
+  22  | let filteredCount: number;
+  23  | 
+  24  | const recipientFirstName = generateRandomTestData.getFirstName();
+  25  | const recipientLastName = generateRandomTestData.getlastName();
+  26  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  27  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  28  | 
+  29  | test.beforeAll(() => {
+  30  |   testData = DataProvider.getTestDataFromJson(
+  31  |     "testData/recentOrdersTestData.json"
+  32  |   );
+  33  | });
+  34  | 
+  35  | test.beforeEach(async ({ page }) => {
+  36  |   config = new TestConfig();
+  37  |   loginPage = new LoginPage(page);
+  38  |   hanadashboardpage = new HanaDashboardPage(page);
+  39  |   phoneorderpage = new phoneOrderPage(page);
+  40  |   orderconfirmationpage = new orderConfirmationPage(page);
+  41  |   RecentOrdersPage = new recentOrdersPage(page);
+  42  |   await allure.feature("Recent Orders -> Filter");
+  43  |   await allure.story("Filter - Zone - Functionality");
+  44  | });
+  45  | 
+  46  | test.afterEach(async ({ context }) => {
+  47  |   await context.close();
+  48  | });
+  49  | 
+  50  | test(
+  51  |   "Hana_T3331 | HANA-TC-3331 | Recent Orders -> Filter -> Zone - Functionality",
+  52  |   {
+  53  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@filter"],
+  54  |   },
+  55  |   async ({ page }) => {
+  56  |     test.info().annotations.push(
+  57  |       { type: "manual-case", description: "HANA-TC-3331" },
+  58  |       { type: "traceability", description: "AIO-37730..AIO-37737" }
+  59  |     );
+  60  | 
+  61  |     const zoneValue = testData.filter.zoneFilterValue; // "Automation Zone"
+  62  | 
+  63  |     // AIO-37730 | Step 1: Launch Hana POS
+  64  |     await test.step("AIO-37730 | Step 1: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 65  |       await page.goto(config.appUrl);
+      |                  ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  66  |     });
+  67  | 
+  68  |     // AIO-37731 | Step 2: Login
+  69  |     await test.step("AIO-37731 | Step 2: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  70  |       await loginPage.loginToHanaDashboard(
+  71  |         config.username,
+  72  |         config.password,
+  73  |         config.environment,
+  74  |         config.dashboardUrl
+  75  |       );
+  76  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  77  |     });
+  78  | 
+  79  |     // Precondition (NOT an AIO step): create a Delivery order in zone
+  80  |     // "${testData.recipientzone}" for the seeded "notify" customer Rosalind
+  81  |     // Ashford so the Zone filter has a deterministic match on page 1.
+  82  |     await test.step(`Precondition: Create a Delivery order in zone "${testData.recipientzone}" for customer "${testData.notifyCustomer.fullname}" so the Zone filter has a known match`, async () => {
+  83  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  84  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  85  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  86  |       await hanadashboardpage.clickOnOrderEntryButton();
+  87  |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  88  |       await phoneorderpage.clickOnDeliveryTab();
+  89  |       await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  90  |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  91  |       await phoneorderpage.searchAndSelectCustomer(
+  92  |         testData.notifyCustomer.fullname
+  93  |       );
+  94  | 
+  95  |       const recipientStreetAddress2 = generateRandomTestData.getRandomAddress();
+  96  |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  97  |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  98  |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  99  |         testData.recipientaddress01.recipientfulladdress
+  100 |       );
+  101 |       await phoneorderpage.setRecipientAddress2TextboxValue(
+  102 |         recipientStreetAddress2
+  103 |       );
+  104 |       await phoneorderpage.setRecipientPhone1TextboxValue(recipientPhoneNumber1);
+  105 |       await phoneorderpage.setRecipientPhone2TextboxValue(recipientPhoneNumber2);
+  106 |       await phoneorderpage.selectRecipientCountryDropdown(
+  107 |         testData.recipientcountry
+  108 |       );
+  109 |       await phoneorderpage.selectRecipientLocationDropdown(
+  110 |         testData.recipientlocation
+  111 |       );
+  112 |       await phoneorderpage.selectRecipientZoneDropdown(testData.recipientzone);
+  113 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  114 |         testData.recipientdeliveryontime
+  115 |       );
+  116 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  117 |       await phoneorderpage.selectOccasionDropdown(testData.occasion);
+  118 |       await phoneorderpage.setCardMessage(testData.cardmessage);
+  119 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  120 |         testData.itemcode1,
+  121 |         testData.itemdescription1
+  122 |       );
+  123 |       await phoneorderpage.selectPaymentMethod(testData.paymentmethodCOD);
+  124 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  125 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  126 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  127 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  128 |       invoiceNumber = await orderconfirmationpage.getInvoiceNumber();
+  129 |       expect(invoiceNumber, "Invoice number should be captured").toBeTruthy();
+  130 |     });
+  131 | 
+  132 |     // AIO-37732 | Step 3: Orders -> Recent Orders
+  133 |     await test.step("AIO-37732 | Step 3: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  134 |       await hanadashboardpage.clickOrdersMenu();
+  135 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  136 |     });
+  137 | 
+  138 |     // AIO-37733 | Step 4: Select shop with orders (+ capture baseline)
+  139 |     await test.step(`AIO-37733 | Step 4: Select shop "${config.shopname}" from the Shop dropdown → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  140 |       await RecentOrdersPage.selectShopOnAllOrdersPage(config.shopname);
+  141 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  142 |       unfilteredCount = await RecentOrdersPage.getGridTotalItemsCount();
+  143 |     });
+  144 | 
+  145 |     // AIO-37734 | Step 5: Click Filters
+  146 |     await test.step("AIO-37734 | Step 5: Click the Filters button → Expected: The Filters panel is displayed", async () => {
+  147 |       await RecentOrdersPage.clickFilterIconOnAllOrdersPage();
+  148 |       await RecentOrdersPage.verifyFiltersSidebarDisplayed();
+  149 |     });
+  150 | 
+  151 |     // AIO-37735 | Step 6: Select a Zone -> chip appears + Apply enabled
+  152 |     await test.step(`AIO-37735 | Step 6: Click the Zone field and select "${zoneValue}" → Expected: The selected value appears as a chip in the Zone field`, async () => {
+  153 |       await RecentOrdersPage.selectZoneFilterValueOnAllOrdersPage(zoneValue);
+  154 |       await RecentOrdersPage.verifySelectedZoneFilterValueOnAllOrdersPage(
+  155 |         zoneValue
+  156 |       );
+  157 |       await RecentOrdersPage.verifyApplyFilterButtonEnabledOnAllOrdersPage();
+  158 |     });
+  159 | 
+  160 |     // AIO-37736 | Step 7: Apply -> only matching-zone orders + reduced count
+  161 |     await test.step("AIO-37736 | Step 7: Click Apply → Expected: The grid lists only orders matching the selected zone AND the pager updates to the reduced count", async () => {
+  162 |       await RecentOrdersPage.clickApplyFilterButtonOnAllOrdersPage();
+  163 |       // Zone is not rendered in a distinct grid cell, so the match is asserted
+  164 |       // by the created order's invoice being present in the filtered result
+  165 |       // (it sorts newest-first onto page 1).
+```

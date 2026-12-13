@@ -1,0 +1,284 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\overrideWeekdaysTestcases\Hana_T2746_WebAdmin_Settings_Override_Weekdays_Valid_Create_Functionality_Test.spec.ts >> Web Admin - Settings - Override Weekdays - Valid Create >> Hana_T2746 | HANA-TC-2746 | Override Weekdays a valid override is created and added to the grid
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\overrideWeekdaysTestcases\Hana_T2746_WebAdmin_Settings_Override_Weekdays_Valid_Create_Functionality_Test.spec.ts:60:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software"
+        - generic [ref=e30]:
+          - text: Need Help?
+          - paragraph [ref=e31]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e32] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e33] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e34]:
+    - generic [ref=e36]:
+      - generic [ref=e37]: New Subscription
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e41]
+        - generic [ref=e42]:
+          - text: Choose Plan
+          - combobox [ref=e44]
+      - generic [ref=e46]:
+        - button "Close" [ref=e47]
+        - button "Subscribe" [ref=e48]
+  - dialog [ref=e49]:
+    - generic [ref=e51]:
+      - generic [ref=e52]:
+        - button "×" [ref=e53]
+        - heading "Subscription Alert" [level=4] [ref=e54]
+      - generic [ref=e55]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e58]
+        - generic [ref=e59]:
+          - generic [ref=e60]: Your Current Plan
+          - combobox [disabled] [ref=e62]
+          - generic [ref=e63]:
+            - button "Cancel" [ref=e64]
+            - button "Renew" [ref=e65]
+  - dialog [ref=e66]:
+    - generic [ref=e68]:
+      - generic [ref=e69]:
+        - button "×" [ref=e70]
+        - heading "Subscription Alert" [level=4] [ref=e71]
+      - generic [ref=e72]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e75]
+        - generic [ref=e76]:
+          - heading "Client Portal:" [level=3] [ref=e78]
+          - heading "Click here to Make Payment" [level=3] [ref=e80]
+          - heading "Your Login Email:" [level=3] [ref=e82]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e84]
+          - heading "Click here if you already made payment online." [level=3] [ref=e86]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e89]
+```
+
+# Test source
+
+```ts
+  1   | /**
+  2   |  * Hana_T2746 | HANA-TC-2746
+  3   |  * Web Admin > Settings > Business Hours > Override Weekdays — A valid override is created and added to the grid (Functionality)
+  4   |  *
+  5   |  * Creates a valid override (future closed-weekday date, description, valid
+  6   |  * Shop/Pickup/Cut-Off times) and verifies the success toast "Data saved
+  7   |  * successfully.", the modal closes, a new row appears with the typed values, and
+  8   |  * the row count is baseline + 1. Deletes the row in cleanup (success toast "Data
+  9   |  * deleted.") restoring the baseline — net-zero on the live tenant.
+  10  |  *
+  11  |  * Source AIO steps: (HANA-TC-2746) Step 31274..31281. Route /Admin/HolidayOverrides.
+  12  |  * Save/delete APIs: AddUpdtOverrideWeekdays / Svc/DeleteOverrideWeekdays
+  13  |  * (discovered live 2026-10-20). Runs on the live Automation Shop tenant.
+  14  |  *
+  15  |  * Author: Balaji N
+  16  |  */
+  17  | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  18  | import { allure } from "allure-playwright";
+  19  | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  20  | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  21  | import { webadminSettingsPage } from "../../../../../pageObjects_HanaPOS/webadminSettingsPage";
+  22  | import { TestConfig } from "../../../../../testConfig";
+  23  | import { DataProvider } from "../../../../../utilities/dataprovider";
+  24  | 
+  25  | let config: TestConfig;
+  26  | let posContext: BrowserContext;
+  27  | let posPage: Page;
+  28  | let loginPage: LoginPage;
+  29  | let hanaDashboardPage: HanaDashboardPage;
+  30  | let webAdminSettings: webadminSettingsPage;
+  31  | let testData: any;
+  32  | 
+  33  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_businesshours", "@webadmin_settings"];
+  34  | 
+  35  | test.beforeAll(() => {
+  36  |   testData = DataProvider.getTestDataFromJson(
+  37  |     "testData/webadminOverrideWeekdaysTestData.json",
+  38  |   );
+  39  | });
+  40  | 
+  41  | test.describe("Web Admin - Settings - Override Weekdays - Valid Create", () => {
+  42  |   test.beforeEach(async ({ browser }) => {
+  43  |     config = new TestConfig();
+  44  |     posContext = await browser.newContext();
+  45  |     posPage = await posContext.newPage();
+  46  |     loginPage = new LoginPage(posPage);
+  47  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  48  |     webAdminSettings = new webadminSettingsPage(posPage);
+  49  |     await allure.feature("Web Admin - Settings - Business Hours - Override Weekdays");
+  50  |     await allure.story("A valid override is created and added to the grid");
+  51  |   });
+  52  | 
+  53  |   test.afterEach(async () => {
+  54  |     if (posContext) {
+  55  |       await posContext.close();
+  56  |       posContext = undefined as any;
+  57  |     }
+  58  |   });
+  59  | 
+  60  |   test(
+  61  |     "Hana_T2746 | HANA-TC-2746 | Override Weekdays a valid override is created and added to the grid",
+  62  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  63  |     async () => {
+  64  |       test.setTimeout(240000);
+  65  |       test.info().annotations.push(
+  66  |         { type: "manual-case", description: "HANA-TC-2746" },
+  67  |         { type: "traceability", description: "HANA-TC-2746 Step 31274..31281" },
+  68  |       );
+  69  |       const data = testData.functionality.validCreate;
+  70  |       let baseline = 0;
+  71  |       let pickedDate = "";
+  72  | 
+  73  |       await test.step("AIO-31274 | Step 1: Launch Hana POS application → Expected: Login page is displayed", async () => {
+> 74  |         await posPage.goto(config.appUrl);
+      |                       ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  75  |         await loginPage.loginPageIsDisplayed();
+  76  |       });
+  77  | 
+  78  |       await test.step("AIO-31275 | Step 2: Enter valid credentials and click Login → Expected: Hana Dashboard is displayed", async () => {
+  79  |         await loginPage.loginToHanaDashboard(
+  80  |           config.username,
+  81  |           config.password,
+  82  |           config.environment,
+  83  |           config.dashboardUrl,
+  84  |         );
+  85  |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  86  |       });
+  87  | 
+  88  |       await test.step("AIO-31276 | Step 3: Navigate to Override Weekdays → Expected: Override Weekdays page is displayed", async () => {
+  89  |         await webAdminSettings.navigateToOverrideWeekdaysPage(config.appUrl);
+  90  |         // Run against a LOW-TRAFFIC shop with a closed weekday — the Automation
+  91  |         // Shop's override dates are saturated (the app blocks a duplicate date at
+  92  |         // validation). "Manual hanapos Canada" keeps near dates free.
+  93  |         await webAdminSettings.selectShopOnOverrideWeekdaysPage(
+  94  |           config.overrideWeekdaysShopName,
+  95  |         );
+  96  |         await webAdminSettings.deleteOverrideWeekdayIfPresent(
+  97  |           data.description,
+  98  |           data.deleteToastTitle,
+  99  |           data.deleteToastMessage,
+  100 |         );
+  101 |       });
+  102 | 
+  103 |       try {
+  104 |         await test.step("AIO-31277 | Step 4: Note the current grid row count as ROW_BASELINE → Expected: ROW_BASELINE recorded", async () => {
+  105 |           baseline =
+  106 |             await webAdminSettings.getOverrideWeekdaysGridRowCountStable();
+  107 |           console.log(`ℹ️ ROW_BASELINE = ${baseline}`);
+  108 |         });
+  109 | 
+  110 |         await test.step('AIO-31278 | Step 5: Click the "Add New" button → Expected: The Add Override Weekday modal opens', async () => {
+  111 |           await webAdminSettings.clickAddNewOverrideWeekday();
+  112 |           await webAdminSettings.verifyOverrideWeekdayModalTitle(
+  113 |             testData.addModalTitle,
+  114 |           );
+  115 |         });
+  116 | 
+  117 |         await test.step(`AIO-31279 | Step 6: Pick a future closed-weekday date, type "${data.description}", select valid Shop/Pickup/Cut-Off times → Expected: all required fields contain values`, async () => {
+  118 |           pickedDate = await webAdminSettings.fillOverrideWeekdayForm({
+  119 |             description: data.description,
+  120 |             shopOpen: data.shopOpen,
+  121 |             shopClose: data.shopClose,
+  122 |             pickupStart: data.pickupStart,
+  123 |             pickupEnd: data.pickupEnd,
+  124 |             shopCutOff: data.shopCutOff,
+  125 |             webCutOff: data.webCutOff,
+  126 |           });
+  127 |         });
+  128 | 
+  129 |         await test.step(`AIO-31280 | Step 7: Click Save → Expected: "${data.saveToastMessage}" toast, modal closes, new row appears, count = ROW_BASELINE + 1`, async () => {
+  130 |           // Capture the date actually saved — the save may have re-picked a later
+  131 |           // date if the originally-picked one already had an override.
+  132 |           pickedDate = await webAdminSettings.saveOverrideWeekdayExpectingSuccess(
+  133 |             data.saveToastTitle,
+  134 |             data.saveToastMessage,
+  135 |           );
+  136 |           await webAdminSettings.verifyOverrideWeekdayRowMatches(
+  137 |             pickedDate,
+  138 |             data.description,
+  139 |           );
+  140 |           const afterSave =
+  141 |             await webAdminSettings.getOverrideWeekdaysGridRowCountStable();
+  142 |           expect(
+  143 |             afterSave,
+  144 |             `Grid row count should be ROW_BASELINE + 1 (baseline=${baseline}, after=${afterSave}).`,
+  145 |           ).toBe(baseline + 1);
+  146 |         });
+  147 | 
+  148 |         await test.step(`AIO-31281 | Step 8 (cleanup): Delete the new row and confirm Yes → Expected: "${data.deleteToastMessage}" toast, row removed, count back to ROW_BASELINE`, async () => {
+  149 |           await webAdminSettings.deleteOverrideWeekdayByDescription(
+  150 |             data.description,
+  151 |             data.deleteToastTitle,
+  152 |             data.deleteToastMessage,
+  153 |           );
+  154 |           const afterDelete =
+  155 |             await webAdminSettings.getOverrideWeekdaysGridRowCountStable();
+  156 |           expect(
+  157 |             afterDelete,
+  158 |             `Grid row count should return to ROW_BASELINE (baseline=${baseline}, after=${afterDelete}).`,
+  159 |           ).toBe(baseline);
+  160 |         });
+  161 |       } finally {
+  162 |         await webAdminSettings.deleteOverrideWeekdayIfPresent(
+  163 |           data.description,
+  164 |           data.deleteToastTitle,
+  165 |           data.deleteToastMessage,
+  166 |         );
+  167 |       }
+  168 |     },
+  169 |   );
+  170 | });
+  171 | 
+```

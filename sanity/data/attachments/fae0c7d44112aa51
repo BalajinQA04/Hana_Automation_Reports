@@ -1,0 +1,237 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\ContentManagementTestcases\GalleryTestcases\Hana_T2463_WebAdmin_Gallery_RemoveImage_Functionality_Test.spec.ts >> Web Admin - Content Management - Gallery - Remove image >> Hana_T2463_Gallery_RemoveImage - removing the second image of two leaves one and persists on reopen
+- Location: tests\webadmin\webadminSettingsTestcases\ContentManagementTestcases\GalleryTestcases\Hana_T2463_WebAdmin_Gallery_RemoveImage_Functionality_Test.spec.ts:55:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link:
+          - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=e7] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=e12]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e13]
+        - generic [ref=e15]:
+          - textbox "Username" [ref=e17]
+          - textbox "Password" [ref=e19]
+          - generic [ref=e21]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=e22] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=e23]
+          - link "Forgot UserName?" [ref=e24] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=e25] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=e26]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=e27] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=e28]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=e29]:
+        - img "Hana Software" [ref=e30]
+        - generic [ref=e31]:
+          - text: Need Help?
+          - paragraph [ref=e32]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=e33] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=e34] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=e35]:
+    - generic [ref=e37]:
+      - generic [ref=e38]: New Subscription
+      - generic [ref=e39]:
+        - generic [ref=e40]:
+          - text: Select Sales Person Plan
+          - combobox [ref=e42]
+        - generic [ref=e43]:
+          - text: Choose Plan
+          - combobox [ref=e45]
+      - generic [ref=e47]:
+        - button "Close" [ref=e48]
+        - button "Subscribe" [ref=e49]
+  - dialog [ref=e50]:
+    - generic [ref=e52]:
+      - generic [ref=e53]:
+        - button "×" [ref=e54]
+        - heading "Subscription Alert" [level=4] [ref=e55]
+      - generic [ref=e56]:
+        - heading "Your subscription is not Active.Please Active your subscription" [level=2] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61]: Your Current Plan
+          - combobox [disabled] [ref=e63]
+          - generic [ref=e64]:
+            - button "Cancel" [ref=e65]
+            - button "Renew" [ref=e66]
+  - dialog [ref=e67]:
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - button "×" [ref=e71]
+        - heading "Subscription Alert" [level=4] [ref=e72]
+      - generic [ref=e73]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=e76]
+        - generic [ref=e77]:
+          - heading "Client Portal:" [level=3] [ref=e79]
+          - heading "Click here to Make Payment" [level=3] [ref=e81]
+          - heading "Your Login Email:" [level=3] [ref=e83]
+          - generic:
+            - heading [level=3]
+          - heading "Already Paid?:" [level=3] [ref=e85]
+          - heading "Click here if you already made payment online." [level=3] [ref=e87]
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=e90]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { webadminGalleryPage } from "../../../../../pageObjects_HanaPOS/webadminGalleryPage";
+  6   | import { TestConfig } from "../../../../../testConfig";
+  7   | import { DataProvider } from "../../../../../utilities/dataprovider";
+  8   | 
+  9   | /**
+  10  |  * HANA-TC-2463 — Gallery - Images - Remove image from gallery - Functionality.
+  11  |  *
+  12  |  * Create a gallery with 2 images and save it, reopen in Edit (the images are now
+  13  |  * SAVED), remove the second thumbnail via its trash control (SweetAlert confirm),
+  14  |  * save, reopen and confirm only one image remains, then self-clean by deleting
+  15  |  * the row.
+  16  |  *
+  17  |  * Author: Balaji N
+  18  |  */
+  19  | 
+  20  | let testData: any;
+  21  | let config: TestConfig;
+  22  | let context: BrowserContext;
+  23  | let posPage: Page;
+  24  | let loginPage: LoginPage;
+  25  | let dashboard: HanaDashboardPage;
+  26  | let gallery: webadminGalleryPage;
+  27  | 
+  28  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_gallery", "@webadmin_settings"];
+  29  | 
+  30  | test.describe("Web Admin - Content Management - Gallery - Remove image", () => {
+  31  |   test.describe.configure({ mode: "serial", retries: 1 });
+  32  | 
+  33  |   test.beforeAll(() => {
+  34  |     testData = DataProvider.getTestDataFromJson("testData/webAdminGalleryTestData.json");
+  35  |   });
+  36  | 
+  37  |   test.beforeEach(async ({ browser }) => {
+  38  |     config = new TestConfig();
+  39  |     context = await browser.newContext();
+  40  |     posPage = await context.newPage();
+  41  |     loginPage = new LoginPage(posPage);
+  42  |     dashboard = new HanaDashboardPage(posPage);
+  43  |     gallery = new webadminGalleryPage(posPage);
+  44  |     await allure.feature("Web Admin - Settings - Content Management - Gallery");
+  45  |     await allure.story("Gallery - Remove an image from a gallery");
+  46  |   });
+  47  | 
+  48  |   test.afterEach(async () => {
+  49  |     if (context) {
+  50  |       await context.close();
+  51  |       context = undefined as any;
+  52  |     }
+  53  |   });
+  54  | 
+  55  |   test(
+  56  |     "Hana_T2463_Gallery_RemoveImage - removing the second image of two leaves one and persists on reopen",
+  57  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  58  |     async () => {
+  59  |       test.setTimeout(300000);
+  60  |       test.info().annotations.push(
+  61  |         { type: "manual-case", description: "HANA-TC-2463" },
+  62  |         { type: "traceability", description: "Gallery - Images - Remove image from gallery" },
+  63  |         {
+  64  |           type: "aio-note",
+  65  |           description:
+  66  |             "A reopened gallery's images are SAVED, so the remove control is a.DeleteAnchor onclick=DeleteImage(id,gid) which raises a SweetAlert confirm 'Are You Sure You Want To Delete The Image?' (MCP-verified live 2026-10-28). The spec creates+saves first so the removal exercises the confirmed-delete path.",
+  67  |         },
+  68  |       );
+  69  |       const g = testData.imageSuite.remove;
+  70  |       const img = testData.imageSuite;
+  71  | 
+  72  |       try {
+  73  |         await test.step("AIO Steps 1-2: Launch Hana-POS and log in as automationshop → Expected: Hana Dashboard is displayed", async () => {
+> 74  |           await posPage.goto(config.appUrl);
+      |                         ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  75  |           await loginPage.loginToHanaDashboard(config.username, config.password, config.environment, config.dashboardUrl);
+  76  |           await dashboard.verifyHomeIconIsDisplayed();
+  77  |         });
+  78  | 
+  79  |         await test.step("AIO Step 3: Navigate to the Gallery page and pre-clean any residual test gallery → Expected: the page is displayed", async () => {
+  80  |           await gallery.navigateToGalleryManagement(config.appUrl);
+  81  |           await gallery.deleteGalleryByName(g.name);
+  82  |         });
+  83  | 
+  84  |         await test.step("AIO Step 4: Create a gallery with 2 images and reopen it in Edit → Expected: the image list shows 2 thumbnails", async () => {
+  85  |           await gallery.clickAddNewGallery();
+  86  |           await gallery.enterGalleryDetails(g.name, g.title, "", "", "");
+  87  |           await gallery.uploadMultipleGalleryImages(g.images);
+  88  |           await gallery.verifyGalleryImageCount(2);
+  89  |           const toast = await gallery.saveGalleryAndReadToast();
+  90  |           expect(toast.body, "Create success toast body should match").toBe(img.saveToastBody);
+  91  |           await gallery.verifyGalleryExistsInGrid(g.name);
+  92  |           await gallery.openGalleryForEdit(g.name);
+  93  |           await gallery.verifyGalleryImageCount(2);
+  94  |         });
+  95  | 
+  96  |         await test.step("AIO Step 5: Locate the remove control on the second thumbnail → Expected: the remove control is visible", async () => {
+  97  |           await gallery.verifyRemoveControlVisibleForImage(1);
+  98  |         });
+  99  | 
+  100 |         await test.step("AIO Step 6: Click the remove control on the second thumbnail and confirm → Expected: the SweetAlert confirm appears and the thumbnail is removed", async () => {
+  101 |           await gallery.removeSavedGalleryImageByIndex(1);
+  102 |           await gallery.verifyGalleryImageCount(1);
+  103 |         });
+  104 | 
+  105 |         await test.step("AIO Step 7: Click Update → Expected: the form saves with only one image remaining", async () => {
+  106 |           const toast = await gallery.saveGalleryAndReadToast();
+  107 |           expect(toast.body, "Update success toast body should match").toBe(img.saveToastBody);
+  108 |           await gallery.verifyGalleryGridVisible();
+  109 |         });
+  110 | 
+  111 |         await test.step("AIO Step 8: Reopen the row in Edit → Expected: only one thumbnail is present (removed image is gone)", async () => {
+  112 |           await gallery.openGalleryForEdit(g.name);
+  113 |           await gallery.verifyGalleryImageCount(1);
+  114 |         });
+  115 |       } finally {
+  116 |         await test.step("AIO Step 9 / Cleanup: close the Edit form and delete the temporary row → Expected: grid back at baseline", async () => {
+  117 |           await gallery.clickBack().catch(() => {});
+  118 |           await gallery.deleteGalleryByName(g.name).catch(() => {});
+  119 |         });
+  120 |       }
+  121 |     },
+  122 |   );
+  123 | });
+  124 | 
+```

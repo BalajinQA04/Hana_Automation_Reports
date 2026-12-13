@@ -1,0 +1,275 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2724_WebAdmin_Settings_Close_Store_Delete_Entry_Functionality_Test.spec.ts >> Web Admin - Settings - Close Store - Delete Entry >> Hana_T2724 | HANA-TC-2724 | Close Store delete an entry via the row Delete button
+- Location: tests\webadmin\webadminSettingsTestcases\businessHoursTestcase\closeStoreTestcases\Hana_T2724_WebAdmin_Settings_Close_Store_Delete_Entry_Functionality_Test.spec.ts:60:3
+
+# Error details
+
+```
+TimeoutError: page.waitForResponse: Timeout 45000ms exceeded while waiting for event "response"
+```
+
+```
+Error: ❌ CloseStore response was not valid JSON: Bad Request
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f38e1]:
+  - generic [ref=f38e3]:
+    - generic [ref=f38e4]:
+      - link [ref=f38e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f38e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f38e10]:
+      - generic [ref=f38e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f38e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f38e16]
+        - generic [ref=f38e18]:
+          - textbox "Username" [ref=f38e20]
+          - textbox "Password" [ref=f38e22]
+          - generic [ref=f38e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f38e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f38e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f38e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f38e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f38e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f38e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f38e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f38e32]:
+        - img "Hana Software" [ref=f38e33]
+        - generic [ref=f38e34]:
+          - text: Need Help?
+          - paragraph [ref=f38e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f38e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f38e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+  - iframe [ref=f38e39]:
+    - button "Open chat" [ref=f40e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  15536 |         `"${label}" checkbox on Close Store row "${description}" should be ${states[key] ? "checked" : "unchecked"}.`,
+  15537 |       ).toBe(states[key]);
+  15538 |     }
+  15539 |   }
+  15540 | 
+  15541 |   /**
+  15542 |    * Deletes the Close Store row identified by `description`. Confirms the
+  15543 |    * SweetAlert with the show-animation guard, then asserts the
+  15544 |    * DeleteCloseStoreDetails API returned "D".
+  15545 |    */
+  15546 |   async deleteCloseStoreByDescription(description: string): Promise<void> {
+  15547 |     const responsePromise = this.page.waitForResponse(
+  15548 |       (r) =>
+  15549 |         r.url().includes("Svc/DeleteCloseStoreDetails") &&
+  15550 |         r.request().method() === "POST",
+  15551 |       { timeout: 45000 },
+  15552 |     );
+  15553 |     await this.hideHelpChatWidgets();
+  15554 |     await this.clickElement(
+  15555 |       this.page,
+  15556 |       this.closeStoreRowByDescription(description).locator("a.k-grid-Delete"),
+  15557 |       `Delete button on Close Store row "${description}"`,
+  15558 |     );
+  15559 |     // SweetAlert confirm — let the ~300ms show-animation settle, then fire a
+  15560 |     // single dispatchEvent (a plain click mid-animation is swallowed).
+  15561 |     const confirmButton = this.page.locator("div.showSweetAlert button.confirm");
+  15562 |     await confirmButton.waitFor({ state: "visible", timeout: 15000 });
+  15563 |     await this.page.waitForTimeout(1000);
+  15564 |     await confirmButton.dispatchEvent("click");
+  15565 | 
+  15566 |     let response;
+  15567 |     try {
+  15568 |       response = await responsePromise;
+  15569 |     } catch {
+  15570 |       throw new Error(
+  15571 |         "❌ Close Store delete API (POST Svc/DeleteCloseStoreDetails) was not triggered within 45s of confirming delete.",
+  15572 |       );
+  15573 |     }
+  15574 |     const code = await this.parseCloseStoreResultCode(response);
+  15575 |     expect(
+  15576 |       code,
+  15577 |       `DeleteCloseStoreDetails should return "D". Actual: "${code}".`,
+  15578 |     ).toBe("D");
+  15579 |   }
+  15580 | 
+  15581 |   /**
+  15582 |    * Best-effort cleanup that removes ALL Close Store rows matching `description`
+  15583 |    * (handles duplicates — deletes the first match repeatedly until none remain).
+  15584 |    * Enlarge the page size first so rows on later pages are rendered + deletable.
+  15585 |    */
+  15586 |   async removeAllCloseStoreRowsByDescription(description: string): Promise<void> {
+  15587 |     for (let guard = 0; guard < 20; guard++) {
+  15588 |       const rows = this.closeStoreRowByDescription(description);
+  15589 |       if ((await rows.count()) === 0) return;
+  15590 |       const responsePromise = this.page.waitForResponse(
+  15591 |         (r) =>
+  15592 |           r.url().includes("Svc/DeleteCloseStoreDetails") &&
+  15593 |           r.request().method() === "POST",
+  15594 |         { timeout: 45000 },
+  15595 |       );
+  15596 |       await this.hideHelpChatWidgets();
+  15597 |       await rows.first().locator("a.k-grid-Delete").dispatchEvent("click");
+  15598 |       const confirmButton = this.page.locator(
+  15599 |         "div.showSweetAlert button.confirm",
+  15600 |       );
+  15601 |       await confirmButton.waitFor({ state: "visible", timeout: 15000 });
+  15602 |       await this.page.waitForTimeout(1000);
+  15603 |       await confirmButton.dispatchEvent("click");
+  15604 |       try {
+  15605 |         await responsePromise;
+  15606 |       } catch {
+  15607 |         console.log(
+  15608 |           `ℹ️ removeAll "${description}": delete POST not seen; stopping.`,
+  15609 |         );
+  15610 |         return;
+  15611 |       }
+  15612 |       await this.page.waitForTimeout(800);
+  15613 |     }
+  15614 |   }
+  15615 | 
+  15616 |   /** Best-effort delete used for cleanup (no-op when the row is absent). */
+  15617 |   async deleteCloseStoreIfPresent(description: string): Promise<void> {
+  15618 |     try {
+  15619 |       if (!(await this.isCloseStoreRowPresent(description))) return;
+  15620 |       await this.deleteCloseStoreByDescription(description);
+  15621 |     } catch (err: any) {
+  15622 |       console.log(
+  15623 |         `ℹ️ Close Store cleanup for "${description}" skipped: ${err?.message || err}`,
+  15624 |       );
+  15625 |     }
+  15626 |   }
+  15627 | 
+  15628 |   /** Parses the "S"/"D"/"A" result code from a Close Store API response. */
+  15629 |   private async parseCloseStoreResultCode(response: any): Promise<string> {
+  15630 |     const raw = await response.text();
+  15631 |     console.log(`\n📡 CloseStore API\nBody: ${raw}\n`);
+  15632 |     let body: any;
+  15633 |     try {
+  15634 |       body = JSON.parse(raw);
+  15635 |     } catch {
+> 15636 |       throw new Error(`❌ CloseStore response was not valid JSON: ${raw}`);
+        |             ^ Error: ❌ CloseStore response was not valid JSON: Bad Request
+  15637 |     }
+  15638 |     const inner = body?.d ?? body;
+  15639 |     let code: any = inner;
+  15640 |     if (typeof inner === "string") {
+  15641 |       try {
+  15642 |         code = JSON.parse(inner);
+  15643 |       } catch {
+  15644 |         code = inner;
+  15645 |       }
+  15646 |     }
+  15647 |     return String(code ?? "").trim();
+  15648 |   }
+  15649 | 
+  15650 |   /**
+  15651 |    * Parses the `OperationMessage` of a ValidateCloseStoreDetails response
+  15652 |    * (`data.d.Data.OperationMessage`): "A" = the date already has a holiday,
+  15653 |    * "O" = a Holiday Override exists for the date, "P" = proceed to save.
+  15654 |    */
+  15655 |   private async parseValidateOperationMessage(response: any): Promise<string> {
+  15656 |     const raw = await response.text();
+  15657 |     console.log(`\n📡 CloseStore Validate\nBody: ${raw}\n`);
+  15658 |     try {
+  15659 |       const body = JSON.parse(raw);
+  15660 |       return String(body?.d?.Data?.OperationMessage ?? "").trim();
+  15661 |     } catch {
+  15662 |       return "";
+  15663 |     }
+  15664 |   }
+  15665 | 
+  15666 |   /**
+  15667 |    * Drives the Close Store Save/Update flow as the app actually implements it
+  15668 |    * (CloseStore.js): clicking Save first POSTs WebAdmin/Svc/ValidateCloseStoreDetails
+  15669 |    * and ONLY fires the real /WebAdmin/SaveUpdateCloseStoreDetails save when that
+  15670 |    * validation passes. The validation outcomes:
+  15671 |    *   "A" → the date already has a holiday → NO save fires → returns {duplicate:true}.
+  15672 |    *   "O" → a Holiday Override exists → confirm the SweetAlert → save proceeds.
+  15673 |    *   "P" → proceed → save fires.
+  15674 |    * Waiting only on SaveUpdateCloseStoreDetails (the old behaviour) therefore timed
+  15675 |    * out whenever the picked date was already taken — the dominant Close Store
+  15676 |    * failure after test data accumulated on the shared tenant.
+  15677 |    */
+  15678 |   private async clickSaveAndResolveCloseStore(
+  15679 |     saveButton: Locator,
+  15680 |     fieldName: string,
+  15681 |   ): Promise<{ duplicate: boolean; code: string }> {
+  15682 |     const validatePromise = this.page.waitForResponse(
+  15683 |       (r) =>
+  15684 |         r.url().includes("ValidateCloseStoreDetails") &&
+  15685 |         r.request().method() === "POST",
+  15686 |       { timeout: 45000 },
+  15687 |     );
+  15688 |     const savePromise = this.page
+  15689 |       .waitForResponse(
+  15690 |         (r) =>
+  15691 |           r.url().includes("SaveUpdateCloseStoreDetails") &&
+  15692 |           r.request().method() === "POST",
+  15693 |         { timeout: 20000 },
+  15694 |       )
+  15695 |       .catch(() => null);
+  15696 |     await this.clickElement(this.page, saveButton, fieldName);
+  15697 |     let validateResp;
+  15698 |     try {
+  15699 |       validateResp = await validatePromise;
+  15700 |     } catch {
+  15701 |       throw new Error(
+  15702 |         "❌ Close Store validate API (POST ValidateCloseStoreDetails) was not triggered within 45s of clicking Save.",
+  15703 |       );
+  15704 |     }
+  15705 |     const vmsg = await this.parseValidateOperationMessage(validateResp);
+  15706 |     if (vmsg === "A") return { duplicate: true, code: "A" };
+  15707 |     if (vmsg === "O") {
+  15708 |       // A Holiday Override exists for the date — confirm the SweetAlert ("Yes")
+  15709 |       // so the save proceeds (mirrors UpdateAddDetails() in CloseStore.js).
+  15710 |       const confirmBtn = this.page.locator("div.showSweetAlert button.confirm");
+  15711 |       await confirmBtn
+  15712 |         .waitFor({ state: "visible", timeout: 10000 })
+  15713 |         .catch(() => {});
+  15714 |       await confirmBtn.dispatchEvent("click").catch(() => {});
+  15715 |     }
+  15716 |     const saveResp = await savePromise;
+  15717 |     if (!saveResp) {
+  15718 |       throw new Error(
+  15719 |         `❌ Close Store save API (POST SaveUpdateCloseStoreDetails) did not fire after validation (OperationMessage="${vmsg}").`,
+  15720 |       );
+  15721 |     }
+  15722 |     const code = await this.parseCloseStoreResultCode(saveResp);
+  15723 |     return { duplicate: false, code };
+  15724 |   }
+  15725 | 
+  15726 |   /** Polls for the Close Store toastr message text (auto-dismisses after ~4s). */
+  15727 |   async readCloseStoreToast(timeoutMs = 4000): Promise<string> {
+  15728 |     const deadline = Date.now() + timeoutMs;
+  15729 |     while (Date.now() < deadline) {
+  15730 |       const text = await this.page.evaluate(() => {
+  15731 |         const el = document.querySelector("#toast-container div.toast-message");
+  15732 |         return el ? (el.textContent || "").trim() : "";
+  15733 |       });
+  15734 |       if (text) return text;
+  15735 |       await this.page.waitForTimeout(150);
+  15736 |     }
+```

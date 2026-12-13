@@ -1,0 +1,271 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: makePaymentTestcases\Hana_T_CashPaymentTest.spec.ts >> Hana_T - Make Payment with Cash Payment Functionality Test
+- Location: tests\makePaymentTestcases\Hana_T_CashPaymentTest.spec.ts:64:1
+
+# Error details
+
+```
+Error: Failed to select shop name 'Automation Shop' from dropdown on phone order page. Error: ❌ 'Shopname dropdown field on phone order page' not visible after stability wait. Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f39e1]:
+  - generic [ref=f39e3]:
+    - generic [ref=f39e4]:
+      - link [ref=f39e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f39e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f39e10]:
+      - generic [ref=f39e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f39e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f39e16]
+        - generic [ref=f39e18]:
+          - textbox "Username" [ref=f39e20]
+          - textbox "Password" [ref=f39e22]
+          - generic [ref=f39e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f39e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f39e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f39e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f39e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f39e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f39e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f39e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f39e32]:
+        - img "Hana Software" [ref=f39e33]
+        - generic [ref=f39e34]:
+          - text: Need Help?
+          - paragraph [ref=f39e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f39e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f39e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+  - iframe [ref=f39e39]:
+    - button "Open chat" [ref=f41e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1545 |     this.choosefloristpopupresultcards = page.locator(
+  1546 |       "div#divflorist div.contact-box",
+  1547 |     );
+  1548 |     this.choosefloristpopupfloristname = page.locator("h3 strong");
+  1549 |     this.wireoutamountlabel = page.locator("div.wireoutAmt");
+  1550 |     this.wireoutamounttextbox = page.locator("input#wireoutAmount");
+  1551 | 
+  1552 |     this.subtotalamount = page.locator("#paymentSubTotalTxt");
+  1553 |     this.couponamount = page.locator("#paymentCouponCodeTxt");
+  1554 |     this.discountpercentagefield = page.locator("#paymentDiscPercTxt");
+  1555 |     this.discountamount = page.locator("#paymentDiscAmtTxt");
+  1556 |     this.deliveryfeeamount = page.locator("#paymentDelFeeTxt");
+  1557 |     this.relayfeeamount = page.locator("#paymentOnlyRelayTxt");
+  1558 |     this.taxamount = page.locator("#paymentTaxAmtTxt");
+  1559 |     this.grandtotalamount = page.locator("#paymentGrandTotalTxt");
+  1560 |     this.ponumbertextbox = page.locator("#paymentPONumber");
+  1561 |     this.paymenttermstextbox = page.locator("#paymentPaymentTerm");
+  1562 |     this.placeorderbutton = page.locator("button#btnPlaceOrder");
+  1563 | 
+  1564 |     this.orderconfirmationpopup = page.locator(
+  1565 |       "div#orderCfmModal .modal-content",
+  1566 |     );
+  1567 |     this.orderconfirmationpopupcancelbutton = page.getByRole("button", {
+  1568 |       name: "Cancel",
+  1569 |     });
+  1570 |     this.orderconfirmationpopupsubmitbutton = page.locator(
+  1571 |       "#btnFinalSubmitOrder",
+  1572 |     );
+  1573 | 
+  1574 |     this.orderconfirmationpopupsubtotal = page.locator(
+  1575 |       "//label[normalize-space()='Sub Total :']/following::div[1]",
+  1576 |     );
+  1577 |     this.orderconfirmationpopupdeliveryfee = page.locator(
+  1578 |       "//label[normalize-space()='Delivery Fee :']/following::div[1]",
+  1579 |     );
+  1580 |     this.orderconfirmationpopupsalestax = page.locator(
+  1581 |       "#orderCfmModal .modal-content",
+  1582 |     );
+  1583 |   }
+  1584 | 
+  1585 |   // Phone order page methods:
+  1586 | 
+  1587 |   /**
+  1588 |    * Verifies Phone Order Page Displayed on the page.
+  1589 |    */
+  1590 |   async verifyPhoneOrderPageDisplayed() {
+  1591 |     try {
+  1592 |       await this.phoneorderpageform.waitFor({
+  1593 |         state: "visible",
+  1594 |         timeout: 180000,
+  1595 |       });
+  1596 |       await this.verifyVisibility(
+  1597 |         this.phoneorderpageform,
+  1598 |         "Phone Order Page Section",
+  1599 |       );
+  1600 |     } catch (error: any) {
+  1601 |       throw new Error(
+  1602 |         `Phone Order Page Section did not appear within 180000ms - 3 minutes. Details: ${
+  1603 |           error?.message ?? error
+  1604 |         }`,
+  1605 |       );
+  1606 |     }
+  1607 |   }
+  1608 | 
+  1609 |   /**
+  1610 |    * Selects Shop Name Dropdown on the page.
+  1611 |    * @param shopname - Name value used for this action.
+  1612 |    */
+  1613 |   async selectShopNameDropdown(shopname: string) {
+  1614 |     const maxAttempts = 3;
+  1615 |     try {
+  1616 |       for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+  1617 |         try {
+  1618 |           await this.waitUntilStableAndVisible(
+  1619 |             this.shopnamedropdown,
+  1620 |             "Shopname dropdown field on phone order page",
+  1621 |             {
+  1622 |               stabilityTimeout: 30000,
+  1623 |               visibleTimeout: 30000,
+  1624 |               requireNetworkIdle: false,
+  1625 |             },
+  1626 |           );
+  1627 | 
+  1628 |           await this.selectDropdownByText(
+  1629 |             this.shopnamedropdown,
+  1630 |             shopname,
+  1631 |             "Shopname dropdown field on phone order page",
+  1632 |           );
+  1633 |           return;
+  1634 |         } catch (innerError: any) {
+  1635 |           if (attempt === maxAttempts) {
+  1636 |             throw innerError;
+  1637 |           }
+  1638 |           console.warn(
+  1639 |             `Attempt ${attempt} failed while selecting shop name '${shopname}'. Retrying...`,
+  1640 |           );
+  1641 |           await this.waitForPageToBeStable(15000);
+  1642 |         }
+  1643 |       }
+  1644 |     } catch (error: any) {
+> 1645 |       throw new Error(
+       |             ^ Error: Failed to select shop name 'Automation Shop' from dropdown on phone order page. Error: ❌ 'Shopname dropdown field on phone order page' not visible after stability wait. Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+  1646 |         `Failed to select shop name '${shopname}' from dropdown on phone order page. Error: ${error.message}`,
+  1647 |       );
+  1648 |     }
+  1649 |   }
+  1650 | 
+  1651 |   /**
+  1652 |    * Verifies Selected Shopname on the page.
+  1653 |    * @param shopname - Name value used for this action.
+  1654 |    */
+  1655 |   async verifySelectedShopname(shopname: string) {
+  1656 |     try {
+  1657 |       await this.verifyDropdownValue(
+  1658 |         this.shopnamedropdown,
+  1659 |         shopname,
+  1660 |         "Shopname dropdown field on phone order page",
+  1661 |       );
+  1662 |     } catch (error: any) {
+  1663 |       throw new Error(
+  1664 |         `Failed to verify selected shop name '${shopname}' on phone order page. Error: ${error.message}`,
+  1665 |       );
+  1666 |     }
+  1667 |   }
+  1668 | 
+  1669 |   /**
+  1670 |    * Selects Sales Person on the page.
+  1671 |    * @param salesperson - Input value used by this operation.
+  1672 |    */
+  1673 |   async selectSalesPerson(salesperson: string) {
+  1674 |     try {
+  1675 |       await this.selectDropdownByText(
+  1676 |         this.selectuserdropdown,
+  1677 |         salesperson,
+  1678 |         "Select User/Sales Person dropdown field on phone order page",
+  1679 |       );
+  1680 |     } catch (error: any) {
+  1681 |       throw new Error(
+  1682 |         `Failed to select sales person '${salesperson}' on phone order page. Error: ${error.message}`,
+  1683 |       );
+  1684 |     }
+  1685 |   }
+  1686 | 
+  1687 |   /**
+  1688 |    * Verifies Selected Sales Person on the page.
+  1689 |    * @param salesperson - Input value used by this operation.
+  1690 |    */
+  1691 |   async verifySelectedSalesPerson(salesperson: string) {
+  1692 |     try {
+  1693 |       await this.verifyDropdownValue(
+  1694 |         this.selectuserdropdown,
+  1695 |         salesperson,
+  1696 |         "Select User/Sales Person dropdown field on phone order page",
+  1697 |       );
+  1698 |     } catch (error: any) {
+  1699 |       throw new Error(
+  1700 |         `Failed to verify selected sales person '${salesperson}' on phone order page. Error: ${error.message}`,
+  1701 |       );
+  1702 |     }
+  1703 |   }
+  1704 | 
+  1705 |   /**
+  1706 |    * Clears selected value from Shop Name dropdown on the page.
+  1707 |    */
+  1708 |   async clearShopNameDropdownSelection() {
+  1709 |     try {
+  1710 |       await this.shopnamedropdown.waitFor({ state: "visible", timeout: 10000 });
+  1711 |       await this.shopnamedropdown.selectOption({ index: 0 });
+  1712 |       await this.shopnamedropdown.dispatchEvent("change");
+  1713 |     } catch (error: any) {
+  1714 |       throw new Error(
+  1715 |         `Failed to clear selected shop from Shop Name dropdown on phone order page. Error: ${error?.message ?? error}`,
+  1716 |       );
+  1717 |     }
+  1718 |   }
+  1719 | 
+  1720 |   /**
+  1721 |    * Clears selected value from Shop User dropdown on the page.
+  1722 |    */
+  1723 |   async clearShopUserDropdownSelection() {
+  1724 |     try {
+  1725 |       await this.selectuserdropdown.waitFor({
+  1726 |         state: "visible",
+  1727 |         timeout: 10000,
+  1728 |       });
+  1729 |       await this.selectuserdropdown.selectOption({ index: 0 });
+  1730 |       await this.selectuserdropdown.dispatchEvent("change");
+  1731 |     } catch (error: any) {
+  1732 |       throw new Error(
+  1733 |         `Failed to clear selected Shop User on phone order page. Error: ${error?.message ?? error}`,
+  1734 |       );
+  1735 |     }
+  1736 |   }
+  1737 | 
+  1738 |   /**
+  1739 |    * Verifies a validation message is displayed on the page.
+  1740 |    * @param message - Input value used by this operation.
+  1741 |    */
+  1742 |   /**
+  1743 |    * Non-throwing probe: returns true if the given validation/toast message is
+  1744 |    * visible within `timeoutMs`, else false. Used for gateway-dependent
+  1745 |    * assertions (e.g. Clearent tokenization) that must be marked BLOCKED rather
+```

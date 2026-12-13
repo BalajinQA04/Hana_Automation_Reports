@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3137_WebAdmin_Products_EditProduct_DeliveryMethodsTab_StorefrontPickUpReflectsToggle_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Delivery Methods Tab - Storefront Pick Up Option Reflects Toggle - Functionality >> Hana_T3137 | HANA-TC-3137 | Toggling Pick Up OFF removes Pick Up as a storefront checkout fulfilment option
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3137_WebAdmin_Products_EditProduct_DeliveryMethodsTab_StorefrontPickUpReflectsToggle_Functionality_Test.spec.ts:85:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  93  |           type: "note",
+  94  |           description:
+  95  |             "Validated on the real storefront (www.hanawebsites.com via the POS " +
+  96  |             "profile → website link). Uses a fresh self-cleaning product so the " +
+  97  |             "storefront reflects the Pick Up = OFF setting deterministically " +
+  98  |             "(no stale cache for a pre-existing product). Web Admin toggle half " +
+  99  |             "covered by HANA-TC-3138.",
+  100 |         },
+  101 |       );
+  102 |       const shopName = config.shopname;
+  103 |       let product: CreatedWebProduct;
+  104 | 
+  105 |       await openWebAdminProducts(shopName, "37286", "37287");
+  106 | 
+  107 |       await test.step("Precondition (added): create a fresh Web-published product and set its Delivery ON + Pick Up ON channels (starting state for the Disable case)", async () => {
+  108 |         product = await createWebProduct(webAdminProducts, {
+  109 |           label: "HANA-TC-3137 precondition",
+  110 |         });
+  111 |         await posPage.goto(POS_PRODUCTS_URL);
+  112 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  113 |         await webAdminProducts.searchWebProduct(product.productCode);
+  114 |         await webAdminProducts.verifyProductVisibleInGrid(product.productName);
+  115 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  116 |         await webAdminProducts.clickOnDeliveryMethodsTabOnProductEditPage();
+  117 |         await webAdminProducts.setDeliveryChannel(true);
+  118 |         await webAdminProducts.verifyDeliveryChannelState(true);
+  119 |         await webAdminProducts.setPickupChannel(true);
+  120 |         await webAdminProducts.verifyPickupChannelState(true);
+  121 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  122 |       });
+  123 | 
+  124 |       await test.step("AIO-37288 | Step 6: Click the edit (pencil) icon for the test product and open the Delivery Methods tab → Expected: Edit Product form / Delivery Methods tab is displayed", async () => {
+  125 |         await webAdminHome.clickOnProductsMenu();
+  126 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  127 |         await webAdminProducts.searchWebProduct(product.productCode);
+  128 |         await webAdminProducts.openProductForEditFromGrid(product.productName);
+  129 |         await webAdminProducts.verifyItemNameOnBasicDetailsTab(
+  130 |           product.productName,
+  131 |         );
+  132 |         await webAdminProducts.clickOnDeliveryMethodsTabOnProductEditPage();
+  133 |       });
+  134 | 
+  135 |       await test.step("AIO-37289 | Step 7: Note the current Pick Up toggle state (ON) before any change → Expected: current Pick Up state is noted as ON", async () => {
+  136 |         await webAdminProducts.verifyPickupChannelState(true);
+  137 |       });
+  138 | 
+  139 |       await test.step("AIO-37290 | Step 8: Click the Pick Up toggle to switch it OFF → Expected: Pick Up toggle switches to OFF (Delivery remains ON)", async () => {
+  140 |         await webAdminProducts.setPickupChannel(false);
+  141 |         await webAdminProducts.verifyPickupChannelState(false);
+  142 |         await webAdminProducts.verifyDeliveryChannelState(true);
+  143 |       });
+  144 | 
+  145 |       await test.step("AIO-37291 | Step 9: Click the Update button → Expected: Product is updated with Pick Up = OFF (no Pickup badge in the grid; Delivery badge remains)", async () => {
+  146 |         await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  147 |         await allure.attachment(
+  148 |           "AIO-37291 Update Product API response",
+  149 |           webAdminProducts.getLastUpdateProductApiResponse(),
+  150 |           "text/plain",
+  151 |         );
+  152 |         await webAdminHome.clickOnProductsMenu();
+  153 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  154 |         await webAdminProducts.searchWebProduct(product.productCode);
+  155 |         await webAdminProducts.verifyProductChannelBadgesInGrid(
+  156 |           product.productName,
+  157 |           { pickup: false, delivery: true },
+  158 |         );
+  159 |       });
+  160 | 
+  161 |       await test.step("AIO-37292/37293 (storefront): order the product and proceed to the checkout Recipient page → Expected: Pick Up is not offered (no Pick Up tab on the product page AND no 'Prefer to Pick-Up?' switch link on the Recipient page); Delivery is still offered", async () => {
+  162 |         await verifyPickupRemovedOnWebsite(product);
+  163 |       });
+  164 | 
+  165 |       await test.step("AIO-37293 | Step 12: Revert the Pick Up toggle back to ON and Update → Expected: Pick Up restored to its original (ON) state and saved", async () => {
+  166 |         await revertPickup(product, true);
+  167 |         await webAdminProducts.verifyProductChannelBadgesInGrid(
+  168 |           product.productName,
+  169 |           { pickup: true },
+  170 |         );
+  171 |       });
+  172 | 
+  173 |       await test.step("Cleanup (added): delete the test product", async () => {
+  174 |         await posPage.goto(POS_PRODUCTS_URL);
+  175 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  176 |         await deleteWebProduct(webAdminProducts, product);
+  177 |       });
+  178 |     },
+  179 |   );
+  180 | });
+  181 | 
+  182 | // ─────────────────────────────────────────────────────────────────────────────
+  183 | // Shared helpers (reference the module-level page objects assigned in beforeEach)
+  184 | // ─────────────────────────────────────────────────────────────────────────────
+  185 | 
+  186 | /** AIO steps 1-5: login → Web Admin → Products → select Automation Shop. */
+  187 | async function openWebAdminProducts(
+  188 |   shopName: string,
+  189 |   loginStepId: string,
+  190 |   shopStepId: string,
+  191 | ): Promise<void> {
+  192 |   await test.step(`AIO-${loginStepId} | Steps 1-2: Launch Hana POS and log in → Expected: Dashboard is displayed`, async () => {
+> 193 |     await posPage.goto(config.appUrl);
+      |                   ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  194 |     await loginPage.loginToHanaDashboard(
+  195 |       config.username,
+  196 |       config.password,
+  197 |       config.environment,
+  198 |       config.dashboardUrl,
+  199 |     );
+  200 |     await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  201 |   });
+  202 | 
+  203 |   await test.step(`AIO-${shopStepId} | Steps 3-5: Open Web Admin > Products and select '${shopName}' → Expected: Products list shows data for ${shopName}`, async () => {
+  204 |     await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  205 |     await hanaDashboardPage.verifySelectedShop(shopName);
+  206 |     await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  207 |     await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  208 |     await webAdminHome.clickOnProductsMenu();
+  209 |     await webAdminProducts.waitForPageToBeStableReadyState();
+  210 |     await webAdminProducts.verifyWebAdminProductsPageTitle("Products");
+  211 |     await webAdminProducts.verifyShopSelectedOnProductsPage(shopName);
+  212 |     await webAdminProducts.waitForPageToBeStableReadyState();
+  213 |     await webAdminProducts.verifyProductGridHasMultipleRows();
+  214 |   });
+  215 | }
+  216 | 
+  217 | /** Re-opens the product, sets the Pick Up channel to `enabled`, Updates and proves persistence. */
+  218 | async function revertPickup(
+  219 |   product: CreatedWebProduct,
+  220 |   enabled: boolean,
+  221 | ): Promise<void> {
+  222 |   await posPage.goto(POS_PRODUCTS_URL);
+  223 |   await webAdminProducts.waitForPageToBeStableReadyState();
+  224 |   await webAdminProducts.searchWebProduct(product.productCode);
+  225 |   await webAdminProducts.openProductForEditFromGrid(product.productName);
+  226 |   await webAdminProducts.clickOnDeliveryMethodsTabOnProductEditPage();
+  227 |   await webAdminProducts.setPickupChannel(enabled);
+  228 |   await webAdminProducts.verifyPickupChannelState(enabled);
+  229 |   await webAdminProducts.updateProductOnBasicDetailsTabAndCaptureApi();
+  230 |   await allure.attachment(
+  231 |     "Revert Pick Up - Update Product API response",
+  232 |     webAdminProducts.getLastUpdateProductApiResponse(),
+  233 |     "text/plain",
+  234 |   );
+  235 |   await webAdminHome.clickOnProductsMenu();
+  236 |   await webAdminProducts.waitForPageToBeStableReadyState();
+  237 |   await webAdminProducts.searchWebProduct(product.productCode);
+  238 | }
+  239 | 
+  240 | /**
+  241 |  * Opens the storefront (via the POS profile icon → website tab), searches the
+  242 |  * product by name, opens its product detail page, and asserts Pick Up is NOT
+  243 |  * offered while Delivery still is. The product page exposes a Pick Up tab
+  244 |  * (`li#PickupTab`) only when the product's Pick Up channel is ON; with Pick Up
+  245 |  * OFF it offers Delivery only. At checkout the "Prefer to Pick-Up?" switch link
+  246 |  * (span#lnkPreferPickUpText) is present only when Pick Up is also offered. NO
+  247 |  * POS order-entry contact — the validation is purely on the website.
+  248 |  */
+  249 | async function verifyPickupRemovedOnWebsite(
+  250 |   product: CreatedWebProduct,
+  251 | ): Promise<void> {
+  252 |   await posPage.goto(config.dashboardUrl);
+  253 |   await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  254 | 
+  255 |   const posBase = new playwrightBaseClass(posPage, test.info());
+  256 |   await hanaDashboardPage.hover_Over_ProfileIcon();
+  257 |   const websitePage: Page = await posBase.waitAndSwitchToNewTabEvent(() =>
+  258 |     hanaDashboardPage.click_WebsiteLink(),
+  259 |   );
+  260 | 
+  261 |   const homepage = new homePage(websitePage);
+  262 |   const searchresultpage = new searchResultPage(websitePage);
+  263 |   const productpage = new productPage(websitePage);
+  264 |   const addonspage = new addonsPage(websitePage);
+  265 |   const productsummarypage = new productSummaryPage(websitePage);
+  266 |   const checkoutpage = new checkoutPage(websitePage);
+  267 | 
+  268 |   await homepage.isShopLogoDisplayed();
+  269 |   await websitePage.waitForLoadState("domcontentloaded");
+  270 |   await homepage.enterSearchText(product.productName);
+  271 |   await homepage.clickSearchButton();
+  272 |   await searchresultpage.verifySearchResultPage();
+  273 |   await websitePage.waitForLoadState("domcontentloaded");
+  274 |   await searchresultpage.clickOnDisplayedProductName();
+  275 |   await websitePage.waitForLoadState("domcontentloaded");
+  276 | 
+  277 |   // Signal 1 — product page Pick Up tab. The PDP renders its detail (image,
+  278 |   // price, Delivery/Pickup tabs) asynchronously, and the storefront can lag a
+  279 |   // just-toggled Pick Up channel by a cache window — so poll the rendered tab
+  280 |   // state, reloading the PDP between attempts, until Pick Up is absent (or give
+  281 |   // up after several tries and assert). Delivery must remain present.
+  282 |   let pickupTabPresent = true;
+  283 |   for (let attempt = 1; attempt <= 4; attempt++) {
+  284 |     if (!(await productpage.isProductNameVisible())) {
+  285 |       await websitePage.reload({ waitUntil: "domcontentloaded" });
+  286 |     }
+  287 |     await productpage.verifyProductDetailSectionIsVisible();
+  288 |     pickupTabPresent = await productpage.isPickupTabDisplayed();
+  289 |     if (!pickupTabPresent) break;
+  290 |     await websitePage.waitForTimeout(4000);
+  291 |     await websitePage.reload({ waitUntil: "domcontentloaded" });
+  292 |   }
+  293 |   await productpage.verifyProductNameOnProductDetailsPage(product.productName);
+```

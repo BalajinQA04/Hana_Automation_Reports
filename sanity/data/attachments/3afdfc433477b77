@@ -1,0 +1,176 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\ContentManagementTestcases\BannerSlideTestcases\Hana_T2604_WebAdmin_BannerSlider_DeleteYesRemovesRow_Functionality_Test.spec.ts >> Web Admin - Content Management - Banner Slider - Delete Yes removes row >> Hana_T2604_BannerSlider_DeleteYesRemovesRow - clicking Yes deletes the row and shows the delete success toast
+- Location: tests\webadmin\webadminSettingsTestcases\ContentManagementTestcases\BannerSlideTestcases\Hana_T2604_WebAdmin_BannerSlider_DeleteYesRemovesRow_Functionality_Test.spec.ts:55:3
+
+# Error details
+
+```
+TimeoutError: page.goto: Timeout 60000ms exceeded.
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - link [ref=e6] [cursor=pointer]:
+      - /url: https://www.hanafloristpos.com/
+    - link "Shop at Marketplace" [ref=e9] [cursor=pointer]:
+      - /url: https://www.snapblooms.com/
+  - generic [ref=e10]:
+    - generic [ref=e13]:
+      - heading "Welcome to HANA Florist POS" [level=3] [ref=e15]
+      - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=e16]
+      - generic [ref=e18]:
+        - textbox "Username" [ref=e20]
+        - textbox "Password" [ref=e22]
+        - generic [ref=e24]:
+          - text: By clicking Login, you agree to our
+          - link "Terms And Conditions" [ref=e25] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/terms-of-use/
+          - text: of Service and Privacy Policy
+        - button "Login" [ref=e26] [cursor=pointer]
+        - link "Forgot UserName?" [ref=e27] [cursor=pointer]:
+          - /url: /Account/ForgotUserName
+        - link "Forgot password?" [ref=e28] [cursor=pointer]:
+          - /url: /Account/ForgotPassword
+        - paragraph [ref=e29]: Not signed up yet? Join Hana Florist POS
+        - link "Learn More" [ref=e30] [cursor=pointer]:
+          - /url: https://www.hanafloristpos.com/
+      - paragraph [ref=e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+    - generic [ref=e32]:
+      - img "Hana Software" [ref=e33]
+      - generic [ref=e34]:
+        - text: Need Help?
+        - paragraph [ref=e35]:
+          - text: For assistance with activation, setup, or login issues, call us at
+          - link "503-445-3059" [ref=e36] [cursor=pointer]:
+            - /url: tel:503-445-3059
+          - text: or email
+          - link "support@hanasoftware.com" [ref=e37] [cursor=pointer]:
+            - /url: mailto:support@hanasoftware.com
+          - text: .
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect, BrowserContext, Page } from "@playwright/test";
+  2   | import { allure } from "allure-playwright";
+  3   | import { LoginPage } from "../../../../../pageObjects_HanaPOS/loginPage";
+  4   | import { HanaDashboardPage } from "../../../../../pageObjects_HanaPOS/hanaDashboardPage";
+  5   | import { webadminBannerSliderPage } from "../../../../../pageObjects_HanaPOS/webadminBannerSliderPage";
+  6   | import { TestConfig } from "../../../../../testConfig";
+  7   | import { DataProvider } from "../../../../../utilities/dataprovider";
+  8   | 
+  9   | /**
+  10  |  * HANA-TC-2604 — Banner Slider - Delete - Clicking Yes on the delete confirmation
+  11  |  * deletes the row and shows a success toast.
+  12  |  *
+  13  |  * Creates a probe banner, deletes it (Delete → Yes), asserts the success toast
+  14  |  * ("Feature Item delted successfully!" — typo "delted", BS-BUG-03) and that the
+  15  |  * row is gone (immediately and after a hard reload).
+  16  |  *
+  17  |  * Author: Balaji N
+  18  |  */
+  19  | 
+  20  | let testData: any;
+  21  | let config: TestConfig;
+  22  | let context: BrowserContext;
+  23  | let posPage: Page;
+  24  | let loginPage: LoginPage;
+  25  | let dashboard: HanaDashboardPage;
+  26  | let bannerSlider: webadminBannerSliderPage;
+  27  | 
+  28  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_bannerslider", "@webadmin_settings"];
+  29  | 
+  30  | test.describe("Web Admin - Content Management - Banner Slider - Delete Yes removes row", () => {
+  31  |   test.describe.configure({ mode: "serial", retries: 1 });
+  32  | 
+  33  |   test.beforeAll(() => {
+  34  |     testData = DataProvider.getTestDataFromJson("testData/webadminBannerSliderTestData.json");
+  35  |   });
+  36  | 
+  37  |   test.beforeEach(async ({ browser }) => {
+  38  |     config = new TestConfig();
+  39  |     context = await browser.newContext();
+  40  |     posPage = await context.newPage();
+  41  |     loginPage = new LoginPage(posPage);
+  42  |     dashboard = new HanaDashboardPage(posPage);
+  43  |     bannerSlider = new webadminBannerSliderPage(posPage);
+  44  |     await allure.feature("Web Admin - Settings - Content Management - Banner Slider");
+  45  |     await allure.story("Banner Slider - Delete Yes removes the row + success toast");
+  46  |   });
+  47  | 
+  48  |   test.afterEach(async () => {
+  49  |     if (context) {
+  50  |       await context.close();
+  51  |       context = undefined as any;
+  52  |     }
+  53  |   });
+  54  | 
+  55  |   test(
+  56  |     "Hana_T2604_BannerSlider_DeleteYesRemovesRow - clicking Yes deletes the row and shows the delete success toast",
+  57  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  58  |     async () => {
+  59  |       test.setTimeout(300000);
+  60  |       const title = testData.delete.yesDeleteTitle;
+  61  | 
+  62  |       try {
+  63  |         await test.step("Test Step - 1 & 2: Launch Hana-POS and log in as automationshop", async () => {
+> 64  |           await posPage.goto(config.appUrl);
+      |                         ^ TimeoutError: page.goto: Timeout 60000ms exceeded.
+  65  |           await loginPage.loginToHanaDashboard(
+  66  |             config.username,
+  67  |             config.password,
+  68  |             config.environment,
+  69  |             config.dashboardUrl,
+  70  |           );
+  71  |           await dashboard.verifyHomeIconIsDisplayed();
+  72  |         });
+  73  | 
+  74  |         await test.step("Test Step - 3 & 4: Navigate and create a disposable 'xx' probe banner (Active ON)", async () => {
+  75  |           await bannerSlider.navigateToBannerSlider(config.appUrl);
+  76  |           await bannerSlider.verifyBannerGridHasRows();
+  77  |           await bannerSlider.deleteBannersByTitle(title);
+  78  |           await bannerSlider.createBannerViaModal({ title, active: true });
+  79  |           await bannerSlider.reloadAndSelectShop(testData.shopname);
+  80  |           expect(await bannerSlider.countBannerRowsByTitle(title), "Probe should exist before delete").toBe(1);
+  81  |         });
+  82  | 
+  83  |         await test.step("Test Step - 5 & 6: Delete the probe → Yes → success toast fires and the row is removed", async () => {
+  84  |           await bannerSlider.openDeleteConfirmDialog(title);
+  85  |           const toast = await bannerSlider.confirmDeleteYesAndReadToast();
+  86  |           expect(toast.title, "Delete success toast should match the live value").toBe(
+  87  |             testData.delete.deleteToastTitle,
+  88  |           );
+  89  |           expect(
+  90  |             await bannerSlider.countBannerRowsByTitle(title),
+  91  |             "The row should be removed from the grid after Yes",
+  92  |           ).toBe(0);
+  93  |         });
+  94  | 
+  95  |         await test.step("Test Step - 7: Hard-reload - the row is gone (delete persisted)", async () => {
+  96  |           await bannerSlider.reloadAndSelectShop(testData.shopname);
+  97  |           await bannerSlider.verifyBannerNotPresent(title);
+  98  |         });
+  99  |       } finally {
+  100 |         await test.step("Cleanup: remove any residual probe", async () => {
+  101 |           await bannerSlider.deleteBannersByTitle(title).catch(() => {});
+  102 |         });
+  103 |       }
+  104 |     },
+  105 |   );
+  106 | });
+  107 | 
+```

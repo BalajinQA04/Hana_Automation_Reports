@@ -1,0 +1,232 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3390_Recent_Orders_Make_Payment_Check_Payment_Functionality.spec.ts >> Hana_T3390 | HANA-TC-3390 | Recent Orders -> Make Payment -> Check payment - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3390_Recent_Orders_Make_Payment_Check_Payment_Functionality.spec.ts:59:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { phoneOrderPage } from "../../pageObjects_HanaPOS/phoneOrderPage";
+  5   | import { orderConfirmationPage } from "../../pageObjects_HanaPOS/orderConfirmationPage";
+  6   | import { recentOrdersPage } from "../../pageObjects_HanaPOS/recentOrdersPage";
+  7   | import { TestConfig } from "../../testConfig";
+  8   | import { DataProvider } from "../../utilities/dataprovider";
+  9   | import { playwrightBaseClass } from "../../utilities/playwrightBaseClass";
+  10  | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  11  | import { allure } from "allure-playwright";
+  12  | 
+  13  | // AIO flags this manual/disposable-order-only (processes a real payment);
+  14  | // automated safely by creating a fresh disposable IHA order and paying only that
+  15  | // throwaway order by Check (no card charge / merchant key).
+  16  | let testData: any;
+  17  | let orderData: any;
+  18  | let config: TestConfig;
+  19  | let loginPage: LoginPage;
+  20  | let hanadashboardpage: HanaDashboardPage;
+  21  | let phoneorderpage: phoneOrderPage;
+  22  | let orderconfirmationpage: orderConfirmationPage;
+  23  | let RecentOrdersPage: recentOrdersPage;
+  24  | let playwrightbase: playwrightBaseClass;
+  25  | 
+  26  | let deliverydate: string;
+  27  | let invoicenumber = "";
+  28  | 
+  29  | const recipientFirstName = generateRandomTestData.getFirstName();
+  30  | const recipientLastName = generateRandomTestData.getlastName();
+  31  | const recipientPhoneNumber1 = generateRandomTestData.getPhoneNumber();
+  32  | const recipientPhoneNumber2 = generateRandomTestData.getPhoneNumber();
+  33  | 
+  34  | test.beforeAll(() => {
+  35  |   testData = DataProvider.getTestDataFromJson(
+  36  |     "testData/recentOrdersTestData.json"
+  37  |   );
+  38  |   orderData = DataProvider.getTestDataFromJson(
+  39  |     "testData/makePaymentTestData.json"
+  40  |   );
+  41  | });
+  42  | 
+  43  | test.beforeEach(async ({ page }) => {
+  44  |   config = new TestConfig();
+  45  |   loginPage = new LoginPage(page);
+  46  |   hanadashboardpage = new HanaDashboardPage(page);
+  47  |   phoneorderpage = new phoneOrderPage(page);
+  48  |   orderconfirmationpage = new orderConfirmationPage(page);
+  49  |   RecentOrdersPage = new recentOrdersPage(page);
+  50  |   playwrightbase = new playwrightBaseClass(page);
+  51  |   await allure.feature("Recent Orders -> Action Menu");
+  52  |   await allure.story("Make Payment - Check payment - Functionality");
+  53  | });
+  54  | 
+  55  | test.afterEach(async ({ context }) => {
+  56  |   await context.close();
+  57  | });
+  58  | 
+  59  | test(
+  60  |   "Hana_T3390 | HANA-TC-3390 | Recent Orders -> Make Payment -> Check payment - Functionality",
+  61  |   {
+  62  |     tag: ["@regression", "@sanity", "@allorders", "@recentorders", "@actionmenu", "@makepayment"],
+  63  |   },
+  64  |   async ({ page }) => {
+  65  |     test.info().annotations.push(
+  66  |       { type: "manual-case", description: "HANA-TC-3390" },
+  67  |       { type: "traceability", description: "AIO-38647..AIO-38655" },
+  68  |       {
+  69  |         type: "environment-note",
+  70  |         description:
+  71  |           "AIO marks this manual/disposable-order-only; automated safely on a fresh disposable IHA order paid via Check.",
+  72  |       }
+  73  |     );
+  74  | 
+  75  |     const paymentType = orderData.paymentmethodcheck; // "Check"
+  76  |     const check = orderData.checkpayment; // { bankName, nameOnCheck, checkNumber }
+  77  |     let totalDue = "";
+  78  |     let amount = "";
+  79  | 
+  80  |     // AIO-38648 | Step 2: Launch Hana POS
+  81  |     await test.step("AIO-38648 | Step 2: Launch the Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 82  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  83  |       await loginPage.loginPageIsDisplayed();
+  84  |     });
+  85  | 
+  86  |     // AIO-38649 | Step 3: Login
+  87  |     await test.step("AIO-38649 | Step 3: Enter username/password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  88  |       await loginPage.loginToHanaDashboard(
+  89  |         config.username,
+  90  |         config.password,
+  91  |         config.environment,
+  92  |         config.dashboardUrl
+  93  |       );
+  94  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  95  |     });
+  96  | 
+  97  |     // AIO-38647 | Step 1 (precondition): prepare a disposable test order
+  98  |     await test.step("AIO-38647 | Step 1: Prepare a disposable test order (create a fresh Invoice/House Account order with an outstanding balance) → Expected: A disposable test order is prepared for the test", async () => {
+  99  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  100 |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  101 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  102 |       await hanadashboardpage.clickOnOrderEntryButton();
+  103 |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  104 |       await phoneorderpage.selectShopNameDropdown(orderData.shopname);
+  105 |       await phoneorderpage.selectSalesPerson(orderData.salesperson);
+  106 |       await phoneorderpage.clickOnDeliveryTab();
+  107 |       await phoneorderpage.searchAndSelectCustomer(orderData.customername);
+  108 |       await phoneorderpage.verifyCustomerFirstnameTextboxValue(
+  109 |         orderData.customerfirstname
+  110 |       );
+  111 |       await phoneorderpage.setRecipientFirstName(recipientFirstName);
+  112 |       await phoneorderpage.setRecipientLastName(recipientLastName);
+  113 |       await phoneorderpage.searchRecipientAddress1AndSelectAutosuggestion(
+  114 |         orderData.recipientaddress01.recipientfulladdress
+  115 |       );
+  116 |       await phoneorderpage.setRecipientAddress2TextboxValue(
+  117 |         generateRandomTestData.getRandomAddress()
+  118 |       );
+  119 |       await phoneorderpage.setRecipientPhone1TextboxValue(recipientPhoneNumber1);
+  120 |       await phoneorderpage.setRecipientPhone2TextboxValue(recipientPhoneNumber2);
+  121 |       await phoneorderpage.selectRecipientCountryDropdown(
+  122 |         orderData.recipientcountry
+  123 |       );
+  124 |       await phoneorderpage.selectRecipientLocationDropdown(
+  125 |         orderData.recipientlocation
+  126 |       );
+  127 |       await phoneorderpage.selectRecipientZoneDropdown(orderData.recipientzone);
+  128 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  129 |         orderData.recipientdeliveryontime
+  130 |       );
+  131 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  132 |       deliverydate = playwrightbase.getCurrentDateInAST();
+  133 |       await phoneorderpage.verifyRecipientDeliveryDateTextboxValue(deliverydate);
+  134 |       await phoneorderpage.selectOccasionDropdown(orderData.occasion);
+  135 |       await phoneorderpage.setCardMessage(orderData.cardmessage);
+  136 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  137 |         orderData.itemcode1,
+  138 |         orderData.itemdescription1
+  139 |       );
+  140 |       await phoneorderpage.verifyItemPrice1TextboxValue(orderData.itemprice1);
+  141 |       await phoneorderpage.selectPaymentMethod(orderData.paymentmethodIHA);
+  142 |       await phoneorderpage.verifySelectedPaymentMethod(
+  143 |         orderData.paymentmethodIHA
+  144 |       );
+  145 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  146 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  147 |       await phoneorderpage.clickOnOrderConfirmationPopupCancelButton();
+  148 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  149 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  150 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  151 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  152 |       invoicenumber = await orderconfirmationpage.getInvoiceNumber();
+  153 |       expect(invoicenumber, "A disposable test order should exist").toMatch(
+  154 |         /\d{6,}/
+  155 |       );
+  156 |     });
+  157 | 
+  158 |     // AIO-38650 | Step 4: Orders -> Recent Orders
+  159 |     await test.step("AIO-38650 | Step 4: Hover on Orders and select Recent Orders → Expected: The Recent Orders (All Orders) page is displayed", async () => {
+  160 |       await hanadashboardpage.clickOrdersMenu();
+  161 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  162 |     });
+  163 | 
+  164 |     // AIO-38651 | Step 5: Select shop / locate the disposable order
+  165 |     await test.step(`AIO-38651 | Step 5: Locate the disposable order ${invoicenumber} for shop "${config.shopname}" → Expected: Orders for the selected shop are listed in the grid`, async () => {
+  166 |       await RecentOrdersPage.globalSearchAnyOrder(invoicenumber);
+  167 |       expect(
+  168 |         await RecentOrdersPage.verifyRecentOrderInvoiceNumber(),
+  169 |         `Recent Orders should list the disposable order ${invoicenumber}`
+  170 |       ).toHaveText(invoicenumber);
+  171 |     });
+  172 | 
+  173 |     // AIO-38652 | Step 6: Action menu -> Make Payment
+  174 |     await test.step(`AIO-38652 | Step 6: Click the Action (bars) icon and click "Make Payment" → Expected: The Customer Details window opens on the "${testData.filter.makePaymentTabLabel}" tab showing the Total Due and a Payment Type dropdown`, async () => {
+  175 |       await RecentOrdersPage.clickActionMenuForTheInvoiceNumber(invoicenumber);
+  176 |       await RecentOrdersPage.verifyOrderActionMenuOpened();
+  177 |       await RecentOrdersPage.clickMakePaymentOnActionMenu();
+  178 |       await RecentOrdersPage.verifyMakePaymentWindowDisplayed(
+  179 |         testData.filter.makePaymentTabLabel,
+  180 |         testData.filter.makePaymentMarkers,
+  181 |         testData.filter.makePaymentSubmitLabel,
+  182 |         testData.filter.makePaymentCancelLabel,
+```

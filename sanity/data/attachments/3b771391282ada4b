@@ -1,0 +1,211 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T86_Walkins_Setting_Add_New_Registry_Functionality.spec.ts >> Hana_T86_Walkins_Setting_Add_New_Registry_Functionality | OLD-TC-86 | Cash and Carry Page - Walkins setting - Add New Cash Registery - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T86_Walkins_Setting_Add_New_Registry_Functionality.spec.ts:45:1
+
+# Error details
+
+```
+Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+Call log:
+  - navigating to "https://hanafloralpos3.com/Account/Login", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e6]:
+    - heading "This site can’t be reached" [level=1] [ref=e7]
+    - paragraph [ref=e8]:
+      - strong [ref=e9]: hanafloralpos3.com
+      - text: took too long to respond.
+    - generic [ref=e10]:
+      - paragraph [ref=e11]: "Try:"
+      - list [ref=e12]:
+        - listitem [ref=e13]: Checking the connection
+        - listitem [ref=e14]:
+          - link "Checking the proxy and the firewall" [ref=e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=e16]:
+          - link "Running Windows Network Diagnostics" [ref=e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=e18]: ERR_TIMED_OUT
+  - generic [ref=e19]:
+    - button "Reload" [ref=e21] [cursor=pointer]
+    - button "Details" [ref=e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1   | import { test } from "@playwright/test";
+  2   | import { LoginPage } from "../../pageObjects_HanaPOS/loginPage";
+  3   | import { HanaDashboardPage } from "../../pageObjects_HanaPOS/hanaDashboardPage";
+  4   | import { CashAndCarryPage } from "../../pageObjects_HanaPOS/cashAndCarryPage";
+  5   | import { TestConfig } from "../../testConfig";
+  6   | import { DataProvider } from "../../utilities/dataprovider";
+  7   | import { allure } from "allure-playwright";
+  8   | import { generateRandomTestData } from "../../utilities/generateRandomTestData";
+  9   | 
+  10  | let testData: any;
+  11  | let caseData: any;
+  12  | let config: TestConfig;
+  13  | let loginPage: LoginPage;
+  14  | let hanadashboardpage: HanaDashboardPage;
+  15  | let cashAndCarryPage: CashAndCarryPage;
+  16  | 
+  17  | // Unique-per-run Clerk ID so the live tenant doesn't reject the save on
+  18  | // duplicate-key. Hana's `#txtClerkID` enforces `maxlength=5`, so the
+  19  | // random range stays within 5 digits and well above the seed IDs (1..8).
+  20  | const uniqueClerkId = String(90000 + Math.floor(Math.random() * 9999));
+  21  | let savedModel: string;
+  22  | 
+  23  | test.beforeAll(() => {
+  24  |   testData = DataProvider.getTestDataFromJson(
+  25  |     "testData/cashAndCarryTestData.json"
+  26  |   );
+  27  |   caseData = testData.t86_addNewCashRegistryFunctionality;
+  28  | });
+  29  | 
+  30  | test.beforeEach(async ({ page }) => {
+  31  |   config = new TestConfig();
+  32  |   loginPage = new LoginPage(page);
+  33  |   hanadashboardpage = new HanaDashboardPage(page);
+  34  |   cashAndCarryPage = new CashAndCarryPage(page);
+  35  |   await allure.feature("Cash & Carry Orders");
+  36  |   await allure.story(
+  37  |     "Cash and Carry Page - WalkIns Settings - Add New Cash Registry - Functionality"
+  38  |   );
+  39  | });
+  40  | 
+  41  | test.afterEach(async ({ context }) => {
+  42  |   await context.close();
+  43  | });
+  44  | 
+  45  | test(
+  46  |   "Hana_T86_Walkins_Setting_Add_New_Registry_Functionality | OLD-TC-86 | Cash and Carry Page - Walkins setting - Add New Cash Registery - Functionality",
+  47  |   { tag: ["@regression", "@cashandcarryorder", "@sanity"] },
+  48  |   async ({ page }) => {
+  49  |     test.info().annotations.push(
+  50  |       { type: "manual-case", description: "OLD-TC-86" },
+  51  |       { type: "traceability", description: "AIO-865..AIO-882" },
+  52  |       {
+  53  |         type: "manual-only",
+  54  |         description:
+  55  |           "AIO-875 sub-expectations 3 + 4 ('Cash Draw code should be removed' / 'Printer Cut code should be removed' when Manufacturer changes) are NOT honored by the current Hana build. MCP-verified live: changing Manufacturer Axiohm → Bixolon resets the Model dropdown to '--Select--' but the Cash Draw Code and Printer Cut Code textboxes retain the prior Axiohm values. Only the Manufacturer-updated + Model-cleared clauses are automatable; the two stale-value clauses are tracked manual-only until either the build is fixed or the AIO wording is revised.",
+  56  |       }
+  57  |     );
+  58  | 
+  59  |     // AIO-865 | Step 1: Launch Hana POS application
+  60  |     await test.step("AIO-865 | Step 1: Launch Hana POS application → Expected: Hana POS Login page is displayed", async () => {
+> 61  |       await page.goto(config.appUrl);
+      |                  ^ Error: page.goto: net::ERR_TIMED_OUT at https://hanafloralpos3.com/Account/Login
+  62  |       await loginPage.loginPageIsDisplayed();
+  63  |     });
+  64  | 
+  65  |     // AIO-866 | Step 2: Login → Dashboard
+  66  |     await test.step("AIO-866 | Step 2: Enter username and password and click Login → Expected: Hana Dashboard page is displayed", async () => {
+  67  |       await loginPage.loginToHanaDashboard(
+  68  |         config.username,
+  69  |         config.password,
+  70  |         config.environment,
+  71  |         config.dashboardUrl
+  72  |       );
+  73  |       await hanadashboardpage.verifyHomeIconIsDisplayed();
+  74  |     });
+  75  | 
+  76  |     // AIO-867 | Step 3: +New Order → Cash & Carry
+  77  |     await test.step("AIO-867 | Step 3: Mouse hover +New Order and click Cash & Carry → Expected: Cash and Carry page is displayed", async () => {
+  78  |       await hanadashboardpage.selectShopOnHanaDashboard(config.shopname);
+  79  |       await hanadashboardpage.verifySelectedShop(config.shopname);
+  80  |       await hanadashboardpage.mouseHover_NewOrderButton();
+  81  |       await hanadashboardpage.click_CashAndCarryButton();
+  82  |       await cashAndCarryPage.verifyCashAndCarryPageDisplayed();
+  83  |     });
+  84  | 
+  85  |     // AIO-868 | Step 4: Click WalkIns Settings icon → popup
+  86  |     await test.step("AIO-868 | Step 4: Click the WalkIns Settings icon → Expected: WalkIns Settings popup is displayed", async () => {
+  87  |       await cashAndCarryPage.clickWalkInsSettingsIcon();
+  88  |       await cashAndCarryPage.verifyWalkInsSettingsPopupDisplayed();
+  89  |       await cashAndCarryPage.selectShopOnWalkInsSettingsPopup(config.shopname);
+  90  |     });
+  91  | 
+  92  |     // AIO-869 | Step 5: Click Add New → Add-New form
+  93  |     await test.step("AIO-869 | Step 5: Click the Add New button → Expected: WalkIns Settings Add-New form is displayed", async () => {
+  94  |       await cashAndCarryPage.clickAddNewOnWalkInsSettings();
+  95  |       await cashAndCarryPage.verifyWalkInsSettingsPopupDisplayed();
+  96  |     });
+  97  | 
+  98  |     // AIO-870 | Step 6: Enter Clerk ID + Description + Printer Name
+  99  |     //   Expected: Entered values reflected in the respective fields
+  100 |     await test.step(`AIO-870 | Step 6: Enter Clerk ID="${uniqueClerkId}", Clerk Description="${caseData.clerkDescription}", Printer Name="${caseData.printerName}" → Expected: Entered values displayed in their textboxes`, async () => {
+  101 |       await cashAndCarryPage.setClerkIdOnAddNewWalkIns(uniqueClerkId);
+  102 |       await cashAndCarryPage.verifyClerkIdValueOnAddNewWalkIns(uniqueClerkId);
+  103 |       await cashAndCarryPage.setClerkDescriptionOnAddNewWalkIns(
+  104 |         caseData.clerkDescription
+  105 |       );
+  106 |       await cashAndCarryPage.verifyClerkDescriptionValueOnAddNewWalkIns(
+  107 |         caseData.clerkDescription
+  108 |       );
+  109 |       await cashAndCarryPage.setPrinterNameOnAddNewWalkIns(caseData.printerName);
+  110 |       await cashAndCarryPage.verifyPrinterNameValueOnAddNewWalkIns(
+  111 |         caseData.printerName
+  112 |       );
+  113 |     });
+  114 | 
+  115 |     // AIO-871 | Step 7: Select Manufacturer
+  116 |     //   Expected: Selected manufacturer reflected in dropdown
+  117 |     await test.step(`AIO-871 | Step 7: Select Manufacturer="${caseData.manufacturer1}" → Expected: Selected value displayed under Manufacturer dropdown`, async () => {
+  118 |       await cashAndCarryPage.selectManufacturerOnAddNewWalkIns(
+  119 |         caseData.manufacturer1
+  120 |       );
+  121 |       await cashAndCarryPage.verifySelectedManufacturerOnAddNewWalkIns(
+  122 |         caseData.manufacturer1
+  123 |       );
+  124 |     });
+  125 | 
+  126 |     // AIO-872 | Step 8: Select Model
+  127 |     //   Expected: Selected model reflected
+  128 |     await test.step(`AIO-872 | Step 8: Select Model="${caseData.model1}" → Expected: Selected Model displayed under the Model dropdown`, async () => {
+  129 |       await cashAndCarryPage.selectModelOnAddNewWalkIns(caseData.model1);
+  130 |       await cashAndCarryPage.verifySelectedModelOnAddNewWalkIns(caseData.model1);
+  131 |       savedModel = caseData.model1;
+  132 |     });
+  133 | 
+  134 |     // AIO-873 | Step 9: Verify Cash Draw Code auto-populated
+  135 |     await test.step("AIO-873 | Step 9: Verify Cash Draw Code is auto-populated → Expected: Cash Draw Code field has a non-empty value after Model selection", async () => {
+  136 |       await cashAndCarryPage.verifyCashDrawCodeIsPopulatedOnAddNewWalkIns();
+  137 |     });
+  138 | 
+  139 |     // AIO-874 | Step 10: Verify Printer Cut Code auto-populated
+  140 |     await test.step("AIO-874 | Step 10: Verify Printer Cut Code is auto-populated → Expected: Printer Cut Code field has a non-empty value after Model selection", async () => {
+  141 |       await cashAndCarryPage.verifyPrinterCutCodeIsPopulatedOnAddNewWalkIns();
+  142 |     });
+  143 | 
+  144 |     // AIO-875 | Step 11: Change Manufacturer to another value
+  145 |     //   Expected (4 clauses): Updated Manufacturer + Model cleared +
+  146 |     //   Cash Draw Code cleared + Printer Cut Code cleared.
+  147 |     //   App-deviation note (manual-only annotation in header): the
+  148 |     //   current Hana build resets Manufacturer + Model but does NOT
+  149 |     //   reset Cash Draw Code / Printer Cut Code. Per framework rule
+  150 |     //   "every action's expected must have a verify*", ALL four
+  151 |     //   sub-clauses are asserted here — the latter two will fail on
+  152 |     //   the current build, correctly surfacing the regression. Logged
+  153 |     //   in bug-report-automation-findings/AutomationFindings.xlsx.
+  154 |     await test.step(`AIO-875 | Step 11: Change Manufacturer to "${caseData.manufacturer2}" → Expected: Updated Manufacturer + Model cleared + Cash Draw Code cleared + Printer Cut Code cleared (last two surface the build deviation)`, async () => {
+  155 |       await cashAndCarryPage.selectManufacturerOnAddNewWalkIns(
+  156 |         caseData.manufacturer2
+  157 |       );
+  158 |       await cashAndCarryPage.verifySelectedManufacturerOnAddNewWalkIns(
+  159 |         caseData.manufacturer2
+  160 |       );
+  161 |       await cashAndCarryPage.verifyModelDropdownIsClearedOnAddNewWalkIns();
+```
