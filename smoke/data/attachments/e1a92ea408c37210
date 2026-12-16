@@ -1,0 +1,225 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1685.spec.ts >> All Orders View-> Today Non Deliveries View
+- Location: tests\recentOrdersTestcases\Hana_T1685.spec.ts:58:1
+
+# Error details
+
+```
+Error: Error selecting shop from dropdown: Error: ❌ Failed to select 'Automation Shop' in 'Shop Dropdown in Delivery Confirmation Popup' dropdown.
+Reason: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+Available options: [All, Automation Shop, Canada Shop Automation, Manual hanapos Canada, sisterchicks flowers and gifts]
+```
+
+# Test source
+
+```ts
+  94  |     this.drivernamedropdown = page.locator("select.ddlDriverCodeNew");
+  95  |     this.deliverydatetimepicker = page.locator("input.txtDeliverDateTimeNew");
+  96  |     this.deliverynotetextbox = page.locator("input.txtDeliveryNotesNew");
+  97  |     this.confirmselecteddeliveriesbutton = page.locator("button#btnSaveNew");
+  98  |     this.confirmationpopupcloseicon = page.locator(
+  99  |       "div#DeliveryConfirmationModalNew i.close",
+  100 |     );
+  101 | 
+  102 |     // --- HANA-TC-3451..3474 controls ---
+  103 |     const modal = "div#DeliveryConfirmationModalNew";
+  104 |     this.modaltitle = page.locator(`${modal} .modal-title`);
+  105 |     this.modalcloseicon = page.locator(`${modal} i.close`);
+  106 |     this.statusfilterdropdown = page.locator("#ddlConfirmationStatus");
+  107 |     this.driverfilterdropdown = page.locator("#ddlDriverNew");
+  108 |     this.filterbydropdown = page.locator("#ddlFilter");
+  109 |     this.containssearchtextbox = page.locator("input#txtGridRecipient");
+  110 |     this.sortdropdown = page.locator("#ddlSort");
+  111 |     this.sortdirectiontoggle = page.locator("a#SortOrder");
+  112 |     this.sorticon = page.locator("i#Sorticon");
+  113 |     this.manuallyadddeliveriesbutton = page.locator("a#btnaddinvoiceclick");
+  114 |     this.deliveriesgrid = page.locator("#gvDeliveryDataNew");
+  115 |     this.selectallcheckbox = page.locator("#chkHeaderDLCFAll");
+  116 |     this.bulkdeliverycodedropdown = page.locator("#ddlDeliveryCodeNewAll");
+  117 |     this.bulkdriverdropdown = page.locator("#ddlDriverCodeNewAll");
+  118 |     this.gridrows = page.locator("#gvDeliveryDataNew tbody tr");
+  119 |     this.rowcheckboxes = page.locator("#gvDeliveryDataNew tbody input.chkDLCF");
+  120 |     this.firstrowcheckbox = this.rowcheckboxes.first();
+  121 |     this.firstrowrecipientcell = page
+  122 |       .locator("#gvDeliveryDataNew tbody tr td:nth-child(2)")
+  123 |       .first();
+  124 |     this.firstrowdeliverycodedropdown = page
+  125 |       .locator("#gvDeliveryDataNew tbody select.ddlDeliveryCodeNew")
+  126 |       .first();
+  127 |     this.firstrowdriverdropdown = page
+  128 |       .locator("#gvDeliveryDataNew tbody select.ddlDriverCodeNew")
+  129 |       .first();
+  130 |     this.firstrowdatetimepicker = page
+  131 |       .locator("#gvDeliveryDataNew tbody input.txtDeliverDateTimeNew")
+  132 |       .first();
+  133 |     this.firstrownotetextbox = page
+  134 |       .locator("#gvDeliveryDataNew tbody input.txtDeliveryNotesNew")
+  135 |       .first();
+  136 |     this.kendopager = page.locator(`${modal} .k-grid-pager`);
+  137 |     this.pagersizeselector = page.locator(`${modal} .k-grid-pager .k-pager-sizes`);
+  138 |     this.pagerfirstbutton = page.locator(
+  139 |       `${modal} .k-grid-pager a.k-pager-nav.k-pager-first`,
+  140 |     );
+  141 |     this.pagerprevbutton = page.locator(
+  142 |       `${modal} .k-grid-pager a.k-pager-nav[title="Go to the previous page"]`,
+  143 |     );
+  144 |     this.pagernextbutton = page.locator(
+  145 |       `${modal} .k-grid-pager a.k-pager-nav[title="Go to the next page"]`,
+  146 |     );
+  147 |     this.pagerlastbutton = page.locator(
+  148 |       `${modal} .k-grid-pager a.k-pager-nav[title="Go to the last page"]`,
+  149 |     );
+  150 |     this.pagerrefreshbutton = page.locator(
+  151 |       `${modal} .k-grid-pager a.k-pager-refresh`,
+  152 |     );
+  153 |     this.pagerinfo = page.locator(`${modal} .k-grid-pager .k-pager-info`);
+  154 |     this.norecordsrow = page
+  155 |       .locator("#gvDeliveryDataNew")
+  156 |       .getByText("No Records Found", { exact: false });
+  157 |     this.toastmessage = page.locator("div.toast-message");
+  158 |     this.confirmationsmenubadge = page.locator(
+  159 |       "a.li_Confirmations span.lblConfirmations",
+  160 |     );
+  161 |     this.confirmationcodeparagraph = page
+  162 |       .locator("div.sweet-alert p")
+  163 |       .filter({ hasText: /\d/ })
+  164 |       .first();
+  165 |   }
+  166 | 
+  167 |   /**
+  168 |    * Verifies Delivery Confirmation Popup Is Displayed on the page.
+  169 |    */
+  170 |   async verifyDeliveryConfirmationPopupIsDisplayed() {
+  171 |     try {
+  172 |       await this.page.waitForLoadState("domcontentloaded");
+  173 |       await this.verifyVisibility(
+  174 |         this.deliveryconfirmpopup,
+  175 |         "Delivery Confirmation Popup",
+  176 |       );
+  177 |     } catch (error) {
+  178 |       console.error("Error verifying delivery confirmation popup:", error);
+  179 |     }
+  180 |   }
+  181 | 
+  182 |   /**
+  183 |    * Selects Shop From Dropdown on the page.
+  184 |    * @param shopName - Name value used for this action.
+  185 |    */
+  186 |   async selectShopFromDropdown(shopName: string) {
+  187 |     try {
+  188 |       await this.selectDropdownByText(
+  189 |         this.shopdropdownfield,
+  190 |         shopName,
+  191 |         "Shop Dropdown in Delivery Confirmation Popup",
+  192 |       );
+  193 |     } catch (error) {
+> 194 |       throw new Error(`Error selecting shop from dropdown: ${error}`);
+      |             ^ Error: Error selecting shop from dropdown: Error: ❌ Failed to select 'Automation Shop' in 'Shop Dropdown in Delivery Confirmation Popup' dropdown.
+  195 |     }
+  196 |   }
+  197 | 
+  198 |   /**
+  199 |    * Verifies Shop Dropdown Value on the page.
+  200 |    * @param shopName - Name value used for this action.
+  201 |    */
+  202 |   async verifyShopDropdownValue(shopName: string) {
+  203 |     try {
+  204 |       await this.verifyDropdownValue(
+  205 |         this.shopdropdownfield,
+  206 |         shopName,
+  207 |         "Shop Dropdown in Delivery Confirmation Popup",
+  208 |       );
+  209 |     } catch (error) {
+  210 |       throw new Error(`Error verifying shop dropdown value: ${error}`);
+  211 |     }
+  212 |   }
+  213 | 
+  214 |   /**
+  215 |    * Selects Delivery From Date On Delivery Confirmation Popup on the page.
+  216 |    * @param deliveryDate - Date value used for this action.
+  217 |    */
+  218 |   async selectDeliveryFromDateOnDeliveryConfirmationPopup(
+  219 |     deliveryDate: string,
+  220 |   ): Promise<void> {
+  221 |     const targetDate = parse(deliveryDate, "MM/dd/yyyy", new Date());
+  222 |     const targetMonthYear = format(targetDate, "MMMM yyyy");
+  223 |     const targetDay = format(targetDate, "d");
+  224 | 
+  225 |     try {
+  226 |       // Step 1: Click to open the datepicker
+  227 | 
+  228 |       await this.clickElement(
+  229 |         this.page,
+  230 |         this.deliveryfromdatefield,
+  231 |         "From Delivery Date Field on Delivery Confirmation Popup",
+  232 |       );
+  233 |       await this.page.waitForTimeout(2000);
+  234 |       await this.verifyVisibility(
+  235 |         this.deliverydatepicker,
+  236 |         "Delivery Date picker popup on Delivery Confirmation Popup",
+  237 |       );
+  238 | 
+  239 |       // Step 2: Navigate month/year until it matches target
+  240 |       let monthMovesRemaining = 24; // safety cap
+  241 |       while (monthMovesRemaining-- > 0) {
+  242 |         let displayedMonthYear =
+  243 |           (await this.deliverymonthyearheader.textContent())?.trim() || "";
+  244 | 
+  245 |         // ✅ Normalize UI text: extract only "Month Year"
+  246 |         // Works for cases like "a October 2025" → "October 2025"
+  247 |         const match = displayedMonthYear.match(/[A-Za-z]+\s+\d{4}/);
+  248 |         if (match) {
+  249 |           displayedMonthYear = match[0];
+  250 |         }
+  251 | 
+  252 |         if (
+  253 |           displayedMonthYear.toLowerCase() === targetMonthYear.toLowerCase()
+  254 |         ) {
+  255 |           break;
+  256 |         }
+  257 | 
+  258 |         await this.safeClick(
+  259 |           this.deliverynextbutton,
+  260 |           "Delivery Datepicker Next button on Delivery Confirmation Popup",
+  261 |         );
+  262 |         await this.page.waitForTimeout(200);
+  263 |       }
+  264 | 
+  265 |       if (monthMovesRemaining < 0) {
+  266 |         throw new Error(
+  267 |           `Unable to navigate datepicker to month/year '${targetMonthYear}'.`,
+  268 |         );
+  269 |       }
+  270 | 
+  271 |       // Step 3: Pick the target day
+  272 |       const totalDays = await this.deliverydates.count();
+  273 |       let clicked = false;
+  274 | 
+  275 |       for (let i = 0; i < totalDays; i++) {
+  276 |         const dayElement = this.deliverydates.nth(i);
+  277 |         const dayText = (await dayElement.textContent())?.trim();
+  278 |         if (dayText === targetDay) {
+  279 |           // await dayElement.dblclick();
+  280 |           await this.clickElement(
+  281 |             this.page,
+  282 |             dayElement,
+  283 |             `Select delivery date: ${deliveryDate} on Phone order page`,
+  284 |           );
+  285 |           clicked = true;
+  286 |           break;
+  287 |         }
+  288 |       }
+  289 | 
+  290 |       if (!clicked) {
+  291 |         throw new Error(
+  292 |           `Could not find a day '${targetDay}' for '${deliveryDate}'.`,
+  293 |         );
+  294 |       }
+```
