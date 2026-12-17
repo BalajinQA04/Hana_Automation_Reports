@@ -1,0 +1,232 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T116_Cash_and_Carry_Page_Add_New_Customer_Functionality.spec.ts >> Hana_T116_Cash_and_Carry_Page_Add_New_Customer_Functionality | OLD-TC-116 | Cash and Carry Page - Add New Customer - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T116_Cash_and_Carry_Page_Add_New_Customer_Functionality.spec.ts:46:1
+
+# Error details
+
+```
+Error: ❌ Error: ELEMENT NOT INTERACTABLE (OVERLAP/INTERCEPT)
+📍 Field Name: Order Details popup modal-close-icon
+⏱ Max Wait: 60s | Elapsed: 61s
+🌐 URL: https://hanafloralpos3.com/Dashboard/Order
+🧭 Document Ready State: complete
+🔎 Locator: Locator object
+🔢 Locator Matches: 1
+👀 Visible: true | Enabled: true
+📝 Reason: Element is present but another UI layer or viewport condition blocked the click.
+📄 Raw Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+```
+
+# Test source
+
+```ts
+  1022 |   async waitForKendoLoadingMaskToClear(
+  1023 |     fieldName: string,
+  1024 |     timeoutMs = 30000,
+  1025 |   ): Promise<void> {
+  1026 |     try {
+  1027 |       await this.page
+  1028 |         .locator(".k-loading-mask")
+  1029 |         .last()
+  1030 |         .waitFor({ state: "hidden", timeout: timeoutMs });
+  1031 |     } catch {
+  1032 |       // Mask may never have appeared, or already detached — both are fine.
+  1033 |       console.log(
+  1034 |         `ℹ️ Kendo loading mask not present/already cleared before '${fieldName}'`,
+  1035 |       );
+  1036 |     }
+  1037 |   }
+  1038 | 
+  1039 |   /**
+  1040 |    * Waits for the jQuery blockUI overlay (`div.blockUI.blockOverlay`) to clear.
+  1041 |    * Hana throws this full-page overlay during AJAX (e.g. the customer-notes save
+  1042 |    * / order-total recalculation on the phone-order page). While it is up it
+  1043 |    * intercepts pointer events and blocks every click. Call this before
+  1044 |    * interacting with controls that the overlay can cover. No-op when the overlay
+  1045 |    * never appeared or already detached.
+  1046 |    * @param fieldName Logical name of the field about to be interacted with (logs).
+  1047 |    * @param timeoutMs Max time to wait for the overlay to hide.
+  1048 |    */
+  1049 |   async waitForBlockUIOverlayToClear(
+  1050 |     fieldName: string,
+  1051 |     timeoutMs = 30000,
+  1052 |   ): Promise<void> {
+  1053 |     try {
+  1054 |       await this.page
+  1055 |         .locator("div.blockUI.blockOverlay")
+  1056 |         .last()
+  1057 |         .waitFor({ state: "hidden", timeout: timeoutMs });
+  1058 |     } catch {
+  1059 |       // Overlay may never have appeared, or already detached — both are fine.
+  1060 |       console.log(
+  1061 |         `ℹ️ blockUI overlay not present/already cleared before '${fieldName}'`,
+  1062 |       );
+  1063 |     }
+  1064 |   }
+  1065 | 
+  1066 |   /**
+  1067 |    * Highlights and clicks an element.
+  1068 |    * @author Balaji N
+  1069 |    * @param page Playwright Page
+  1070 |    * @param field Locator or string selector for the element
+  1071 |    * @param fieldName Logical name of the field (for logs/reports)
+  1072 |    */
+  1073 |   async clickElement(
+  1074 |     page: Page,
+  1075 |     field: Locator | string,
+  1076 |     fieldName: string,
+  1077 |   ): Promise<void> {
+  1078 |     const maxWaitMs = this.DEFAULT_MAX_LOCATOR_WAIT_MS;
+  1079 |     const startedAt = Date.now();
+  1080 |     const deadline = startedAt + maxWaitMs;
+  1081 |     const selector = typeof field === "string" ? field : undefined;
+  1082 |     const element = typeof field === "string" ? page.locator(field) : field;
+  1083 | 
+  1084 |     const remainingOrThrow = (stage: string): number => {
+  1085 |       const remaining = deadline - Date.now();
+  1086 |       if (remaining <= 0) {
+  1087 |         throw new Error(
+  1088 |           `Click action exceeded ${maxWaitMs / 1000}s while waiting for ${stage}.`,
+  1089 |         );
+  1090 |       }
+  1091 |       return remaining;
+  1092 |     };
+  1093 | 
+  1094 |     try {
+  1095 |       // Stabilize page first, but keep it under the same click hard deadline.
+  1096 |       // await this.waitForPageToBeStableReadyState(
+  1097 |       //   Math.min(15000, remainingOrThrow("page readiness")),
+  1098 |       // );
+  1099 | 
+  1100 |       // await this.waitForLocatorActionable(element, fieldName, {
+  1101 |       //   maxWaitMs: remainingOrThrow("element actionability"),
+  1102 |       //   requireVisible: true,
+  1103 |       //   requireEnabled: true,
+  1104 |       // });
+  1105 | 
+  1106 |       await element.click({ timeout: remainingOrThrow("final click") });
+  1107 |       console.log(`✅ Clicked on '${fieldName}' successfully`);
+  1108 |     } catch (error: unknown) {
+  1109 |       const message = await this.buildRobustClickFailureMessage(
+  1110 |         page,
+  1111 |         element,
+  1112 |         fieldName,
+  1113 |         error,
+  1114 |         {
+  1115 |           selector,
+  1116 |           maxWaitMs,
+  1117 |           elapsedMs: Date.now() - startedAt,
+  1118 |         },
+  1119 |       );
+  1120 | 
+  1121 |       console.error(message);
+> 1122 |       throw new Error(message);
+       |             ^ Error: ❌ Error: ELEMENT NOT INTERACTABLE (OVERLAP/INTERCEPT)
+  1123 |     }
+  1124 |   }
+  1125 | 
+  1126 |   private async buildRobustClickFailureMessage(
+  1127 |     page: Page,
+  1128 |     locator: Locator,
+  1129 |     fieldName: string,
+  1130 |     error: unknown,
+  1131 |     context: { selector?: string; maxWaitMs: number; elapsedMs: number },
+  1132 |   ): Promise<string> {
+  1133 |     // Classification must run on the RAW Playwright text (it inspects phrases
+  1134 |     // like "intercepts pointer events" / "Timeout" that live in the "Call log:"
+  1135 |     // block); `details` is the cleaned message shown to the reader.
+  1136 |     const rawText = error instanceof Error ? error.message : String(error ?? "");
+  1137 |     const details = humanizeError(error);
+  1138 | 
+  1139 |     const [readyState, locatorCount, isVisible, isEnabled] = await Promise.all([
+  1140 |       page
+  1141 |         .evaluate(() => document.readyState)
+  1142 |         .catch(() => "unknown") as Promise<string>,
+  1143 |       locator.count().catch(() => -1),
+  1144 |       locator.isVisible().catch(() => false),
+  1145 |       locator.isEnabled().catch(() => false),
+  1146 |     ]);
+  1147 | 
+  1148 |     let errorType = "CLICK FAILED";
+  1149 |     let reason = "Unknown click failure.";
+  1150 | 
+  1151 |     if (context.selector && locatorCount === 0) {
+  1152 |       errorType = "LOCATOR NOT FOUND / INCORRECT LOCATOR";
+  1153 |       reason =
+  1154 |         "No matching element exists in the DOM for the provided locator.";
+  1155 |     } else if (/strict mode violation/i.test(rawText)) {
+  1156 |       errorType = "LOCATOR AMBIGUOUS";
+  1157 |       reason =
+  1158 |         "Locator resolved to multiple elements. Use a more specific locator.";
+  1159 |     } else if (
+  1160 |       /intercepts pointer events|another element would receive the click|obscures|overlay|outside of the viewport/i.test(
+  1161 |         rawText,
+  1162 |       )
+  1163 |     ) {
+  1164 |       errorType = "ELEMENT NOT INTERACTABLE (OVERLAP/INTERCEPT)";
+  1165 |       reason =
+  1166 |         "Element is present but another UI layer or viewport condition blocked the click.";
+  1167 |     } else if (
+  1168 |       readyState !== "complete" ||
+  1169 |       /load state|navigation|net::|ERR_|Execution context was destroyed/i.test(
+  1170 |         rawText,
+  1171 |       )
+  1172 |     ) {
+  1173 |       errorType = "PAGE LOAD / PAGE STABILITY ISSUE";
+  1174 |       reason =
+  1175 |         "Page did not fully stabilize before the click interaction completed.";
+  1176 |     } else if (
+  1177 |       /not visible|not enabled|not editable|detached|not attached/i.test(rawText)
+  1178 |     ) {
+  1179 |       errorType = "ELEMENT NOT INTERACTABLE";
+  1180 |       reason =
+  1181 |         "Element exists but is not in an actionable state (visible/enabled/attached).";
+  1182 |     } else if (/timeout/i.test(rawText)) {
+  1183 |       errorType = "TIMEOUT";
+  1184 |       reason = "Click flow exceeded the maximum allowed wait time.";
+  1185 |     }
+  1186 | 
+  1187 |     return (
+  1188 |       `❌ Error: ${errorType}\n` +
+  1189 |       `📍 Field Name: ${fieldName}\n` +
+  1190 |       `⏱ Max Wait: ${context.maxWaitMs / 1000}s | Elapsed: ${Math.ceil(
+  1191 |         context.elapsedMs / 1000,
+  1192 |       )}s\n` +
+  1193 |       `🌐 URL: ${page.url()}\n` +
+  1194 |       `🧭 Document Ready State: ${readyState}\n` +
+  1195 |       `🔎 Locator: ${context.selector ?? "Locator object"}\n` +
+  1196 |       `🔢 Locator Matches: ${locatorCount}\n` +
+  1197 |       `👀 Visible: ${isVisible} | Enabled: ${isEnabled}\n` +
+  1198 |       `📝 Reason: ${reason}\n` +
+  1199 |       `📄 Raw Details: ${details}`
+  1200 |     );
+  1201 |   }
+  1202 | 
+  1203 |   async click_Element(
+  1204 |     page: Page,
+  1205 |     field: Locator | string,
+  1206 |     fieldName: string,
+  1207 |     options: { timeout?: number; force?: boolean } = {},
+  1208 |   ): Promise<void> {
+  1209 |     const { timeout = this.DEFAULT_MAX_LOCATOR_WAIT_MS, force = false } =
+  1210 |       options;
+  1211 |     const element = typeof field === "string" ? page.locator(field) : field;
+  1212 | 
+  1213 |     try {
+  1214 |       await this.safeClick(element, fieldName, {
+  1215 |         maxWaitMs: timeout,
+  1216 |         requireEnabled: !force,
+  1217 |       });
+  1218 | 
+  1219 |       console.log(`✅ Clicked on '${fieldName}' successfully`);
+  1220 |     } catch (error: unknown) {
+  1221 |       const message = this.resolveClickError(fieldName, error);
+  1222 |       console.error(message);
+```

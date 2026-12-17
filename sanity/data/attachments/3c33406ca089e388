@@ -1,0 +1,762 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminMerchandizeTestcases\Hana_T3086_WebAdmin_Merchandize_ToastVerification_BulkCheckboxAddFiresToast_Functionality_Test.spec.ts >> Web Admin - Merchandise - Toast Verification - Bulk checkbox Add >> Hana_T3086 | HANA-TC-3086 | Bulk checkbox Add DOES fire a 'Products added to Category.' toast (discrepancy vs AIO) and the product appears in the right panel
+- Location: tests\webadmin\webadminMerchandizeTestcases\Hana_T3086_WebAdmin_Merchandize_ToastVerification_BulkCheckboxAddFiresToast_Functionality_Test.spec.ts:75:3
+
+# Error details
+
+```
+Error: AIO-DISCREPANCY: bulk checkbox Add should fire a toast (AIO wrongly claims it is silent)
+
+expect(received).toContain(expected) // indexOf
+
+Expected substring: "Products added to Category."
+Received string:    ""
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f37e1]:
+  - generic [ref=f37e2]:
+    - generic [ref=f37e3]:
+      - generic [ref=f37e4] [cursor=pointer]:
+        - generic [ref=f37e5]: 
+        - generic [ref=f37e6]: hana
+      - list [ref=f37e8]:
+        - listitem [ref=f37e9] [cursor=pointer]:
+          - link "Orders" [ref=f37e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f37e13] [cursor=pointer]:
+          - link "Customers" [ref=f37e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f37e17] [cursor=pointer]:
+          - link "Marketing" [ref=f37e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f37e21] [cursor=pointer]:
+          - link "Configuration" [ref=f37e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f37e25] [cursor=pointer]:
+          - link "Proposals (5)" [ref=f37e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f37e28]: Proposals
+            - generic [ref=f37e29]: (5)
+        - listitem [ref=f37e30] [cursor=pointer]:
+          - link "Procurement" [ref=f37e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f37e34] [cursor=pointer]:
+          - generic [ref=f37e35]: Reports
+        - listitem [ref=f37e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f37e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f37e43]:
+        - listitem [ref=f37e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f37e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f37e46]: 
+            - generic [ref=f37e47]: Punch Clock
+    - generic [ref=f37e48]:
+      - navigation [ref=f37e50]:
+        - generic [ref=f37e51]:
+          - generic [ref=f37e52]:
+            - text:   
+            - link " 9" [ref=f37e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f37e54]: 
+              - generic [ref=f37e55]: "9"
+            - link " 58" [ref=f37e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f37e58]: 
+              - generic [ref=f37e59]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f37e61]:
+          - list [ref=f37e62]:
+            - listitem [ref=f37e63]:
+              - button "New Order" [expanded] [ref=f37e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f37e67]: 
+                - text: New Order
+            - listitem [ref=f37e69]:
+              - button "Dispatch" [expanded] [ref=f37e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f37e73]: 
+                - text: Dispatch
+            - listitem [ref=f37e75]:
+              - button [expanded] [ref=f37e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f37e77]: 
+          - list [ref=f37e78]:
+            - listitem
+            - listitem [ref=f37e79]:
+              - generic [ref=f37e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f37e81]
+            - listitem [ref=f37e82]:
+              - link "" [ref=f37e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f37e85]:
+              - generic [ref=f37e87]:
+                - button "Notifications" [ref=f37e89] [cursor=pointer]:
+                  - generic [ref=f37e94]: "30"
+                - text:                                 
+            - listitem [ref=f37e95]:
+              - button [ref=f37e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f37e97]: 
+              - text:    
+            - listitem [ref=f37e98]:
+              - button [expanded] [ref=f37e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f37e100]: 
+            - listitem [ref=f37e101]:
+              - button [expanded] [ref=f37e102] [cursor=pointer]
+            - listitem [ref=f37e104]:
+              - button "" [ref=f37e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f37e107]:
+        - generic [ref=f37e110]:
+          - heading "Web Categories" [level=2] [ref=f37e113]
+          - list [ref=f37e114]:
+            - listitem [ref=f37e115]:
+              - link "Home" [ref=f37e116] [cursor=pointer]:
+                - /url: /Admin/OrderDashBoard
+            - listitem [ref=f37e117]:
+              - link "Categories" [ref=f37e118] [cursor=pointer]:
+                - /url: /Admin/categorymanagement
+            - listitem [ref=f37e119]:
+              - link "Products" [ref=f37e120] [cursor=pointer]:
+                - /url: /Admin/ItemManagement
+            - listitem [ref=f37e121]:
+              - link "Merchandise" [ref=f37e122] [cursor=pointer]:
+                - /url: /Admin/AssignProduct
+            - listitem [ref=f37e123]:
+              - link "Add-Ons" [ref=f37e124] [cursor=pointer]:
+                - /url: /Admin/AddOnsManagement
+            - listitem [ref=f37e125]:
+              - link "Settings" [ref=f37e126] [cursor=pointer]:
+                - /url: /Admin/Settings
+        - generic [ref=f37e127]:
+          - generic [ref=f37e128]:
+            - button "Select Shop" [ref=f37e129] [cursor=pointer]
+            - button "Automation Shop" [ref=f37e130] [cursor=pointer]:
+              - combobox [ref=f37e131]:
+                - option "--Select Shop--"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+          - generic [ref=f37e132]:
+            - button "Select Category" [ref=f37e133] [cursor=pointer]
+            - button "Automation Merchandise Fixture" [ref=f37e134] [cursor=pointer]:
+              - combobox [ref=f37e135]:
+                - option "--Select Category--"
+                - option "Front Page"
+                - option "Anniversary"
+                - option "Any Occasion"
+                - option "Automation Merchandise Fixture" [selected]
+                - option "Balaji Automation Sub Category"
+                - option "Balaji Flower - Sub Category"
+                - option "Balaji Flower category (Parent category)" [disabled]
+                - option "Balaji_Test_Automation (Parent category)" [disabled]
+                - option "Birthday"
+                - option "Birthday for her"
+                - option "Birthday for him"
+                - option "Christmas"
+                - option "Classic Hand-Tied Bouquets Dec 10 1030"
+                - option "Classic Hand-Tied Bouquets Dec 17 0321"
+                - option "Custom Designer Centerpieces Dec 10 2344"
+                - option "Custom Designer Centerpieces Dec 11 1553"
+                - option "Custom Designer Centerpieces Dec 12 1624"
+                - option "Custom Designer Centerpieces Dec 17 0321"
+                - option "Dec 12 release Parent"
+                - option "Designer Sympathy Arrangements Dec 11 1606"
+                - option "Designer's Choice"
+                - option "Funeral Sprays"
+                - option "Funeral White Lily Sprays Dec 17 0322"
+                - option "Get Well"
+                - option "Get Well Bright Daisies Dec 11 1608"
+                - option "Get Well Bright Daisies Dec 12 1736 (Parent category)" [disabled]
+                - option "Graduation"
+                - option "I'm Sorry"
+                - option "Just Because"
+                - option "Love & Romance"
+                - option "Luxury Orchid Collection Dec 17 0322"
+                - option "Luxury Orchid Collection Nov 27 0934"
+                - option "Mother's Day"
+                - option "Mother's Day Mixed Bouquets Dec 11 1637"
+                - option "New Baby"
+                - option "Orchids"
+                - option "parent dec12"
+                - option "Parents Day"
+                - option "Plants"
+                - option "Premium Garden Roses Nov 23 1442"
+                - option "QA Availability Category"
+                - option "QA Delete Assigned Test 1797125141921"
+                - option "QA Delete Assigned Test 1797144890055"
+                - option "QA Delete Category Test 1796984966907"
+                - option "Romantic Anniversary Roses Dec 11 1513"
+                - option "Romantic Anniversary Roses Dec 11 1537"
+                - option "Spring Garden Bouquets Parent (Parent category)" [disabled]
+                - option "Spring Tulip Selection Dec 12 1624 (Parent category)" [disabled]
+                - option "Spring Tulip Selection Dec 9 1438"
+                - option "Spring Tulip Selection Nov 23 1440"
+                - option "Standing Sprays Wreaths"
+                - option "Sympathy & Funeral Flowers - Sub Category"
+                - option "Valentine Red Rose Premium Dec 11 1523"
+                - option "Valentine Red Rose Premium Dec 12 1736"
+                - option "Valentine Red Rose Premium Dec 17 0318"
+                - option "Valentine Red Rose Premium Nov 23 1251"
+                - option "Valentine's Day"
+                - option "Easter"
+                - option "Engagement"
+                - option "Fall Flowers"
+                - option "Father's Day"
+                - option "Flower Subscription"
+                - option "Flowering House Plants"
+                - option "Friendship Day"
+                - option "Funeral Flowers"
+                - option "Funeral Plants"
+                - option "Funeral Service Bouquets"
+                - option "Get Well Soon"
+                - option "Gift Baskets"
+                - option "Grandparent's Day"
+                - option "Grandparents Day"
+                - option "Halloween"
+                - option "Hana Photo Shoot"
+                - option "Hanukkah"
+                - option "Housewarming Gifts"
+                - option "Independence Day"
+                - option "International Women's Day"
+                - option "Labor Day"
+                - option "Loss of a Pet"
+                - option "Love and Romance"
+                - option "Luxe Collection"
+                - option "Memorial Day"
+                - option "Mother's Day Designer choice"
+                - option "Mother's Day Mixed Bouquets Nov 23 1331"
+                - option "New Year's Day"
+                - option "New Year's Eve"
+                - option "Orchid Plants"
+                - option "Order a Custom Design"
+                - option "Our Custom Designs"
+                - option "Passover"
+                - option "Patriotic Blooms"
+                - option "Photo & Urn Tributes"
+                - 'option "Prom: Corsages & Boutonnieres"'
+                - option "Religious"
+                - option "Rosh Hashanah"
+                - option "Secretaries Week"
+                - option "Send a Hug Day"
+                - option "Shop All"
+                - option "Shop by Collection"
+                - option "Shop Online"
+                - option "SpecialProducts"
+                - option "Tropical Birds of Paradise Nov 23 1333"
+        - generic [ref=f37e136]:
+          - text: 
+          - generic [ref=f37e137]:
+            - generic [ref=f37e138]:
+              - generic [ref=f37e139]:
+                - heading "All Products" [level=3] [ref=f37e140]
+                - separator [ref=f37e141]
+              - generic [ref=f37e142]:
+                - generic [ref=f37e143]:
+                  - generic [ref=f37e145]:
+                    - generic [ref=f37e146]: Only Web Products
+                    - generic [ref=f37e147]:
+                      - text: 
+                      - generic [ref=f37e148] [cursor=pointer]: "ON"
+                  - generic [ref=f37e150]:
+                    - generic [ref=f37e151]: Only Active Products
+                    - generic [ref=f37e152]: "OFF"
+                - generic [ref=f37e154]:
+                  - button "Add" [disabled] [ref=f37e156]
+                  - combobox [ref=f37e159]:
+                    - option "Select Category" [selected]
+                    - option "Anniversary"
+                    - option "Any Occasion"
+                    - option "Automation Merchandise Fixture" [disabled]
+                    - option "Balaji Automation Sub Category"
+                    - option "Balaji Flower - Sub Category"
+                    - option "Balaji Flower category (Parent category)"
+                    - option "Balaji_Test_Automation (Parent category)"
+                    - option "Birthday"
+                    - option "Birthday for her"
+                    - option "Birthday for him"
+                    - option "Christmas"
+                    - option "Classic Hand-Tied Bouquets Dec 10 1030"
+                    - option "Classic Hand-Tied Bouquets Dec 17 0321"
+                    - option "Custom Designer Centerpieces Dec 10 2344"
+                    - option "Custom Designer Centerpieces Dec 11 1553"
+                    - option "Custom Designer Centerpieces Dec 12 1624"
+                    - option "Custom Designer Centerpieces Dec 17 0321"
+                    - option "Dec 12 release Parent"
+                    - option "Designer Sympathy Arrangements Dec 11 1606"
+                    - option "Designer's Choice"
+                    - option "Easter"
+                    - option "Engagement"
+                    - option "Fall Flowers"
+                    - option "Father's Day"
+                    - option "Flower Subscription"
+                    - option "Flowering House Plants"
+                    - option "Friendship Day"
+                    - option "Funeral Flowers"
+                    - option "Funeral Plants"
+                    - option "Funeral Service Bouquets"
+                    - option "Funeral Sprays"
+                    - option "Funeral White Lily Sprays Dec 17 0322"
+                    - option "Get Well"
+                    - option "Get Well Bright Daisies Dec 11 1608"
+                    - option "Get Well Bright Daisies Dec 12 1736 (Parent category)"
+                    - option "Get Well Soon"
+                    - option "Gift Baskets"
+                    - option "Graduation"
+                    - option "Grandparent's Day"
+                    - option "Grandparents Day"
+                    - option "Halloween"
+                    - option "Hana Photo Shoot"
+                    - option "Hanukkah"
+                    - option "Housewarming Gifts"
+                    - option "I'm Sorry"
+                    - option "Independence Day"
+                    - option "International Women's Day"
+                    - option "Just Because"
+                    - option "Labor Day"
+                    - option "Loss of a Pet"
+                    - option "Love & Romance"
+                    - option "Love and Romance"
+                    - option "Luxe Collection"
+                    - option "Luxury Orchid Collection Dec 17 0322"
+                    - option "Luxury Orchid Collection Nov 27 0934"
+                    - option "Memorial Day"
+                    - option "Mother's Day"
+                    - option "Mother's Day Designer choice"
+                    - option "Mother's Day Mixed Bouquets Dec 11 1637"
+                    - option "Mother's Day Mixed Bouquets Nov 23 1331"
+                    - option "New Baby"
+                    - option "New Year's Day"
+                    - option "New Year's Eve"
+                    - option "Orchid Plants"
+                    - option "Orchids"
+                    - option "Order a Custom Design"
+                    - option "Our Custom Designs"
+                    - option "parent dec12"
+                    - option "Parents Day"
+                    - option "Passover"
+                    - option "Patriotic Blooms"
+                    - option "Photo & Urn Tributes"
+                    - option "Plants"
+                    - option "Premium Garden Roses Nov 23 1442"
+                    - 'option "Prom: Corsages & Boutonnieres"'
+                    - option "QA Availability Category"
+                    - option "QA Delete Assigned Test 1797125141921"
+                    - option "QA Delete Assigned Test 1797144890055"
+                    - option "QA Delete Category Test 1796984966907"
+                    - option "Religious"
+                    - option "Romantic Anniversary Roses Dec 11 1513"
+                    - option "Romantic Anniversary Roses Dec 11 1537"
+                    - option "Rosh Hashanah"
+                    - option "Secretaries Week"
+                    - option "Send a Hug Day"
+                    - option "Shop All"
+                    - option "Shop by Collection"
+                    - option "Shop Online"
+                    - option "SpecialProducts"
+                    - option "Spring Garden Bouquets Parent (Parent category)"
+                    - option "Spring Tulip Selection Dec 12 1624 (Parent category)"
+                    - option "Spring Tulip Selection Dec 9 1438"
+                    - option "Spring Tulip Selection Nov 23 1440"
+                    - option "Standing Sprays Wreaths"
+                    - option "Sympathy & Funeral Flowers - Sub Category"
+                    - option "Tropical Birds of Paradise Nov 23 1333"
+                    - option "Valentine Red Rose Premium Dec 11 1523"
+                    - option "Valentine Red Rose Premium Dec 12 1736"
+                    - option "Valentine Red Rose Premium Dec 17 0318"
+                    - option "Valentine Red Rose Premium Nov 23 1251"
+                    - option "Valentine's Day"
+                  - generic [ref=f37e160]:
+                    - textbox "Search Products" [ref=f37e161]: RSS
+                    - button [ref=f37e162] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f37e163]: 
+                  - generic [ref=f37e164]:
+                    - combobox [ref=f37e165]:
+                      - option "Sort By" [selected]
+                      - option "Name"
+                      - option "Item Code"
+                      - option "Price"
+                      - option "Create Date"
+                      - option "Updated Date"
+                    - button "Sort" [ref=f37e166] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f37e167]: 
+                - generic [ref=f37e168]:
+                  - link "Go to the first page" [ref=f37e169]:
+                    - /url: "#"
+                    - generic [ref=f37e170]: 
+                  - link "Go to the previous page" [ref=f37e171]:
+                    - /url: "#"
+                    - generic [ref=f37e172]: 
+                  - list:
+                    - listitem [ref=f37e173]:
+                      - generic [ref=f37e174] [cursor=pointer]: "1"
+                  - link "Go to the next page" [ref=f37e175]:
+                    - /url: "#"
+                    - generic [ref=f37e176]: 
+                  - link "Go to the last page" [ref=f37e177]:
+                    - /url: "#"
+                    - generic [ref=f37e178]: 
+                  - listbox [ref=f37e180] [cursor=pointer]:
+                    - generic [ref=f37e181]:
+                      - generic [ref=f37e182]: "50"
+                      - generic "select" [ref=f37e183]: 
+                  - generic [ref=f37e185]: 1 - 1 of 1 items
+                - generic [ref=f37e186]:
+                  - grid [ref=f37e189]:
+                    - rowgroup [ref=f37e195]:
+                      - row [ref=f37e196]:
+                        - columnheader [ref=f37e197]:
+                          - checkbox
+                        - columnheader "ITEM IMAGE" [ref=f37e198]
+                        - columnheader "PRODUCT DESCRIPTION" [ref=f37e199]
+                        - columnheader "ADD" [ref=f37e200]
+                  - grid [ref=f37e202]:
+                    - rowgroup [ref=f37e208]:
+                      - row [ref=f37e209]:
+                        - gridcell [ref=f37e210]:
+                          - checkbox [disabled]
+                        - gridcell [ref=f37e211]:
+                          - img "image" [ref=f37e212]
+                        - gridcell "RSS Rose Flowers $90.00 Selected" [ref=f37e213]:
+                          - generic [ref=f37e214]:
+                            - text: RSSRose Flowers$90.00
+                            - generic [ref=f37e215]: Selected
+                        - gridcell "" [ref=f37e216]:
+                          - button ""
+                  - generic [ref=f37e217]:
+                    - link "Go to the first page" [ref=f37e218]:
+                      - /url: "#"
+                      - generic [ref=f37e219]: 
+                    - link "Go to the previous page" [ref=f37e220]:
+                      - /url: "#"
+                      - generic [ref=f37e221]: 
+                    - list [ref=f37e222]:
+                      - listitem [ref=f37e223]:
+                        - generic [ref=f37e224] [cursor=pointer]: "1"
+                    - link "Go to the next page" [ref=f37e225]:
+                      - /url: "#"
+                      - generic [ref=f37e226]: 
+                    - link "Go to the last page" [ref=f37e227]:
+                      - /url: "#"
+                      - generic [ref=f37e228]: 
+                    - listbox [ref=f37e230] [cursor=pointer]:
+                      - generic [ref=f37e231]:
+                        - generic [ref=f37e232]: "50"
+                        - generic "select" [ref=f37e233]: 
+                    - generic [ref=f37e235]: 1 - 1 of 1 items
+                - separator [ref=f37e236]
+            - generic [ref=f37e239]:
+              - generic [ref=f37e240]:
+                - heading "Selected products for Automation Merchandise Fixture" [level=3] [ref=f37e241]
+                - separator [ref=f37e242]
+              - generic [ref=f37e243]:
+                - generic [ref=f37e244]:
+                  - generic [ref=f37e245]:
+                    - generic [ref=f37e246]: Only Active Products
+                    - generic [ref=f37e247]: "OFF"
+                  - button "Organize Products" [ref=f37e250] [cursor=pointer]
+                - generic [ref=f37e251]:
+                  - generic [ref=f37e252]:
+                    - text: 
+                    - button [ref=f37e253] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f37e254]: 
+                    - button [active] [ref=f37e255] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f37e256]: 
+                    - tooltip "Save products" [ref=f37e257]
+                  - generic [ref=f37e260]:
+                    - combobox "Sort" [ref=f37e261]:
+                      - option "Sort By" [selected]
+                      - option "Name"
+                      - option "Item Code"
+                      - option "Price"
+                      - option "Create Date"
+                      - option "Updated Date"
+                    - button "Sort" [ref=f37e262] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f37e263]: 
+                - generic [ref=f37e264]:
+                  - link "Go to the first page" [ref=f37e265]:
+                    - /url: "#"
+                    - generic [ref=f37e266]: 
+                  - link "Go to the previous page" [ref=f37e267]:
+                    - /url: "#"
+                    - generic [ref=f37e268]: 
+                  - list:
+                    - listitem [ref=f37e269]:
+                      - generic [ref=f37e270] [cursor=pointer]: "1"
+                  - link "Go to the next page" [ref=f37e271]:
+                    - /url: "#"
+                    - generic [ref=f37e272]: 
+                  - link "Go to the last page" [ref=f37e273]:
+                    - /url: "#"
+                    - generic [ref=f37e274]: 
+                  - listbox [ref=f37e276] [cursor=pointer]:
+                    - generic [ref=f37e277]:
+                      - generic [ref=f37e278]: "50"
+                      - generic "select" [ref=f37e279]: 
+                  - generic [ref=f37e281]: 1 - 6 of 6 items
+                - generic [ref=f37e282]:
+                  - grid [ref=f37e285]:
+                    - rowgroup [ref=f37e291]:
+                      - row [ref=f37e292]:
+                        - columnheader "REMOVE" [ref=f37e293]
+                        - columnheader "ITEM IMAGE" [ref=f37e294]
+                        - columnheader "PRODUCT DESCRIPTION" [ref=f37e295]
+                        - columnheader "SORT" [ref=f37e296]
+                  - grid [ref=f37e298]:
+                    - rowgroup [ref=f37e304]:
+                      - row [ref=f37e305]:
+                        - gridcell [ref=f37e306]:
+                          - button "" [ref=f37e307] [cursor=pointer]
+                        - gridcell [ref=f37e309]:
+                          - img "image" [ref=f37e310]
+                        - gridcell [ref=f37e311]:
+                          - generic [ref=f37e312]: RSSRose Flowers$90.00
+                        - gridcell [ref=f37e313]:
+                          - button "" [ref=f37e314] [cursor=pointer]
+                          - button "" [ref=f37e316] [cursor=pointer]
+                          - button "" [ref=f37e318] [cursor=pointer]
+                          - button "" [ref=f37e320] [cursor=pointer]
+                      - row [ref=f37e322]:
+                        - gridcell [ref=f37e323]:
+                          - button "" [ref=f37e324] [cursor=pointer]
+                        - gridcell [ref=f37e326]:
+                          - img "image" [ref=f37e327]
+                        - gridcell [ref=f37e328]:
+                          - generic [ref=f37e329]: TAITest Automation$95.00
+                        - gridcell [ref=f37e330]:
+                          - button "" [ref=f37e331] [cursor=pointer]
+                          - button "" [ref=f37e333] [cursor=pointer]
+                          - button "" [ref=f37e335] [cursor=pointer]
+                          - button "" [ref=f37e337] [cursor=pointer]
+                      - row [ref=f37e339]:
+                        - gridcell [ref=f37e340]:
+                          - button "" [ref=f37e341] [cursor=pointer]
+                        - gridcell [ref=f37e343]:
+                          - img "image" [ref=f37e344]
+                        - gridcell [ref=f37e345]:
+                          - generic [ref=f37e346]: rrdRed Rose$199.00
+                        - gridcell [ref=f37e347]:
+                          - button "" [ref=f37e348] [cursor=pointer]
+                          - button "" [ref=f37e350] [cursor=pointer]
+                          - button "" [ref=f37e352] [cursor=pointer]
+                          - button "" [ref=f37e354] [cursor=pointer]
+                      - row [ref=f37e356]:
+                        - gridcell [ref=f37e357]:
+                          - button "" [ref=f37e358] [cursor=pointer]
+                        - gridcell [ref=f37e360]:
+                          - img "image" [ref=f37e361]
+                        - gridcell [ref=f37e362]:
+                          - generic [ref=f37e363]: Hana003Tropical Orchids$84.99
+                        - gridcell [ref=f37e364]:
+                          - button "" [ref=f37e365] [cursor=pointer]
+                          - button "" [ref=f37e367] [cursor=pointer]
+                          - button "" [ref=f37e369] [cursor=pointer]
+                          - button "" [ref=f37e371] [cursor=pointer]
+                      - row [ref=f37e373]:
+                        - gridcell [ref=f37e374]:
+                          - button "" [ref=f37e375] [cursor=pointer]
+                        - gridcell [ref=f37e377]:
+                          - img "image" [ref=f37e378]
+                        - gridcell [ref=f37e379]:
+                          - generic [ref=f37e380]: Hana001Regal Hues$1.00
+                        - gridcell [ref=f37e381]:
+                          - button "" [ref=f37e382] [cursor=pointer]
+                          - button "" [ref=f37e384] [cursor=pointer]
+                          - button "" [ref=f37e386] [cursor=pointer]
+                          - button "" [ref=f37e388] [cursor=pointer]
+                      - row [ref=f37e390]:
+                        - gridcell [ref=f37e391]:
+                          - button "" [ref=f37e392] [cursor=pointer]
+                        - gridcell [ref=f37e394]:
+                          - img "image" [ref=f37e395]
+                        - gridcell [ref=f37e396]:
+                          - generic [ref=f37e397]: Hana005Bromeliads Plants$84.99
+                        - gridcell [ref=f37e398]:
+                          - button "" [ref=f37e399] [cursor=pointer]
+                          - button "" [ref=f37e401] [cursor=pointer]
+                          - button "" [ref=f37e403] [cursor=pointer]
+                          - button "" [ref=f37e405] [cursor=pointer]
+                  - generic [ref=f37e407]:
+                    - link "Go to the first page" [ref=f37e408]:
+                      - /url: "#"
+                      - generic [ref=f37e409]: 
+                    - link "Go to the previous page" [ref=f37e410]:
+                      - /url: "#"
+                      - generic [ref=f37e411]: 
+                    - list [ref=f37e412]:
+                      - listitem [ref=f37e413]:
+                        - generic [ref=f37e414] [cursor=pointer]: "1"
+                    - link "Go to the next page" [ref=f37e415]:
+                      - /url: "#"
+                      - generic [ref=f37e416]: 
+                    - link "Go to the last page" [ref=f37e417]:
+                      - /url: "#"
+                      - generic [ref=f37e418]: 
+                    - listbox [ref=f37e420] [cursor=pointer]:
+                      - generic [ref=f37e421]:
+                        - generic [ref=f37e422]: "50"
+                        - generic "select" [ref=f37e423]: 
+                    - generic [ref=f37e425]: 1 - 6 of 6 items
+                - separator [ref=f37e426]
+                - button "Organize Products" [ref=f37e430] [cursor=pointer]
+        - generic:   ON
+        - text:  
+  - generic [ref=f37e431]:
+    - generic [ref=f37e432]:
+      - strong [ref=f37e433]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f37e434]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f37e435]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f37e436]
+  - iframe [ref=f37e438]:
+    - button "Open chat" [ref=f53e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  43  | let testData: any;
+  44  | 
+  45  | const SHARED_TAGS = ["@regression", "@webadmin", "@webadmin_merchandize"];
+  46  | 
+  47  | test.beforeAll(() => {
+  48  |   testData = DataProvider.getTestDataFromJson(
+  49  |     "testData/webadminMerchandizeSortTestData.json",
+  50  |   );
+  51  | });
+  52  | 
+  53  | test.describe("Web Admin - Merchandise - Toast Verification - Bulk checkbox Add", () => {
+  54  |   test.beforeEach(async ({ browser }) => {
+  55  |     config = new TestConfig();
+  56  |     posContext = await browser.newContext();
+  57  |     posPage = await posContext.newPage();
+  58  |     loginPage = new LoginPage(posPage);
+  59  |     hanaDashboardPage = new HanaDashboardPage(posPage);
+  60  |     webAdminHome = new webadminHomePage(posPage);
+  61  |     webAdminMerchandise = new webadminAssignProductPage(posPage);
+  62  |     await allure.feature("Web Admin - Merchandise");
+  63  |     await allure.story(
+  64  |       "Toast Verification - Bulk checkbox Add behaviour (AIO expects silent; live fires a toast)",
+  65  |     );
+  66  |   });
+  67  | 
+  68  |   test.afterEach(async () => {
+  69  |     if (posContext) {
+  70  |       await posContext.close();
+  71  |       posContext = undefined as any;
+  72  |     }
+  73  |   });
+  74  | 
+  75  |   test(
+  76  |     "Hana_T3086 | HANA-TC-3086 | Bulk checkbox Add DOES fire a 'Products added to Category.' toast (discrepancy vs AIO) and the product appears in the right panel",
+  77  |     { tag: [...SHARED_TAGS, "@sanity"] },
+  78  |     async () => {
+  79  |       test.info().annotations.push(
+  80  |         { type: "manual-case", description: "HANA-TC-3086" },
+  81  |         { type: "traceability", description: "HANA-TC-3086 Step 1..6" },
+  82  |         {
+  83  |           type: "data-safety",
+  84  |           description:
+  85  |             "DESTRUCTIVE: bulk Add persists server-side. Run against a SMALL disposable category (not Birthday), restored by Clear + re-add-baseline + Save in a guaranteed finally block (a regular category has no persistent single-product removal).",
+  86  |         },
+  87  |         {
+  88  |           type: "aio-discrepancy",
+  89  |           description:
+  90  |             "AIO HANA-TC-3086 expects NO toast on bulk Add. Live (MCP-verified 2026-10-06) fires toast 'Category Management' / 'Products added to Category.' AND persists the add. The spec asserts the actual toast + visual presence and flags the discrepancy. Also deviated from Birthday to testData.destructiveClearCategoryName for restorable data safety.",
+  91  |         },
+  92  |       );
+  93  |       const shopName = config.shopname;
+  94  |       const categoryName: string = testData.destructiveClearCategoryName;
+  95  |       const expectedToastBody: string = testData.bulkAddActualToastBody;
+  96  | 
+  97  |       let baselineCodes: string[] = [];
+  98  |       let baselineCount = 0;
+  99  | 
+  100 |       await test.step("Step 1: Launch Hana POS application → Expected: Login page is displayed with Username and Password fields", async () => {
+  101 |         await launchApplicationResiliently(posPage, config.appUrl);
+  102 |         await loginPage.loginPageIsDisplayed();
+  103 |       });
+  104 | 
+  105 |       await test.step("Step 2: Enter valid credentials and click Login → Expected: Login is successful and the Hana Dashboard is displayed", async () => {
+  106 |         await loginPage.loginToHanaDashboard(
+  107 |           config.username,
+  108 |           config.password,
+  109 |           config.environment,
+  110 |           config.dashboardUrl,
+  111 |         );
+  112 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  113 |       });
+  114 | 
+  115 |       await test.step("Step 3: Navigate to Configuration > WebAdmin > Merchandise → Expected: The Merchandise page is displayed with the Shop selector and Category selector visible in the top bar", async () => {
+  116 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  117 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  118 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  119 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  120 |         await webAdminHome.clickMerchandiseTab();
+  121 |         await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  122 |       });
+  123 | 
+  124 |       await test.step(`Step 4: Select '${shopName}' then the test category '${categoryName}' → Expected: The dual-panel layout loads`, async () => {
+  125 |         await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  126 |         await webAdminMerchandise.selectCategory(categoryName);
+  127 |         await webAdminMerchandise.verifyGridsAreLoaded();
+  128 |         baselineCount =
+  129 |           await webAdminMerchandise.getSelectedProductsTotalCount();
+  130 |         baselineCodes = await webAdminMerchandise.getSelectedRowCodesInOrder(0);
+  131 |       });
+  132 | 
+  133 |       try {
+  134 |         await test.step('Step 5: Check a product row checkbox in the All Products grid, click the Add button, and observe for a toast → Expected (actual): a toast fires — body "Products added to Category." (AIO expected NO toast — discrepancy) — and the checked product appears in the Selected Products panel', async () => {
+  135 |           const productName =
+  136 |             await webAdminMerchandise.getFirstUnassignedProductName();
+  137 |           await webAdminMerchandise.tickProductCheckbox(productName);
+  138 |           const toastText =
+  139 |             await webAdminMerchandise.clickAddCaptureToastAndSettle();
+  140 |           expect(
+  141 |             toastText,
+  142 |             "AIO-DISCREPANCY: bulk checkbox Add should fire a toast (AIO wrongly claims it is silent)",
+> 143 |           ).toContain(expectedToastBody);
+      |             ^ Error: AIO-DISCREPANCY: bulk checkbox Add should fire a toast (AIO wrongly claims it is silent)
+  144 |           // Clause 1: the checked product is visually present in the right panel.
+  145 |           await webAdminMerchandise.verifyProductInSelectedList(productName);
+  146 |         });
+  147 |       } finally {
+  148 |         await test.step("Step 6: Cleanup/restore baseline — remove the added product so the test category returns to its pre-test state → Expected: The category is restored to its original product set", async () => {
+  149 |           // Regular categories have no persistent single-remove; wipe via Clear
+  150 |           // (persisted) then re-add the captured baseline + Save.
+  151 |           await webAdminMerchandise.clickClearButton();
+  152 |           const code = await webAdminMerchandise.getClearConfirmationCode();
+  153 |           await webAdminMerchandise.enterClearConfirmationCodeAndCaptureToast(
+  154 |             code,
+  155 |           );
+  156 |           const restored =
+  157 |             await webAdminMerchandise.restoreSelectedProductsByCodes(
+  158 |               baselineCodes,
+  159 |             );
+  160 |           expect(
+  161 |             restored,
+  162 |             `Guaranteed restore: the test category must be returned to its ${baselineCount}-product baseline (restored=${restored})`,
+  163 |           ).toBe(baselineCount);
+  164 |         });
+  165 |       }
+  166 |     },
+  167 |   );
+  168 | });
+  169 | 
+```

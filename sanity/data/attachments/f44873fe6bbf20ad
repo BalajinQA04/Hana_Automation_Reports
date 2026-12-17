@@ -1,0 +1,227 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3335_Recent_Orders_Filter_MOP_Functionality.spec.ts >> Hana_T3335 | HANA-TC-3335 | Recent Orders -> Filter -> MOP - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3335_Recent_Orders_Filter_MOP_Functionality.spec.ts:51:1
+
+# Error details
+
+```
+Test timeout of 600000ms exceeded.
+```
+
+```
+Error: page.content: Target page, context or browser has been closed
+```
+
+# Test source
+
+```ts
+  3218 |         errorType = "State Assertion";
+  3219 |         details = `"${fieldName}" is not ${expectedState} on the page. Locator: ${locator}`;
+  3220 |       }
+  3221 | 
+  3222 |       // Save screenshot in a separate folder for failed screenshots
+  3223 |       const screenshotPath = `failedScreenshots/${fieldName}_state_error.png`;
+  3224 |       await this.page.screenshot({ path: screenshotPath });
+  3225 | 
+  3226 |       throw new Error(
+  3227 |         `State Check Failed for "${fieldName}"\nError Type: ${errorType}\nDetails: ${details}`,
+  3228 |       );
+  3229 |     }
+  3230 |   }
+  3231 | 
+  3232 |   async verifyHidden(locator: Locator, fieldName: string) {
+  3233 |     const startTime = Date.now();
+  3234 | 
+  3235 |     try {
+  3236 |       await expect(locator).toBeHidden({ timeout: 5000 });
+  3237 |       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+  3238 | 
+  3239 |       console.log(
+  3240 |         `✅ Hidden verification passed\n` +
+  3241 |           `Field Name : ${fieldName}\n` +
+  3242 |           `Time Taken : ${duration}s`,
+  3243 |       );
+  3244 |     } catch (error: any) {
+  3245 |       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+  3246 | 
+  3247 |       const isVisible = await locator.isVisible().catch(() => false);
+  3248 |       const isAttached = await locator.count().catch(() => 0);
+  3249 | 
+  3250 |       throw new Error(
+  3251 |         `❌ HIDDEN VERIFICATION FAILED\n` +
+  3252 |           `Field Name : ${fieldName}\n` +
+  3253 |           `Timeout    : 5s\n` +
+  3254 |           `Waited     : ${duration}s\n` +
+  3255 |           `Attached   : ${isAttached > 0}\n` +
+  3256 |           `Visible    : ${isVisible}\n` +
+  3257 |           `Reason     : ${humanizeError(error)}`,
+  3258 |       );
+  3259 |     }
+  3260 |   }
+  3261 | 
+  3262 |   /**
+  3263 |    * Generic boolean assertion — asserts `condition` is true with a structured
+  3264 |    * error. Keeps raw `expect(...)` out of spec files: page objects call this
+  3265 |    * from their own intention-revealing verify methods.
+  3266 |    * @param condition - Boolean result to assert truthy.
+  3267 |    * @param fieldName - Logical description for logs/reports.
+  3268 |    */
+  3269 |   async verifyCondition(condition: boolean, fieldName: string): Promise<void> {
+  3270 |     try {
+  3271 |       expect(condition, `${fieldName} should be satisfied (true)`).toBeTruthy();
+  3272 |       console.log(`✅ Condition verified: ${fieldName}`);
+  3273 |     } catch (error: any) {
+  3274 |       throw new Error(
+  3275 |         `❌ CONDITION VERIFICATION FAILED\n` +
+  3276 |           `Field Name : ${fieldName}\n` +
+  3277 |           `Expected   : true\n` +
+  3278 |           `Actual     : ${condition}\n` +
+  3279 |           `Reason     : ${humanizeError(error)}`,
+  3280 |       );
+  3281 |     }
+  3282 |   }
+  3283 | 
+  3284 |   /**
+  3285 |    * Generic equality assertion (strict). Keeps raw `expect(...)` out of spec
+  3286 |    * files.
+  3287 |    * @param actual - Observed value.
+  3288 |    * @param expected - Expected value.
+  3289 |    * @param fieldName - Logical description for logs/reports.
+  3290 |    */
+  3291 |   async verifyEquals<T>(
+  3292 |     actual: T,
+  3293 |     expected: T,
+  3294 |     fieldName: string,
+  3295 |   ): Promise<void> {
+  3296 |     try {
+  3297 |       expect(actual, fieldName).toBe(expected);
+  3298 |       console.log(`✅ Equality verified: ${fieldName} = ${String(actual)}`);
+  3299 |     } catch (error: any) {
+  3300 |       throw new Error(
+  3301 |         `❌ EQUALITY VERIFICATION FAILED\n` +
+  3302 |           `Field Name : ${fieldName}\n` +
+  3303 |           `Expected   : ${String(expected)}\n` +
+  3304 |           `Actual     : ${String(actual)}\n` +
+  3305 |           `Reason     : ${humanizeError(error)}`,
+  3306 |       );
+  3307 |     }
+  3308 |   }
+  3309 | 
+  3310 |   async waitForPageToBeStableReadyState(maxTimeout = 15000) {
+  3311 |     const startTime = Date.now();
+  3312 |     console.log("🕓 Checking page or section stability...");
+  3313 | 
+  3314 |     // 1️⃣  Exit immediately if already complete
+  3315 |     const readyState = await this.page.evaluate(() => document.readyState);
+  3316 |     if (readyState === "complete") {
+  3317 |       // Quick DOM check — if stable for 2 consecutive cycles, skip all waits
+> 3318 |       const html1 = await this.page.content();
+       |                                     ^ Error: page.content: Target page, context or browser has been closed
+  3319 |       await this.page.waitForTimeout(200);
+  3320 |       const html2 = await this.page.content();
+  3321 |       if (html1 === html2) {
+  3322 |         console.log("✅ Page already stable — proceeding immediately.");
+  3323 |         return;
+  3324 |       }
+  3325 |     }
+  3326 | 
+  3327 |     // 2️⃣  Otherwise wait dynamically until stable
+  3328 |     let lastSize = 0;
+  3329 |     let stableCount = 0;
+  3330 | 
+  3331 |     while (Date.now() - startTime < maxTimeout) {
+  3332 |       const html = await this.page.content();
+  3333 |       const currentSize = html.length;
+  3334 | 
+  3335 |       if (currentSize === lastSize) {
+  3336 |         stableCount++;
+  3337 |         // stable for ~900 ms (3×300 ms)
+  3338 |         if (stableCount >= 3) {
+  3339 |           console.log(
+  3340 |             `✅ UI stabilized after ${(Date.now() - startTime) / 1000}s`,
+  3341 |           );
+  3342 |           return;
+  3343 |         }
+  3344 |       } else {
+  3345 |         stableCount = 0;
+  3346 |         lastSize = currentSize;
+  3347 |       }
+  3348 | 
+  3349 |       await this.page.waitForTimeout(30);
+  3350 |     }
+  3351 | 
+  3352 |     console.warn(
+  3353 |       `⚠️ UI not fully stable after ${maxTimeout / 1000}s — continuing anyway.`,
+  3354 |     );
+  3355 |   }
+  3356 | 
+  3357 |   /**
+  3358 |    * Waits for overall UI stability (DOM size not changing) and then ensures a specific locator becomes visible.
+  3359 |    * Combines lightweight stabilization + targeted visibility wait to reduce flakiness on highly dynamic pages.
+  3360 |    * @author Automation Helper
+  3361 |    * @param locator Element to wait for.
+  3362 |    * @param fieldName Logical name for logging.
+  3363 |    * @param options Optional fine tuning.
+  3364 |    *  - stabilityTimeout: max ms to wait for DOM stability (default 10000)
+  3365 |    *  - visibleTimeout: max ms to wait for element visibility (default 10000)
+  3366 |    *  - requireNetworkIdle: also wait for networkidle before proceeding (default true)
+  3367 |    */
+  3368 |   async waitUntilStableAndVisible(
+  3369 |     locator: Locator,
+  3370 |     fieldName: string,
+  3371 |     options?: {
+  3372 |       stabilityTimeout?: number;
+  3373 |       visibleTimeout?: number;
+  3374 |       requireNetworkIdle?: boolean;
+  3375 |     },
+  3376 |   ): Promise<void> {
+  3377 |     const {
+  3378 |       stabilityTimeout = 10000,
+  3379 |       visibleTimeout = 10000,
+  3380 |       requireNetworkIdle = true,
+  3381 |     } = options || {};
+  3382 | 
+  3383 |     // Phase 1: DOM/content stability (reuse existing heuristic)
+  3384 |     await this.waitForPageToBeStableReadyState(stabilityTimeout);
+  3385 | 
+  3386 |     // Optional: network idle (helps after large navigation / resource bursts)
+  3387 |     if (requireNetworkIdle) {
+  3388 |       try {
+  3389 |         await this.page.waitForLoadState("networkidle", {
+  3390 |           timeout: Math.min(stabilityTimeout, 15000),
+  3391 |         });
+  3392 |       } catch (e) {
+  3393 |         console.warn(
+  3394 |           `⚠️ networkidle not reached within ${Math.min(
+  3395 |             stabilityTimeout,
+  3396 |             15000,
+  3397 |           )}ms; continuing to element visibility for '${fieldName}'.`,
+  3398 |         );
+  3399 |       }
+  3400 |     }
+  3401 | 
+  3402 |     // Phase 2: Target element visibility
+  3403 |     try {
+  3404 |       await locator.waitFor({ state: "visible", timeout: visibleTimeout });
+  3405 |       console.log(`✅ '${fieldName}' is visible after stabilization.`);
+  3406 |     } catch (err: any) {
+  3407 |       throw new Error(
+  3408 |         `❌ '${fieldName}' not visible after stability wait. Details: ${humanizeError(err)}`,
+  3409 |       );
+  3410 |     }
+  3411 |   }
+  3412 | 
+  3413 |   /**
+  3414 |    * Calculates remaining time from a fixed deadline so every step respects one hard cap.
+  3415 |    */
+  3416 |   private getRemainingTime(deadline: number): number {
+  3417 |     return Math.max(0, deadline - Date.now());
+  3418 |   }
+```

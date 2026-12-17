@@ -1,0 +1,227 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3330_Recent_Orders_Filter_Timed_Delivery_Functionality.spec.ts >> Hana_T3330 | HANA-TC-3330 | Recent Orders -> Filter -> Timed Delivery - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3330_Recent_Orders_Filter_Timed_Delivery_Functionality.spec.ts:51:1
+
+# Error details
+
+```
+Test timeout of 600000ms exceeded.
+```
+
+```
+Error: page.waitForTimeout: Target page, context or browser has been closed
+```
+
+# Test source
+
+```ts
+  1542 |     return numericValue;
+  1543 |   }
+  1544 | 
+  1545 |   // async verifyVisibility(locator: Locator, fieldName: string) {
+  1546 |   //   try {
+  1547 |   //     await expect(locator, `${fieldName} should be visible`).toBeVisible();
+  1548 |   //     console.log(`✅ Verified '${fieldName}' is visible`);
+  1549 |   //   } catch (error: any) {
+  1550 |   //     await this.highlightElement(locator);
+  1551 |   //     let errorType = "Unknown Error";
+  1552 |   //     let details = error.message;
+  1553 | 
+  1554 |   //     if (details.includes("Timeout")) {
+  1555 |   //       errorType = "Timeout";
+  1556 |   //       details = `Timed out waiting for "${fieldName}" to be visible. Locator: ${locator}`;
+  1557 |   //     } else if (details.includes("not visible")) {
+  1558 |   //       errorType = "Visibility Assertion";
+  1559 |   //       details = `"${fieldName}" is not visible on the page. Locator: ${locator}`;
+  1560 |   //     }
+  1561 | 
+  1562 |   //     throw new Error(
+  1563 |   //       `Visibility Check Failed for "${fieldName}"\nError Type: ${errorType}\nDetails: ${details}`
+  1564 |   //     );
+  1565 |   //   }
+  1566 |   // }
+  1567 | 
+  1568 |   async verifyCurrentURL(expectedURL: string, pageName: string): Promise<void> {
+  1569 |     try {
+  1570 |       await expect(
+  1571 |         this.page,
+  1572 |         `URL should be ${expectedURL} for ${pageName}`,
+  1573 |       ).toHaveURL(expectedURL, { timeout: 10000 });
+  1574 |       console.log(
+  1575 |         `✅ Verified current URL is '${expectedURL}' for ${pageName}`,
+  1576 |       );
+  1577 |     } catch (error: any) {
+  1578 |       const readableMessage = `❌ URL verification failed for ${pageName}. Expected: '${expectedURL}'. Details: ${humanizeError(error)}`;
+  1579 |       console.error(readableMessage);
+  1580 |       throw new Error(readableMessage);
+  1581 |     }
+  1582 |   }
+  1583 | 
+  1584 |   async verifyVisibility(
+  1585 |     locator: Locator,
+  1586 |     fieldName: string,
+  1587 |     retryAttempts: number = 2,
+  1588 |     timeout: number = 10000,
+  1589 |   ): Promise<void> {
+  1590 |     // Validate locator
+  1591 |     if (!locator || typeof locator.waitFor !== "function") {
+  1592 |       throw new Error(
+  1593 |         `❌ Invalid locator provided\n` +
+  1594 |           `Field Name : ${fieldName}\n` +
+  1595 |           `Locator    : ${locator}`,
+  1596 |       );
+  1597 |     }
+  1598 | 
+  1599 |     const maxAttempts = 3;
+  1600 |     const attempts = Math.max(1, Math.min(retryAttempts + 1, maxAttempts));
+  1601 |     const timeoutPerAttemptMs = Math.max(1000, Math.min(timeout, 10000));
+  1602 |     const totalTimeoutMs = attempts * timeoutPerAttemptMs;
+  1603 |     const deadline = Date.now() + totalTimeoutMs;
+  1604 | 
+  1605 |     let lastError: any;
+  1606 | 
+  1607 |     for (let attempt = 1; attempt <= attempts; attempt++) {
+  1608 |       try {
+  1609 |         const remainingMs = Math.max(0, deadline - Date.now());
+  1610 |         if (remainingMs <= 0) {
+  1611 |           throw new Error(
+  1612 |             `Overall visibility deadline exceeded (${totalTimeoutMs / 1000}s).`,
+  1613 |           );
+  1614 |         }
+  1615 | 
+  1616 |         const attemptTimeout = Math.min(timeoutPerAttemptMs, remainingMs);
+  1617 | 
+  1618 |         // Small stabilization wait (handles animation / DOM update)
+  1619 |         await this.page.waitForTimeout(200);
+  1620 | 
+  1621 |         await expect(locator).toBeVisible({ timeout: attemptTimeout });
+  1622 |         return; // SUCCESS
+  1623 |       } catch (error: any) {
+  1624 |         lastError = error;
+  1625 | 
+  1626 |         console.warn(
+  1627 |           `⚠️ Visibility retry ${attempt}/${attempts} failed\n` +
+  1628 |             `Field Name : ${fieldName}\n` +
+  1629 |             `Reason     : ${humanizeError(error)}`,
+  1630 |         );
+  1631 | 
+  1632 |         // Retry if attempts remaining
+  1633 |         if (attempt < attempts) {
+  1634 |           try {
+  1635 |             await locator.scrollIntoViewIfNeeded({
+  1636 |               timeout: Math.min(2000, Math.max(1, deadline - Date.now())),
+  1637 |             });
+  1638 |           } catch {
+  1639 |             // ignore scroll failures
+  1640 |           }
+  1641 | 
+> 1642 |           await this.page.waitForTimeout(500);
+       |                           ^ Error: page.waitForTimeout: Target page, context or browser has been closed
+  1643 |         }
+  1644 |       }
+  1645 |     }
+  1646 | 
+  1647 |     // Final failure classification
+  1648 |     const errorMessage = lastError?.message || "Unknown error";
+  1649 | 
+  1650 |     let errorType = "Visibility Failure";
+  1651 | 
+  1652 |     if (/strict mode violation/i.test(errorMessage)) {
+  1653 |       errorType = "Locator Ambiguous (Multiple Matches)";
+  1654 |     } else if (/resolved to 0 elements|No node found|not found/i.test(errorMessage)) {
+  1655 |       errorType = "Locator Not Found / Incorrect Locator";
+  1656 |     } else if (errorMessage.includes("Timeout"))
+  1657 |       errorType = "Timeout - Element not visible";
+  1658 |     else if (errorMessage.includes("detached"))
+  1659 |       errorType = "DOM Detached / Stale Locator";
+  1660 |     else if (
+  1661 |       /intercepts pointer events|another element would receive|overlay|obscures|outside of the viewport/i.test(
+  1662 |         errorMessage,
+  1663 |       )
+  1664 |     )
+  1665 |       errorType = "Element Overlapped / Not Interactable";
+  1666 |     else if (errorMessage.includes("not visible"))
+  1667 |       errorType = "Element Not Visible";
+  1668 | 
+  1669 |     const [readyState, locatorCount, isVisible] = await Promise.all([
+  1670 |       this.page.evaluate(() => document.readyState).catch(() => "unknown") as Promise<string>,
+  1671 |       locator.count().catch(() => -1),
+  1672 |       locator.isVisible().catch(() => false),
+  1673 |     ]);
+  1674 | 
+  1675 |     // Highlight element before failing (optional but useful)
+  1676 |     try {
+  1677 |       await this.highlightElement(locator);
+  1678 |     } catch {
+  1679 |       // ignore highlight failures
+  1680 |     }
+  1681 | 
+  1682 |     // Structured final error
+  1683 |     throw new Error(
+  1684 |       `❌ Visibility Verification Failed\n` +
+  1685 |         `Field Name : ${fieldName}\n` +
+  1686 |         `Expected   : Element should be visible\n` +
+  1687 |         `Attempts   : ${attempts} (each ${timeoutPerAttemptMs / 1000}s)\n` +
+  1688 |         `Max Wait   : ${totalTimeoutMs / 1000}s\n` +
+  1689 |         `URL        : ${this.page.url()}\n` +
+  1690 |         `ReadyState : ${readyState}\n` +
+  1691 |         `Matches    : ${locatorCount}\n` +
+  1692 |         `Visible    : ${isVisible}\n` +
+  1693 |         `Error Type : ${errorType}\n` +
+  1694 |         `Details    : ${errorMessage}`,
+  1695 |     );
+  1696 |   }
+  1697 | 
+  1698 |   /**
+  1699 |    * Captures a full-page screenshot immediately and attaches it to the Allure
+  1700 |    * report as its own step. Invoked automatically by every soft verification
+  1701 |    * helper so that a visual snapshot of the page state at the moment of the
+  1702 |    * (possibly failing) soft assertion is always preserved in the report —
+  1703 |    * soft assertions don't throw, so this is the only reliable point of capture.
+  1704 |    *
+  1705 |    * Never throws — screenshot/attach failures are swallowed and logged so they
+  1706 |    * can never mask the underlying soft-assertion result.
+  1707 |    *
+  1708 |    * @param fieldName Human label used to name the Allure step + attachment.
+  1709 |    */
+  1710 |   private async attachSoftAssertionScreenshot(
+  1711 |     fieldName: string,
+  1712 |   ): Promise<void> {
+  1713 |     try {
+  1714 |       await test.step(`📸 Screenshot: ${fieldName}`, async () => {
+  1715 |         const screenshot = await this.page.screenshot({ fullPage: true });
+  1716 |         await allure.attachment(
+  1717 |           `${fieldName} - soft verification screenshot`,
+  1718 |           screenshot,
+  1719 |           "image/png",
+  1720 |         );
+  1721 |       });
+  1722 |     } catch (error) {
+  1723 |       console.warn(
+  1724 |         `⚠️ Could not capture/attach soft-verification screenshot for "${fieldName}": ${humanizeError(
+  1725 |           error,
+  1726 |         )}`,
+  1727 |       );
+  1728 |     }
+  1729 |   }
+  1730 | 
+  1731 |   /**
+  1732 |    * Number of soft-assertion failures recorded on the current test so far.
+  1733 |    * `expect.soft` never throws — it pushes the failure onto `testInfo.errors` —
+  1734 |    * so comparing this count before and after a soft assertion is how the soft
+  1735 |    * verifiers below tell PASS from FAIL and capture a screenshot ONLY on FAIL.
+  1736 |    * Returns 0 when called outside a running test (defensive).
+  1737 |    */
+  1738 |   private currentSoftErrorCount(): number {
+  1739 |     try {
+  1740 |       return test.info().errors.length;
+  1741 |     } catch {
+  1742 |       return 0;
+```

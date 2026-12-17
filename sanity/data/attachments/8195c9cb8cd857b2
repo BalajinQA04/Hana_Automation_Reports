@@ -1,0 +1,227 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3329_Recent_Orders_Filter_Order_Date_Range_Preset_Functionality.spec.ts >> Hana_T3329 | HANA-TC-3329 | Recent Orders -> Filter -> Order Date range preset - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3329_Recent_Orders_Filter_Order_Date_Range_Preset_Functionality.spec.ts:51:1
+
+# Error details
+
+```
+Test timeout of 600000ms exceeded.
+```
+
+```
+Error: locator.count: Target page, context or browser has been closed
+```
+
+# Test source
+
+```ts
+  12196 |     await this.pressTab(box, "Last 4 digits of CC filter textbox on Filter sidebar");
+  12197 |   }
+  12198 | 
+  12199 |   // ---------------------------------------------------------------------------
+  12200 |   // Filter sidebar — Delivery Date / Order Date range + Timed Delivery
+  12201 |   // dropdowns (HANA-TC-3327..3330). All three are native <select> elements
+  12202 |   // (chosen.js does not enhance them), so selectDropdownByText / verifyDropdownValue
+  12203 |   // drive them directly; selecting a value fires `change` which enables Apply.
+  12204 |   // ---------------------------------------------------------------------------
+  12205 | 
+  12206 |   /**
+  12207 |    * Selects a preset (or "Custom") in the Delivery Date range dropdown
+  12208 |    * (`#ddlDelDateRange`) on the Filter sidebar. Selecting a value fires the
+  12209 |    * jQuery `change` handler that enables the Apply button (`#btnFilter1`).
+  12210 |    * @param rangeLabel - Visible option text (e.g. "Today", "Custom").
+  12211 |    */
+  12212 |   async selectDeliveryDateRangeFilterValue(rangeLabel: string) {
+  12213 |     await this.waitUntilStableAndVisible(
+  12214 |       this.deliverydaterangefilterdropdown,
+  12215 |       "Delivery Date range filter dropdown on Filter sidebar"
+  12216 |     );
+  12217 |     await this.selectDropdownByText(
+  12218 |       this.deliverydaterangefilterdropdown,
+  12219 |       rangeLabel,
+  12220 |       "Delivery Date range filter dropdown on Filter sidebar"
+  12221 |     );
+  12222 |   }
+  12223 | 
+  12224 |   /**
+  12225 |    * Verifies the selected option of the Delivery Date range dropdown
+  12226 |    * (`#ddlDelDateRange`). @param rangeLabel - Expected visible option text.
+  12227 |    */
+  12228 |   async verifySelectedDeliveryDateRangeFilterValue(rangeLabel: string) {
+  12229 |     await this.verifyDropdownValue(
+  12230 |       this.deliverydaterangefilterdropdown,
+  12231 |       rangeLabel,
+  12232 |       "Delivery Date range filter dropdown on Filter sidebar"
+  12233 |     );
+  12234 |   }
+  12235 | 
+  12236 |   /**
+  12237 |    * Selects a preset (or "Custom") in the Order Date range dropdown
+  12238 |    * (`#ddlOrderDateRange`) on the Filter sidebar.
+  12239 |    * @param rangeLabel - Visible option text (e.g. "Last 7 days", "Custom").
+  12240 |    */
+  12241 |   async selectOrderDateRangeFilterValue(rangeLabel: string) {
+  12242 |     await this.waitUntilStableAndVisible(
+  12243 |       this.orderdaterangefilterdropdown,
+  12244 |       "Order Date range filter dropdown on Filter sidebar"
+  12245 |     );
+  12246 |     await this.selectDropdownByText(
+  12247 |       this.orderdaterangefilterdropdown,
+  12248 |       rangeLabel,
+  12249 |       "Order Date range filter dropdown on Filter sidebar"
+  12250 |     );
+  12251 |   }
+  12252 | 
+  12253 |   /**
+  12254 |    * Verifies the selected option of the Order Date range dropdown
+  12255 |    * (`#ddlOrderDateRange`). @param rangeLabel - Expected visible option text.
+  12256 |    */
+  12257 |   async verifySelectedOrderDateRangeFilterValue(rangeLabel: string) {
+  12258 |     await this.verifyDropdownValue(
+  12259 |       this.orderdaterangefilterdropdown,
+  12260 |       rangeLabel,
+  12261 |       "Order Date range filter dropdown on Filter sidebar"
+  12262 |     );
+  12263 |   }
+  12264 | 
+  12265 |   /**
+  12266 |    * Reads the concrete start/end dates the app populates into the Order Date
+  12267 |    * range pickers (`#orderDate1` / `#orderDate2`) after a preset is selected —
+  12268 |    * e.g. selecting "Last 7 days" fills 07/21/2026 → 07/28/2026. Returning the
+  12269 |    * app-computed window lets the row-level assertion validate against the exact
+  12270 |    * bounds the backend queried (no client-side date re-derivation / off-by-one).
+  12271 |    */
+  12272 |   async getOrderDateFilterWindow(): Promise<{ start: string; end: string }> {
+  12273 |     const start = (
+  12274 |       await this.orderdatestartfilterinput.inputValue()
+  12275 |     ).trim();
+  12276 |     const end = (await this.orderdateendfilterinput.inputValue()).trim();
+  12277 |     return { start, end };
+  12278 |   }
+  12279 | 
+  12280 |   /**
+  12281 |    * Asserts every order row on the current grid page exposes an "Order Date:"
+  12282 |    * that falls within the inclusive [start, end] window — the deterministic
+  12283 |    * proof of the AIO pass criterion "only orders within the selected order-date
+  12284 |    * range are listed" (independent of whether the total count happens to drop,
+  12285 |    * which it does not on a shop whose orders are all recent).
+  12286 |    * @param start - Window start (MM/DD/YYYY).
+  12287 |    * @param end   - Window end (MM/DD/YYYY).
+  12288 |    */
+  12289 |   async verifyAllGridRowsOrderDateWithin(start: string, end: string) {
+  12290 |     await this.waitForKendoLoadingMaskToClear(
+  12291 |       "Recent Orders grid (order-date range filter)"
+  12292 |     );
+  12293 |     await this.waitForPageToBeStable();
+  12294 |     const startMs = this.parseMMDDYYYYToMs(start);
+  12295 |     const endMs = this.parseMMDDYYYYToMs(end);
+> 12296 |     const count = await this.gridroworderdatecells.count();
+        |                                                    ^ Error: locator.count: Target page, context or browser has been closed
+  12297 |     expect(
+  12298 |       count,
+  12299 |       "At least one order row should be listed after the Order-Date range filter"
+  12300 |     ).toBeGreaterThan(0);
+  12301 |     for (let i = 0; i < count; i++) {
+  12302 |       const cellText = (await this.gridroworderdatecells.nth(i).textContent()) ?? "";
+  12303 |       const match = cellText.match(/Order Date:\s*(\d{2}\/\d{2}\/\d{4})/);
+  12304 |       expect(
+  12305 |         match,
+  12306 |         `Row ${i + 1} should expose an "Order Date:" value (cell text: "${cellText.trim()}")`
+  12307 |       ).not.toBeNull();
+  12308 |       const rowMs = this.parseMMDDYYYYToMs(match![1]);
+  12309 |       expect(
+  12310 |         rowMs,
+  12311 |         `Row ${i + 1} order date ${match![1]} should be on/after window start ${start}`
+  12312 |       ).toBeGreaterThanOrEqual(startMs);
+  12313 |       expect(
+  12314 |         rowMs,
+  12315 |         `Row ${i + 1} order date ${match![1]} should be on/before window end ${end}`
+  12316 |       ).toBeLessThanOrEqual(endMs);
+  12317 |     }
+  12318 |   }
+  12319 | 
+  12320 |   /**
+  12321 |    * Parses an MM/DD/YYYY string to epoch ms at local midnight. Small internal
+  12322 |    * helper for date-window comparisons (not exposed as a page action).
+  12323 |    */
+  12324 |   private parseMMDDYYYYToMs(mmddyyyy: string): number {
+  12325 |     const [mm, dd, yyyy] = mmddyyyy.split("/").map((n) => parseInt(n, 10));
+  12326 |     return new Date(yyyy, mm - 1, dd).getTime();
+  12327 |   }
+  12328 | 
+  12329 |   /**
+  12330 |    * Selects a value in the Timed Delivery dropdown (`#ddlTimeDelivery`) on the
+  12331 |    * Filter sidebar. @param label - Visible option text ("Yes" / "No").
+  12332 |    */
+  12333 |   async selectTimedDeliveryFilterValue(label: string) {
+  12334 |     await this.waitUntilStableAndVisible(
+  12335 |       this.timeddeliveryfilterdropdown,
+  12336 |       "Timed Delivery filter dropdown on Filter sidebar"
+  12337 |     );
+  12338 |     await this.selectDropdownByText(
+  12339 |       this.timeddeliveryfilterdropdown,
+  12340 |       label,
+  12341 |       "Timed Delivery filter dropdown on Filter sidebar"
+  12342 |     );
+  12343 |   }
+  12344 | 
+  12345 |   /**
+  12346 |    * Verifies the selected option of the Timed Delivery dropdown
+  12347 |    * (`#ddlTimeDelivery`). @param label - Expected visible option text.
+  12348 |    */
+  12349 |   async verifySelectedTimedDeliveryFilterValue(label: string) {
+  12350 |     await this.verifyDropdownValue(
+  12351 |       this.timeddeliveryfilterdropdown,
+  12352 |       label,
+  12353 |       "Timed Delivery filter dropdown on Filter sidebar"
+  12354 |     );
+  12355 |   }
+  12356 | 
+  12357 |   /**
+  12358 |    * Verifies the custom Delivery-Date start/end pickers (`#dlvdate1` /
+  12359 |    * `#dlvdate2`) are revealed/visible after selecting "Custom" in the Delivery
+  12360 |    * Date range dropdown (HANA-TC-3328 step result).
+  12361 |    */
+  12362 |   async verifyDeliveryDateCustomPickersRevealed() {
+  12363 |     await this.verifyVisibility(
+  12364 |       this.deliverydatestartfilterinput,
+  12365 |       "Delivery Date custom-range start picker (#dlvdate1)"
+  12366 |     );
+  12367 |     await this.verifyVisibility(
+  12368 |       this.deliverydateendfilterinput,
+  12369 |       "Delivery Date custom-range end picker (#dlvdate2)"
+  12370 |     );
+  12371 |   }
+  12372 | 
+  12373 |   /**
+  12374 |    * Sets a custom Delivery-Date start and end date (MM/DD/YYYY) into the
+  12375 |    * `#dlvdate1` / `#dlvdate2` pickers (HANA-TC-3328).
+  12376 |    *
+  12377 |    * These inputs are wired to the app's Webdatepicker, which has a known
+  12378 |    * focus-trap: keystroke/`pressTab` entry (jsClearAndType/typeSequentially)
+  12379 |    * opens the calendar overlay and the typed value never commits to the filter
+  12380 |    * query — Apply then returns "No items". MCP-verified fix: set the value
+  12381 |    * directly and fire `input`+`change`+`blur` (no focus/keyboard/Tab), exactly
+  12382 |    * the sequence proven to yield a populated result on live. `verifyValue`
+  12383 |    * guards that each date is actually shown before Apply.
+  12384 |    * @param startDate - Start date string (MM/DD/YYYY).
+  12385 |    * @param endDate   - End date string (MM/DD/YYYY).
+  12386 |    */
+  12387 |   async enterCustomDeliveryDateRange(startDate: string, endDate: string) {
+  12388 |     await this.waitUntilStableAndVisible(
+  12389 |       this.deliverydatestartfilterinput,
+  12390 |       "Delivery Date custom-range start picker (#dlvdate1)"
+  12391 |     );
+  12392 |     await this.setDateFilterValueViaEvents(
+  12393 |       this.deliverydatestartfilterinput,
+  12394 |       startDate,
+  12395 |       "Delivery Date custom-range start picker (#dlvdate1)"
+  12396 |     );
+```

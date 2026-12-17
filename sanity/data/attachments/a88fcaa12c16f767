@@ -1,0 +1,232 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1683_Recent_Orders_Saved_Views_Pending_Pickup_View_For_Pickup_Order_Functionality.spec.ts >> Hana_T1683 | HANA-TC-1683 | Orders - Recent Orders - Saved Views - Pending Pickup view for a Pickup order - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T1683_Recent_Orders_Saved_Views_Pending_Pickup_View_For_Pickup_Order_Functionality.spec.ts:46:1
+
+# Error details
+
+```
+Error: ❌ Verification Failed
+Field Name : Recipient Delivery Date textbox field on Phone order page
+Expected   : 12/16/2026
+Actual     : 12/17/2026
+Reason     : expect(locator).toHaveValue(expected) failed
+
+Locator:  locator('input#reciDate')
+Expected: "12/16/2026"
+Received: "12/17/2026"
+Timeout:  5000ms
+```
+
+# Test source
+
+```ts
+  2332 |    * @author Balaji N
+  2333 |    * @createdDate 06-18-2026
+  2334 |    */
+  2335 |   async verifyCheckedState(
+  2336 |     locator: Locator,
+  2337 |     expected: boolean,
+  2338 |     fieldName: string,
+  2339 |   ): Promise<void> {
+  2340 |     try {
+  2341 |       const actual = await locator.isChecked();
+  2342 |       if (actual !== expected) {
+  2343 |         throw new Error(
+  2344 |           `Expected ${expected ? "ON" : "OFF"} but observed ${actual ? "ON" : "OFF"}`,
+  2345 |         );
+  2346 |       }
+  2347 |       console.log(
+  2348 |         `✅ '${fieldName}' checked state verified: ${expected ? "ON" : "OFF"}.`,
+  2349 |       );
+  2350 |     } catch (error: any) {
+  2351 |       throw new Error(
+  2352 |         `❌ Checked-state verification failed for '${fieldName}': ${humanizeError(error)}`,
+  2353 |       );
+  2354 |     }
+  2355 |   }
+  2356 | 
+  2357 |   async verifyDisabled(locator: Locator, fieldname: string) {
+  2358 |     try {
+  2359 |       await expect(locator, `${fieldname} is not disabled`).toBeDisabled();
+  2360 |     } catch (error) {
+  2361 |       throw new Error(
+  2362 |         `❌ Disabled Verification Failed\n` +
+  2363 |           `Field Name : ${fieldname}\n` +
+  2364 |           `Expected   : Element should be disabled (not clickable/editable)\n` +
+  2365 |           `Reason     : ${humanizeError(error)}`,
+  2366 |       );
+  2367 |     }
+  2368 |   }
+  2369 | 
+  2370 |   // async verifyValue(
+  2371 |   //   locator: Locator,
+  2372 |   //   expected: string,
+  2373 |   //   fieldName: string,
+  2374 |   // ): Promise<void> {
+  2375 |   //   try {
+  2376 |   //     // Get value immediately (no auto-wait delay)
+  2377 |   //     const actualValueRaw = await locator.inputValue();
+  2378 |   //     const actualValue = actualValueRaw.trim();
+  2379 |   //     const expectedValue = expected.trim();
+  2380 | 
+  2381 |   //     // Direct comparison (instant)
+  2382 |   //     if (actualValue !== expectedValue) {
+  2383 |   //       throw new Error(`Value mismatch`);
+  2384 |   //     }
+  2385 | 
+  2386 |   //     // console.log(
+  2387 |   //     //   `✅ Verification Passed for input textbox\n` +
+  2388 |   //     //   `Field Name : ${fieldName}\n` +
+  2389 |   //     //   `Expected   : ${expected}\n` +
+  2390 |   //     //   `Actual     : ${actualValue}`
+  2391 |   //     // );
+  2392 |   //   } catch (error: any) {
+  2393 |   //     let actualValue = "Unable to retrieve value";
+  2394 | 
+  2395 |   //     try {
+  2396 |   //       actualValue = await locator.inputValue();
+  2397 |   //     } catch {}
+  2398 | 
+  2399 |   //     const readableMessage =
+  2400 |   //       `❌ Verification Failed\n` +
+  2401 |   //       `Field Name : ${fieldName}\n` +
+  2402 |   //       `Expected   : ${expected}\n` +
+  2403 |   //       `Actual     : ${actualValue}\n` +
+  2404 |   //       `Reason     : ${humanizeError(error)}`;
+  2405 | 
+  2406 |   //     console.error(readableMessage);
+  2407 | 
+  2408 |   //     throw new Error(readableMessage);
+  2409 |   //   }
+  2410 |   // }
+  2411 | 
+  2412 |   async verifyValue(
+  2413 |     locator: Locator,
+  2414 |     expected: string,
+  2415 |     fieldName: string,
+  2416 |   ): Promise<void> {
+  2417 |     try {
+  2418 |       await expect(locator).toHaveValue(expected, {
+  2419 |         timeout: 5000,
+  2420 |       });
+  2421 |     } catch (error: any) {
+  2422 |       const actualValue = await locator.inputValue();
+  2423 | 
+  2424 |       const readableMessage =
+  2425 |         `❌ Verification Failed\n` +
+  2426 |         `Field Name : ${fieldName}\n` +
+  2427 |         `Expected   : ${expected}\n` +
+  2428 |         `Actual     : ${actualValue}\n` +
+  2429 |         `Reason     : ${humanizeError(error)}`;
+  2430 | 
+  2431 |       console.error(readableMessage);
+> 2432 |       throw new Error(readableMessage);
+       |             ^ Error: ❌ Verification Failed
+  2433 |     }
+  2434 |   }
+  2435 | 
+  2436 |   /**
+  2437 |    * Verifies a DOM attribute of an element equals the expected value. Useful
+  2438 |    * for asserting `placeholder`, `title`, `href`, `maxlength`, etc. where the
+  2439 |    * value is not the element's `.value`. Auto-waits (via `toHaveAttribute`)
+  2440 |    * so the caller does not need an explicit stability wait.
+  2441 |    *
+  2442 |    * @param locator - Target element.
+  2443 |    * @param attribute - Attribute name (e.g. "placeholder").
+  2444 |    * @param expected - Expected attribute value (exact match).
+  2445 |    * @param fieldName - Human-readable field label for reporting.
+  2446 |    */
+  2447 |   async verifyAttribute(
+  2448 |     locator: Locator,
+  2449 |     attribute: string,
+  2450 |     expected: string,
+  2451 |     fieldName: string,
+  2452 |   ): Promise<void> {
+  2453 |     try {
+  2454 |       await expect(
+  2455 |         locator,
+  2456 |         `${fieldName}: expected attribute '${attribute}' to be '${expected}'`,
+  2457 |       ).toHaveAttribute(attribute, expected, { timeout: 10000 });
+  2458 |       console.log(
+  2459 |         `✅ Verified '${fieldName}' attribute '${attribute}' = '${expected}'`,
+  2460 |       );
+  2461 |     } catch (error: any) {
+  2462 |       const actual = await locator.getAttribute(attribute).catch(() => null);
+  2463 |       throw new Error(
+  2464 |         `❌ Attribute Verification Failed\n` +
+  2465 |           `Field Name : ${fieldName}\n` +
+  2466 |           `Attribute  : ${attribute}\n` +
+  2467 |           `Expected   : ${expected}\n` +
+  2468 |           `Actual     : ${actual}\n` +
+  2469 |           `Reason     : ${humanizeError(error)}`,
+  2470 |       );
+  2471 |     }
+  2472 |   }
+  2473 | 
+  2474 |   async verifyValueSoft(locator: Locator, expected: string, fieldName: string) {
+  2475 |     try {
+  2476 |       const errorsBefore = this.currentSoftErrorCount();
+  2477 |       await expect
+  2478 |         .soft(
+  2479 |           locator,
+  2480 |           `Expected Value should be matched with actual value for the field ${fieldName}`,
+  2481 |         )
+  2482 |         .toHaveValue(expected);
+  2483 |       console.log(`✅ Verified '${fieldName}' has value '${expected}'`);
+  2484 |       await this.attachScreenshotIfSoftFailed(errorsBefore, fieldName);
+  2485 |     } catch (error) {
+  2486 |       throw new Error(
+  2487 |         `Verification failed for field "${fieldName}". Expected value: "${expected}". Error: ${humanizeError(error)}`,
+  2488 |       );
+  2489 |     }
+  2490 |   }
+  2491 | 
+  2492 |   async verifyValueContains(
+  2493 |     locator: Locator,
+  2494 |     expectedSubstring: string,
+  2495 |     fieldName: string,
+  2496 |   ) {
+  2497 |     try {
+  2498 |       await expect(
+  2499 |         locator,
+  2500 |         `Expected value to contain '${expectedSubstring}' for field ${fieldName}`,
+  2501 |       ).toHaveValue(new RegExp(expectedSubstring, "i")); // case-insensitive partial match
+  2502 | 
+  2503 |       console.log(
+  2504 |         `✅ Verified '${fieldName}' contains partial value '${expectedSubstring}'`,
+  2505 |       );
+  2506 |     } catch (error) {
+  2507 |       throw new Error(
+  2508 |         `Partial match verification failed for field "${fieldName}". Expected the value to contain: "${expectedSubstring}". Actual value may differ. Error: ${humanizeError(error)}`,
+  2509 |       );
+  2510 |     }
+  2511 |   }
+  2512 | 
+  2513 |   /**
+  2514 |    * Verifies that an input/textarea value contains the given substring using a
+  2515 |    * LITERAL (non-regex) match. Prefer this over {@link verifyValueContains}
+  2516 |    * whenever the expected text may include regex metacharacters such as
+  2517 |    * `?`, `.`, `(`, `)`, `[`, `]`, `+`, `*`, `|`, `\`, `^`, `$`.
+  2518 |    *
+  2519 |    * Internally polls `inputValue()` up to the configured timeout to accommodate
+  2520 |    * async UI updates where the field is populated after a click or server response.
+  2521 |    *
+  2522 |    * @param locator - Playwright Locator for the input or textarea being verified.
+  2523 |    * @param expectedSubstring - Literal text that must appear in the field value.
+  2524 |    * @param fieldName - Business-friendly field name used in logs and error output.
+  2525 |    * @param timeoutMs - Optional timeout in milliseconds (default 10000).
+  2526 |    */
+  2527 |   async verifyValueContainsLiteral(
+  2528 |     locator: Locator,
+  2529 |     expectedSubstring: string,
+  2530 |     fieldName: string,
+  2531 |     timeoutMs: number = 10000,
+  2532 |   ) {
+```

@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3351_Recent_Orders_Sort_Selection_Persists_Across_Pages_Functionality.spec.ts >> Hana_T3351 | HANA-TC-3351 | Recent Orders -> Sort -> Selection persists across pages - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3351_Recent_Orders_Sort_Selection_Persists_Across_Pages_Functionality.spec.ts:35:1
+
+# Error details
+
+```
+Error: Grid pager info should match the second page range (26 - 50 of N items)
+
+Grid pager info should match the second page range (26 - 50 of N items)
+
+expect(received).toMatch(expected)
+
+Expected pattern: /^26\s*-\s*50\s+of\s+[\d,]+\s+items$/i
+Received string:  "501 - 1000 of 1470 items"
+
+Call Log:
+- Timeout 30000ms exceeded while waiting on the predicate
+```
+
+# Test source
+
+```ts
+  11088 |           const t = (await this.gridpagerselectedpage.innerText()).trim();
+  11089 |           return parseInt(t, 10);
+  11090 |         },
+  11091 |         {
+  11092 |           message: `Grid pager should settle on page ${pageNumber}`,
+  11093 |           timeout: 30000,
+  11094 |           intervals: [500, 1000, 2000],
+  11095 |         }
+  11096 |       )
+  11097 |       .toBe(pageNumber);
+  11098 |   }
+  11099 | 
+  11100 |   /**
+  11101 |    * Clicks the pager "next page" arrow (`a.k-pager-nav` with the arrow-e icon)
+  11102 |    * and waits for the grid to reload (HANA-TC-3351 / 3353).
+  11103 |    */
+  11104 |   async clickNextPageOnAllOrdersGrid() {
+  11105 |     await this.waitUntilStableAndVisible(
+  11106 |       this.gridpagernextbutton,
+  11107 |       "Grid pager next-page arrow"
+  11108 |     );
+  11109 |     await this.clickElement(
+  11110 |       this.page,
+  11111 |       this.gridpagernextbutton,
+  11112 |       "Grid pager next-page arrow"
+  11113 |     );
+  11114 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (next page)");
+  11115 |     await this.waitForPageToBeStable();
+  11116 |   }
+  11117 | 
+  11118 |   /**
+  11119 |    * Clicks the pager "previous page" arrow (`a.k-pager-nav` with the arrow-w
+  11120 |    * icon) and waits for the grid to reload (HANA-TC-3353).
+  11121 |    */
+  11122 |   async clickPreviousPageOnAllOrdersGrid() {
+  11123 |     await this.waitUntilStableAndVisible(
+  11124 |       this.gridpagerprevbutton,
+  11125 |       "Grid pager previous-page arrow"
+  11126 |     );
+  11127 |     await this.clickElement(
+  11128 |       this.page,
+  11129 |       this.gridpagerprevbutton,
+  11130 |       "Grid pager previous-page arrow"
+  11131 |     );
+  11132 |     await this.waitForKendoLoadingMaskToClear(
+  11133 |       "Recent Orders grid (previous page)"
+  11134 |     );
+  11135 |     await this.waitForPageToBeStable();
+  11136 |   }
+  11137 | 
+  11138 |   /**
+  11139 |    * Clicks the pager "first page" arrow (`a.k-pager-first`) and waits for the
+  11140 |    * grid to reload (HANA-TC-3354).
+  11141 |    */
+  11142 |   async clickFirstPageOnAllOrdersGrid() {
+  11143 |     await this.waitUntilStableAndVisible(
+  11144 |       this.gridpagerfirstbutton,
+  11145 |       "Grid pager first-page arrow"
+  11146 |     );
+  11147 |     await this.clickElement(
+  11148 |       this.page,
+  11149 |       this.gridpagerfirstbutton,
+  11150 |       "Grid pager first-page arrow"
+  11151 |     );
+  11152 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (first page)");
+  11153 |     await this.waitForPageToBeStable();
+  11154 |   }
+  11155 | 
+  11156 |   /**
+  11157 |    * Clicks the pager "last page" arrow (`a.k-pager-last`) and waits for the
+  11158 |    * grid to reload (HANA-TC-3354).
+  11159 |    */
+  11160 |   async clickLastPageOnAllOrdersGrid() {
+  11161 |     await this.waitUntilStableAndVisible(
+  11162 |       this.gridpagerlastbutton,
+  11163 |       "Grid pager last-page arrow"
+  11164 |     );
+  11165 |     await this.clickElement(
+  11166 |       this.page,
+  11167 |       this.gridpagerlastbutton,
+  11168 |       "Grid pager last-page arrow"
+  11169 |     );
+  11170 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (last page)");
+  11171 |     await this.waitForPageToBeStable();
+  11172 |   }
+  11173 | 
+  11174 |   /**
+  11175 |    * Asserts the pager info (`.k-pager-info`) matches the given regular
+  11176 |    * expression — used to prove page navigation / page-size changes updated the
+  11177 |    * "start - end of N items" range (HANA-TC-3351 / 3352 / 3353).
+  11178 |    * @param pattern - Regex the pager info must match (e.g. /^26 - 50 of/).
+  11179 |    * @param description - Human-readable label for the assertion message.
+  11180 |    */
+  11181 |   async verifyGridPagerInfoMatches(pattern: RegExp, description: string) {
+  11182 |     await expect
+  11183 |       .poll(async () => (await this.gridpagerinfo.innerText()).trim(), {
+  11184 |         message: `Grid pager info should match ${description}`,
+  11185 |         timeout: 30000,
+  11186 |         intervals: [500, 1000, 2000],
+  11187 |       })
+> 11188 |       .toMatch(pattern);
+        |        ^ Error: Grid pager info should match the second page range (26 - 50 of N items)
+  11189 |   }
+  11190 | 
+  11191 |   /**
+  11192 |    * Verifies the grid page-size dropdown lists exactly the expected options.
+  11193 |    * The visible Kendo widget is backed by a hidden native `<select>` whose
+  11194 |    * option labels are read directly (HANA-TC-3352). MCP-verified on live:
+  11195 |    * 25, 50, 100, 150, 200, 250.
+  11196 |    * @param expectedOptions - Ordered page-size labels from testData.
+  11197 |    */
+  11198 |   async verifyGridPageSizeOptions(expectedOptions: string[]) {
+  11199 |     await this.gridpagesizenativeselect.waitFor({
+  11200 |       state: "attached",
+  11201 |       timeout: 15000,
+  11202 |     });
+  11203 |     const actual = (
+  11204 |       await this.gridpagesizenativeselect.locator("option").allTextContents()
+  11205 |     )
+  11206 |       .map((t) => t.trim())
+  11207 |       .filter(Boolean);
+  11208 |     expect(
+  11209 |       actual,
+  11210 |       `Page-size options should be [${expectedOptions.join(", ")}]`
+  11211 |     ).toEqual(expectedOptions);
+  11212 |   }
+  11213 | 
+  11214 |   /**
+  11215 |    * Selects a page size from the Kendo page-size dropdown by opening the widget
+  11216 |    * and clicking the matching popup list item, then waits for the grid to
+  11217 |    * reload (HANA-TC-3352).
+  11218 |    * @param size - Page-size label to select (e.g. "25").
+  11219 |    */
+  11220 |   async selectGridPageSize(size: string) {
+  11221 |     await this.waitUntilStableAndVisible(
+  11222 |       this.gridpagesizekendodropdown,
+  11223 |       "Grid page-size dropdown"
+  11224 |     );
+  11225 |     // The option lives in a body-appended Kendo popup (`.k-animation-container`
+  11226 |     // → `ul.k-list`) that is `display:none` until the widget is opened. Scope
+  11227 |     // to the VISIBLE list only — every other Kendo dropdown on the page also
+  11228 |     // has a (hidden) `.k-list`, and the page-size list is the only one shown
+  11229 |     // once this widget is opened. Clicking the widget toggles the popup, so
+  11230 |     // retry the open until the option is actually visible (a single click can
+  11231 |     // land as open-then-close, which is what left it hidden previously).
+  11232 |     const visibleOption = this.page
+  11233 |       .locator("ul.k-list:visible li.k-item", {
+  11234 |         hasText: new RegExp(`^\\s*${size}\\s*$`),
+  11235 |       })
+  11236 |       .first();
+  11237 |     let opened = false;
+  11238 |     for (let attempt = 0; attempt < 4 && !opened; attempt++) {
+  11239 |       await this.gridpagesizekendodropdown.click();
+  11240 |       opened = await visibleOption
+  11241 |         .waitFor({ state: "visible", timeout: 2500 })
+  11242 |         .then(() => true)
+  11243 |         .catch(() => false);
+  11244 |     }
+  11245 |     if (!opened) {
+  11246 |       throw new Error(
+  11247 |         `❌ Page-size dropdown popup did not open with option "${size}" after 4 attempts.`
+  11248 |       );
+  11249 |     }
+  11250 |     await this.clickElement(
+  11251 |       this.page,
+  11252 |       visibleOption,
+  11253 |       `Page-size option "${size}"`
+  11254 |     );
+  11255 |     await this.waitForKendoLoadingMaskToClear(
+  11256 |       "Recent Orders grid (page size change)"
+  11257 |     );
+  11258 |     await this.waitForPageToBeStable();
+  11259 |   }
+  11260 | 
+  11261 |   /**
+  11262 |    * Asserts the grid renders at most the given number of data rows — the
+  11263 |    * page-size cap check (HANA-TC-3352).
+  11264 |    * @param maxRows - Maximum expected visible data rows (e.g. 25).
+  11265 |    */
+  11266 |   async verifyGridVisibleRowCountAtMost(maxRows: number) {
+  11267 |     await this.waitForKendoLoadingMaskToClear(
+  11268 |       "Recent Orders grid (row-count check)"
+  11269 |     );
+  11270 |     const count = await this.recentorderstablegrid
+  11271 |       .locator("tbody .set-invoice-number")
+  11272 |       .count();
+  11273 |     expect(
+  11274 |       count,
+  11275 |       `Grid should show at most ${maxRows} orders per page (got ${count})`
+  11276 |     ).toBeGreaterThan(0);
+  11277 |     expect(
+  11278 |       count,
+  11279 |       `Grid should show at most ${maxRows} orders per page (got ${count})`
+  11280 |     ).toBeLessThanOrEqual(maxRows);
+  11281 |   }
+  11282 | 
+  11283 |   /**
+  11284 |    * Types a value into the grid free-text search box (`#txtOrderGridSearch`,
+  11285 |    * a min-3-char typeahead) and submits with Enter, then waits for the search
+  11286 |    * to complete. MCP-verified on live: Enter runs `RecentOrderGridhandle` →
+  11287 |    * `GetRecOrder(value)` which reloads the grid filtered to the searched
+  11288 |    * order; searching a full invoice number narrows the grid to that one order
+```
