@@ -1,0 +1,960 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle_MFA.spec.ts >> Hana_T_Dashboard (MFA user) - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle_MFA.spec.ts:85:1
+
+# Error details
+
+```
+Error: Dashboard Pending Deliveries should reduce by at least 1 after dispatching our order (was 44, exact-expected 43)
+
+expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 43
+Received:    44
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f150e1]:
+  - generic [ref=f150e2]:
+    - generic [ref=f150e3]:
+      - generic [ref=f150e4] [cursor=pointer]:
+        - generic [ref=f150e5]: 
+        - generic [ref=f150e6]: hana
+      - list [ref=f150e8]:
+        - listitem [ref=f150e9] [cursor=pointer]:
+          - link "Orders" [ref=f150e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f150e13] [cursor=pointer]:
+          - link "Customers" [ref=f150e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f150e17] [cursor=pointer]:
+          - link "Marketing" [ref=f150e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f150e21] [cursor=pointer]:
+          - link "Configuration" [ref=f150e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f150e25] [cursor=pointer]:
+          - link "Proposals (7)" [ref=f150e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f150e28]: Proposals
+            - generic [ref=f150e29]: (7)
+        - listitem [ref=f150e30] [cursor=pointer]:
+          - link "Procurement" [ref=f150e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f150e34] [cursor=pointer]:
+          - generic [ref=f150e35]: Reports
+        - listitem [ref=f150e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f150e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f150e43]:
+        - listitem [ref=f150e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f150e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f150e46]: 
+            - generic [ref=f150e47]: Punch Clock
+    - generic [ref=f150e48]:
+      - navigation [ref=f150e50]:
+        - generic [ref=f150e51]:
+          - generic [ref=f150e52]:
+            - text:   
+            - link " 7" [ref=f150e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f150e54]: 
+              - generic [ref=f150e55]: "7"
+            - link " 58" [ref=f150e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f150e58]: 
+              - generic [ref=f150e59]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f150e61]:
+          - list [ref=f150e62]:
+            - listitem [ref=f150e63]:
+              - button "New Order" [expanded] [ref=f150e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f150e67]: 
+                - text: New Order
+            - listitem [ref=f150e69]:
+              - button "Dispatch" [expanded] [ref=f150e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f150e73]: 
+                - text: Dispatch
+            - listitem [ref=f150e75]:
+              - button [expanded] [ref=f150e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f150e77]: 
+          - list [ref=f150e78]:
+            - listitem
+            - listitem [ref=f150e79]:
+              - generic [ref=f150e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f150e81]
+            - listitem [ref=f150e82]:
+              - link "" [ref=f150e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f150e85]:
+              - button "Notifications" [ref=f150e89] [cursor=pointer]:
+                - generic [ref=f150e94]: "0"
+            - listitem [ref=f150e95]:
+              - button [ref=f150e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f150e97]: 
+              - text:    
+            - listitem [ref=f150e98]:
+              - button [expanded] [ref=f150e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f150e100]: 
+            - listitem [ref=f150e101]:
+              - button [expanded] [ref=f150e102] [cursor=pointer]
+            - listitem [ref=f150e104]:
+              - button "" [ref=f150e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f150e107]:
+        - generic [ref=f150e113]:
+          - generic [ref=f150e114]:
+            - generic [ref=f150e117] [cursor=pointer]:
+              - generic [ref=f150e118]: 
+              - combobox [ref=f150e122]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f150e128]:
+              - generic [ref=f150e129]: Date Selection
+              - textbox [ref=f150e131] [cursor=pointer]: 12/18/2026
+          - generic [ref=f150e132]:
+            - generic [ref=f150e134] [cursor=pointer]:
+              - generic [ref=f150e135]: Pending Pickups
+              - generic [ref=f150e137]: "7"
+            - generic [ref=f150e140] [cursor=pointer]:
+              - generic [ref=f150e141]: Pending Deliveries
+              - generic [ref=f150e143]: "44"
+            - generic [ref=f150e146] [cursor=pointer]:
+              - generic [ref=f150e147]: Pending Confirmations
+              - generic [ref=f150e149]: "6"
+            - generic [ref=f150e152] [cursor=pointer]:
+              - generic [ref=f150e153]: Non Deliveries
+              - generic [ref=f150e155]: "1"
+        - generic [ref=f150e158]:
+          - generic [ref=f150e160]:
+            - generic [ref=f150e161]:
+              - paragraph [ref=f150e162]:
+                - text: Sales Summary
+                - generic [ref=f150e163]: (based on order date)
+              - combobox [ref=f150e165]:
+                - option "List view" [selected]
+                - option "Hourly"
+                - option "Last 7 Days"
+                - option "Last Month"
+                - option "Last 2 Month"
+            - table [ref=f150e167]:
+              - rowgroup [ref=f150e168]:
+                - row [ref=f150e169]:
+                  - columnheader "Title" [ref=f150e170]
+                  - columnheader "Amount" [ref=f150e171]
+              - rowgroup [ref=f150e172]:
+                - row [ref=f150e173]:
+                  - cell "Total Sales" [ref=f150e174]
+                  - cell "$50,999.95" [ref=f150e175]
+                - row [ref=f150e176]:
+                  - cell "Discounts & Comps" [ref=f150e177]
+                  - cell "$1,951.55" [ref=f150e178]
+                - row [ref=f150e179]:
+                  - cell "Net Sales" [ref=f150e180]
+                  - cell "$49,048.40" [ref=f150e181]
+                - row [ref=f150e182]:
+                  - cell "Tax" [ref=f150e183]
+                  - cell "$1,062.83" [ref=f150e184]
+                - row [ref=f150e185]:
+                  - cell "Total Gross Sales" [ref=f150e186]
+                  - cell "$50,148.23" [ref=f150e187]
+          - generic [ref=f150e189]:
+            - generic [ref=f150e190]:
+              - paragraph [ref=f150e191]:
+                - text: Customers
+                - generic [ref=f150e192]: (based on order date)
+              - combobox [ref=f150e194]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f150e196] [cursor=pointer]:
+              - generic [ref=f150e197]: 0%
+              - generic [ref=f150e198]: 25%
+              - generic [ref=f150e199]: 50%
+              - generic [ref=f150e200]: 75%
+              - generic [ref=f150e201]: 100%
+          - generic [ref=f150e205]:
+            - paragraph [ref=f150e207]:
+              - text: Item Sales
+              - generic [ref=f150e208]: (based on order date)
+            - table [ref=f150e210]:
+              - rowgroup [ref=f150e211]:
+                - row [ref=f150e212]:
+                  - columnheader "Title" [ref=f150e213]
+                  - columnheader "Count/Item" [ref=f150e214]
+              - rowgroup [ref=f150e215]:
+                - row [ref=f150e216]:
+                  - cell "Total Item Sold" [ref=f150e217]
+                  - cell "196" [ref=f150e218]
+                - row [ref=f150e219]:
+                  - cell "Total Item Sales" [ref=f150e220]
+                  - cell "$50,127.49" [ref=f150e221]
+                - row [ref=f150e222]:
+                  - cell "Top-Selling Category" [ref=f150e223]
+                  - cell "Mother's Day" [ref=f150e224]
+                - row [ref=f150e225]:
+                  - cell "Top-Selling Category Sales" [ref=f150e226]
+                  - cell "$47,628.00" [ref=f150e227]
+                - row [ref=f150e228]:
+                  - cell "Top-Selling Item" [ref=f150e229]
+                  - cell "Red Rose" [ref=f150e230]
+                - row [ref=f150e231]:
+                  - cell "Top-Selling Item Sales" [ref=f150e232]
+                  - cell "$23,768.00" [ref=f150e233]
+          - generic [ref=f150e235]:
+            - generic [ref=f150e236]:
+              - paragraph [ref=f150e237]:
+                - text: Employees
+                - generic [ref=f150e238]: (based on order date)
+              - combobox [ref=f150e240]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f150e242] [cursor=pointer]:
+              - generic [ref=f150e243]: "0"
+              - generic [ref=f150e244]: 7,500
+              - generic [ref=f150e245]: 15,000
+              - generic [ref=f150e246]: 22,500
+              - generic [ref=f150e247]: 30,000
+              - generic [ref=f150e248]: Stuart ...
+              - generic [ref=f150e249]: Abish D...
+          - generic [ref=f150e253]:
+            - generic [ref=f150e254]:
+              - paragraph [ref=f150e255]:
+                - text: Total Deliveries
+                - generic [ref=f150e256]: (based on delivery date)
+              - combobox [ref=f150e258]:
+                - option "By City" [selected]
+                - option "By Zone"
+                - option "By Zip code"
+              - combobox [ref=f150e260]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f150e264]:
+              - generic [ref=f150e275]:
+                - generic [ref=f150e276]: Attalla
+                - generic [ref=f150e277]: Houston
+                - generic [ref=f150e278]: Marthasville
+                - generic [ref=f150e279]: Union
+                - generic [ref=f150e280]: Washington
+                - generic [ref=f150e281]: "0"
+                - generic [ref=f150e282]: "10"
+                - generic [ref=f150e283]: "20"
+                - generic [ref=f150e284]: "30"
+                - generic [ref=f150e285]: "40"
+                - generic [ref=f150e286]: "50"
+                - generic [ref=f150e287]: Count
+          - generic [ref=f150e289]:
+            - generic [ref=f150e290]:
+              - paragraph [ref=f150e291]:
+                - text: Pending Deliveries
+                - generic [ref=f150e292]: (based on delivery date)
+              - combobox [ref=f150e294]:
+                - option "By City" [selected]
+                - option "By Zone"
+                - option "By Zip code"
+              - combobox [ref=f150e296]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f150e300]:
+              - generic [ref=f150e311]:
+                - generic [ref=f150e312]: Attalla
+                - generic [ref=f150e313]: Houston
+                - generic [ref=f150e314]: Marthasville
+                - generic [ref=f150e315]: Union
+                - generic [ref=f150e316]: Washington
+                - generic [ref=f150e317]: "0"
+                - generic [ref=f150e318]: "10"
+                - generic [ref=f150e319]: "20"
+                - generic [ref=f150e320]: "30"
+                - generic [ref=f150e321]: "40"
+                - generic [ref=f150e322]: Count
+          - generic [ref=f150e324]:
+            - generic [ref=f150e325]:
+              - paragraph [ref=f150e326]:
+                - text: Orders Summary
+                - generic [ref=f150e327]: (based on delivery date)
+              - combobox [ref=f150e329]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f150e333]:
+              - generic [ref=f150e334]:
+                - generic [ref=f150e337]: Count
+                - generic [ref=f150e339]: Amount
+              - generic [ref=f150e351]:
+                - generic [ref=f150e352]: FSN Order
+                - generic [ref=f150e353]: Walkin Sales
+                - generic [ref=f150e354]: "0"
+                - generic [ref=f150e355]: "20"
+                - generic [ref=f150e356]: "40"
+                - generic [ref=f150e357]: "60"
+                - generic [ref=f150e358]: "0"
+                - generic [ref=f150e359]: 5K
+                - generic [ref=f150e360]: 10K
+                - generic [ref=f150e361]: 15K
+          - generic [ref=f150e364]:
+            - paragraph [ref=f150e365]:
+              - text: Pending Timed Deliveries
+              - generic [ref=f150e366]: (based on delivery date)
+            - table [ref=f150e369]:
+              - rowgroup [ref=f150e370]:
+                - row [ref=f150e371]:
+                  - columnheader "Invoice" [ref=f150e372]
+                  - columnheader "Recipient Name" [ref=f150e373]
+                  - columnheader "Time" [ref=f150e374]
+                  - columnheader "Location" [ref=f150e375]
+                  - columnheader "Address" [ref=f150e376]
+                  - columnheader "Total" [ref=f150e377]
+              - rowgroup [ref=f150e378]:
+                - row [ref=f150e379]:
+                  - cell "2061030530" [ref=f150e380] [cursor=pointer]
+                  - cell "Abby Cruickshank" [ref=f150e381]
+                  - cell "Around 3:20 PM" [ref=f150e382]
+                  - cell "Church" [ref=f150e383]
+                  - cell "207 Depot St 301 West Front St Marthasville MO 63357" [ref=f150e384]
+                  - cell "$289.10" [ref=f150e385]
+                - row [ref=f150e386]:
+                  - cell "2061030531" [ref=f150e387] [cursor=pointer]
+                  - cell "Olivia Turner" [ref=f150e388]
+                  - cell "Around 5:30 PM" [ref=f150e389]
+                  - cell "Church" [ref=f150e390]
+                  - cell "600 Blue Jay Dr Washington MO 63090" [ref=f150e391]
+                  - cell "$289.10" [ref=f150e392]
+                - row [ref=f150e393]:
+                  - cell "2061030532" [ref=f150e394] [cursor=pointer]
+                  - cell "Alivia Dooley" [ref=f150e395]
+                  - cell "Exactly At 5:30 PM" [ref=f150e396]
+                  - cell "Church" [ref=f150e397]
+                  - cell "600 Blue Jay Dr 92175 Abbott Lake Washington MO 63090" [ref=f150e398]
+                  - cell "$289.10" [ref=f150e399]
+                - row [ref=f150e400]:
+                  - cell "2061030533" [ref=f150e401] [cursor=pointer]
+                  - cell "Tad Kub" [ref=f150e402]
+                  - cell "Exactly At 5:30 PM" [ref=f150e403]
+                  - cell "Church" [ref=f150e404]
+                  - cell "600 Blue Jay Dr 893 Hayes Route Washington MO 63090" [ref=f150e405]
+                  - cell "$302.00" [ref=f150e406]
+                - row [ref=f150e407]:
+                  - cell "2061030539" [ref=f150e408] [cursor=pointer]
+                  - cell "Rita Mitchell-Stamm" [ref=f150e409]
+                  - cell "Exactly At 5:30 PM" [ref=f150e410]
+                  - cell "Church" [ref=f150e411]
+                  - cell "600 Blue Jay Dr 46523 O'Reilly Pike Washington MO 63090" [ref=f150e412]
+                  - cell "$302.00" [ref=f150e413]
+                - row [ref=f150e414]:
+                  - cell "2061030502" [ref=f150e415] [cursor=pointer]
+                  - cell "Dale Schoen" [ref=f150e416]
+                  - cell "Exactly At 5:30 PM" [ref=f150e417]
+                  - cell "Church" [ref=f150e418]
+                  - cell "600 Blue Jay Dr 64074 Herzog Harbor Washington MO 63090" [ref=f150e419]
+                  - cell "$289.10" [ref=f150e420]
+                - row [ref=f150e421]:
+                  - cell "2061030503" [ref=f150e422] [cursor=pointer]
+                  - cell "Esta Langosh" [ref=f150e423]
+                  - cell "Exactly At 5:30 PM" [ref=f150e424]
+                  - cell "Church" [ref=f150e425]
+                  - cell "600 Blue Jay Dr 3446 N Church Street Washington MO 63090" [ref=f150e426]
+                  - cell "$289.10" [ref=f150e427]
+                - row [ref=f150e428]:
+                  - cell "2061030524" [ref=f150e429] [cursor=pointer]
+                  - cell "Hester Crist" [ref=f150e430]
+                  - cell "Exactly At 5:30 PM" [ref=f150e431]
+                  - cell "Church" [ref=f150e432]
+                  - cell "600 Blue Jay Dr 6300 County Road Washington MO 63090" [ref=f150e433]
+                  - cell "$289.10" [ref=f150e434]
+                - row [ref=f150e435]:
+                  - cell "2061030550" [ref=f150e436] [cursor=pointer]
+                  - cell "Blake Bogan" [ref=f150e437]
+                  - cell "Exactly At 5:30 PM" [ref=f150e438]
+                  - cell "Church" [ref=f150e439]
+                  - cell "600 Blue Jay Dr 25478 Hollis Port Washington MO 63090" [ref=f150e440]
+                  - cell "$289.10" [ref=f150e441]
+                - row [ref=f150e442]:
+                  - cell "2061030554" [ref=f150e443] [cursor=pointer]
+                  - cell "Chaim Murray" [ref=f150e444]
+                  - cell "Exactly At 5:30 PM" [ref=f150e445]
+                  - cell "Church" [ref=f150e446]
+                  - cell "600 Blue Jay Dr 93723 Lemuel Viaduct Washington MO 63090" [ref=f150e447]
+                  - cell "$289.10" [ref=f150e448]
+                - row [ref=f150e449]:
+                  - cell "2061030586" [ref=f150e450] [cursor=pointer]
+                  - cell "Ludwig Kuphal-Streich" [ref=f150e451]
+                  - cell "Exactly At 5:30 PM" [ref=f150e452]
+                  - cell "Church" [ref=f150e453]
+                  - cell "600 Blue Jay Dr 89014 Volkman Gardens Washington MO 63090" [ref=f150e454]
+                  - cell "$289.10" [ref=f150e455]
+                - row [ref=f150e456]:
+                  - cell "2061030108" [ref=f150e457] [cursor=pointer]
+                  - cell "Eulalia Johns" [ref=f150e458]
+                  - cell "Exactly At 5:30 PM" [ref=f150e459]
+                  - cell "Church" [ref=f150e460]
+                  - cell "600 Blue Jay Dr Washington MO 63090" [ref=f150e461]
+                  - cell "$309.75" [ref=f150e462]
+                - row [ref=f150e463]:
+                  - cell "2061030107" [ref=f150e464] [cursor=pointer]
+                  - cell "Hanna Macejkovic" [ref=f150e465]
+                  - cell "Exactly At 5:30 PM" [ref=f150e466]
+                  - cell "Church" [ref=f150e467]
+                  - cell "600 Blue Jay Dr 291 Jed Overpass Washington MO 63090" [ref=f150e468]
+                  - cell "$289.10" [ref=f150e469]
+                - row [ref=f150e470]:
+                  - cell "2061030537" [ref=f150e471] [cursor=pointer]
+                  - cell "Sadie Kuvalis" [ref=f150e472]
+                  - cell "Exactly At 5:30 PM" [ref=f150e473]
+                  - cell "Church" [ref=f150e474]
+                  - cell "600 Blue Jay Dr 7171 Leo Springs Washington MO 63090" [ref=f150e475]
+                  - cell "$302.00" [ref=f150e476]
+                - row [ref=f150e477]:
+                  - cell "2061030567" [ref=f150e478] [cursor=pointer]
+                  - cell "Abish David" [ref=f150e479]
+                  - cell "Exactly At 5:30 PM" [ref=f150e480]
+                  - cell "Church" [ref=f150e481]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f150e482]
+                  - cell "$269.10" [ref=f150e483]
+                - row [ref=f150e484]:
+                  - cell "2061030534" [ref=f150e485] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f150e486]
+                  - cell "Exactly At 5:30 PM" [ref=f150e487]
+                  - cell "Church" [ref=f150e488]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f150e489]
+                  - cell "$269.10" [ref=f150e490]
+                - row [ref=f150e491]:
+                  - cell "2061030536" [ref=f150e492] [cursor=pointer]
+                  - cell "Erick Jerde" [ref=f150e493]
+                  - cell "Exactly At 5:30 PM" [ref=f150e494]
+                  - cell "Church" [ref=f150e495]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f150e496]
+                  - cell "$299.00" [ref=f150e497]
+                - row [ref=f150e498]:
+                  - cell "2061030541" [ref=f150e499] [cursor=pointer]
+                  - cell "Griffin Goodwin" [ref=f150e500]
+                  - cell "Exactly At 5:30 PM" [ref=f150e501]
+                  - cell "Church" [ref=f150e502]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f150e503]
+                  - cell "$299.00" [ref=f150e504]
+                - row [ref=f150e505]:
+                  - cell "2061030440" [ref=f150e506] [cursor=pointer]
+                  - cell "Reyna Sawayn" [ref=f150e507]
+                  - cell "Exactly At 5:30 PM" [ref=f150e508]
+                  - cell "Church" [ref=f150e509]
+                  - cell "600 Blue Jay Dr 594 Lavon Neck Washington MO 63090" [ref=f150e510]
+                  - cell "$289.10" [ref=f150e511]
+                - row [ref=f150e512]:
+                  - cell "2061030527" [ref=f150e513] [cursor=pointer]
+                  - cell "Brenna Rice" [ref=f150e514]
+                  - cell "Exactly At 5:30 PM" [ref=f150e515]
+                  - cell "Church" [ref=f150e516]
+                  - cell "600 Blue Jay Dr 1204 Kasey Terrace Washington MO 63090" [ref=f150e517]
+                  - cell "$289.10" [ref=f150e518]
+                - row [ref=f150e519]:
+                  - cell "2061030528" [ref=f150e520] [cursor=pointer]
+                  - cell "Coleman Langosh" [ref=f150e521]
+                  - cell "Exactly At 5:30 PM" [ref=f150e522]
+                  - cell "Church" [ref=f150e523]
+                  - cell "600 Blue Jay Dr 47289 Tobin Forks Washington MO 63090" [ref=f150e524]
+                  - cell "$289.10" [ref=f150e525]
+                - row [ref=f150e526]:
+                  - cell "2061030529" [ref=f150e527] [cursor=pointer]
+                  - cell "Asia Krajcik" [ref=f150e528]
+                  - cell "Exactly At 5:30 PM" [ref=f150e529]
+                  - cell "Church" [ref=f150e530]
+                  - cell "600 Blue Jay Dr 64134 Isac River Washington MO 63090" [ref=f150e531]
+                  - cell "$289.10" [ref=f150e532]
+                - row [ref=f150e533]:
+                  - cell "2061030535" [ref=f150e534] [cursor=pointer]
+                  - cell "Kassandra Pagac" [ref=f150e535]
+                  - cell "Exactly At 5:30 PM" [ref=f150e536]
+                  - cell "Church" [ref=f150e537]
+                  - cell "600 Blue Jay Dr 679 S East Street Washington MO 63090" [ref=f150e538]
+                  - cell "$289.10" [ref=f150e539]
+                - row [ref=f150e540]:
+                  - cell "2061030549" [ref=f150e541] [cursor=pointer]
+                  - cell "Kelly Haag" [ref=f150e542]
+                  - cell "Exactly At 5:30 PM" [ref=f150e543]
+                  - cell "Church" [ref=f150e544]
+                  - cell "600 Blue Jay Dr 7877 Koelpin Radial Washington MO 63090" [ref=f150e545]
+                  - cell "$289.10" [ref=f150e546]
+                - row [ref=f150e547]:
+                  - cell "2061030552" [ref=f150e548] [cursor=pointer]
+                  - cell "Mariam Cronin" [ref=f150e549]
+                  - cell "Exactly At 5:30 PM" [ref=f150e550]
+                  - cell "Church" [ref=f150e551]
+                  - cell "600 Blue Jay Dr 1543 Riverside Drive Washington MO 63090" [ref=f150e552]
+                  - cell "$244.10" [ref=f150e553]
+                - row [ref=f150e554]:
+                  - cell "2061030556" [ref=f150e555] [cursor=pointer]
+                  - cell "Imani Turcotte" [ref=f150e556]
+                  - cell "Exactly At 5:30 PM" [ref=f150e557]
+                  - cell "Church" [ref=f150e558]
+                  - cell "600 Blue Jay Dr 5283 Dianna Motorway Washington MO 63090" [ref=f150e559]
+                  - cell "$558.20" [ref=f150e560]
+                - row [ref=f150e561]:
+                  - cell "2061030559" [ref=f150e562] [cursor=pointer]
+                  - cell "Madison Dietrich" [ref=f150e563]
+                  - cell "Exactly At 5:30 PM" [ref=f150e564]
+                  - cell "Church" [ref=f150e565]
+                  - cell "600 Blue Jay Dr 62983 Conroy Loop Washington MO 63090" [ref=f150e566]
+                  - cell "$289.10" [ref=f150e567]
+                - row [ref=f150e568]:
+                  - cell "2061030560" [ref=f150e569] [cursor=pointer]
+                  - cell "Veronica Nicolas" [ref=f150e570]
+                  - cell "Exactly At 5:30 PM" [ref=f150e571]
+                  - cell "Church" [ref=f150e572]
+                  - cell "600 Blue Jay Dr 666 Rau Keys Washington MO 63090" [ref=f150e573]
+                  - cell "$289.10" [ref=f150e574]
+                - row [ref=f150e575]:
+                  - cell "2061030561" [ref=f150e576] [cursor=pointer]
+                  - cell "Fay Russel" [ref=f150e577]
+                  - cell "Exactly At 5:30 PM" [ref=f150e578]
+                  - cell "Church" [ref=f150e579]
+                  - cell "600 Blue Jay Dr 279 Horacio Vista Washington MO 63090" [ref=f150e580]
+                  - cell "$289.10" [ref=f150e581]
+                - row [ref=f150e582]:
+                  - cell "2061030564" [ref=f150e583] [cursor=pointer]
+                  - cell "Yadira Lehner" [ref=f150e584]
+                  - cell "Exactly At 5:30 PM" [ref=f150e585]
+                  - cell "Church" [ref=f150e586]
+                  - cell "600 Blue Jay Dr 3919 Misty Hill Washington MO 63090" [ref=f150e587]
+                  - cell "$289.10" [ref=f150e588]
+                - row [ref=f150e589]:
+                  - cell "2061030565" [ref=f150e590] [cursor=pointer]
+                  - cell "Orrin Ratke" [ref=f150e591]
+                  - cell "Exactly At 5:30 PM" [ref=f150e592]
+                  - cell "Church" [ref=f150e593]
+                  - cell "600 Blue Jay Dr 6602 Cathrine Villages Washington MO 63090" [ref=f150e594]
+                  - cell "$289.10" [ref=f150e595]
+                - row [ref=f150e596]:
+                  - cell "2061030566" [ref=f150e597] [cursor=pointer]
+                  - cell "Bettie Beier" [ref=f150e598]
+                  - cell "Exactly At 5:30 PM" [ref=f150e599]
+                  - cell "Church" [ref=f150e600]
+                  - cell "600 Blue Jay Dr 8083 Jaquelin Ferry Washington MO 63090" [ref=f150e601]
+                  - cell "$289.10" [ref=f150e602]
+                - row [ref=f150e603]:
+                  - cell "2061030568" [ref=f150e604] [cursor=pointer]
+                  - cell "Rubye Donnelly" [ref=f150e605]
+                  - cell "Exactly At 5:30 PM" [ref=f150e606]
+                  - cell "Church" [ref=f150e607]
+                  - cell "600 Blue Jay Dr 3523 Park Place Washington MO 63090" [ref=f150e608]
+                  - cell "$289.10" [ref=f150e609]
+                - row [ref=f150e610]:
+                  - cell "2061030570" [ref=f150e611] [cursor=pointer]
+                  - cell "Ibrahim Osinski" [ref=f150e612]
+                  - cell "Exactly At 5:30 PM" [ref=f150e613]
+                  - cell "Church" [ref=f150e614]
+                  - cell "600 Blue Jay Dr 23391 Rippin Orchard Washington MO 63090" [ref=f150e615]
+                  - cell "$289.10" [ref=f150e616]
+                - row [ref=f150e617]:
+                  - cell "2061030572" [ref=f150e618] [cursor=pointer]
+                  - cell "Khalid Armstrong" [ref=f150e619]
+                  - cell "Exactly At 5:30 PM" [ref=f150e620]
+                  - cell "Church" [ref=f150e621]
+                  - cell "600 Blue Jay Dr 808 Eloy Mount Washington MO 63090" [ref=f150e622]
+                  - cell "$289.10" [ref=f150e623]
+                - row [ref=f150e624]:
+                  - cell "2061030579" [ref=f150e625] [cursor=pointer]
+                  - cell "Osborne Hickle" [ref=f150e626]
+                  - cell "Exactly At 5:30 PM" [ref=f150e627]
+                  - cell "Church" [ref=f150e628]
+                  - cell "600 Blue Jay Dr 7764 Koepp Valley Washington MO 63090" [ref=f150e629]
+                  - cell "$289.10" [ref=f150e630]
+                - row [ref=f150e631]:
+                  - cell "2061030580" [ref=f150e632] [cursor=pointer]
+                  - cell "Devante Ziemann" [ref=f150e633]
+                  - cell "Exactly At 5:30 PM" [ref=f150e634]
+                  - cell "Church" [ref=f150e635]
+                  - cell "600 Blue Jay Dr 1974 Casper Courts Washington MO 63090" [ref=f150e636]
+                  - cell "$289.10" [ref=f150e637]
+                - row [ref=f150e638]:
+                  - cell "2061030581" [ref=f150e639] [cursor=pointer]
+                  - cell "Fabian Torp" [ref=f150e640]
+                  - cell "Exactly At 5:30 PM" [ref=f150e641]
+                  - cell "Church" [ref=f150e642]
+                  - cell "600 Blue Jay Dr 1833 Elm Street Washington MO 63090" [ref=f150e643]
+                  - cell "$289.10" [ref=f150e644]
+                - row [ref=f150e645]:
+                  - cell "2061030582" [ref=f150e646] [cursor=pointer]
+                  - cell "Harold Erdman" [ref=f150e647]
+                  - cell "Exactly At 5:30 PM" [ref=f150e648]
+                  - cell "Church" [ref=f150e649]
+                  - cell "600 Blue Jay Dr 749 Northfield Road Washington MO 63090" [ref=f150e650]
+                  - cell "$289.10" [ref=f150e651]
+                - row [ref=f150e652]:
+                  - cell "2061030584" [ref=f150e653] [cursor=pointer]
+                  - cell "Isidro Schmitt" [ref=f150e654]
+                  - cell "Exactly At 5:30 PM" [ref=f150e655]
+                  - cell "Church" [ref=f150e656]
+                  - cell "600 Blue Jay Dr 4953 Predovic Prairie Washington MO 63090" [ref=f150e657]
+                  - cell "$289.10" [ref=f150e658]
+                - row [ref=f150e659]:
+                  - cell "2061030585" [ref=f150e660] [cursor=pointer]
+                  - cell "Linnie Crona" [ref=f150e661]
+                  - cell "Exactly At 5:30 PM" [ref=f150e662]
+                  - cell "Church" [ref=f150e663]
+                  - cell "600 Blue Jay Dr 6963 Maple Close Washington MO 63090" [ref=f150e664]
+                  - cell "$289.10" [ref=f150e665]
+                - row [ref=f150e666]:
+                  - cell "2061030588" [ref=f150e667] [cursor=pointer]
+                  - cell "Ardella Ratke" [ref=f150e668]
+                  - cell "Exactly At 5:30 PM" [ref=f150e669]
+                  - cell "Church" [ref=f150e670]
+                  - cell "600 Blue Jay Dr 56515 Lansdowne Road Washington MO 63090" [ref=f150e671]
+                  - cell "$289.10" [ref=f150e672]
+                - row [ref=f150e673]:
+                  - cell "2061030489" [ref=f150e674] [cursor=pointer]
+                  - cell "Michaela Ullrich" [ref=f150e675]
+                  - cell "Exactly At 5:30 PM" [ref=f150e676]
+                  - cell "Church" [ref=f150e677]
+                  - cell "600 Blue Jay Dr 4327 Vincenzo Streets Washington MO 63090" [ref=f150e678]
+                  - cell "$289.10" [ref=f150e679]
+                - row [ref=f150e680]:
+                  - cell "2061030497" [ref=f150e681] [cursor=pointer]
+                  - cell "Marcelino Donnelly" [ref=f150e682]
+                  - cell "Exactly At 5:30 PM" [ref=f150e683]
+                  - cell "Church" [ref=f150e684]
+                  - cell "600 Blue Jay Dr 721 E Center Street Washington MO 63090" [ref=f150e685]
+                  - cell "$289.10" [ref=f150e686]
+                - row [ref=f150e687]:
+                  - cell "2061030521" [ref=f150e688] [cursor=pointer]
+                  - cell "Anais Kassulke" [ref=f150e689]
+                  - cell "Exactly At 5:30 PM" [ref=f150e690]
+                  - cell "Church" [ref=f150e691]
+                  - cell "600 Blue Jay Dr 55371 Duke Street Washington MO 63090" [ref=f150e692]
+                  - cell "$289.10" [ref=f150e693]
+                - row [ref=f150e694]:
+                  - cell "2061030555" [ref=f150e695] [cursor=pointer]
+                  - cell "Anya Pacocha" [ref=f150e696]
+                  - cell "Around 6:45 PM" [ref=f150e697]
+                  - cell "Business" [ref=f150e698]
+                  - cell "331w 5th Ave NW 89580 Richmond Corner Attalla AL 35954" [ref=f150e699]
+                  - cell "$563.78" [ref=f150e700]
+                - row [ref=f150e701]:
+                  - cell "2061030444" [ref=f150e702] [cursor=pointer]
+                  - cell "Declan Walker" [ref=f150e703]
+                  - cell "08:00 PM" [ref=f150e704]
+                  - cell "Unknown" [ref=f150e705]
+                  - cell "PICK UP" [ref=f150e706]
+                  - cell "$530.39" [ref=f150e707]
+          - generic [ref=f150e710]:
+            - paragraph [ref=f150e711]:
+              - text: Sales by MOP
+              - generic [ref=f150e712]: (based on order date)
+            - img [ref=f150e716]:
+              - generic [ref=f150e723]: Sales
+              - generic [ref=f150e725]: Quantity
+              - generic [ref=f150e727]:
+                - generic [ref=f150e728]:
+                  - generic [ref=f150e729] [cursor=pointer]
+                  - generic [ref=f150e730] [cursor=pointer]
+                  - generic [ref=f150e731] [cursor=pointer]
+                  - generic [ref=f150e732] [cursor=pointer]
+                  - generic [ref=f150e733] [cursor=pointer]
+                  - generic [ref=f150e734] [cursor=pointer]
+                  - generic [ref=f150e735] [cursor=pointer]
+                  - generic [ref=f150e736] [cursor=pointer]
+                  - generic [ref=f150e737] [cursor=pointer]
+                - generic [ref=f150e738]:
+                  - generic [ref=f150e739] [cursor=pointer]
+                  - generic [ref=f150e740] [cursor=pointer]
+                  - generic [ref=f150e741] [cursor=pointer]
+                  - generic [ref=f150e742] [cursor=pointer]
+                  - generic [ref=f150e743] [cursor=pointer]
+                  - generic [ref=f150e744] [cursor=pointer]
+                  - generic [ref=f150e745] [cursor=pointer]
+                  - generic [ref=f150e746] [cursor=pointer]
+                  - generic [ref=f150e747] [cursor=pointer]
+              - generic [ref=f150e748]:
+                - generic [ref=f150e749] [cursor=pointer]: FSN
+                - generic "Invoice/House Account" [ref=f150e750] [cursor=pointer]: Invoice/Hou…
+                - generic [ref=f150e751] [cursor=pointer]: Cash
+                - generic "COD - Cash On Delivery" [ref=f150e752] [cursor=pointer]: COD - Cash…
+                - generic [ref=f150e753] [cursor=pointer]: Split Payment
+                - generic [ref=f150e754] [cursor=pointer]: Gift Card
+                - generic [ref=f150e755] [cursor=pointer]: Check
+                - generic "Paid Outside Hana" [ref=f150e756] [cursor=pointer]: Paid Outside…
+                - generic [ref=f150e757] [cursor=pointer]: Donation
+              - generic [ref=f150e758]:
+                - generic [ref=f150e759]: $8,000.00
+                - generic [ref=f150e760]: $16,000.00
+                - generic [ref=f150e761]: $24,000.00
+              - generic [ref=f150e762]:
+                - generic [ref=f150e763]: "0"
+                - generic [ref=f150e764]: "20"
+                - generic [ref=f150e765]: "40"
+                - generic [ref=f150e766]: "60"
+          - generic [ref=f150e769]:
+            - paragraph [ref=f150e770]:
+              - text: Payments by MOP
+              - generic [ref=f150e771]: (based on payment date)
+            - img [ref=f150e775]:
+              - generic [ref=f150e782]: Payment
+              - generic [ref=f150e784]: Quantity
+              - generic [ref=f150e786]:
+                - generic [ref=f150e787]:
+                  - generic [ref=f150e788] [cursor=pointer]
+                  - generic [ref=f150e789] [cursor=pointer]
+                  - generic [ref=f150e790] [cursor=pointer]
+                  - generic [ref=f150e791] [cursor=pointer]
+                  - generic [ref=f150e792] [cursor=pointer]
+                  - generic [ref=f150e793] [cursor=pointer]
+                  - generic [ref=f150e794] [cursor=pointer]
+                - generic [ref=f150e795]:
+                  - generic [ref=f150e796] [cursor=pointer]
+                  - generic [ref=f150e797] [cursor=pointer]
+                  - generic [ref=f150e798] [cursor=pointer]
+                  - generic [ref=f150e799] [cursor=pointer]
+                  - generic [ref=f150e800] [cursor=pointer]
+                  - generic [ref=f150e801] [cursor=pointer]
+                  - generic [ref=f150e802] [cursor=pointer]
+              - generic [ref=f150e803]:
+                - generic [ref=f150e804] [cursor=pointer]: Cash
+                - generic [ref=f150e805] [cursor=pointer]: Gift Card
+                - generic [ref=f150e806] [cursor=pointer]: Check
+                - generic [ref=f150e807] [cursor=pointer]: Paid Outside Hana
+                - generic [ref=f150e808] [cursor=pointer]: Split Payment
+                - generic [ref=f150e809] [cursor=pointer]: Donation
+                - generic [ref=f150e810] [cursor=pointer]: FSN
+              - generic [ref=f150e811]:
+                - generic [ref=f150e812]: $12,000.00
+                - generic [ref=f150e813]: $6,000.00
+              - generic [ref=f150e814]:
+                - generic [ref=f150e815]: "0"
+                - generic [ref=f150e816]: "20"
+                - generic [ref=f150e817]: "40"
+        - text:  
+  - generic [ref=f150e818]:
+    - generic [ref=f150e819]:
+      - strong [ref=f150e820]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f150e821]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f150e822]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f150e823]
+  - iframe [ref=f150e825]:
+    - button "Open chat" [ref=f166e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  303 | 
+  304 |       pdAfterPlaceDashboard = (
+  305 |         await hanadashboardpage.capturePendingDeliveriesCountIfPresentOrZero()
+  306 |       ).count;
+  307 |       pcAfterPlaceDashboard = (
+  308 |         await hanadashboardpage.capturePendingConfirmationsCountIfPresentOrZero()
+  309 |       ).count;
+  310 |       console.log(
+  311 |         `📊 Dashboard after placing → Pending Deliveries: ${pdAfterPlaceDashboard} (expected ${pdBeforePlace + 1}), Pending Confirmations: ${pcAfterPlaceDashboard} (expected ${pcBeforePlace})`,
+  312 |       );
+  313 | 
+  314 |       // Shared live tenant: other runs can place/dispatch Automation-Shop orders
+  315 |       // in the same window, so the absolute count can move by more than our one
+  316 |       // order. Assert the DIRECTION + minimum delta our order guarantees (+1),
+  317 |       // not strict equality — the exact expected value stays in the message/log.
+  318 |       expect(
+  319 |         pdAfterPlaceDashboard,
+  320 |         `Dashboard Pending Deliveries should increase by at least 1 after placing our order (before ${pdBeforePlace}, exact-expected ${pdBeforePlace + 1})`,
+  321 |       ).toBeGreaterThanOrEqual(pdBeforePlace + 1);
+  322 |       expect(
+  323 |         pcAfterPlaceDashboard,
+  324 |         `Dashboard Pending Confirmations should not drop after placing a delivery order (before ${pcBeforePlace})`,
+  325 |       ).toBeGreaterThanOrEqual(pcBeforePlace);
+  326 |     });
+  327 | 
+  328 |     // Business Step 15: Dispatch the order via Advance Dispatch
+  329 |     await test.step("Dispatch the order via Advance Dispatch", async () => {
+  330 |       await hanadashboardpage.hoverOnDispatchMenu();
+  331 |       await hanadashboardpage.clickOnAdvancedDispatchButton();
+  332 |       if (await advancedispatchpage.invalidateAddressPopupIsVisible()) {
+  333 |         await advancedispatchpage.closeInvalidAddressPopup();
+  334 |       }
+  335 |       await advancedispatchpage.verifyAdvancedDispatchPageIsDisplayed();
+  336 | 
+  337 |       await advancedispatchpage.selectDeliveryDateOnAdvancedDispatchPage(
+  338 |         deliverydate,
+  339 |       );
+  340 |       if (await advancedispatchpage.invalidateAddressPopupIsVisible()) {
+  341 |         await advancedispatchpage.closeInvalidAddressPopup();
+  342 |       }
+  343 | 
+  344 |       await advancedispatchpage.verifyInvoiceNumberDisplayedOnPendingDeliveries(
+  345 |         invoicenumber,
+  346 |       );
+  347 |       await advancedispatchpage.clickPendingDeliveriesInvoiceNumber(
+  348 |         invoicenumber,
+  349 |       );
+  350 |       if (
+  351 |         await advancedispatchpage.verifyMultipleOrdersWithSameAddressPopupIsDisplayed()
+  352 |       ) {
+  353 |         await advancedispatchpage.uncheckOtherInvoicesCheckboxOnMultipleOrdersWithSameAddressPopup(
+  354 |           invoicenumber,
+  355 |         );
+  356 |       }
+  357 | 
+  358 |       await advancedispatchpage.verifyInvoiceNumberOnTripSection(invoicenumber);
+  359 |       await advancedispatchpage.selectDriverOnAdvancedDispatchPage(
+  360 |         testData.drivername,
+  361 |       );
+  362 |       await advancedispatchpage.verifySelectedDriverOnAdvancedDispatchPage(
+  363 |         testData.drivername,
+  364 |       );
+  365 |       await advancedispatchpage.clickAdvancedDispatchSaveButtonAndCaptureApiResponse();
+  366 |       await advancedispatchpage.verifySuccessToastMessageText(
+  367 |         testData.advancedispatchsuccesstoaster,
+  368 |       );
+  369 |     });
+  370 | 
+  371 |     // Business Step 16: Verify the order status is Dispatched on the Recent Orders grid
+  372 |     await test.step("Verify the order status is Dispatched after dispatching", async () => {
+  373 |       await RecentOrdersPage.globalSearchAnyOrder(invoicenumber);
+  374 |       expect(
+  375 |         await RecentOrdersPage.validateStatusOnAllOrdersPage(invoicenumber),
+  376 |         `❌ Status for invoice ${invoicenumber} should be "${testData.dispatchstatus}" after dispatch`,
+  377 |       ).toBe(testData.dispatchstatus);
+  378 |     });
+  379 | 
+  380 |     // Business Step 17: On the Dashboard, verify Pending Deliveries reduced by 1
+  381 |     // AND Pending Confirmations increased by 1 after dispatch.
+  382 |     await test.step("Verify Dashboard Pending Deliveries reduced by 1 and Pending Confirmations increased by 1 after dispatch", async () => {
+  383 |       await hanadashboardpage.navigateToDashboardHome();
+  384 |       await hanadashboardpage.selectShopOnHanaDashboard(testData.shopname);
+  385 |       await hanadashboardpage.verifySelectedShop(testData.shopname);
+  386 | 
+  387 |       pdAfterDispatch = (
+  388 |         await hanadashboardpage.capturePendingDeliveriesCountIfPresentOrZero()
+  389 |       ).count;
+  390 |       pcAfterDispatch = (
+  391 |         await hanadashboardpage.capturePendingConfirmationsCountIfPresentOrZero()
+  392 |       ).count;
+  393 |       console.log(
+  394 |         `📊 Dashboard after dispatch → Pending Deliveries: ${pdAfterDispatch} (expected ${pdAfterPlaceDashboard - 1}), Pending Confirmations: ${pcAfterDispatch} (expected ${pcAfterPlaceDashboard + 1})`,
+  395 |       );
+  396 | 
+  397 |       // Dispatching our order moves it OUT of Pending Deliveries and INTO Pending
+  398 |       // Confirmations. On the shared live tenant assert the guaranteed direction
+  399 |       // + minimum delta (-1 / +1); exact expected values stay in the messages.
+  400 |       expect(
+  401 |         pdAfterDispatch,
+  402 |         `Dashboard Pending Deliveries should reduce by at least 1 after dispatching our order (was ${pdAfterPlaceDashboard}, exact-expected ${pdAfterPlaceDashboard - 1})`,
+> 403 |       ).toBeLessThanOrEqual(pdAfterPlaceDashboard - 1);
+      |         ^ Error: Dashboard Pending Deliveries should reduce by at least 1 after dispatching our order (was 44, exact-expected 43)
+  404 |       expect(
+  405 |         pcAfterDispatch,
+  406 |         `Dashboard Pending Confirmations should increase by at least 1 after dispatching our order (was ${pcAfterPlaceDashboard}, exact-expected ${pcAfterPlaceDashboard + 1})`,
+  407 |       ).toBeGreaterThanOrEqual(pcAfterPlaceDashboard + 1);
+  408 |     });
+  409 | 
+  410 |     // Business Step 18: Confirm the delivery via the Delivery Confirmation popup
+  411 |     await test.step("Confirm the delivery via the Delivery Confirmation popup", async () => {
+  412 |       await hanadashboardpage.hoverOnOrdersMenu();
+  413 |       await hanadashboardpage.clickOnDeliveryConfirmationPopup();
+  414 |       await deliveryconfirmationpopup.verifyDeliveryConfirmationPopupIsDisplayed();
+  415 | 
+  416 |       await deliveryconfirmationpopup.selectShopFromDropdown(testData.shopname);
+  417 |       await deliveryconfirmationpopup.verifyShopDropdownValue(testData.shopname);
+  418 |       await deliveryconfirmationpopup.selectDeliveryFromDateOnDeliveryConfirmationPopup(
+  419 |         deliverydate,
+  420 |       );
+  421 |       await deliveryconfirmationpopup.selectDeliveryToDateOnDeliveryConfirmationPopup(
+  422 |         deliverydate,
+  423 |       );
+  424 |       await deliveryconfirmationpopup.clickOnSearchButton();
+  425 | 
+  426 |       if (await deliveryconfirmationpopup.isConfirmationCodePopupDisplayed()) {
+  427 |         const confirmationcode =
+  428 |           await deliveryconfirmationpopup.getConfirmationMessageText();
+  429 |         await deliveryconfirmationpopup.enterConfirmationCode(confirmationcode);
+  430 |         await deliveryconfirmationpopup.clickYesButtonOnConfirmationPopup();
+  431 |         await deliveryconfirmationpopup.verifyConfirmationCodePopupClosed();
+  432 |       }
+  433 | 
+  434 |       await deliveryconfirmationpopup.enterRecipientInSearchTextbox(
+  435 |         invoicenumber,
+  436 |       );
+  437 |       await deliveryconfirmationpopup.verifyRecipientNameAndInvoiceInDeliveryConfirmationTableGrid(
+  438 |         recipientfullname + "\n" + invoicenumber,
+  439 |       );
+  440 |       await deliveryconfirmationpopup.selectDeliveryCodeFromDropdown(
+  441 |         testData.deliveryCodeasatd,
+  442 |       );
+  443 |       await deliveryconfirmationpopup.verifyDeliveryCodeDropdownValue(
+  444 |         testData.deliveryCodeasatd,
+  445 |       );
+  446 |       await deliveryconfirmationpopup.selectDriverNameFromDropdown(
+  447 |         testData.drivercode,
+  448 |       );
+  449 |       await deliveryconfirmationpopup.verifyDriverNameDropdownValue(
+  450 |         testData.drivercode,
+  451 |       );
+  452 |       await deliveryconfirmationpopup.enterDeliveryNoteInTextbox(
+  453 |         testData.deliveryNote,
+  454 |       );
+  455 |       await deliveryconfirmationpopup.clickOnConfirmSelectedDeliveriesButtonAndCaptureApiResponse();
+  456 |       await RecentOrdersPage.verifyToasterMessageText(
+  457 |         testData.deliverySuccessToastMessageText,
+  458 |       );
+  459 |       await deliveryconfirmationpopup.clickOnConfirmationPopupCloseIcon();
+  460 |     });
+  461 | 
+  462 |     // Business Step 19: Verify the order status is Delivered on the Recent Orders grid
+  463 |     await test.step("Verify the order status is Delivered after delivery confirmation", async () => {
+  464 |       await RecentOrdersPage.globalSearchAnyOrder(invoicenumber);
+  465 |       expect(
+  466 |         await RecentOrdersPage.validateStatusOnAllOrdersPage(invoicenumber),
+  467 |         `❌ Status for invoice ${invoicenumber} should be "${testData.orderstatusasdelivered}" after delivery confirmation`,
+  468 |       ).toBe(testData.orderstatusasdelivered);
+  469 |     });
+  470 | 
+  471 |     // Business Step 20: On the Dashboard, verify Pending Confirmations decreased by 1
+  472 |     // after confirming the delivery.
+  473 |     await test.step("Verify Dashboard Pending Confirmations decreased by 1 after confirming the delivery", async () => {
+  474 |       await hanadashboardpage.navigateToDashboardHome();
+  475 |       await hanadashboardpage.selectShopOnHanaDashboard(testData.shopname);
+  476 |       await hanadashboardpage.verifySelectedShop(testData.shopname);
+  477 | 
+  478 |       pcAfterConfirm = (
+  479 |         await hanadashboardpage.capturePendingConfirmationsCountIfPresentOrZero()
+  480 |       ).count;
+  481 |       console.log(
+  482 |         `📊 Dashboard after confirmation → Pending Confirmations: ${pcAfterConfirm} (expected ${pcAfterDispatch - 1})`,
+  483 |       );
+  484 | 
+  485 |       // Confirming the delivery moves our order OUT of Pending Confirmations.
+  486 |       // Assert the guaranteed direction + minimum delta (-1) on the shared live
+  487 |       // tenant; the exact expected value stays in the message/log.
+  488 |       expect(
+  489 |         pcAfterConfirm,
+  490 |         `Dashboard Pending Confirmations should decrease by at least 1 after confirming our delivery (was ${pcAfterDispatch}, exact-expected ${pcAfterDispatch - 1})`,
+  491 |       ).toBeLessThanOrEqual(pcAfterDispatch - 1);
+  492 |     });
+  493 | 
+  494 |     // Business Step 21: Summarize the captured counts into an Allure attachment
+  495 |     await test.step("Summarize the captured Pending Delivery / Confirmation counts", async () => {
+  496 |       const summary =
+  497 |         `Invoice Number : ${invoicenumber}\n` +
+  498 |         "=".repeat(60) +
+  499 |         "\n" +
+  500 |         `Pending Deliveries  — ALL shops           : ${allShopsPendingDeliveries}\n` +
+  501 |         `Pending Confirmations — ALL shops         : ${allShopsPendingConfirmations}\n` +
+  502 |         "-".repeat(60) +
+  503 |         "\n" +
+```

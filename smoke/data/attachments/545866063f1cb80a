@@ -1,0 +1,225 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1680_Recent_Orders_Saved_Views_Pending_Confirmations_After_Dispatch_Functionality.spec.ts >> Hana_T1680 | HANA-TC-1680 | Orders - Recent Orders - Saved Views - Pending Confirmations view after dispatch - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T1680_Recent_Orders_Saved_Views_Pending_Confirmations_After_Dispatch_Functionality.spec.ts:55:1
+
+# Error details
+
+```
+Error: ❌ Failed to select 'Automation Shop' in 'Shop dropdown on Quick Dispatch Popup' dropdown.
+Reason: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+Available options: [--Select Shop--, Automation Shop, Canada Shop Automation, Manual hanapos Canada, sisterchicks flowers and gifts]
+```
+
+# Test source
+
+```ts
+  648 |       await locator.evaluate((node: any, value: any) => {
+  649 |         node.value = "";
+  650 |         node.value = value;
+  651 |       }, data);
+  652 |       console.log(`✅ Entered the '${data}' in '${fieldName}' using JS`);
+  653 |     } catch (error: any) {
+  654 |       const readableMessage = `❌ Failed to enter the '${data}' in Fieldname: '${fieldName}' using JS. Details: ${humanizeError(error)}`;
+  655 |       console.error(readableMessage);
+  656 |       throw new Error(readableMessage);
+  657 |     }
+  658 |   }
+  659 | 
+  660 |   /**
+  661 |    * Types data sequentially into an input field with retries.
+  662 |    * @author Balaji N
+  663 |    * @param locator Playwright Locator for the input field
+  664 |    * @param data Data to type
+  665 |    * @param fieldName Logical name of the field (for logs/reports)
+  666 |    */
+  667 |   async typeSequentially(
+  668 |     locator: Locator,
+  669 |     data: string,
+  670 |     fieldName: string,
+  671 |   ): Promise<void> {
+  672 |     try {
+  673 |       // Ensure element is ready
+  674 |       // await locator.waitFor({ state: "visible" });
+  675 | 
+  676 |       // Clear existing value
+  677 |       await locator.fill("");
+  678 | 
+  679 |       // Type sequentially
+  680 |       await locator.pressSequentially(data, { delay: 30 }); //, { delay: 30 }
+  681 |     } catch (error: any) {
+  682 |       const structuredError =
+  683 |         `❌ Sequential Entered into textbox field Failed\n` +
+  684 |         `Field Name : ${fieldName}\n` +
+  685 |         `Attempted  : ${data}\n` +
+  686 |         `Reason     : ${humanizeError(error)}`;
+  687 | 
+  688 |       console.error(structuredError);
+  689 | 
+  690 |       throw new Error(structuredError);
+  691 |     }
+  692 |   }
+  693 | 
+  694 |   /**
+  695 |    * Selects a dropdown option by visible text.
+  696 |    * @author Balaji N
+  697 |    * @param page Playwright Page
+  698 |    * @param dropdown Locator for dropdown element
+  699 |    * @param optionText Visible text of the option to select
+  700 |    * @param fieldName Logical name of the field (for logs/reports)
+  701 |    */
+  702 |   async selectDropdownByText(
+  703 |     dropdown: Locator,
+  704 |     optionText: string,
+  705 |     fieldName: string,
+  706 |   ): Promise<void> {
+  707 |     const timeout = 10000;
+  708 | 
+  709 |     try {
+  710 |       // 1. Wait for dropdown visible
+  711 |       await dropdown.waitFor({ state: "visible", timeout });
+  712 | 
+  713 |       // 2. Wait for page DOM ready
+  714 |       await dropdown.page().waitForLoadState("domcontentloaded");
+  715 | 
+  716 |       const elementHandle = await dropdown.elementHandle();
+  717 | 
+  718 |       if (!elementHandle) {
+  719 |         throw new Error(`Dropdown element not found in DOM`);
+  720 |       }
+  721 | 
+  722 |       // ✅ Correct usage
+  723 |       await dropdown.page().waitForFunction(
+  724 |         ({ element, text }) => {
+  725 |           const select = element as HTMLSelectElement;
+  726 |           const options = Array.from(select.options).map((opt) =>
+  727 |             opt.text.trim(),
+  728 |           );
+  729 |           return options.includes(text);
+  730 |         },
+  731 |         { element: elementHandle, text: optionText },
+  732 |         { timeout },
+  733 |       );
+  734 | 
+  735 |       // 5. Select option
+  736 |       await dropdown.selectOption({ label: optionText });
+  737 |     } catch (error: any) {
+  738 |       const availableOptions = await dropdown
+  739 |         .locator("option")
+  740 |         .allTextContents();
+  741 | 
+  742 |       const readableMessage =
+  743 |         `❌ Failed to select '${optionText}' in '${fieldName}' dropdown.\n` +
+  744 |         `Reason: ${humanizeError(error)}\n` +
+  745 |         `Available options: [${availableOptions.map((o) => o.trim()).join(", ")}]`;
+  746 | 
+  747 |       console.error(readableMessage);
+> 748 |       throw new Error(readableMessage);
+      |             ^ Error: ❌ Failed to select 'Automation Shop' in 'Shop dropdown on Quick Dispatch Popup' dropdown.
+  749 |     }
+  750 |   }
+  751 | 
+  752 |   /**
+  753 |    * Press Tab key on the locator
+  754 |    * @param locator
+  755 |    * @param fieldDescription
+  756 |    */
+  757 |   async pressTab(locator: Locator, fieldDescription: string) {
+  758 |     await locator.press("Tab");
+  759 |     console.log(`Pressed TAB key on ${fieldDescription}`);
+  760 |   }
+  761 | 
+  762 |   async pressEnter(locator: Locator, fieldDescription: string) {
+  763 |     await locator.press("Enter");
+  764 |     console.log(`Pressed ENTER key on ${fieldDescription}`);
+  765 |   }
+  766 | 
+  767 |   /**
+  768 |    * Uploads a file to a (possibly hidden) `<input type="file">` element.
+  769 |    *
+  770 |    * Waits for the input to be attached to the DOM before setting the file —
+  771 |    * file inputs are frequently visually hidden behind a styled button, so this
+  772 |    * deliberately waits for `attached` rather than `visible`. The attach wait is
+  773 |    * capped at 7 000 ms so a missing/renamed input surfaces a clear error fast
+  774 |    * rather than hanging (see memory: feedback-locator-wait-cap).
+  775 |    *
+  776 |    * @param locator    Playwright Locator for the file input element
+  777 |    * @param filePath   Absolute path to the file to upload
+  778 |    * @param fieldName  Logical field name used in logs and error messages
+  779 |    */
+  780 |   async uploadFile(
+  781 |     locator: Locator,
+  782 |     filePath: string,
+  783 |     fieldName: string,
+  784 |   ): Promise<void> {
+  785 |     try {
+  786 |       await locator.waitFor({ state: "attached", timeout: 7000 });
+  787 |       await locator.setInputFiles(filePath);
+  788 |       console.log(`Uploaded ${fieldName}: ${filePath}`);
+  789 |     } catch (error: any) {
+  790 |       const message =
+  791 |         `❌ Failed to upload file for '${fieldName}'\n` +
+  792 |         `File Path : ${filePath}\n` +
+  793 |         `Reason    : ${humanizeError(error)}`;
+  794 |       console.error(message);
+  795 |       throw new Error(message);
+  796 |     }
+  797 |   }
+  798 | 
+  799 |   /**
+  800 |    * Dispatches a bubbled `change` DOM event on the element.
+  801 |    *
+  802 |    * Why this exists: some Hana POS forms enable/disable downstream controls
+  803 |    * via jQuery `change` handlers. typeSequentially fires keyup/input events
+  804 |    * but does not always fire `change` until the field is blurred. This helper
+  805 |    * lets the POM force the change event explicitly so handlers wake up.
+  806 |    *
+  807 |    * @param locator      Playwright Locator for the input/textarea/select
+  808 |    * @param fieldName    Logical field name used in logs and error messages
+  809 |    */
+  810 |   async dispatchChangeEvent(locator: Locator, fieldName: string): Promise<void> {
+  811 |     try {
+  812 |       await locator.evaluate((el: Element) => {
+  813 |         el.dispatchEvent(new Event("change", { bubbles: true }));
+  814 |       });
+  815 |       console.log(`✅ Dispatched 'change' event on '${fieldName}'`);
+  816 |     } catch (error: any) {
+  817 |       const message =
+  818 |         `❌ Failed to dispatch 'change' event on '${fieldName}'\n` +
+  819 |         `Reason : ${humanizeError(error)}`;
+  820 |       console.error(message);
+  821 |       throw new Error(message);
+  822 |     }
+  823 |   }
+  824 | 
+  825 |   /**
+  826 |    * Waits until the given control becomes enabled (i.e. no `disabled`
+  827 |    * attribute) within the given timeout. Throws a structured exception
+  828 |    * immediately if the control is still disabled when the timeout elapses
+  829 |    * — never silently keeps retrying.
+  830 |    *
+  831 |    * The cap is bounded to 60 000 ms by default to honour the project rule
+  832 |    * that "element not found / not interactable" errors must surface within
+  833 |    * one minute (see memory: feedback-locator-wait-cap).
+  834 |    *
+  835 |    * @param locator     Playwright Locator for the control (button, input, …)
+  836 |    * @param fieldName   Logical field name used in logs and error messages
+  837 |    * @param timeoutMs   Max wait in ms (default 60_000; do not raise)
+  838 |    */
+  839 |   async waitUntilEnabled(
+  840 |     locator: Locator,
+  841 |     fieldName: string,
+  842 |     timeoutMs: number = 60000,
+  843 |   ): Promise<void> {
+  844 |     const cap = Math.min(timeoutMs, 60000);
+  845 |     try {
+  846 |       await expect(locator).toBeEnabled({ timeout: cap });
+  847 |       console.log(`✅ '${fieldName}' is enabled (within ${cap}ms).`);
+  848 |     } catch (error: any) {
+```

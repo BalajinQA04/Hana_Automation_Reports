@@ -1,0 +1,302 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle_MFA.spec.ts >> Hana_T_Dashboard (MFA user) - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle_MFA.spec.ts:85:1
+
+# Error details
+
+```
+Error: Page failed to display home icon on Hana Dashboard page after 3 attempts. Current URL: https://hanafloralpos3.com/. Error: locator.waitFor: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator('a.li_Hana.navbar-brand, a.li_Hana span').first() to be visible
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f3e1]:
+  - generic [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link [ref=f3e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f3e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f3e10]:
+      - generic [ref=f3e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f3e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f3e16]
+        - generic [ref=f3e18]:
+          - textbox "Username" [ref=f3e20]
+          - textbox "Password" [ref=f3e22]
+          - generic [ref=f3e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f3e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f3e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f3e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f3e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f3e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f3e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f3e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f3e32]:
+        - img "Hana Software" [ref=f3e33]
+        - generic [ref=f3e34]:
+          - text: Need Help?
+          - paragraph [ref=f3e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f3e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f3e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;
+  - dialog [ref=f3e38]:
+    - generic [ref=f3e40]:
+      - heading " Verify Your Identity" [level=4] [ref=f3e42]:
+        - generic [ref=f3e43]: 
+        - text: Verify Your Identity
+      - generic [ref=f3e44]:
+        - paragraph [ref=f3e45]: "We've sent a 6-digit verification code to:"
+        - paragraph [ref=f3e46]: ba************@gmail.com
+        - paragraph [ref=f3e47]: "Enter the code below to complete your login:"
+        - generic [ref=f3e48]:
+          - textbox [active] [ref=f3e49]
+          - textbox [ref=f3e50]
+          - textbox [ref=f3e51]
+          - textbox [ref=f3e52]
+          - textbox [ref=f3e53]
+          - textbox [ref=f3e54]
+        - generic [ref=f3e55]: Verification code has expired. Please request a new code.
+        - generic [ref=f3e57]:
+          - checkbox "Trust this device for 30 days Trust this device for 30 days" [ref=f3e58]
+          - generic [ref=f3e59] [cursor=pointer]: Trust this device for 30 days
+      - generic [ref=f3e61]:
+        - button " Resend Code" [ref=f3e62] [cursor=pointer]:
+          - generic [ref=f3e63]: 
+          - text: Resend Code
+        - button " Verify" [disabled] [ref=f3e64]:
+          - generic [ref=f3e65]: 
+          - text: Verify
+        - button "Cancel" [ref=f3e66] [cursor=pointer]
+  - iframe [ref=f3e69]:
+    - button "Open chat" [ref=f5e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  266 |           `Marketing submenu item '${submenuItem}' was not visible with any known label variant.`,
+  267 |         );
+  268 |       }
+  269 |     } catch (error: any) {
+  270 |       throw new Error(
+  271 |         `Unable to click '${submenuItem}' under Marketing menu on Hana Dashboard. Details: ${error.message}`,
+  272 |       );
+  273 |     }
+  274 |   }
+  275 | 
+  276 |   /**
+  277 |    * Clicks Email Sms Marketing on the page.
+  278 |    */
+  279 |   async clickEmailSmsMarketing(): Promise<void> {
+  280 |     try {
+  281 |       await this.clickElement(
+  282 |         this.page,
+  283 |         this.emailSmsMarketingLink,
+  284 |         "Email / SMS Marketing link"
+  285 |       );
+  286 |     } catch (error: any) {
+  287 |       throw new Error(
+  288 |         `Unable to open Email / SMS Marketing from Hana Dashboard. Please verify the link is visible and enabled. Details: ${error.message}`
+  289 |       );
+  290 |     }
+  291 |   }
+  292 | 
+  293 |   /**
+  294 |    * Verifies Home Icon Is Displayed on the page.
+  295 |    */
+  296 |   async verifyHomeIconIsDisplayed() {
+  297 |     const MAX_ATTEMPTS = 3;
+  298 |     const PER_ATTEMPT_TIMEOUT = 45000;
+  299 |     let lastError: any;
+  300 | 
+  301 |     const fallbackLogo = this.page
+  302 |       .locator(
+  303 |         "a.li_Hana.navbar-brand, a.li_Hana span"
+  304 |       )
+  305 |       .first();
+  306 | 
+  307 |     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  308 |       try {
+  309 |         await this.page
+  310 |           .waitForLoadState("domcontentloaded", { timeout: PER_ATTEMPT_TIMEOUT })
+  311 |           .catch(() => {});
+  312 |         await this.page
+  313 |           .waitForLoadState("load", { timeout: PER_ATTEMPT_TIMEOUT })
+  314 |           .catch(() => {});
+  315 |         await this.page
+  316 |           .waitForLoadState("networkidle", { timeout: 15000 })
+  317 |           .catch(() => {});
+  318 | 
+  319 |         // Dashboard masks the UI with a jQuery BlockUI overlay while it
+  320 |         // fires KPI/open-orders AJAX. The logo can render under it and
+  321 |         // visibility checks intermittently race the overlay teardown.
+  322 |         await this.page
+  323 |           .locator("div.blockUI.blockOverlay")
+  324 |           .first()
+  325 |           .waitFor({ state: "hidden", timeout: 20000 })
+  326 |           .catch(() => {});
+  327 | 
+  328 |         const primaryVisible = await this.hanaLogo
+  329 |           .first()
+  330 |           .waitFor({ state: "visible", timeout: PER_ATTEMPT_TIMEOUT })
+  331 |           .then(() => true)
+  332 |           .catch(() => false);
+  333 | 
+  334 |         const targetLogo = primaryVisible ? this.hanaLogo : fallbackLogo;
+  335 | 
+  336 |         if (!primaryVisible) {
+  337 |           await fallbackLogo.waitFor({
+  338 |             state: "visible",
+  339 |             timeout: PER_ATTEMPT_TIMEOUT,
+  340 |           });
+  341 |         }
+  342 | 
+  343 |         await this.verifyVisibility(
+  344 |           targetLogo,
+  345 |           "Home icon on hana dashboard page"
+  346 |         );
+  347 | 
+  348 |         if (attempt > 1) {
+  349 |           console.log(
+  350 |             `✅ Home icon became visible on attempt ${attempt}/${MAX_ATTEMPTS}.`
+  351 |           );
+  352 |         }
+  353 |         return;
+  354 |       } catch (error: any) {
+  355 |         lastError = error;
+  356 |         console.warn(
+  357 |           `⚠️ Attempt ${attempt}/${MAX_ATTEMPTS} to verify home icon failed: ${error?.message}`
+  358 |         );
+  359 |         if (attempt < MAX_ATTEMPTS) {
+  360 |           await this.page.waitForTimeout(1500);
+  361 |         }
+  362 |       }
+  363 |     }
+  364 | 
+  365 |     const currentUrl = this.page.url();
+> 366 |     throw new Error(
+      |           ^ Error: Page failed to display home icon on Hana Dashboard page after 3 attempts. Current URL: https://hanafloralpos3.com/. Error: locator.waitFor: Timeout 45000ms exceeded.
+  367 |       `Page failed to display home icon on Hana Dashboard page after ${MAX_ATTEMPTS} attempts. Current URL: ${currentUrl}. Error: ${
+  368 |         lastError?.message ?? lastError
+  369 |       }`
+  370 |     );
+  371 |   }
+  372 | 
+  373 |   /**
+  374 |    * Clicks On Home Icon on the page.
+  375 |    */
+  376 |   async clickOnHomeIcon() {
+  377 |     try {
+  378 |       await this.clickElement(
+  379 |         this.page,
+  380 |         this.hanaLogo,
+  381 |         "Hana Logo on Hana Dashboard Page"
+  382 |       );
+  383 |     } catch (error: any) {
+  384 |       throw new Error(
+  385 |         `Failed to click on Hana Logo on Hana Dashboard Page. Error: ${error.message}`
+  386 |       );
+  387 |     }
+  388 |   }
+  389 | 
+  390 |   /**
+  391 |    * Verifies Order Entry Option Is Displayed on the page.
+  392 |    */
+  393 |   async verifyOrderEntryOptionIsDisplayed(): Promise<void> {
+  394 |     try {
+  395 |       await this.verifyVisibility(
+  396 |         this.orderentry,
+  397 |         "Order entry option on new order button"
+  398 |       );
+  399 |     } catch (error: any) {
+  400 |       throw new Error(
+  401 |         `Unable to verify the 'Order entry' option on the New Order button. Please ensure it is visible on Hana Dashboard. Details: ${error.message}`
+  402 |       );
+  403 |     }
+  404 |   }
+  405 | 
+  406 |   /**
+  407 |    * Verifies Cashandcarry Option Is Displayed on the page.
+  408 |    */
+  409 |   async verify_Cashandcarry_OptionIsDisplayed(): Promise<void> {
+  410 |     try {
+  411 |       await this.verifyVisibility(
+  412 |         this.cashandcarrybutton,
+  413 |         "Cash and carry option on new order button"
+  414 |       );
+  415 |     } catch (error: any) {
+  416 |       throw new Error(
+  417 |         `Unable to verify the 'Cash and carry' option on the New Order button. Please ensure it is visible on Hana Dashboard. Details: ${error.message}`
+  418 |       );
+  419 |     }
+  420 |   }
+  421 | 
+  422 |   /**
+  423 |    * Verifies Hana Dashboard Page Home Icon on the page.
+  424 |    */
+  425 |   async verifyHanaDashboardPageHomeIcon(): Promise<void> {
+  426 |     try {
+  427 |       await this.page.waitForLoadState("networkidle", { timeout: 120000 });
+  428 |       await this.verifyVisibility(
+  429 |         this.hanaLogo,
+  430 |         "Home Icon on Hana Dashboard Page Section"
+  431 |       );
+  432 |     } catch (error: any) {
+  433 |       throw new Error(
+  434 |         `Failed to verify home icon on Hana Dashboard page. Error: ${error.message}`
+  435 |       );
+  436 |     }
+  437 |   }
+  438 | 
+  439 |   /**
+  440 |    * Selects Shop On Hana Dashboard on the page.
+  441 |    * @param shopName - Name value used for this action.
+  442 |    */
+  443 |   async selectShopOnHanaDashboard(shopName: string): Promise<void> {
+  444 |     const MAX_ATTEMPTS = 3;
+  445 |     let lastError: any;
+  446 | 
+  447 |     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  448 |       try {
+  449 |         await this.page
+  450 |           .locator("div.blockUI.blockOverlay")
+  451 |           .first()
+  452 |           .waitFor({ state: "hidden", timeout: 15000 })
+  453 |           .catch(() => {});
+  454 | 
+  455 |         await this.shopdropdownfield.waitFor({
+  456 |           state: "visible",
+  457 |           timeout: 30000,
+  458 |         });
+  459 | 
+  460 |         await this.selectDropdownByText(
+  461 |           this.shopdropdownfield,
+  462 |           shopName,
+  463 |           "Select shopname dropdown field on Hana Dashboard page"
+  464 |         );
+  465 | 
+  466 |         if (attempt > 1) {
+```

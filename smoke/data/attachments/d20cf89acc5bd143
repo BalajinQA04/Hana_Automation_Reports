@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1678_Recent_Orders_Saved_Views_Cash_On_Delivery_View_Functionality.spec.ts >> Hana_T1678 | HANA-TC-1678 | Orders - Recent Orders - Saved Views - Cash on Delivery view for a COD order - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T1678_Recent_Orders_Saved_Views_Cash_On_Delivery_View_Functionality.spec.ts:52:1
+
+# Error details
+
+```
+Error: ❌ TEXT VERIFICATION FAILED
+Field Name : Selected view label on All Orders page
+Expected   : "Cash on delivery"
+Actual     : "Cash on delivery"
+Mode       : playwright-normalized | exact
+Reason     : expect(locator).toHaveText(expected) failed
+
+Locator:  locator('span.ddlFilterSavedView').first()
+Expected: "Cash on delivery"
+Received: "Select View"
+Timeout:  10000ms
+```
+
+# Test source
+
+```ts
+  1839 |   }
+  1840 | 
+  1841 |   async verifyVisibilitySoft(locator: Locator, fieldName: string) {
+  1842 |     await this.waitForStateWithClearError(locator, "attached", fieldName);
+  1843 |     await this.waitForStateWithClearError(locator, "visible", fieldName);
+  1844 |     // await this.highlight(locator);
+  1845 |     const errorsBefore = this.currentSoftErrorCount();
+  1846 |     await expect.soft(locator, `${fieldName} should be visible`).toBeVisible();
+  1847 |     await this.attachScreenshotIfSoftFailed(errorsBefore, fieldName);
+  1848 |   }
+  1849 | 
+  1850 |   async verifyTextSoft(locator: Locator, expected: string, fieldName: string) {
+  1851 |     await this.waitForStateWithClearError(locator, "attached", fieldName);
+  1852 |     await this.waitForStateWithClearError(locator, "visible", fieldName);
+  1853 |     const errorsBefore = this.currentSoftErrorCount();
+  1854 |     const actual = (await locator.innerText().catch(() => "")).trim();
+  1855 |     await expect
+  1856 |       .soft(
+  1857 |         locator,
+  1858 |         `❌ TEXT VERIFICATION FAILED\n` +
+  1859 |           `Field Name : ${fieldName}\n` +
+  1860 |           `Expected   : "${expected}"\n` +
+  1861 |           `Actual     : "${actual || "EMPTY"}"\n` +
+  1862 |           `Reason     : the value on screen did not match the expected value`,
+  1863 |       )
+  1864 |       .toHaveText(expected);
+  1865 |     await this.attachScreenshotIfSoftFailed(errorsBefore, fieldName);
+  1866 |   }
+  1867 | 
+  1868 |   async verifyText(
+  1869 |     locator: Locator,
+  1870 |     expected: string,
+  1871 |     fieldName: string,
+  1872 |     options: {
+  1873 |       exact?: boolean;
+  1874 |       timeout?: number;
+  1875 |       normalize?: boolean;
+  1876 |       raw?: boolean;
+  1877 |       ignoreWhitespace?: boolean;
+  1878 |     } = {},
+  1879 |   ) {
+  1880 |     const {
+  1881 |       exact = true,
+  1882 |       timeout = 10000,
+  1883 |       normalize = true,
+  1884 |       raw = false,
+  1885 |       ignoreWhitespace = false,
+  1886 |     } = options;
+  1887 | 
+  1888 |     const normalizeText = (text: string) => text.trim().replace(/\s+/g, " ");
+  1889 |     const stripWhitespace = (text: string) => text.replace(/\s+/g, "");
+  1890 |     const expectedValue = normalize ? normalizeText(expected) : expected;
+  1891 | 
+  1892 |     if (!fieldName?.trim()) {
+  1893 |       throw new Error(`❌ verifyText: fieldName is required`);
+  1894 |     }
+  1895 | 
+  1896 |     try {
+  1897 |       if (ignoreWhitespace) {
+  1898 |         await expect(locator).toBeVisible({ timeout });
+  1899 |         const actualForCompare = (await locator.innerText()) ?? "";
+  1900 |         const expectedCompare = stripWhitespace(expectedValue);
+  1901 |         const actualCompare = stripWhitespace(actualForCompare);
+  1902 | 
+  1903 |         if (exact) {
+  1904 |           expect(actualCompare).toBe(expectedCompare);
+  1905 |         } else {
+  1906 |           expect(actualCompare).toContain(expectedCompare);
+  1907 |         }
+  1908 | 
+  1909 |         return;
+  1910 |       }
+  1911 | 
+  1912 |       if (raw) {
+  1913 |         const actualRaw = (await locator.textContent()) ?? "";
+  1914 | 
+  1915 |         if (exact) {
+  1916 |           expect(actualRaw).toBe(expectedValue);
+  1917 |         } else {
+  1918 |           expect(actualRaw).toContain(expectedValue);
+  1919 |         }
+  1920 | 
+  1921 |         return;
+  1922 |       }
+  1923 | 
+  1924 |       if (exact) {
+  1925 |         await expect(locator).toHaveText(expectedValue, {
+  1926 |           timeout,
+  1927 |         });
+  1928 |       } else {
+  1929 |         await expect(locator).toContainText(expectedValue, {
+  1930 |           timeout,
+  1931 |         });
+  1932 |       }
+  1933 | 
+  1934 |     } catch (error: any) {
+  1935 |       const actual = raw
+  1936 |         ? ((await locator.textContent().catch(() => "")) || "")
+  1937 |         : ((await locator.innerText().catch(() => "")) || "");
+  1938 | 
+> 1939 |       throw new Error(
+       |             ^ Error: ❌ TEXT VERIFICATION FAILED
+  1940 |         `❌ TEXT VERIFICATION FAILED\n` +
+  1941 |           `Field Name : ${fieldName}\n` +
+  1942 |           `Expected   : "${expected}"\n` +
+  1943 |           `Actual     : "${actual.trim() || "EMPTY"}"\n` +
+  1944 |           `Mode       : ${
+  1945 |             ignoreWhitespace
+  1946 |               ? "ignore-whitespace"
+  1947 |               : raw
+  1948 |                 ? "raw"
+  1949 |                 : "playwright-normalized"
+  1950 |           } | ${exact ? "exact" : "contains"}\n` +
+  1951 |           `Reason     : ${humanizeError(error)}`,
+  1952 |       );
+  1953 |     }
+  1954 |   }
+  1955 | 
+  1956 |   /**
+  1957 |    * Verifies text content of an element using a case-insensitive comparison.
+  1958 |    * Prefer this when the rendered value may be auto-transformed (e.g. Title
+  1959 |    * Case on an Order Details popup) but the business intent is case-agnostic.
+  1960 |    * @param locator - Playwright Locator of the element to read text from.
+  1961 |    * @param expected - Expected text value (compared after .toLowerCase/trim).
+  1962 |    * @param fieldName - Business-friendly field name for logs and error output.
+  1963 |    * @param timeoutMs - Optional timeout in milliseconds (default 10000).
+  1964 |    */
+  1965 |   async verifyTextIgnoreCase(
+  1966 |     locator: Locator,
+  1967 |     expected: string,
+  1968 |     fieldName: string,
+  1969 |     timeoutMs: number = 10000,
+  1970 |   ): Promise<void> {
+  1971 |     try {
+  1972 |       await expect
+  1973 |         .poll(async () => ((await locator.innerText()) || "").trim().toLowerCase(), {
+  1974 |           timeout: timeoutMs,
+  1975 |           message: `Expected text for '${fieldName}' to equal (ignore-case) '${expected}'`,
+  1976 |         })
+  1977 |         .toBe(expected.trim().toLowerCase());
+  1978 | 
+  1979 |       console.log(
+  1980 |         `✅ Verified '${fieldName}' matches (ignore-case) '${expected}'`,
+  1981 |       );
+  1982 |     } catch (error) {
+  1983 |       const actual =
+  1984 |         (await locator.innerText().catch(() => "")).trim() || "EMPTY";
+  1985 |       throw new Error(
+  1986 |         `❌ TEXT VERIFICATION FAILED (ignore-case)\n` +
+  1987 |           `Field Name : ${fieldName}\n` +
+  1988 |           `Expected   : "${expected}"\n` +
+  1989 |           `Actual     : "${actual}"\n` +
+  1990 |           `Reason     : ${
+  1991 |             humanizeError(error)
+  1992 |           }`,
+  1993 |       );
+  1994 |     }
+  1995 |   }
+  1996 | 
+  1997 |   async verifyLabelText(
+  1998 |     locator: Locator,
+  1999 |     expected: string,
+  2000 |     fieldName: string,
+  2001 |     options: {
+  2002 |       exact?: boolean;
+  2003 |       timeout?: number;
+  2004 |       normalize?: boolean;
+  2005 |     } = {},
+  2006 |   ) {
+  2007 |     const { exact = true, timeout = 10000, normalize = false } = options;
+  2008 | 
+  2009 |     try {
+  2010 |       await locator.waitFor({ state: "visible", timeout });
+  2011 | 
+  2012 |       let actual = (await locator.innerText()) || "";
+  2013 | 
+  2014 |       if (exact) {
+  2015 |         expect(actual.trim()).toBe(expected.trim());
+  2016 |       } else {
+  2017 |         expect(actual).toContain(expected);
+  2018 |       }
+  2019 |     } catch (error: any) {
+  2020 |       const actual = (await locator.innerText().catch(() => "")) || "";
+  2021 | 
+  2022 |       throw new Error(
+  2023 |         `❌ TEXT VERIFICATION FAILED\n` +
+  2024 |           `Field Name : ${fieldName}\n` +
+  2025 |           `Expected   : "${expected}"\n` +
+  2026 |           `Actual     : "${actual.trim() || "EMPTY"}"\n` +
+  2027 |           `Reason     : ${humanizeError(error)}`,
+  2028 |       );
+  2029 |     }
+  2030 |   }
+  2031 | 
+  2032 |   /**
+  2033 |    * Verifies that the expected text appears in ANY of the inner texts of the
+  2034 |    * elements matching the given locator. Use this when the same selector can
+  2035 |    * match more than one paragraph/cell on the page (e.g. multi-record
+  2036 |    * dispatch history) and the expected value lives on one of them — but not
+  2037 |    * necessarily the first in DOM order.
+  2038 |    *
+  2039 |    * Why this exists: a plain visibility wait on a multi-match locator can
+```

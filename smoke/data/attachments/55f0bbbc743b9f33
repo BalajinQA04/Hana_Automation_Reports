@@ -1,0 +1,223 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1686.spec.ts >> All Orders View-> Walkin sales view
+- Location: tests\recentOrdersTestcases\Hana_T1686.spec.ts:43:1
+
+# Error details
+
+```
+Error: ❌ 'Filters icon (button.DisplayFilterModel) on All Orders page' not visible after stability wait. Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+```
+
+# Test source
+
+```ts
+  3354 |       .evaluate(() => document.readyState)
+  3355 |       .catch(() => "complete");
+  3356 |     if (readyState === "complete") {
+  3357 |       const a = await domSize();
+  3358 |       await this.page.waitForTimeout(150);
+  3359 |       const b = await domSize();
+  3360 |       if (a === b && a >= 0) {
+  3361 |         console.log("✅ Page already stable — proceeding immediately.");
+  3362 |         return;
+  3363 |       }
+  3364 |     }
+  3365 | 
+  3366 |     // 2️⃣  Poll until stable. On a continuously-updating page (Kendo grid, live
+  3367 |     //     polling) the DOM never settles, so bail after a short "churn" window
+  3368 |     //     instead of burning the whole timeout — the caller's visibility/action
+  3369 |     //     wait still guarantees correctness.
+  3370 |     const churnBail = Math.min(maxTimeout, 2500);
+  3371 |     let lastSize = -1;
+  3372 |     let stableCount = 0;
+  3373 | 
+  3374 |     while (Date.now() - startTime < maxTimeout) {
+  3375 |       const currentSize = await domSize();
+  3376 | 
+  3377 |       if (currentSize === lastSize) {
+  3378 |         stableCount++;
+  3379 |         if (stableCount >= 3) {
+  3380 |           console.log(
+  3381 |             `✅ UI stabilized after ${((Date.now() - startTime) / 1000).toFixed(2)}s`,
+  3382 |           );
+  3383 |           return;
+  3384 |         }
+  3385 |       } else {
+  3386 |         stableCount = 0;
+  3387 |         lastSize = currentSize;
+  3388 |       }
+  3389 | 
+  3390 |       if (Date.now() - startTime >= churnBail) {
+  3391 |         console.log(
+  3392 |           "✅ Page is still live-updating — proceeding (visibility wait guards the next step).",
+  3393 |         );
+  3394 |         return;
+  3395 |       }
+  3396 | 
+  3397 |       await this.page.waitForTimeout(100);
+  3398 |     }
+  3399 | 
+  3400 |     console.warn(
+  3401 |       `⚠️ UI not fully stable after ${maxTimeout / 1000}s — continuing anyway.`,
+  3402 |     );
+  3403 |   }
+  3404 | 
+  3405 |   /**
+  3406 |    * Waits for overall UI stability (DOM size not changing) and then ensures a specific locator becomes visible.
+  3407 |    * Combines lightweight stabilization + targeted visibility wait to reduce flakiness on highly dynamic pages.
+  3408 |    * @author Automation Helper
+  3409 |    * @param locator Element to wait for.
+  3410 |    * @param fieldName Logical name for logging.
+  3411 |    * @param options Optional fine tuning.
+  3412 |    *  - stabilityTimeout: max ms to wait for DOM stability (default 10000)
+  3413 |    *  - visibleTimeout: max ms to wait for element visibility (default 10000)
+  3414 |    *  - requireNetworkIdle: also wait for networkidle before proceeding (default true)
+  3415 |    */
+  3416 |   async waitUntilStableAndVisible(
+  3417 |     locator: Locator,
+  3418 |     fieldName: string,
+  3419 |     options?: {
+  3420 |       stabilityTimeout?: number;
+  3421 |       visibleTimeout?: number;
+  3422 |       requireNetworkIdle?: boolean;
+  3423 |     },
+  3424 |   ): Promise<void> {
+  3425 |     const {
+  3426 |       stabilityTimeout = 10000,
+  3427 |       visibleTimeout = 10000,
+  3428 |       requireNetworkIdle = true,
+  3429 |     } = options || {};
+  3430 | 
+  3431 |     // Phase 1: DOM/content stability (reuse existing heuristic)
+  3432 |     await this.waitForPageToBeStableReadyState(stabilityTimeout);
+  3433 | 
+  3434 |     // Optional: network idle (helps after large navigation / resource bursts).
+  3435 |     // Capped low — pages with continuous background polling (Kendo grids, keep-
+  3436 |     // alive) never reach networkidle, so a long wait here is pure dead time; the
+  3437 |     // element-visibility phase below is what actually guards correctness.
+  3438 |     if (requireNetworkIdle) {
+  3439 |       const idleCap = Math.min(stabilityTimeout, 3000);
+  3440 |       try {
+  3441 |         await this.page.waitForLoadState("networkidle", { timeout: idleCap });
+  3442 |       } catch (e) {
+  3443 |         console.warn(
+  3444 |           `⚠️ networkidle not reached within ${idleCap}ms; continuing to element visibility for '${fieldName}'.`,
+  3445 |         );
+  3446 |       }
+  3447 |     }
+  3448 | 
+  3449 |     // Phase 2: Target element visibility
+  3450 |     try {
+  3451 |       await locator.waitFor({ state: "visible", timeout: visibleTimeout });
+  3452 |       console.log(`✅ '${fieldName}' is visible after stabilization.`);
+  3453 |     } catch (err: any) {
+> 3454 |       throw new Error(
+       |             ^ Error: ❌ 'Filters icon (button.DisplayFilterModel) on All Orders page' not visible after stability wait. Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+  3455 |         `❌ '${fieldName}' not visible after stability wait. Details: ${humanizeError(err)}`,
+  3456 |       );
+  3457 |     }
+  3458 |   }
+  3459 | 
+  3460 |   /**
+  3461 |    * Calculates remaining time from a fixed deadline so every step respects one hard cap.
+  3462 |    */
+  3463 |   private getRemainingTime(deadline: number): number {
+  3464 |     return Math.max(0, deadline - Date.now());
+  3465 |   }
+  3466 | 
+  3467 |   /**
+  3468 |    * Waits until a locator is actionable with a hard upper bound (default 60s),
+  3469 |    * independent from test-level global timeout.
+  3470 |    */
+  3471 |   async waitForLocatorActionable(
+  3472 |     locator: Locator,
+  3473 |     fieldName: string,
+  3474 |     options: LocatorActionOptions = {},
+  3475 |   ): Promise<void> {
+  3476 |     const {
+  3477 |       maxWaitMs = this.DEFAULT_MAX_LOCATOR_WAIT_MS,
+  3478 |       requireVisible = true,
+  3479 |       requireEnabled = true,
+  3480 |       requireEditable = false,
+  3481 |     } = options;
+  3482 | 
+  3483 |     const deadline = Date.now() + maxWaitMs;
+  3484 | 
+  3485 |     try {
+  3486 |       let remaining = this.getRemainingTime(deadline);
+  3487 |       if (remaining <= 0) {
+  3488 |         throw new Error(`No time remaining for '${fieldName}' checks.`);
+  3489 |       }
+  3490 | 
+  3491 |       await locator.waitFor({ state: "attached", timeout: remaining });
+  3492 | 
+  3493 |       if (requireVisible) {
+  3494 |         remaining = this.getRemainingTime(deadline);
+  3495 |         await expect(locator).toBeVisible({ timeout: remaining });
+  3496 |       }
+  3497 | 
+  3498 |       if (requireEnabled) {
+  3499 |         remaining = this.getRemainingTime(deadline);
+  3500 |         await expect(locator).toBeEnabled({ timeout: remaining });
+  3501 |       }
+  3502 | 
+  3503 |       if (requireEditable) {
+  3504 |         remaining = this.getRemainingTime(deadline);
+  3505 |         await expect(locator).toBeEditable({ timeout: remaining });
+  3506 |       }
+  3507 | 
+  3508 |       remaining = this.getRemainingTime(deadline);
+  3509 |       await locator.scrollIntoViewIfNeeded({ timeout: remaining });
+  3510 | 
+  3511 |       // trial click checks that the element can actually receive interactions.
+  3512 |       remaining = this.getRemainingTime(deadline);
+  3513 |       await locator.click({ trial: true, timeout: remaining });
+  3514 |     } catch (error: any) {
+  3515 |       const elapsed = Math.ceil((maxWaitMs - this.getRemainingTime(deadline)) / 1000);
+  3516 |       throw new Error(
+  3517 |         `❌ '${fieldName}' was not actionable within ${maxWaitMs / 1000}s (elapsed ${elapsed}s). ` +
+  3518 |           `Reason: ${humanizeError(error)}`,
+  3519 |       );
+  3520 |     }
+  3521 |   }
+  3522 | 
+  3523 |   /**
+  3524 |    * Safe click with dynamic auto-wait, capped by maxWaitMs (default 60s).
+  3525 |    */
+  3526 |   async safeClick(
+  3527 |     locator: Locator,
+  3528 |     fieldName: string,
+  3529 |     options: LocatorActionOptions = {},
+  3530 |   ): Promise<void> {
+  3531 |     const { maxWaitMs = this.DEFAULT_MAX_LOCATOR_WAIT_MS } = options;
+  3532 |     const deadline = Date.now() + maxWaitMs;
+  3533 | 
+  3534 |     await this.waitForLocatorActionable(locator, fieldName, {
+  3535 |       ...options,
+  3536 |       maxWaitMs,
+  3537 |     });
+  3538 | 
+  3539 |     const remaining = this.getRemainingTime(deadline);
+  3540 |     await locator.click({ timeout: remaining });
+  3541 |   }
+  3542 | 
+  3543 |   /**
+  3544 |    * Safe fill with dynamic auto-wait, capped by maxWaitMs (default 60s).
+  3545 |    */
+  3546 |   async safeFill(
+  3547 |     locator: Locator,
+  3548 |     value: string,
+  3549 |     fieldName: string,
+  3550 |     options: LocatorActionOptions = {},
+  3551 |   ): Promise<void> {
+  3552 |     const { maxWaitMs = this.DEFAULT_MAX_LOCATOR_WAIT_MS } = options;
+  3553 |     const deadline = Date.now() + maxWaitMs;
+  3554 | 
+```

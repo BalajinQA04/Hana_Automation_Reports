@@ -1,0 +1,450 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: loginPageTestcases\loginWithMFATest.spec.ts >> Login Page Testcases >> Verify that Login for MFA user session data should not load before OTP verification
+- Location: tests\loginPageTestcases\loginWithMFATest.spec.ts:59:3
+
+# Error details
+
+```
+Error: ❌ Auth-related LocalStorage keys exist BEFORE MFA: a0f4df5c-cb13-472a-8a88-640aca406867_hanafloralpos2
+
+expect(received).toHaveLength(expected)
+
+Expected length: 0
+Received length: 1
+Received array:  [["a0f4df5c-cb13-472a-8a88-640aca406867_hanafloralpos2", "{\"isUserCreateSent\":false,\"subDomainName\":\"hanasoftwareinc\",\"lastActivitySent\":\"2026-12-18T08:22:40.834Z\"}"]]
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e2]:
+    - generic [ref=f6e3]:
+      - generic [ref=f6e4] [cursor=pointer]:
+        - generic [ref=f6e5]: 
+        - generic [ref=f6e6]: hana
+      - list [ref=f6e8]:
+        - listitem [ref=f6e9] [cursor=pointer]:
+          - link "Orders" [ref=f6e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f6e13] [cursor=pointer]:
+          - link "Customers" [ref=f6e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f6e17] [cursor=pointer]:
+          - link "Marketing" [ref=f6e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f6e21] [cursor=pointer]:
+          - link "Configuration" [ref=f6e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f6e25] [cursor=pointer]:
+          - link "Proposals (7)" [ref=f6e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f6e28]: Proposals
+            - generic [ref=f6e29]: (7)
+        - listitem [ref=f6e30] [cursor=pointer]:
+          - link "Procurement" [ref=f6e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f6e34] [cursor=pointer]:
+          - generic [ref=f6e35]: Reports
+        - listitem [ref=f6e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f6e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f6e43]:
+        - listitem [ref=f6e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f6e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f6e46]: 
+            - generic [ref=f6e47]: Punch Clock
+    - generic [ref=f6e48]:
+      - navigation [ref=f6e50]:
+        - generic [ref=f6e51]:
+          - generic [ref=f6e52]:
+            - text:  
+            - link " 12" [ref=f6e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f6e54]: 
+              - generic [ref=f6e55]: "12"
+            - link " 19" [ref=f6e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f6e58]: 
+              - generic [ref=f6e59]: "19"
+            - link " 98" [ref=f6e61] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f6e62]: 
+              - generic [ref=f6e63]: "98"
+            - text: 
+          - text: 
+        - generic [ref=f6e65]:
+          - list [ref=f6e66]:
+            - listitem [ref=f6e67]:
+              - button "New Order" [expanded] [ref=f6e70] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f6e71]: 
+                - text: New Order
+            - listitem [ref=f6e73]:
+              - button "Dispatch" [expanded] [ref=f6e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f6e77]: 
+                - text: Dispatch
+            - listitem [ref=f6e79]:
+              - button [expanded] [ref=f6e80] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f6e81]: 
+          - list [ref=f6e82]:
+            - listitem
+            - listitem [ref=f6e83]:
+              - generic [ref=f6e84]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f6e85]
+            - listitem [ref=f6e86]:
+              - link "" [ref=f6e87] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f6e89]:
+              - button "Notifications" [ref=f6e93] [cursor=pointer]:
+                - generic [ref=f6e98]: "0"
+            - listitem [ref=f6e99]:
+              - button [ref=f6e100] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f6e101]: 
+              - text:    
+            - listitem [ref=f6e102]:
+              - button [expanded] [ref=f6e103] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f6e104]: 
+            - listitem [ref=f6e105]:
+              - button [expanded] [ref=f6e106] [cursor=pointer]
+            - listitem [ref=f6e108]:
+              - button "" [ref=f6e109] [cursor=pointer]
+              - text:      
+      - generic [ref=f6e111]:
+        - generic [ref=f6e117]:
+          - generic [ref=f6e118]:
+            - generic [ref=f6e121] [cursor=pointer]:
+              - generic [ref=f6e122]: 
+              - combobox [ref=f6e126]:
+                - option "All" [selected]
+                - option "Automation Shop"
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f6e132]:
+              - generic [ref=f6e133]: Date Selection
+              - textbox [ref=f6e135] [cursor=pointer]: 12/18/2026
+          - generic [ref=f6e136]:
+            - generic [ref=f6e138] [cursor=pointer]:
+              - generic [ref=f6e139]: Wait Queue
+              - generic [ref=f6e141]: "12"
+            - generic [ref=f6e144] [cursor=pointer]:
+              - generic [ref=f6e145]: Pending Pickups
+              - generic [ref=f6e147]: "19"
+            - generic [ref=f6e150] [cursor=pointer]:
+              - generic [ref=f6e151]: Pending Deliveries
+              - generic [ref=f6e153]: "79"
+            - generic [ref=f6e156] [cursor=pointer]:
+              - generic [ref=f6e157]: Pending Confirmations
+              - generic [ref=f6e159]: "5"
+            - generic [ref=f6e162] [cursor=pointer]:
+              - generic [ref=f6e163]: Non Deliveries
+              - generic [ref=f6e165]: "1"
+        - generic [ref=f6e168]:
+          - generic [ref=f6e170]:
+            - generic [ref=f6e171]:
+              - paragraph [ref=f6e172]:
+                - text: Sales Summary
+                - generic [ref=f6e173]: (based on order date)
+              - combobox [ref=f6e175]:
+                - option "List view" [selected]
+                - option "Hourly"
+                - option "Last 7 Days"
+                - option "Last Month"
+                - option "Last 2 Month"
+            - table [ref=f6e177]:
+              - rowgroup [ref=f6e178]:
+                - row [ref=f6e179]:
+                  - columnheader "Title" [ref=f6e180]
+                  - columnheader "Amount" [ref=f6e181]
+              - rowgroup [ref=f6e182]:
+                - row [ref=f6e183]:
+                  - cell "Total Sales" [ref=f6e184]
+                  - cell "$" [ref=f6e185]
+                - row [ref=f6e186]:
+                  - cell "Discounts & Comps" [ref=f6e187]
+                  - cell "$" [ref=f6e188]
+                - row [ref=f6e189]:
+                  - cell "Net Sales" [ref=f6e190]
+                  - cell "$" [ref=f6e191]
+                - row [ref=f6e192]:
+                  - cell "Tax" [ref=f6e193]
+                  - cell "$" [ref=f6e194]
+                - row [ref=f6e195]:
+                  - cell "Total Gross Sales" [ref=f6e196]
+                  - cell "$" [ref=f6e197]
+                - row [ref=f6e198]:
+                  - cell "Transferred In Sales" [ref=f6e199]
+                  - cell "$" [ref=f6e200]
+                - row [ref=f6e201]:
+                  - cell "Transferred Out Sales" [ref=f6e202]
+                  - cell "$" [ref=f6e203]
+          - generic [ref=f6e217]:
+            - generic [ref=f6e218]:
+              - paragraph [ref=f6e219]:
+                - text: Customers
+                - generic [ref=f6e220]: (based on order date)
+              - combobox [ref=f6e222]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - generic [ref=f6e223] [cursor=pointer]
+          - generic [ref=f6e237]:
+            - paragraph [ref=f6e239]:
+              - text: Item Sales
+              - generic [ref=f6e240]: (based on order date)
+            - table [ref=f6e242]:
+              - rowgroup [ref=f6e243]:
+                - row [ref=f6e244]:
+                  - columnheader "Title" [ref=f6e245]
+                  - columnheader "Count/Item" [ref=f6e246]
+              - rowgroup [ref=f6e247]:
+                - row [ref=f6e248]:
+                  - cell "Total Item Sold" [ref=f6e249]
+                  - cell [ref=f6e250]
+                - row [ref=f6e251]:
+                  - cell "Total Item Sales" [ref=f6e252]
+                  - cell "$" [ref=f6e253]
+                - row [ref=f6e254]:
+                  - cell "Top-Selling Category" [ref=f6e255]
+                  - cell [ref=f6e256]
+                - row [ref=f6e257]:
+                  - cell "Top-Selling Category Sales" [ref=f6e258]
+                  - cell "$" [ref=f6e259]
+                - row [ref=f6e260]:
+                  - cell "Top-Selling Item" [ref=f6e261]
+                  - cell [ref=f6e262]
+                - row [ref=f6e263]:
+                  - cell "Top-Selling Item Sales" [ref=f6e264]
+                  - cell "$" [ref=f6e265]
+          - generic [ref=f6e279]:
+            - generic [ref=f6e280]:
+              - paragraph [ref=f6e281]:
+                - text: Employees
+                - generic [ref=f6e282]: (based on order date)
+              - combobox [ref=f6e284]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - generic [ref=f6e285] [cursor=pointer]
+          - generic [ref=f6e299]:
+            - generic [ref=f6e300]:
+              - paragraph [ref=f6e301]:
+                - text: Total Deliveries
+                - generic [ref=f6e302]: (based on delivery date)
+              - combobox [ref=f6e304]:
+                - option "By City" [selected]
+                - option "By Zone"
+                - option "By Zip code"
+              - combobox [ref=f6e306]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - generic [ref=f6e309]:
+              - paragraph [ref=f6e310]: Data
+              - paragraph [ref=f6e311]: Not Found
+          - generic [ref=f6e325]:
+            - generic [ref=f6e326]:
+              - paragraph [ref=f6e327]:
+                - text: Pending Deliveries
+                - generic [ref=f6e328]: (based on delivery date)
+              - combobox [ref=f6e330]:
+                - option "By City" [selected]
+                - option "By Zone"
+                - option "By Zip code"
+              - combobox [ref=f6e332]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - generic [ref=f6e335]:
+              - paragraph [ref=f6e336]: Data
+              - paragraph [ref=f6e337]: Not Found
+          - generic [ref=f6e351]:
+            - generic [ref=f6e352]:
+              - paragraph [ref=f6e353]:
+                - text: Orders Summary
+                - generic [ref=f6e354]: (based on delivery date)
+              - combobox [ref=f6e356]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - generic [ref=f6e359]:
+              - paragraph [ref=f6e360]: Data
+              - paragraph [ref=f6e361]: Not Found
+          - generic [ref=f6e376]:
+            - paragraph [ref=f6e377]:
+              - text: Pending Timed Deliveries
+              - generic [ref=f6e378]: (based on delivery date)
+            - generic [ref=f6e380]:
+              - paragraph [ref=f6e381]: Data
+              - paragraph [ref=f6e382]: Not Found
+          - paragraph [ref=f6e398]:
+            - text: Sales by MOP
+            - generic [ref=f6e399]: (based on order date)
+          - paragraph [ref=f6e416]:
+            - text: Payments by MOP
+            - generic [ref=f6e417]: (based on payment date)
+        - text:  
+  - generic [ref=f6e431]:
+    - generic [ref=f6e432]:
+      - strong [ref=f6e433]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f6e434]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f6e435]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f6e436]
+```
+
+# Test source
+
+```ts
+  60  | 
+  61  |       return `
+  62  | [${i + 1}] ${type} Key
+  63  |   Key   : ${k}
+  64  |   Value :
+  65  | ${parsedValue}
+  66  | --------------------------------------------------`;
+  67  |     }).join("\n");
+  68  |   }
+  69  | 
+  70  |   // 🧾 Common logger (console + allure)
+  71  |   private static logSessionDetails(
+  72  |     title: string,
+  73  |     cookies: any[],
+  74  |     storage: { local: Record<string, string>; session: Record<string, string> }
+  75  |   ) {
+  76  |     const formattedData = `
+  77  | ================ ${title} =================
+  78  | 
+  79  | 🍪 Cookies:
+  80  | ${this.formatCookies(cookies)}
+  81  | 
+  82  | 📦 LocalStorage:
+  83  | ${this.formatStorage(storage.local, "LocalStorage")}
+  84  | 
+  85  | 🗂️ SessionStorage:
+  86  | ${this.formatStorage(storage.session, "SessionStorage")}
+  87  | 
+  88  | ================================================
+  89  | `;
+  90  | 
+  91  |     // Console log
+  92  |     console.log(formattedData);
+  93  | 
+  94  |     // Allure attachment
+  95  |     allure.attachment(title, formattedData, "text/plain");
+  96  |   }
+  97  | 
+  98  |   private static getSuspiciousCookiesBeforeMFA(cookies: any[]) {
+  99  |     return cookies.filter((cookie) => {
+  100 |       const cookieName = cookie.name.toLowerCase();
+  101 | 
+  102 |       if (this.allowedPreMfaCookieNames.has(cookieName)) {
+  103 |         return false;
+  104 |       }
+  105 | 
+  106 |       return this.authIndicatorPattern.test(cookieName);
+  107 |     });
+  108 |   }
+  109 | 
+  110 |   private static getSuspiciousStorageEntriesBeforeMFA(
+  111 |     storage: Record<string, string>,
+  112 |   ) {
+  113 |     return Object.entries(storage).filter(([key, value]) => {
+  114 |       const normalizedKey = key.toLowerCase();
+  115 |       const normalizedValue = String(value).trim().toLowerCase();
+  116 | 
+  117 |       if (this.allowedPreMfaStorageKeys.has(normalizedKey)) {
+  118 |         return false;
+  119 |       }
+  120 | 
+  121 |       if (normalizedKey === "islogin") {
+  122 |         return !["no", "false", "0", ""].includes(normalizedValue);
+  123 |       }
+  124 | 
+  125 |       return this.authIndicatorPattern.test(
+  126 |         `${normalizedKey}:${String(value)}`,
+  127 |       );
+  128 |     });
+  129 |   }
+  130 | 
+  131 |   // 🔒 BEFORE MFA VALIDATION
+  132 |   static async validateNoSessionBeforeMFA(context: BrowserContext, page: Page) {
+  133 |     const cookies = await context.cookies();
+  134 |     const storage = await page.evaluate(() => ({
+  135 |       local: { ...localStorage },
+  136 |       session: { ...sessionStorage }
+  137 |     }));
+  138 | 
+  139 |     // 🔍 Log details
+  140 |     this.logSessionDetails("🔒 BEFORE MFA", cookies, storage);
+  141 | 
+  142 |     const suspiciousCookies = this.getSuspiciousCookiesBeforeMFA(cookies);
+  143 |     const suspiciousLocalStorageEntries =
+  144 |       this.getSuspiciousStorageEntriesBeforeMFA(storage.local);
+  145 |     const suspiciousSessionStorageEntries =
+  146 |       this.getSuspiciousStorageEntriesBeforeMFA(storage.session);
+  147 | 
+  148 |     expect.soft(
+  149 |       suspiciousCookies,
+  150 |       `❌ Auth-related cookies exist BEFORE MFA verification: ${suspiciousCookies
+  151 |         .map((cookie) => cookie.name)
+  152 |         .join(", ")}`
+  153 |     ).toHaveLength(0);
+  154 | 
+  155 |     expect.soft(
+  156 |       suspiciousLocalStorageEntries,
+  157 |       `❌ Auth-related LocalStorage keys exist BEFORE MFA: ${suspiciousLocalStorageEntries
+  158 |         .map(([key]) => key)
+  159 |         .join(", ")}`
+> 160 |     ).toHaveLength(0);
+      |       ^ Error: ❌ Auth-related LocalStorage keys exist BEFORE MFA: a0f4df5c-cb13-472a-8a88-640aca406867_hanafloralpos2
+  161 | 
+  162 |     expect.soft(
+  163 |       suspiciousSessionStorageEntries,
+  164 |       `❌ Auth-related SessionStorage keys exist BEFORE MFA: ${suspiciousSessionStorageEntries
+  165 |         .map(([key]) => key)
+  166 |         .join(", ")}`
+  167 |     ).toHaveLength(0);
+  168 |   }
+  169 | 
+  170 |   // 🔓 AFTER MFA VALIDATION
+  171 |   static async validateSessionAfterMFA(context: BrowserContext, page: Page) {
+  172 |     const cookies = await context.cookies();
+  173 |     const storage = await page.evaluate(() => ({
+  174 |       local: { ...localStorage },
+  175 |       session: { ...sessionStorage }
+  176 |     }));
+  177 | 
+  178 |     // 🔍 Log details
+  179 |     this.logSessionDetails("🔓 AFTER MFA", cookies, storage);
+  180 | 
+  181 |     // ✅ Session cookie should exist
+  182 |     const hasAuthCookie = cookies.some(c =>
+  183 |       c.name.toLowerCase().includes("auth") ||
+  184 |       c.name.toLowerCase().includes("session")
+  185 |     );
+  186 | 
+  187 |     expect.soft(
+  188 |       hasAuthCookie,
+  189 |       "❌ Session cookie NOT created AFTER MFA"
+  190 |     ).toBeTruthy();
+  191 | 
+  192 |     // ✅ Storage should not be empty
+  193 |     expect.soft(
+  194 |       Object.keys(storage.local).length + Object.keys(storage.session).length,
+  195 |       "❌ Storage is empty AFTER MFA"
+  196 |     ).toBeGreaterThan(0);
+  197 |   }
+  198 | }
+  199 | 
+```
