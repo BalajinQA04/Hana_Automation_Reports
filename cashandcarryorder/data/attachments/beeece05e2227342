@@ -1,0 +1,304 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T163_Cash_and_Carry_Inventory_Control_Functionality_When_the_Enable_Inventory_toggle_is_turned_ON_in_Global_Level_Functionality.spec.ts >> Hana_T163_Cash_and_Carry_Inventory_Control_Functionality_When_the_Enable_Inventory_toggle_is_turned_ON_in_Global_Level_Functionality | OLD-TC-163 | Cash and Carry - Inventory Control Functionality - When the Enable Inventory toggle is turned ON in Global Level - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T163_Cash_and_Carry_Inventory_Control_Functionality_When_the_Enable_Inventory_toggle_is_turned_ON_in_Global_Level_Functionality.spec.ts:42:1
+
+# Error details
+
+```
+Error: Hana_T163 confirmed 2 application defect(s) / soft-fail(s):
+  1. AIO-2176 Setup shop/register/employee + select Bluebell product — ❌ Failed to select item code 'BluebellViolethana5086' with description 'Bluebell Violet Inventory Product Copper Sunflower' after 3 attempts on Cash and Carry Page.
+  2. AIO-2177 Increase qty + Inventory Management Section — Inventory Management Section should display on Cash and Carry after quantity exceeds stock for an Inventory-Control-enabled product
+
+These failures persist even with the dedicated Bluebell Violet Inventory Product (product-level Inventory Control = ON + tracked variant stock) on Automation Shop and the global Enable Inventory toggle saved as ON — confirming the Inventory Management Section on the Cash and Carry surface does not render under any tested condition. Triage required on the application side.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f78e1]:
+  - generic [ref=f78e2]:
+    - generic [ref=f78e3]:
+      - generic [ref=f78e4] [cursor=pointer]:
+        - generic [ref=f78e5]: 
+        - generic [ref=f78e6]: hana
+      - list [ref=f78e8]:
+        - listitem [ref=f78e9] [cursor=pointer]:
+          - link "Orders" [ref=f78e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f78e13] [cursor=pointer]:
+          - link "Customers" [ref=f78e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f78e17] [cursor=pointer]:
+          - link "Marketing" [ref=f78e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f78e21] [cursor=pointer]:
+          - link "Configuration" [ref=f78e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f78e25] [cursor=pointer]:
+          - link "Proposals (7)" [ref=f78e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f78e28]: Proposals
+            - generic [ref=f78e29]: (7)
+        - listitem [ref=f78e30] [cursor=pointer]:
+          - link "Procurement" [ref=f78e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f78e34] [cursor=pointer]:
+          - generic [ref=f78e35]: Reports
+        - listitem [ref=f78e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f78e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f78e43]:
+        - listitem [ref=f78e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f78e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f78e46]: 
+            - generic [ref=f78e47]: Punch Clock
+    - generic [ref=f78e48]:
+      - navigation [ref=f78e50]:
+        - generic [ref=f78e51]:
+          - generic [ref=f78e52]:
+            - text:    
+            - link " 58" [ref=f78e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f78e54]: 
+              - generic [ref=f78e55]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f78e57]:
+          - list [ref=f78e58]:
+            - listitem [ref=f78e59]:
+              - button "New Order" [expanded] [ref=f78e62] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f78e63]: 
+                - text: New Order
+            - listitem [ref=f78e65]:
+              - button "Dispatch" [expanded] [ref=f78e68] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f78e69]: 
+                - text: Dispatch
+            - listitem [ref=f78e71]:
+              - button [expanded] [ref=f78e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f78e73]: 
+          - list [ref=f78e74]:
+            - listitem
+            - listitem [ref=f78e75]:
+              - generic [ref=f78e76]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f78e77]
+            - listitem [ref=f78e78]:
+              - link "" [ref=f78e79] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f78e81]:
+              - generic [ref=f78e83]:
+                - button "Notifications" [ref=f78e85] [cursor=pointer]:
+                  - generic [ref=f78e90]: "30"
+                - text:                                 
+            - listitem [ref=f78e91]:
+              - button [ref=f78e92] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f78e93]: 
+              - text:    
+            - listitem [ref=f78e94]:
+              - button [expanded] [ref=f78e95] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f78e96]: 
+            - listitem [ref=f78e97]:
+              - button [expanded] [ref=f78e98] [cursor=pointer]
+            - listitem [ref=f78e100]:
+              - button "" [ref=f78e101] [cursor=pointer]
+              - text:      
+      - generic [ref=f78e103]:
+        - generic [ref=f78e105]:
+          - generic [ref=f78e106]:
+            - link "Configuration" [ref=f78e107] [cursor=pointer]:
+              - /url: /ShopDetailsPage/Configuration
+            - text: ">"
+          - generic [ref=f78e109]:
+            - link "Inventory Management" [ref=f78e110] [cursor=pointer]:
+              - /url: /ShopDetailsPage/Configuration#InventoryManagement
+            - text: "> Inventory Settings"
+        - generic [ref=f78e112]:
+          - generic [ref=f78e113]:
+            - generic [ref=f78e114]:
+              - button "Select Shop" [ref=f78e115] [cursor=pointer]
+              - button "Automation Shop" [ref=f78e116] [cursor=pointer]:
+                - combobox [ref=f78e117]:
+                  - option "--Select Shop--"
+                  - option "Automation Shop" [selected]
+                  - option "Canada Shop Automation"
+                  - option "Manual hanapos Canada"
+                  - option "sisterchicks flowers and gifts"
+            - generic [ref=f78e118]:
+              - button "Search" [ref=f78e119] [cursor=pointer]
+              - button [ref=f78e120] [cursor=pointer]:
+                - textbox "Keywords" [ref=f78e121]
+          - generic [ref=f78e124]:
+            - heading "Inventory Settings" [level=2] [ref=f78e126]
+            - generic [ref=f78e127]:
+              - generic [ref=f78e128]:
+                - generic [ref=f78e130]:
+                  - generic [ref=f78e131]:
+                    - generic [ref=f78e132]: "Enable Inventory control:"
+                    - generic [ref=f78e134]: 
+                  - generic [ref=f78e137]:
+                    - text: 
+                    - generic [ref=f78e138] [cursor=pointer]: "ON"
+                - generic [ref=f78e143]:
+                  - generic [ref=f78e144]:
+                    - generic [ref=f78e145]: "Enforce Web Stock Control:"
+                    - generic [ref=f78e147]: 
+                  - generic [ref=f78e149]: "OFF"
+                - generic [ref=f78e157]:
+                  - generic [ref=f78e158]:
+                    - generic [ref=f78e159]: "Enforce POS Stock Control:"
+                    - generic [ref=f78e161]: 
+                  - generic [ref=f78e163]: "OFF"
+                - generic [ref=f78e170]:
+                  - generic [ref=f78e171]:
+                    - generic [ref=f78e172]: "Low Stock Threshold:"
+                    - generic [ref=f78e174]: 
+                  - generic [ref=f78e178]:
+                    - button "Decrease" [ref=f78e179] [cursor=pointer]: −
+                    - textbox [ref=f78e180]: "10"
+                    - button "Increase" [ref=f78e181] [cursor=pointer]: +
+              - button "Save Settings" [active] [ref=f78e186] [cursor=pointer]
+          - text:  
+        - text:  
+  - generic [ref=f78e188]:
+    - generic [ref=f78e189]:
+      - strong [ref=f78e190]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f78e191]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f78e192]
+  - text:   OFF OFF                 OFF                       OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f78e193]
+  - iframe [ref=f78e195]:
+    - button "Open chat" [ref=f94e1] [cursor=pointer]
+  - alert [ref=f78e196]:
+    - generic [ref=f78e197]:
+      - button "×" [ref=f78e199] [cursor=pointer]
+      - generic [ref=f78e200]: Success
+      - generic [ref=f78e201]: Successfully updated settings
+```
+
+# Test source
+
+```ts
+  174 |       );
+  175 |     });
+  176 | 
+  177 |     // AIO-2178 — Click Inventory Settings sub menu → Inventory Settings page
+  178 |     await test.step("AIO-2178 | Step 5: Click Inventory Settings sub menu → Expected: Inventory Settings page displayed", async () => {
+  179 |       await softStep(
+  180 |         "AIO-2178 Navigate to Inventory Settings page",
+  181 |         async () => {
+  182 |           await inventorySettingsPage.navigateToInventorySettingsPage();
+  183 |           await inventorySettingsPage.selectShopOnInventorySettingsPage(
+  184 |             testData.shop.shopname,
+  185 |           );
+  186 |         },
+  187 |       );
+  188 |     });
+  189 | 
+  190 |     // AIO-2179 — Enable Inventory toggle visible
+  191 |     await test.step("AIO-2179 | Step 6: Verify Enable Inventory toggle → Expected: toggle button displayed", async () => {
+  192 |       await softStep("AIO-2179 Enable Inventory toggle visible", async () => {
+  193 |         await inventorySettingsPage.verifyEnableInventoryToggleDisplayed();
+  194 |       });
+  195 |     });
+  196 | 
+  197 |     // Baseline (not in AIO): persist toggle as OFF for AIO-2183 determinism
+  198 |     await test.step("Baseline (not in AIO): persist Enable Inventory toggle as OFF so AIO-2183 has a deterministic reference", async () => {
+  199 |       await softStep("Baseline Save toggle OFF", async () => {
+  200 |         const startedOn =
+  201 |           await inventorySettingsPage.isEnableInventoryToggleOn();
+  202 |         if (startedOn) {
+  203 |           await inventorySettingsPage.clickEnableInventoryToggle();
+  204 |           await inventorySettingsPage.verifyEnableInventoryToggleIsOff();
+  205 |           await inventorySettingsPage.clickSaveSettings();
+  206 |           await cashAndCarryPage.verifyToasterContains(
+  207 |             caseData.successToaster,
+  208 |             `Baseline-OFF Save success toaster containing "${caseData.successToaster}"`,
+  209 |           );
+  210 |         }
+  211 |         await inventorySettingsPage.verifyEnableInventoryToggleIsOff();
+  212 |       });
+  213 |     });
+  214 | 
+  215 |     // AIO-2180 — Toggle ON (in-memory only)
+  216 |     await test.step("AIO-2180 | Step 7: [Pre-req: toggle is OFF] Click Enable Inventory toggle → Expected: toggle turned ON", async () => {
+  217 |       await softStep("AIO-2180 Click toggle → ON", async () => {
+  218 |         await inventorySettingsPage.clickEnableInventoryToggle();
+  219 |         await inventorySettingsPage.verifyEnableInventoryToggleIsOn();
+  220 |       });
+  221 |     });
+  222 | 
+  223 |     // AIO-2181 — Inventory Management breadcrumb hyperlink
+  224 |     await test.step("AIO-2181 | Step 8: Click Inventory Management breadcrumb hyperlink → Expected: Inventory Management Section displayed", async () => {
+  225 |       await softStep("AIO-2181 Navigate to Inventory Management section", async () => {
+  226 |         await inventorySettingsPage.navigateToInventoryManagementSection();
+  227 |       });
+  228 |     });
+  229 | 
+  230 |     // AIO-2182 — Re-click Inventory Settings sub menu
+  231 |     await test.step("AIO-2182 | Step 9: Click Inventory Settings sub menu → Expected: Inventory Settings page displayed", async () => {
+  232 |       await softStep("AIO-2182 Re-navigate to Inventory Settings", async () => {
+  233 |         await inventorySettingsPage.navigateToInventorySettingsPage();
+  234 |         await inventorySettingsPage.selectShopOnInventorySettingsPage(
+  235 |           testData.shop.shopname,
+  236 |         );
+  237 |       });
+  238 |     });
+  239 | 
+  240 |     // AIO-2183 — Toggle reverts to OFF after navigation (un-saved state lost)
+  241 |     await test.step("AIO-2183 | Step 10: Verify Enable Inventory toggle state → Expected: toggle reverts to OFF (the un-saved AIO-2180 ON state was lost — Save Settings gates persistence)", async () => {
+  242 |       await softStep(
+  243 |         "AIO-2183 Verify toggle OFF after re-navigation",
+  244 |         async () => {
+  245 |           await inventorySettingsPage.verifyEnableInventoryToggleIsOff();
+  246 |         },
+  247 |       );
+  248 |     });
+  249 | 
+  250 |     // AIO-2184 — Click toggle ON again
+  251 |     await test.step("AIO-2184 | Step 11: Click Enable Inventory toggle again → Expected: toggle turned ON", async () => {
+  252 |       await softStep("AIO-2184 Click toggle → ON (2nd time)", async () => {
+  253 |         await inventorySettingsPage.clickEnableInventoryToggle();
+  254 |         await inventorySettingsPage.verifyEnableInventoryToggleIsOn();
+  255 |       });
+  256 |     });
+  257 | 
+  258 |     // AIO-2185 — Save Settings → success toaster
+  259 |     await test.step(`AIO-2185 | Step 12: Click Save Settings button → Expected: success toaster "${caseData.successToaster}"`, async () => {
+  260 |       await softStep("AIO-2185 Save Settings + toaster", async () => {
+  261 |         await inventorySettingsPage.clickSaveSettings();
+  262 |         await cashAndCarryPage.verifyToasterContains(
+  263 |           caseData.successToaster,
+  264 |           `Success toaster containing "${caseData.successToaster}"`,
+  265 |         );
+  266 |       });
+  267 |     });
+  268 | 
+  269 |     // End-of-test soft-fail check
+  270 |     if (failedSteps.length > 0) {
+  271 |       const summary = failedSteps
+  272 |         .map((s, i) => `  ${i + 1}. ${s}`)
+  273 |         .join("\n");
+> 274 |       throw new Error(
+      |             ^ Error: Hana_T163 confirmed 2 application defect(s) / soft-fail(s):
+  275 |         `Hana_T163 confirmed ${failedSteps.length} application defect(s) / soft-fail(s):\n${summary}\n\n` +
+  276 |           `These failures persist even with the dedicated Bluebell Violet Inventory Product (product-level Inventory Control = ON + tracked variant stock) on Automation Shop and the global Enable Inventory toggle saved as ON — confirming the Inventory Management Section on the Cash and Carry surface does not render under any tested condition. Triage required on the application side.`,
+  277 |       );
+  278 |     }
+  279 |   },
+  280 | );
+  281 | 
+```
