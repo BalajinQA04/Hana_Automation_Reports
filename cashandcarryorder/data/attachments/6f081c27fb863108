@@ -1,0 +1,613 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T81_CashAndCarry_Page_UI.spec.ts >> Hana_T81_CashAndCarry_Page_UI | OLD-TC-81 | Cash and Carry Page - UI
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T81_CashAndCarry_Page_UI.spec.ts:39:1
+
+# Error details
+
+```
+Error: ❌ TEXT VERIFICATION FAILED
+Field Name : Sub-Total label on Calculation grid
+Expected   : "0.00"
+Actual     : "EMPTY"
+Mode       : playwright-normalized | exact
+Reason     : expect(locator).toHaveText(expected) failed
+
+Locator: locator('#lblSubTotal')
+Expected: "0.00"
+Error: strict mode violation: locator('#lblSubTotal') resolved to 2 elements:
+    1) <span id="lblSubTotal">0.00</span> aka locator('#divRight #lblSubTotal')
+    2) <span id="lblSubTotal"></span> aka locator('#divTotalSummary #lblSubTotal')
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f24e1]:
+  - generic [ref=f24e2]:
+    - generic [ref=f24e3]:
+      - generic [ref=f24e4] [cursor=pointer]:
+        - generic [ref=f24e5]: 
+        - generic [ref=f24e6]: hana
+      - list [ref=f24e8]:
+        - listitem [ref=f24e9] [cursor=pointer]:
+          - link "Orders" [ref=f24e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f24e13] [cursor=pointer]:
+          - link "Customers" [ref=f24e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f24e17] [cursor=pointer]:
+          - link "Marketing" [ref=f24e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f24e21] [cursor=pointer]:
+          - link "Configuration" [ref=f24e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f24e25] [cursor=pointer]:
+          - link "Proposals (7)" [ref=f24e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f24e28]: Proposals
+            - generic [ref=f24e29]: (7)
+        - listitem [ref=f24e30] [cursor=pointer]:
+          - link "Procurement" [ref=f24e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f24e34] [cursor=pointer]:
+          - generic [ref=f24e35]: Reports
+        - listitem [ref=f24e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f24e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f24e43]:
+        - listitem [ref=f24e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f24e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f24e46]: 
+            - generic [ref=f24e47]: Punch Clock
+    - generic [ref=f24e48]:
+      - navigation [ref=f24e50]:
+        - generic [ref=f24e51]:
+          - generic [ref=f24e52]:
+            - text:    
+            - link " 58" [ref=f24e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f24e54]: 
+              - generic [ref=f24e55]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f24e57]:
+          - list [ref=f24e58]:
+            - listitem [ref=f24e59]:
+              - button "New Order" [expanded] [ref=f24e62] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f24e63]: 
+                - text: New Order
+            - listitem [ref=f24e65]:
+              - button "Dispatch" [expanded] [ref=f24e68] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f24e69]: 
+                - text: Dispatch
+            - listitem [ref=f24e71]:
+              - button [expanded] [ref=f24e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f24e73]: 
+          - list [ref=f24e74]:
+            - listitem
+            - listitem [ref=f24e75]:
+              - generic [ref=f24e76]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f24e77]
+            - listitem [ref=f24e78]:
+              - link "" [ref=f24e79] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f24e81]:
+              - generic [ref=f24e83]:
+                - button "Notifications" [ref=f24e85] [cursor=pointer]:
+                  - generic [ref=f24e90]: "30"
+                - text:                                 
+            - listitem [ref=f24e91]:
+              - button [ref=f24e92] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f24e93]: 
+              - text:    
+            - listitem [ref=f24e94]:
+              - button [expanded] [ref=f24e95] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f24e96]: 
+            - listitem [ref=f24e97]:
+              - button [expanded] [ref=f24e98] [cursor=pointer]
+            - listitem [ref=f24e100]:
+              - button "" [ref=f24e101] [cursor=pointer]
+              - text:      
+      - generic [ref=f24e103]:
+        - generic [ref=f24e106]:
+          - generic [ref=f24e107]:
+            - heading "Cash And Carry" [level=2] [ref=f24e109]
+            - generic [ref=f24e111]:
+              - generic "Choose Default Values" [ref=f24e112] [cursor=pointer]: 
+              - generic "WalkIns Settings" [ref=f24e114] [cursor=pointer]: 
+          - generic [ref=f24e118]:
+            - generic [ref=f24e120]:
+              - generic [ref=f24e121]: Shop
+              - combobox [ref=f24e122]:
+                - option "--Select Shop--"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f24e124]:
+              - generic [ref=f24e125]: Cash Register
+              - combobox [ref=f24e126]:
+                - option "--Select Cash Registry--" [selected]
+                - option "Automation Clerk Desc"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation_Don't Delete"
+                - option "Cash Register unchecked FT"
+                - option "Cash Register1"
+                - option "Cash Register2"
+                - option "Test Automation Clerk description"
+                - option "Test Automation Clerk description"
+                - option "Test Automation Clerk description"
+            - generic [ref=f24e128]:
+              - generic [ref=f24e129]: Sales Rep
+              - combobox [ref=f24e130]:
+                - option "--Select Sales Rep--"
+                - option "Abish David"
+                - option "Anthony Weissnat"
+                - option "Automation Shop" [selected]
+                - option "Bo Schamberge"
+                - option "dtest test"
+                - option "Filiberto Runolfsson"
+                - option "Georgiana Mann"
+                - option "Karina Trantow"
+                - option "Liam Jack Benjamin"
+                - option "Liam Jack Benjamin"
+                - option "Marigold Hartwell"
+                - option "Matteo Smitham"
+                - option "Maybell Armstrong"
+                - option "New driver"
+                - option "QA1 LiveTest"
+                - option "QA2 Nov20"
+                - option "Sakrateesh R"
+                - option "sep23 smoketst"
+                - option "Shayne Kohler"
+                - option "Stuart Markwood"
+                - option "swathi th"
+                - option "Test Automation"
+                - option "Thalia Collier"
+                - option "Wallace Hauck"
+          - generic [ref=f24e133]:
+            - generic [ref=f24e134]:
+              - generic [ref=f24e135]:
+                - link [ref=f24e137] [cursor=pointer]:
+                  - /url: "#"
+                - link [ref=f24e142] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e143]: BalloonsYY-Balloons Small-$40.00
+                - link [ref=f24e145] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e146]: BalloonsYY-Balloons parachute Balloon-$55.50
+              - generic [ref=f24e147]:
+                - link [ref=f24e149] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e150]: BF-ROSE-001-Premium Hand-Tied Rose Bouquet Food Tax Product - Small-$209.00
+                - link [ref=f24e152] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e153]: rrd-Red Rose Small-$199.00
+                - link [ref=f24e155] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e156]: rrd-Red Rose Deluxe-$299.00
+              - generic [ref=f24e157]:
+                - link [ref=f24e159] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e160]: rrd-Red Rose Premium-$399.00
+                - link [ref=f24e162] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e163]: rrd-Red Rose Wedding Reception Flower-$789.00
+                - link [ref=f24e165] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e166]: RSS-Rose Flowers Rose Flowers-$90.00
+              - generic [ref=f24e167]:
+                - link [ref=f24e169] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e170]: SF01-Sins Flowers01 Small-$50.00
+                - link [ref=f24e172] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e173]: Tile Product-Test Automation Tile Product_1 Small-$235.00
+                - link [ref=f24e175] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f24e176]: WOB-001-White Orchid Bouquet White Orchid - Small-$309.00
+            - generic [ref=f24e177]:
+              - generic [ref=f24e179]:
+                - generic [ref=f24e180]:
+                  - paragraph [ref=f24e181]: Item Code
+                  - textbox "Item Code" [active] [ref=f24e182]
+                - generic [ref=f24e183]:
+                  - paragraph [ref=f24e184]: Description
+                  - textbox "Description" [ref=f24e185]
+                - generic [ref=f24e186]:
+                  - paragraph [ref=f24e187]: Qty
+                  - textbox "Qty" [ref=f24e188]: "1"
+                - generic [ref=f24e189]:
+                  - generic [ref=f24e190]:
+                    - paragraph [ref=f24e191]: Price
+                    - textbox "Price" [ref=f24e192]
+                  - generic [ref=f24e193]:
+                    - paragraph [ref=f24e194]: Discount
+                    - textbox "Discount" [ref=f24e195]
+                  - generic [ref=f24e196]:
+                    - paragraph [ref=f24e197]: Discount %
+                    - textbox "Discount %" [ref=f24e198]
+                - generic [ref=f24e199]:
+                  - paragraph [ref=f24e200]: Action
+                  - generic [ref=f24e201]:
+                    - generic [ref=f24e202] [cursor=pointer]: 
+                    - link "" [ref=f24e204] [cursor=pointer]:
+                      - /url: javascript:void(0)
+              - table [ref=f24e207]:
+                - rowgroup [ref=f24e208]:
+                  - row [ref=f24e209]:
+                    - cell "Item Code" [ref=f24e210]
+                    - cell "Description" [ref=f24e211]
+                    - cell "Qty" [ref=f24e212]
+                    - cell "Price" [ref=f24e213]
+                    - cell "Ex. Price" [ref=f24e214]
+                    - cell "Discount" [ref=f24e215]
+                    - cell "Discount %" [ref=f24e216]
+                    - cell [ref=f24e217]
+                - rowgroup
+              - generic [ref=f24e218]:
+                - generic [ref=f24e220]:
+                  - generic [ref=f24e221]: Coupon ALT+C
+                  - textbox "Enter Coupon Code" [ref=f24e222]
+                - generic [ref=f24e224]:
+                  - generic [ref=f24e225]: Discount(%)
+                  - textbox "Enter Discount(%)" [ref=f24e226]
+                - generic [ref=f24e228]:
+                  - generic [ref=f24e229]: Discount($)
+                  - textbox "Enter Discount Amount" [ref=f24e230]
+              - generic [ref=f24e231]:
+                - generic [ref=f24e234]:
+                  - generic [ref=f24e235]:
+                    - generic [ref=f24e236]: Select Customer
+                    - textbox "Select Customer" [ref=f24e237]
+                  - button "Add" [ref=f24e239] [cursor=pointer]
+                - generic [ref=f24e241]:
+                  - generic [ref=f24e242]: Tax Type
+                  - combobox [ref=f24e243]:
+                    - option "--Select Tax Type--"
+                    - option "Custom Tax"
+                    - option "Custom Tax Exempt"
+                    - option "QA Tax" [selected]
+                    - option "QA Tax Exempt"
+                    - option "Standard Tax"
+                    - option "Tax Exemption"
+                - generic [ref=f24e245]:
+                  - generic [ref=f24e246]: Occasion
+                  - combobox [ref=f24e247]:
+                    - option "--Choose Occasion--"
+                    - option "Christmas"
+                    - option "Anniversary"
+                    - option "Baby Shower"
+                    - option "Bingo Day"
+                    - option "Birthday" [selected]
+                    - option "Boss's Day"
+                    - option "Bridal Shower"
+                    - option "Business Gifts"
+                    - option "Celebration"
+                    - option "Cemetery"
+                    - option "Chanukah"
+                    - option "Congratulations"
+                    - option "Corporate Event"
+                    - option "Credit Marketing"
+                    - option "Event"
+                    - option "Fund Raiser"
+                    - option "Funeral"
+                    - option "Get Well"
+                    - option "Graduation"
+                    - option "Happy Holidays"
+                    - option "Holiday"
+                    - option "Homecoming"
+                    - option "I Love You"
+                    - option "Just Because"
+                    - option "Maternity"
+                    - option "New Baby Boy"
+                    - option "New Baby Girl"
+                    - option "New Year"
+                    - option "No Reason"
+                    - option "Other"
+                    - option "Passover"
+                    - option "Prom"
+                    - option "Purim"
+                    - option "Quinceañera"
+                    - option "Retirement"
+                    - option "Romance"
+                    - option "Rosh HaShanah"
+                    - option "School Spirit"
+                    - option "Shavuot"
+                    - option "Sorry"
+                    - option "Sukkot"
+                    - option "Sympathy"
+                    - option "Thank You"
+                    - option "Thinking of You"
+                    - option "Wedding"
+                    - option "Workshop"
+              - generic [ref=f24e248]:
+                - generic [ref=f24e249]:
+                  - generic [ref=f24e250]:
+                    - generic [ref=f24e251]: Source Code
+                    - combobox [ref=f24e252]:
+                      - option "--Select Source Code--" [selected]
+                      - option "Automation Source Code"
+                      - option "Bing"
+                      - option "Friend"
+                      - option "Google Profile page"
+                      - option "Google Search"
+                      - option "Newspaper"
+                      - option "Social Media"
+                  - generic [ref=f24e254]:
+                    - button "Reconcile ALT+R" [disabled] [ref=f24e256]
+                    - button "Payout ALT+A" [disabled] [ref=f24e258]
+                    - button "Sales History ALT+H" [ref=f24e260] [cursor=pointer]
+                    - button "Open Drawer ALT+O" [disabled] [ref=f24e262]
+                  - generic [ref=f24e263]: Press Alt+P to continue to payment page
+                - generic [ref=f24e265]:
+                  - generic [ref=f24e266]:
+                    - generic [ref=f24e267]: Sub Total
+                    - generic [ref=f24e268]: $0.00
+                    - generic [ref=f24e269]: Tax
+                    - generic [ref=f24e270]: $0.00
+                    - generic [ref=f24e271]: Discount
+                    - generic [ref=f24e272]: $0.00
+                  - generic [ref=f24e273]:
+                    - generic [ref=f24e274]: Grand Total
+                    - generic [ref=f24e275]: $0.00
+                  - generic [ref=f24e276]:
+                    - generic [ref=f24e277]:
+                      - generic [ref=f24e278]: Split Payment
+                      - text: ALT+S
+                      - generic [ref=f24e279] [cursor=pointer]: "OFF"
+                    - generic [ref=f24e281]:
+                      - button "Pay"
+        - text: OFF OFF      
+      - text:       
+  - generic [ref=f24e282]:
+    - generic [ref=f24e283]:
+      - strong [ref=f24e284]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f24e285]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f24e286]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF       
+  - iframe [aria-hidden] [ref=f24e287]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default363945&stripe_xdm_p=1#__stripe_transport__
+  - status [ref=f24e288]
+  - status [ref=f24e289]
+  - status [ref=f24e290]
+  - status [ref=f24e291]
+  - iframe [ref=f24e293]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f46e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  2323 |   }
+  2324 | 
+  2325 |   async verifyVisibilitySoft(locator: Locator, fieldName: string) {
+  2326 |     await this.waitForStateWithClearError(locator, "attached", fieldName);
+  2327 |     await this.waitForStateWithClearError(locator, "visible", fieldName);
+  2328 |     // await this.highlight(locator);
+  2329 |     const errorsBefore = this.currentSoftErrorCount();
+  2330 |     await expect.soft(locator, `${fieldName} should be visible`).toBeVisible();
+  2331 |     await this.attachScreenshotIfSoftFailed(errorsBefore, fieldName, locator);
+  2332 |   }
+  2333 | 
+  2334 |   async verifyTextSoft(locator: Locator, expected: string, fieldName: string) {
+  2335 |     await this.waitForStateWithClearError(locator, "attached", fieldName);
+  2336 |     await this.waitForStateWithClearError(locator, "visible", fieldName);
+  2337 |     const errorsBefore = this.currentSoftErrorCount();
+  2338 |     const actual = (await locator.innerText().catch(() => "")).trim();
+  2339 |     await expect
+  2340 |       .soft(
+  2341 |         locator,
+  2342 |         `❌ TEXT VERIFICATION FAILED\n` +
+  2343 |           `Field Name : ${fieldName}\n` +
+  2344 |           `Expected   : "${expected}"\n` +
+  2345 |           `Actual     : "${actual || "EMPTY"}"\n` +
+  2346 |           `Reason     : the value on screen did not match the expected value`,
+  2347 |       )
+  2348 |       .toHaveText(expected);
+  2349 |     await this.attachScreenshotIfSoftFailed(errorsBefore, fieldName, locator);
+  2350 |   }
+  2351 | 
+  2352 |   async verifyText(
+  2353 |     locator: Locator,
+  2354 |     expected: string,
+  2355 |     fieldName: string,
+  2356 |     options: {
+  2357 |       exact?: boolean;
+  2358 |       timeout?: number;
+  2359 |       normalize?: boolean;
+  2360 |       raw?: boolean;
+  2361 |       ignoreWhitespace?: boolean;
+  2362 |     } = {},
+  2363 |   ) {
+  2364 |     const {
+  2365 |       exact = true,
+  2366 |       timeout = 10000,
+  2367 |       normalize = true,
+  2368 |       raw = false,
+  2369 |       ignoreWhitespace = false,
+  2370 |     } = options;
+  2371 | 
+  2372 |     const normalizeText = (text: string) => text.trim().replace(/\s+/g, " ");
+  2373 |     const stripWhitespace = (text: string) => text.replace(/\s+/g, "");
+  2374 |     const expectedValue = normalize ? normalizeText(expected) : expected;
+  2375 | 
+  2376 |     if (!fieldName?.trim()) {
+  2377 |       throw new Error(`❌ verifyText: fieldName is required`);
+  2378 |     }
+  2379 | 
+  2380 |     try {
+  2381 |       if (ignoreWhitespace) {
+  2382 |         await expect(locator).toBeVisible({ timeout });
+  2383 |         const actualForCompare = (await locator.innerText()) ?? "";
+  2384 |         const expectedCompare = stripWhitespace(expectedValue);
+  2385 |         const actualCompare = stripWhitespace(actualForCompare);
+  2386 | 
+  2387 |         if (exact) {
+  2388 |           expect(actualCompare).toBe(expectedCompare);
+  2389 |         } else {
+  2390 |           expect(actualCompare).toContain(expectedCompare);
+  2391 |         }
+  2392 | 
+  2393 |         return;
+  2394 |       }
+  2395 | 
+  2396 |       if (raw) {
+  2397 |         const actualRaw = (await locator.textContent()) ?? "";
+  2398 | 
+  2399 |         if (exact) {
+  2400 |           expect(actualRaw).toBe(expectedValue);
+  2401 |         } else {
+  2402 |           expect(actualRaw).toContain(expectedValue);
+  2403 |         }
+  2404 | 
+  2405 |         return;
+  2406 |       }
+  2407 | 
+  2408 |       if (exact) {
+  2409 |         await expect(locator).toHaveText(expectedValue, {
+  2410 |           timeout,
+  2411 |         });
+  2412 |       } else {
+  2413 |         await expect(locator).toContainText(expectedValue, {
+  2414 |           timeout,
+  2415 |         });
+  2416 |       }
+  2417 | 
+  2418 |     } catch (error: any) {
+  2419 |       const actual = raw
+  2420 |         ? ((await locator.textContent().catch(() => "")) || "")
+  2421 |         : ((await locator.innerText().catch(() => "")) || "");
+  2422 | 
+> 2423 |       throw new Error(
+       |             ^ Error: ❌ TEXT VERIFICATION FAILED
+  2424 |         `❌ TEXT VERIFICATION FAILED\n` +
+  2425 |           `Field Name : ${fieldName}\n` +
+  2426 |           `Expected   : "${expected}"\n` +
+  2427 |           `Actual     : "${actual.trim() || "EMPTY"}"\n` +
+  2428 |           `Mode       : ${
+  2429 |             ignoreWhitespace
+  2430 |               ? "ignore-whitespace"
+  2431 |               : raw
+  2432 |                 ? "raw"
+  2433 |                 : "playwright-normalized"
+  2434 |           } | ${exact ? "exact" : "contains"}\n` +
+  2435 |           `Reason     : ${humanizeError(error)}`,
+  2436 |       );
+  2437 |     }
+  2438 |   }
+  2439 | 
+  2440 |   /**
+  2441 |    * Verifies text content of an element using a case-insensitive comparison.
+  2442 |    * Prefer this when the rendered value may be auto-transformed (e.g. Title
+  2443 |    * Case on an Order Details popup) but the business intent is case-agnostic.
+  2444 |    * @param locator - Playwright Locator of the element to read text from.
+  2445 |    * @param expected - Expected text value (compared after .toLowerCase/trim).
+  2446 |    * @param fieldName - Business-friendly field name for logs and error output.
+  2447 |    * @param timeoutMs - Optional timeout in milliseconds (default 10000).
+  2448 |    */
+  2449 |   async verifyTextIgnoreCase(
+  2450 |     locator: Locator,
+  2451 |     expected: string,
+  2452 |     fieldName: string,
+  2453 |     timeoutMs: number = 10000,
+  2454 |   ): Promise<void> {
+  2455 |     try {
+  2456 |       await expect
+  2457 |         .poll(async () => ((await locator.innerText()) || "").trim().toLowerCase(), {
+  2458 |           timeout: timeoutMs,
+  2459 |           message: `Expected text for '${fieldName}' to equal (ignore-case) '${expected}'`,
+  2460 |         })
+  2461 |         .toBe(expected.trim().toLowerCase());
+  2462 | 
+  2463 |       console.log(
+  2464 |         `✅ Verified '${fieldName}' matches (ignore-case) '${expected}'`,
+  2465 |       );
+  2466 |     } catch (error) {
+  2467 |       const actual =
+  2468 |         (await locator.innerText().catch(() => "")).trim() || "EMPTY";
+  2469 |       throw new Error(
+  2470 |         `❌ TEXT VERIFICATION FAILED (ignore-case)\n` +
+  2471 |           `Field Name : ${fieldName}\n` +
+  2472 |           `Expected   : "${expected}"\n` +
+  2473 |           `Actual     : "${actual}"\n` +
+  2474 |           `Reason     : ${
+  2475 |             humanizeError(error)
+  2476 |           }`,
+  2477 |       );
+  2478 |     }
+  2479 |   }
+  2480 | 
+  2481 |   async verifyLabelText(
+  2482 |     locator: Locator,
+  2483 |     expected: string,
+  2484 |     fieldName: string,
+  2485 |     options: {
+  2486 |       exact?: boolean;
+  2487 |       timeout?: number;
+  2488 |       normalize?: boolean;
+  2489 |     } = {},
+  2490 |   ) {
+  2491 |     const { exact = true, timeout = 10000, normalize = false } = options;
+  2492 | 
+  2493 |     try {
+  2494 |       await locator.waitFor({ state: "visible", timeout });
+  2495 | 
+  2496 |       let actual = (await locator.innerText()) || "";
+  2497 | 
+  2498 |       if (exact) {
+  2499 |         expect(actual.trim()).toBe(expected.trim());
+  2500 |       } else {
+  2501 |         expect(actual).toContain(expected);
+  2502 |       }
+  2503 |     } catch (error: any) {
+  2504 |       const actual = (await locator.innerText().catch(() => "")) || "";
+  2505 | 
+  2506 |       throw new Error(
+  2507 |         `❌ TEXT VERIFICATION FAILED\n` +
+  2508 |           `Field Name : ${fieldName}\n` +
+  2509 |           `Expected   : "${expected}"\n` +
+  2510 |           `Actual     : "${actual.trim() || "EMPTY"}"\n` +
+  2511 |           `Reason     : ${humanizeError(error)}`,
+  2512 |       );
+  2513 |     }
+  2514 |   }
+  2515 | 
+  2516 |   /**
+  2517 |    * Verifies that the expected text appears in ANY of the inner texts of the
+  2518 |    * elements matching the given locator. Use this when the same selector can
+  2519 |    * match more than one paragraph/cell on the page (e.g. multi-record
+  2520 |    * dispatch history) and the expected value lives on one of them — but not
+  2521 |    * necessarily the first in DOM order.
+  2522 |    *
+  2523 |    * Why this exists: a plain visibility wait on a multi-match locator can
+```

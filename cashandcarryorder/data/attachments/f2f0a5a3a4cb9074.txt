@@ -1,0 +1,84 @@
+✅ New Order menu loaded successfully on attempt 1.
+✅ Clicked on 'Cash and Carry Button on Hana Dashboard Page' successfully
+✅ Clicked on 'Item code 'rrd' - Red Rose Deluxe (Cash and Carry Page)' successfully
+✅ Clicked on 'Add icon on Action column - Cash and Carry Page' successfully
+✅ Clicked on 'Customer 'Abish David' from autosuggestion dropdown' successfully
+✅ Customer 'Abish David' selected from autosuggestion dropdown
+✅ Clicked on 'pay button on cash and carry page' successfully
+✅ Clicked on 'POH Tab on Payment page' successfully
+✅ Clicked on 'Process payment button on payment page' successfully
+
+📡 Cash & Carry Payment API
+URL    : https://hanafloralpos3.com/Order/btnSimplePayNew2
+Status : 200
+Body   : {"IsSuccess":true,"ReturnURL":"/PrintOrderNew.aspx?Invocie=2061030977\u0026Payment=269.10\u0026Change=0\u0026TranType=Sales\u0026ShopID=2061\u0026ClerkID=2\u0026Err=\u0026GivenAmt=\u0026Tendered=0\u0026CustID=15047561\u0026Balance=0","Message":"Order payment done successfully"}
+
+✅ Extracted Invoice Number from Order Confirmation Popup: 2061030977
+────────────────────────────────────────────────────────────────────────────────
+  Given the florist has clicked Process Payment for an order on a Cash Register with Merchant Copy = CHECKED
+  And  the receipt printer is configured and connected to the workstation
+  When  the browser receives the WebClientPrint protocol-handler invocation
+  Then  a Chrome/Windows OS-native popup titled 'Open WebClientPrinter for Windows?' should display, containing:
+        1. Title: 'Open WebClientPrinter for Windows?'
+        2. Confirmation message: 'https://hanafloralpos3.com wants to open this application.'
+        3. Checkbox: 'Always allow hanafloralpos3.com to open link of this type in the associated app'
+        4. Button: 'Open WebClientPrinter for Windows'
+        5. Button: 'Cancel'
+  ⚠️  SKIPPED IN AUTOMATION: The WebClientPrinter dialog is an OS / browser protocol-handler popup, NOT a DOM element. Playwright cannot enumerate or interact with it.
+  🧪 MANUAL VERIFICATION REQUIRED: Run the same flow manually on a workstation with the WebClientPrinter for Windows installed; confirm all 5 enumerated elements appear on the popup.
+────────────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────
+  Given the 'Open WebClientPrinter for Windows?' OS-native popup is displayed
+  When  the florist clicks the 'Cancel' button on that popup
+  Then  the WebClientPrinter popup should close
+  And   the Merchant Copy receipt should NOT be printed via the physical printer
+  ⚠️  SKIPPED IN AUTOMATION: Cancel button click and the 'receipt not printed' assertion both live outside the browser DOM.
+  🧪 MANUAL VERIFICATION REQUIRED: Manually click Cancel and confirm the printer queue does not receive a print job.
+────────────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────
+  Given the order flow has been re-executed (steps 6-12) and reaches the WebClientPrinter popup
+  When  the florist clicks the 'Open WebClientPrinter for Windows' button on the OS-native popup
+  Then  the OS-native popup should close
+  And   the Merchant Copy receipt should be printed via the configured printer
+  ⚠️  SKIPPED IN AUTOMATION: OS-native popup click and physical printer output are non-DOM observables.
+  🧪 MANUAL VERIFICATION REQUIRED: Click 'Open WebClientPrinter for Windows' manually and verify the printer prints the Merchant Copy.
+────────────────────────────────────────────────────────────────────────────────
+✅ Clicked on 'Close Icon on Order Confirmation Popup' successfully
+✅ Hidden verification passed
+Field Name : Order Confirmation popup on cash and carry payment page
+Time Taken : 0.19s
+✅ Clicked on 'Item code 'rrd' - Red Rose Deluxe (Cash and Carry Page)' successfully
+✅ Clicked on 'Add icon on Action column - Cash and Carry Page' successfully
+✅ Clicked on 'Customer 'Abish David' from autosuggestion dropdown' successfully
+✅ Customer 'Abish David' selected from autosuggestion dropdown
+✅ Clicked on 'pay button on cash and carry page' successfully
+✅ Clicked on 'POH Tab on Payment page' successfully
+✅ Clicked on 'Process payment button on payment page' successfully
+
+📡 Cash & Carry Payment API
+URL    : https://hanafloralpos3.com/Order/btnSimplePayNew2
+Status : 200
+Body   : {"IsSuccess":true,"ReturnURL":"/PrintOrderNew.aspx?Invocie=2061030979\u0026Payment=269.10\u0026Change=0\u0026TranType=Sales\u0026ShopID=2061\u0026ClerkID=2\u0026Err=\u0026GivenAmt=\u0026Tendered=0\u0026CustID=15047561\u0026Balance=0","Message":"Order payment done successfully"}
+
+✅ Extracted Invoice Number from Order Confirmation Popup: 2061030979
+────────────────────────────────────────────────────────────────────────────────
+  Given the order flow has completed and 'Open WebClientPrinter for Windows' was clicked
+  When  the printer finishes its print job
+  Then  exactly ONE Merchant Copy receipt should be printed (not zero, not duplicates)
+  ⚠️  SKIPPED IN AUTOMATION: Physical printer output count is not observable via Playwright.
+  🧪 MANUAL VERIFICATION REQUIRED: Manually count the number of Merchant Copy receipts emitted by the printer for this order.
+────────────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────
+  Given a Merchant Copy receipt has been printed for this order
+  When  the florist inspects the printed receipt
+  Then  the receipt should be rendered correctly (alignment, columns, totals, header/footer)
+  ⚠️  SKIPPED IN AUTOMATION: Printed receipt content is paper output; Playwright cannot inspect printer output.
+  🧪 MANUAL VERIFICATION REQUIRED: Manually inspect the printed receipt and verify alignment, columns, totals, header/footer.
+────────────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────
+  Given the Cash Register has Merchant Copy Notes pre-configured (per AIO pre-requisite)
+  When  the Merchant Copy receipt is printed for this order
+  Then  the Merchant Copy Notes value should be rendered on the printed receipt
+  ⚠️  SKIPPED IN AUTOMATION: Receipt body content is paper output; Playwright cannot inspect printer output.
+  🧪 MANUAL VERIFICATION REQUIRED: Manually inspect the printed Merchant Copy receipt and confirm the configured Merchant Copy Notes text is present.
+────────────────────────────────────────────────────────────────────────────────

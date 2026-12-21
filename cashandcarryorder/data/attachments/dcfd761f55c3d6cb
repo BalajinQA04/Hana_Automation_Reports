@@ -1,0 +1,883 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_Functionality.spec.ts >> Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_Functionality | HANA-TC-1758 | Cash and Carry - View Payout - View Payouts table Shop Name Filter - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_Functionality.spec.ts:49:1
+
+# Error details
+
+```
+Error: Florist - The View Payouts list did not filter by Shop Name. After applying "Shop Name Is not equal to Automation Shop", the list still showed 25 payout(s), and 25 of them did not match what was asked for (for example: "Automation Shop", "Automation Shop", "Automation Shop"). The application ignored the filter and returned every payout. This is a confirmed problem in the product — the View Payouts search does not filter by Shop Name — not a test error. (Technical: /Order/GetPayoutsData ignores the Filters parameter.)
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 27
+
+  Object {
+    "missingSeededRow": false,
+-   "violations": Array [],
++   "violations": Array [
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++   ],
+  }
+```
+
+```
+Error: Florist - The View Payouts list did not filter by Shop Name. After applying "Shop Name Does not contain Automation Shop", the list still showed 25 payout(s), and 25 of them did not match what was asked for (for example: "Automation Shop", "Automation Shop", "Automation Shop"). The application ignored the filter and returned every payout. This is a confirmed problem in the product — the View Payouts search does not filter by Shop Name — not a test error. (Technical: /Order/GetPayoutsData ignores the Filters parameter.)
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  -  1
++ Received  + 27
+
+  Object {
+    "missingSeededRow": false,
+-   "violations": Array [],
++   "violations": Array [
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++     "Automation Shop",
++   ],
+  }
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f48e1]:
+  - generic [ref=f48e2]:
+    - generic [ref=f48e3]:
+      - generic [ref=f48e4] [cursor=pointer]:
+        - generic [ref=f48e5]: 
+        - generic [ref=f48e6]: hana
+      - list [ref=f48e8]:
+        - listitem [ref=f48e9] [cursor=pointer]:
+          - link "Orders" [ref=f48e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f48e13] [cursor=pointer]:
+          - link "Customers" [ref=f48e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f48e17] [cursor=pointer]:
+          - link "Marketing" [ref=f48e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f48e21] [cursor=pointer]:
+          - link "Configuration" [ref=f48e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f48e25] [cursor=pointer]:
+          - link "Proposals (7)" [ref=f48e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f48e28]: Proposals
+            - generic [ref=f48e29]: (7)
+        - listitem [ref=f48e30] [cursor=pointer]:
+          - link "Procurement" [ref=f48e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f48e34] [cursor=pointer]:
+          - generic [ref=f48e35]: Reports
+        - listitem [ref=f48e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f48e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f48e43]:
+        - listitem [ref=f48e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f48e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f48e46]: 
+            - generic [ref=f48e47]: Punch Clock
+    - generic [ref=f48e48]:
+      - navigation [ref=f48e50]:
+        - generic [ref=f48e51]:
+          - generic [ref=f48e52]:
+            - text:    
+            - link " 58" [ref=f48e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f48e54]: 
+              - generic [ref=f48e55]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f48e57]:
+          - list [ref=f48e58]:
+            - listitem [ref=f48e59]:
+              - button "New Order" [expanded] [ref=f48e62] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f48e63]: 
+                - text: New Order
+            - listitem [ref=f48e65]:
+              - button "Dispatch" [expanded] [ref=f48e68] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f48e69]: 
+                - text: Dispatch
+            - listitem [ref=f48e71]:
+              - button [expanded] [ref=f48e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f48e73]: 
+          - list [ref=f48e74]:
+            - listitem
+            - listitem [ref=f48e75]:
+              - generic [ref=f48e76]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f48e77]
+            - listitem [ref=f48e78]:
+              - link "" [ref=f48e79] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f48e81]:
+              - generic [ref=f48e83]:
+                - button "Notifications" [ref=f48e85] [cursor=pointer]:
+                  - generic [ref=f48e90]: "30"
+                - text:                                 
+            - listitem [ref=f48e91]:
+              - button [ref=f48e92] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f48e93]: 
+              - text:    
+            - listitem [ref=f48e94]:
+              - button [expanded] [ref=f48e95] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f48e96]: 
+            - listitem [ref=f48e97]:
+              - button [expanded] [ref=f48e98] [cursor=pointer]
+            - listitem [ref=f48e100]:
+              - button "" [ref=f48e101] [cursor=pointer]
+              - text:      
+      - generic [ref=f48e103]:
+        - generic [ref=f48e107]:
+          - heading "View Payouts" [level=1] [ref=f48e108]
+          - generic [ref=f48e110]:
+            - generic [ref=f48e111]:
+              - generic [ref=f48e112]: Shop
+              - combobox [ref=f48e113]:
+                - option "All" [selected]
+                - option "Automation Shop"
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f48e114]:
+              - generic [ref=f48e115]: Cash Register
+              - combobox [ref=f48e116]:
+                - option "All Clerks" [selected]
+            - generic [ref=f48e117]:
+              - generic [ref=f48e118]: Name
+              - textbox "Enter name" [ref=f48e119]
+            - generic [ref=f48e120]:
+              - generic [ref=f48e121]: From Date
+              - generic [ref=f48e122]:
+                - generic [ref=f48e123]: 
+                - textbox "Select From Date" [ref=f48e125]: 12/14/2026
+            - generic [ref=f48e126]:
+              - generic [ref=f48e127]: To Date
+              - generic [ref=f48e128]:
+                - generic [ref=f48e129]: 
+                - textbox "Select To Date" [ref=f48e131]: 12/21/2026
+          - generic [ref=f48e132]:
+            - generic [ref=f48e133]:
+              - grid [ref=f48e136]:
+                - rowgroup [ref=f48e148]:
+                  - row [ref=f48e149]:
+                    - text: 
+                    - columnheader " Shop Name " [ref=f48e150]:
+                      - link "" [ref=f48e151] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Shop Name " [ref=f48e153] [cursor=pointer]:
+                        - /url: "#"
+                        - text: Shop Name
+                        - generic [ref=f48e154]: 
+                    - columnheader " Cash Register" [ref=f48e155]:
+                      - link "" [ref=f48e156] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Cash Register" [ref=f48e158] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Date & Time" [ref=f48e159]:
+                      - link "Date & Time" [ref=f48e160] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Name" [ref=f48e161]:
+                      - link "" [ref=f48e162] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Name" [ref=f48e164] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Expense Type" [ref=f48e165]:
+                      - link "" [ref=f48e166] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Expense Type" [ref=f48e168] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Payout Reason" [ref=f48e169]:
+                      - link "" [ref=f48e170] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Payout Reason" [ref=f48e172] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Sub Total" [ref=f48e173]:
+                      - link "" [ref=f48e174] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Sub Total" [ref=f48e176] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Tax" [ref=f48e177]:
+                      - link "" [ref=f48e178] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Tax" [ref=f48e180] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Grand Total" [ref=f48e181]:
+                      - link "" [ref=f48e182] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Grand Total" [ref=f48e184] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader " Status" [ref=f48e185]:
+                      - link "" [ref=f48e186] [cursor=pointer]:
+                        - /url: "#"
+                      - link "Status" [ref=f48e188] [cursor=pointer]:
+                        - /url: "#"
+              - grid [ref=f48e190]:
+                - rowgroup [ref=f48e202]:
+                  - row [ref=f48e203]:
+                    - gridcell "Automation Shop" [ref=f48e204]
+                    - gridcell "Cash Register2" [ref=f48e205]
+                    - gridcell "12/16/2026 08:11 PM" [ref=f48e206]
+                    - gridcell "James Mitchell" [ref=f48e207]
+                    - gridcell "Store Expense" [ref=f48e208]
+                    - gridcell "Driver fuel reimbursement for floral delivery" [ref=f48e209]
+                    - gridcell "$100.00" [ref=f48e210]
+                    - gridcell "$10.00" [ref=f48e211]
+                    - gridcell "$110.00" [ref=f48e212]
+                    - gridcell [ref=f48e213]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e214] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e215]:
+                    - gridcell "Automation Shop" [ref=f48e216]
+                    - gridcell "Cash Register2" [ref=f48e217]
+                    - gridcell "12/16/2026 08:17 PM" [ref=f48e218]
+                    - gridcell "Stuart Markwood" [ref=f48e219]
+                    - gridcell "Payroll Expense" [ref=f48e220]
+                    - gridcell "Payroll expense reimbursement for floral staff" [ref=f48e221]
+                    - gridcell "$100.00" [ref=f48e222]
+                    - gridcell "$10.00" [ref=f48e223]
+                    - gridcell "$110.00" [ref=f48e224]
+                    - gridcell [ref=f48e225]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e226] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e227]:
+                    - gridcell "Automation Shop" [ref=f48e228]
+                    - gridcell "Cash Register2" [ref=f48e229]
+                    - gridcell "12/16/2026 08:18 PM" [ref=f48e230]
+                    - gridcell "James Mitchell" [ref=f48e231]
+                    - gridcell "Store Expense" [ref=f48e232]
+                    - gridcell "Store supplies vendor cash payout" [ref=f48e233]
+                    - gridcell "$75.00" [ref=f48e234]
+                    - gridcell "$5.00" [ref=f48e235]
+                    - gridcell "$80.00" [ref=f48e236]
+                    - gridcell [ref=f48e237]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e238] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e239]:
+                    - gridcell "Automation Shop" [ref=f48e240]
+                    - gridcell "Cash Register2" [ref=f48e241]
+                    - gridcell "12/16/2026 08:19 PM" [ref=f48e242]
+                    - gridcell "Olivia Bennett" [ref=f48e243]
+                    - gridcell "Store Expense" [ref=f48e244]
+                    - gridcell "Vendor cash payout for name-search verification" [ref=f48e245]
+                    - gridcell "$90.00" [ref=f48e246]
+                    - gridcell "$10.00" [ref=f48e247]
+                    - gridcell "$100.00" [ref=f48e248]
+                    - gridcell [ref=f48e249]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e250] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e251]:
+                    - gridcell "Automation Shop" [ref=f48e252]
+                    - gridcell "Cash Register2" [ref=f48e253]
+                    - gridcell "12/16/2026 08:19 PM" [ref=f48e254]
+                    - gridcell "Stuart Markwood" [ref=f48e255]
+                    - gridcell "Payroll Expense" [ref=f48e256]
+                    - gridcell "Payroll payout for cash register switch test" [ref=f48e257]
+                    - gridcell "$60.00" [ref=f48e258]
+                    - gridcell "$0.00" [ref=f48e259]
+                    - gridcell "$60.00" [ref=f48e260]
+                    - gridcell [ref=f48e261]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e262] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e263]:
+                    - gridcell "Automation Shop" [ref=f48e264]
+                    - gridcell "Cash Register2" [ref=f48e265]
+                    - gridcell "12/16/2026 08:20 PM" [ref=f48e266]
+                    - gridcell "Stuart Markwood" [ref=f48e267]
+                    - gridcell "Payroll Expense" [ref=f48e268]
+                    - gridcell "Payroll payout for date-search verification" [ref=f48e269]
+                    - gridcell "$70.00" [ref=f48e270]
+                    - gridcell "$5.00" [ref=f48e271]
+                    - gridcell "$75.00" [ref=f48e272]
+                    - gridcell [ref=f48e273]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e274] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e275]:
+                    - gridcell "Automation Shop" [ref=f48e276]
+                    - gridcell "Cash Register2" [ref=f48e277]
+                    - gridcell "12/16/2026 08:20 PM" [ref=f48e278]
+                    - gridcell "Stuart Markwood" [ref=f48e279]
+                    - gridcell "Payroll Expense" [ref=f48e280]
+                    - gridcell "Payroll payout for Shop Name filter verification" [ref=f48e281]
+                    - gridcell "$55.00" [ref=f48e282]
+                    - gridcell "$5.00" [ref=f48e283]
+                    - gridcell "$60.00" [ref=f48e284]
+                    - gridcell [ref=f48e285]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e286] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e287]:
+                    - gridcell "Automation Shop" [ref=f48e288]
+                    - gridcell "Cash Register2" [ref=f48e289]
+                    - gridcell "12/16/2026 08:20 PM" [ref=f48e290]
+                    - gridcell "Stuart Markwood" [ref=f48e291]
+                    - gridcell "Payroll Expense" [ref=f48e292]
+                    - gridcell "Payroll payout for sorting verification" [ref=f48e293]
+                    - gridcell "$65.00" [ref=f48e294]
+                    - gridcell "$5.00" [ref=f48e295]
+                    - gridcell "$70.00" [ref=f48e296]
+                    - gridcell [ref=f48e297]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e298] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e299]:
+                    - gridcell "Automation Shop" [ref=f48e300]
+                    - gridcell "Cash Register2" [ref=f48e301]
+                    - gridcell "12/16/2026 08:21 PM" [ref=f48e302]
+                    - gridcell "Stuart Markwood" [ref=f48e303]
+                    - gridcell "Payroll Expense" [ref=f48e304]
+                    - gridcell "Payroll payout for date-search verification" [ref=f48e305]
+                    - gridcell "$70.00" [ref=f48e306]
+                    - gridcell "$5.00" [ref=f48e307]
+                    - gridcell "$75.00" [ref=f48e308]
+                    - gridcell [ref=f48e309]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e310] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e311]:
+                    - gridcell "Automation Shop" [ref=f48e312]
+                    - gridcell "Cash Register2" [ref=f48e313]
+                    - gridcell "12/16/2026 08:21 PM" [ref=f48e314]
+                    - gridcell "Stuart Markwood" [ref=f48e315]
+                    - gridcell "Payroll Expense" [ref=f48e316]
+                    - gridcell "Payroll payout for Cash Register filter verification" [ref=f48e317]
+                    - gridcell "$55.00" [ref=f48e318]
+                    - gridcell "$5.00" [ref=f48e319]
+                    - gridcell "$60.00" [ref=f48e320]
+                    - gridcell [ref=f48e321]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e322] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e323]:
+                    - gridcell "Automation Shop" [ref=f48e324]
+                    - gridcell "Cash Register2" [ref=f48e325]
+                    - gridcell "12/16/2026 08:22 PM" [ref=f48e326]
+                    - gridcell "Stuart Markwood" [ref=f48e327]
+                    - gridcell "Payroll Expense" [ref=f48e328]
+                    - gridcell "Payroll payout for Shop Name filter verification" [ref=f48e329]
+                    - gridcell "$55.00" [ref=f48e330]
+                    - gridcell "$5.00" [ref=f48e331]
+                    - gridcell "$60.00" [ref=f48e332]
+                    - gridcell [ref=f48e333]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e334] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e335]:
+                    - gridcell "Automation Shop" [ref=f48e336]
+                    - gridcell "Cash Register2" [ref=f48e337]
+                    - gridcell "12/16/2026 08:23 PM" [ref=f48e338]
+                    - gridcell "Stuart Markwood" [ref=f48e339]
+                    - gridcell "Payroll Expense" [ref=f48e340]
+                    - gridcell "Payroll payout for Name filter verification" [ref=f48e341]
+                    - gridcell "$55.00" [ref=f48e342]
+                    - gridcell "$5.00" [ref=f48e343]
+                    - gridcell "$60.00" [ref=f48e344]
+                    - gridcell [ref=f48e345]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e346] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e347]:
+                    - gridcell "Automation Shop" [ref=f48e348]
+                    - gridcell "Cash Register2" [ref=f48e349]
+                    - gridcell "12/16/2026 08:23 PM" [ref=f48e350]
+                    - gridcell "Stuart Markwood" [ref=f48e351]
+                    - gridcell "Payroll Expense" [ref=f48e352]
+                    - gridcell "Payroll payout for Cash Register filter verification" [ref=f48e353]
+                    - gridcell "$55.00" [ref=f48e354]
+                    - gridcell "$5.00" [ref=f48e355]
+                    - gridcell "$60.00" [ref=f48e356]
+                    - gridcell [ref=f48e357]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e358] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e359]:
+                    - gridcell "Automation Shop" [ref=f48e360]
+                    - gridcell "Cash Register2" [ref=f48e361]
+                    - gridcell "12/16/2026 08:24 PM" [ref=f48e362]
+                    - gridcell "Stuart Markwood" [ref=f48e363]
+                    - gridcell "Payroll Expense" [ref=f48e364]
+                    - gridcell "Payroll payout for Expense Type filter verification" [ref=f48e365]
+                    - gridcell "$55.00" [ref=f48e366]
+                    - gridcell "$5.00" [ref=f48e367]
+                    - gridcell "$60.00" [ref=f48e368]
+                    - gridcell [ref=f48e369]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e370] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e371]:
+                    - gridcell "Automation Shop" [ref=f48e372]
+                    - gridcell "Cash Register2" [ref=f48e373]
+                    - gridcell "12/16/2026 08:25 PM" [ref=f48e374]
+                    - gridcell "Stuart Markwood" [ref=f48e375]
+                    - gridcell "Payroll Expense" [ref=f48e376]
+                    - gridcell "Payroll payout for Name filter verification" [ref=f48e377]
+                    - gridcell "$55.00" [ref=f48e378]
+                    - gridcell "$5.00" [ref=f48e379]
+                    - gridcell "$60.00" [ref=f48e380]
+                    - gridcell [ref=f48e381]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e382] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e383]:
+                    - gridcell "Automation Shop" [ref=f48e384]
+                    - gridcell "Cash Register2" [ref=f48e385]
+                    - gridcell "12/16/2026 08:26 PM" [ref=f48e386]
+                    - gridcell "Stuart Markwood" [ref=f48e387]
+                    - gridcell "Payroll Expense" [ref=f48e388]
+                    - gridcell "Payroll payout for Payout Reason filter verification" [ref=f48e389]
+                    - gridcell "$55.00" [ref=f48e390]
+                    - gridcell "$5.00" [ref=f48e391]
+                    - gridcell "$60.00" [ref=f48e392]
+                    - gridcell [ref=f48e393]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e394] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e395]:
+                    - gridcell "Automation Shop" [ref=f48e396]
+                    - gridcell "Cash Register2" [ref=f48e397]
+                    - gridcell "12/16/2026 08:27 PM" [ref=f48e398]
+                    - gridcell "Stuart Markwood" [ref=f48e399]
+                    - gridcell "Payroll Expense" [ref=f48e400]
+                    - gridcell "Payroll payout for Expense Type filter verification" [ref=f48e401]
+                    - gridcell "$55.00" [ref=f48e402]
+                    - gridcell "$5.00" [ref=f48e403]
+                    - gridcell "$60.00" [ref=f48e404]
+                    - gridcell [ref=f48e405]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e406] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e407]:
+                    - gridcell "Automation Shop" [ref=f48e408]
+                    - gridcell "Cash Register2" [ref=f48e409]
+                    - gridcell "12/16/2026 08:27 PM" [ref=f48e410]
+                    - gridcell "Stuart Markwood" [ref=f48e411]
+                    - gridcell "Payroll Expense" [ref=f48e412]
+                    - gridcell "Payroll payout for Sub Total filter verification" [ref=f48e413]
+                    - gridcell "$55.00" [ref=f48e414]
+                    - gridcell "$5.00" [ref=f48e415]
+                    - gridcell "$60.00" [ref=f48e416]
+                    - gridcell [ref=f48e417]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e418] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e419]:
+                    - gridcell "Automation Shop" [ref=f48e420]
+                    - gridcell "Cash Register2" [ref=f48e421]
+                    - gridcell "12/16/2026 08:28 PM" [ref=f48e422]
+                    - gridcell "Stuart Markwood" [ref=f48e423]
+                    - gridcell "Payroll Expense" [ref=f48e424]
+                    - gridcell "Payroll payout for Payout Reason filter verification" [ref=f48e425]
+                    - gridcell "$55.00" [ref=f48e426]
+                    - gridcell "$5.00" [ref=f48e427]
+                    - gridcell "$60.00" [ref=f48e428]
+                    - gridcell [ref=f48e429]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e430] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e431]:
+                    - gridcell "Automation Shop" [ref=f48e432]
+                    - gridcell "Cash Register2" [ref=f48e433]
+                    - gridcell "12/16/2026 08:29 PM" [ref=f48e434]
+                    - gridcell "Stuart Markwood" [ref=f48e435]
+                    - gridcell "Payroll Expense" [ref=f48e436]
+                    - gridcell "Payroll payout for Tax filter verification" [ref=f48e437]
+                    - gridcell "$55.00" [ref=f48e438]
+                    - gridcell "$5.00" [ref=f48e439]
+                    - gridcell "$60.00" [ref=f48e440]
+                    - gridcell [ref=f48e441]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e442] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e443]:
+                    - gridcell "Automation Shop" [ref=f48e444]
+                    - gridcell "Cash Register2" [ref=f48e445]
+                    - gridcell "12/16/2026 08:30 PM" [ref=f48e446]
+                    - gridcell "Stuart Markwood" [ref=f48e447]
+                    - gridcell "Payroll Expense" [ref=f48e448]
+                    - gridcell "Payroll payout for Sub Total filter verification" [ref=f48e449]
+                    - gridcell "$55.00" [ref=f48e450]
+                    - gridcell "$5.00" [ref=f48e451]
+                    - gridcell "$60.00" [ref=f48e452]
+                    - gridcell [ref=f48e453]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e454] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e455]:
+                    - gridcell "Automation Shop" [ref=f48e456]
+                    - gridcell "Cash Register2" [ref=f48e457]
+                    - gridcell "12/16/2026 08:30 PM" [ref=f48e458]
+                    - gridcell "Stuart Markwood" [ref=f48e459]
+                    - gridcell "Payroll Expense" [ref=f48e460]
+                    - gridcell "Payroll payout for Grand Total filter verification" [ref=f48e461]
+                    - gridcell "$55.00" [ref=f48e462]
+                    - gridcell "$5.00" [ref=f48e463]
+                    - gridcell "$60.00" [ref=f48e464]
+                    - gridcell [ref=f48e465]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e466] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e467]:
+                    - gridcell "Automation Shop" [ref=f48e468]
+                    - gridcell "Cash Register2" [ref=f48e469]
+                    - gridcell "12/16/2026 08:31 PM" [ref=f48e470]
+                    - gridcell "Stuart Markwood" [ref=f48e471]
+                    - gridcell "Payroll Expense" [ref=f48e472]
+                    - gridcell "Payroll payout for Tax filter verification" [ref=f48e473]
+                    - gridcell "$55.00" [ref=f48e474]
+                    - gridcell "$5.00" [ref=f48e475]
+                    - gridcell "$60.00" [ref=f48e476]
+                    - gridcell [ref=f48e477]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e478] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e479]:
+                    - gridcell "Automation Shop" [ref=f48e480]
+                    - gridcell "Cash Register2" [ref=f48e481]
+                    - gridcell "12/16/2026 08:32 PM" [ref=f48e482]
+                    - gridcell "Stuart Markwood" [ref=f48e483]
+                    - gridcell "Payroll Expense" [ref=f48e484]
+                    - gridcell "Payroll payout for Status filter verification" [ref=f48e485]
+                    - gridcell "$55.00" [ref=f48e486]
+                    - gridcell "$5.00" [ref=f48e487]
+                    - gridcell "$60.00" [ref=f48e488]
+                    - gridcell [ref=f48e489]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e490] [cursor=pointer]:
+                        - /url: javascript:void(0)
+                  - row [ref=f48e491]:
+                    - gridcell "Automation Shop" [ref=f48e492]
+                    - gridcell "Cash Register2" [ref=f48e493]
+                    - gridcell "12/16/2026 08:32 PM" [ref=f48e494]
+                    - gridcell "Stuart Markwood" [ref=f48e495]
+                    - gridcell "Payroll Expense" [ref=f48e496]
+                    - gridcell "Payroll payout for Grand Total filter verification" [ref=f48e497]
+                    - gridcell "$55.00" [ref=f48e498]
+                    - gridcell "$5.00" [ref=f48e499]
+                    - gridcell "$60.00" [ref=f48e500]
+                    - gridcell [ref=f48e501]:
+                      - text: Completed
+                      - link "Cancel" [ref=f48e502] [cursor=pointer]:
+                        - /url: javascript:void(0)
+              - generic [ref=f48e503]:
+                - link "Go to the first page" [ref=f48e504]:
+                  - /url: "#"
+                  - generic [ref=f48e505]: 
+                - link "Go to the previous page" [ref=f48e506]:
+                  - /url: "#"
+                  - generic [ref=f48e507]: 
+                - list [ref=f48e508]:
+                  - listitem [ref=f48e509]:
+                    - generic [ref=f48e510] [cursor=pointer]: "1"
+                  - listitem [ref=f48e511]:
+                    - link "2" [ref=f48e512] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f48e513]:
+                    - link "3" [ref=f48e514] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f48e515]:
+                    - link "4" [ref=f48e516] [cursor=pointer]:
+                      - /url: "#"
+                - link "Go to the next page" [ref=f48e517] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f48e518]: 
+                - link "Go to the last page" [ref=f48e519] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [ref=f48e520]: 
+                - listbox [ref=f48e522] [cursor=pointer]:
+                  - generic [ref=f48e523]:
+                    - generic [ref=f48e524]: "25"
+                    - generic "select" [ref=f48e525]: 
+                - link "" [ref=f48e527] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f48e529]: 1 - 25 of 89 items
+            - text: 
+        - text:   
+  - generic [ref=f48e530]:
+    - generic [ref=f48e531]:
+      - strong [ref=f48e532]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f48e533]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f48e534]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f48e535]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default874882&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f48e537]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f64e1] [cursor=pointer]
+  - text: 
+```
+
+# Test source
+
+```ts
+  10930 |    * @param field Kendo `data-field` value.
+  10931 |    */
+  10932 |   async verifyPayoutColumnFilterActive(field: string): Promise<void> {
+  10933 |     await expect
+  10934 |       .poll(
+  10935 |         () =>
+  10936 |           this.page.evaluate((f) => {
+  10937 |             const jq = (window as any).jQuery;
+  10938 |             const grid = jq && jq("#payoutsGrid").data("kendoGrid");
+  10939 |             const applied = grid && grid.dataSource && grid.dataSource.filter();
+  10940 |             const flatten = (node: any): any[] =>
+  10941 |               !node ? [] : node.filters ? node.filters.flatMap(flatten) : [node];
+  10942 |             return flatten(applied).some((d: any) => d && d.field === f);
+  10943 |           }, field),
+  10944 |         {
+  10945 |           timeout: 15000,
+  10946 |           message:
+  10947 |             `Florist - The "${field}" filter was not applied on the View Payouts screen after clicking Filter. ` +
+  10948 |             `The screen did not register the filter you selected.`,
+  10949 |         },
+  10950 |       )
+  10951 |       .toBe(true);
+  10952 |   }
+  10953 | 
+  10954 |   /**
+  10955 |    * Asserts (soft) that EVERY visible payout row's cell in column
+  10956 |    * `columnIndex` satisfies the (operator, value) predicate — i.e. the
+  10957 |    * column filter actually filtered. Violating rows are collected and
+  10958 |    * reported. Soft so the spec runs every operator and is marked FAILED
+  10959 |    * at the end, documenting the confirmed backend defect where
+  10960 |    * /Order/GetPayoutsData ignores the Filters parameter.
+  10961 |    * @param columnIndex 1-based <td> position.
+  10962 |    * @param operatorLabel e.g. "Is not equal to".
+  10963 |    * @param value filter value.
+  10964 |    * @param columnLabel human-readable column name for messages.
+  10965 |    */
+  10966 |   async verifyPayoutColumnFilterResult(
+  10967 |     columnIndex: number,
+  10968 |     operatorLabel: string,
+  10969 |     value: string,
+  10970 |     columnLabel: string,
+  10971 |     requireNonEmpty = false,
+  10972 |     innerSelector = "",
+  10973 |   ): Promise<void> {
+  10974 |     await this.waitForPayoutsGridToSettle();
+  10975 |     const noRecords = await this.payoutsGridNoRecords.isVisible();
+  10976 |     // `innerSelector` scopes to a sub-element of the cell (e.g. the Status
+  10977 |     // badge span) so the status text is read without the trailing "Cancel"
+  10978 |     // action link in the same <td>.
+  10979 |     const cellSelector = `#payoutsGrid .k-grid-content table > tbody > tr td:nth-child(${columnIndex})${innerSelector ? " " + innerSelector : ""}`;
+  10980 |     const cellTexts = noRecords
+  10981 |       ? []
+  10982 |       : (await this.page.locator(cellSelector).allInnerTexts()).map((t) =>
+  10983 |           t.trim(),
+  10984 |         );
+  10985 |     const needle = value.trim().toLowerCase();
+  10986 |     const satisfies = (cell: string): boolean => {
+  10987 |       const c = cell.toLowerCase();
+  10988 |       switch (operatorLabel) {
+  10989 |         // "Is" / "Is not" are the Status enum-filter operators (HANA-TC-1778).
+  10990 |         case "Is equal to":
+  10991 |         case "Is":
+  10992 |           return c === needle;
+  10993 |         case "Is not equal to":
+  10994 |         case "Is not":
+  10995 |           return c !== needle;
+  10996 |         case "Starts with":
+  10997 |           return c.startsWith(needle);
+  10998 |         case "Ends with":
+  10999 |           return c.endsWith(needle);
+  11000 |         case "Contains":
+  11001 |           return c.includes(needle);
+  11002 |         case "Does not contain":
+  11003 |           return !c.includes(needle);
+  11004 |         default:
+  11005 |           throw new Error(`Unknown filter operator "${operatorLabel}"`);
+  11006 |       }
+  11007 |     };
+  11008 |     const violations = cellTexts.filter((t) => !satisfies(t));
+  11009 |     // `requireNonEmpty` is set for the "Is equal to <seeded value>" probe:
+  11010 |     // the seeded payout guarantees ≥1 matching row, so an empty grid there
+  11011 |     // is itself a defect (the filter dropped the matching row) rather than
+  11012 |     // a vacuous pass. Catches BOTH defect modes — server returns the full
+  11013 |     // unfiltered set (violations) OR returns nothing (missingSeededRow).
+  11014 |     const missingSeededRow = requireNonEmpty && cellTexts.length === 0;
+  11015 |     const examples = violations.slice(0, 3).map((v) => `"${v}"`).join(", ");
+  11016 |     const plainMessage =
+  11017 |       `Florist - The View Payouts list did not filter by ${columnLabel}. ` +
+  11018 |       `After applying "${columnLabel} ${operatorLabel} ${value}", the list still showed ${cellTexts.length} payout(s)` +
+  11019 |       (violations.length
+  11020 |         ? `, and ${violations.length} of them did not match what was asked for (for example: ${examples})`
+  11021 |         : "") +
+  11022 |       (missingSeededRow
+  11023 |         ? `, and it came back empty even though a matching payout exists`
+  11024 |         : "") +
+  11025 |       `. The application ignored the filter and returned every payout. ` +
+  11026 |       `This is a confirmed problem in the product — the View Payouts search does not filter by ${columnLabel} — not a test error. ` +
+  11027 |       `(Technical: /Order/GetPayoutsData ignores the Filters parameter.)`;
+  11028 |     expect
+  11029 |       .soft({ violations, missingSeededRow }, plainMessage)
+> 11030 |       .toEqual({ violations: [], missingSeededRow: false });
+        |        ^ Error: Florist - The View Payouts list did not filter by Shop Name. After applying "Shop Name Does not contain Automation Shop", the list still showed 25 payout(s), and 25 of them did not match what was asked for (for example: "Automation Shop", "Automation Shop", "Automation Shop"). The application ignored the filter and returned every payout. This is a confirmed problem in the product — the View Payouts search does not filter by Shop Name — not a test error. (Technical: /Order/GetPayoutsData ignores the Filters parameter.)
+  11031 |   }
+  11032 | 
+  11033 |   // ── HANA-TC-1778 — Status column enum filter ───────────────────────
+  11034 |   // The Status column filter is NOT a text filter: it renders an operator
+  11035 |   // dropdown (Is / Is not) + a VALUE dropdown (Completed / Cancelled),
+  11036 |   // unlike the 6-string-operator text filters on the other columns. The
+  11037 |   // AIO doc (which lists the 6 string operators + a textbox for Status) is
+  11038 |   // wrong; these methods drive the live enum filter.
+  11039 | 
+  11040 |   /**
+  11041 |    * Verifies the four fields of the open Status filter menu: the
+  11042 |    * "Show items with value that:" label, the operator dropdown, the value
+  11043 |    * dropdown (NOT a textbox), and the Filter + Clear buttons.
+  11044 |    */
+  11045 |   async verifyPayoutStatusFilterMenuFields(): Promise<void> {
+  11046 |     await this.verifyText(
+  11047 |       this.payoutFilterHelpText,
+  11048 |       "Show items with value that:",
+  11049 |       "Status filter menu help-text label",
+  11050 |     );
+  11051 |     await this.verifyVisibility(
+  11052 |       this.payoutStatusFilterOperatorDropdown,
+  11053 |       "Status filter operator dropdown",
+  11054 |     );
+  11055 |     await this.verifyVisibility(
+  11056 |       this.payoutStatusFilterValueDropdown,
+  11057 |       "Status filter value dropdown",
+  11058 |     );
+  11059 |     await this.verifyVisibility(
+  11060 |       this.payoutFilterApplyButton,
+  11061 |       "Status filter Filter button",
+  11062 |     );
+  11063 |     await this.verifyVisibility(
+  11064 |       this.payoutFilterClearButton,
+  11065 |       "Status filter Clear button",
+  11066 |     );
+  11067 |   }
+  11068 | 
+  11069 |   /**
+  11070 |    * Opens the Status operator dropdown and asserts the operator list
+  11071 |    * equals `expected` (exact text + order). Live shows ["Is","Is not"].
+  11072 |    * Leaves the list open for the immediately-following apply.
+  11073 |    */
+  11074 |   async openAndVerifyPayoutStatusFilterOperators(
+  11075 |     expected: string[],
+  11076 |   ): Promise<void> {
+  11077 |     await this.clickElement(
+  11078 |       this.page,
+  11079 |       this.payoutStatusFilterOperatorDropdown,
+  11080 |       "Status filter operator dropdown",
+  11081 |     );
+  11082 |     await expect(this.payoutFilterOperatorOptions).toHaveText(expected, {
+  11083 |       timeout: 10000,
+  11084 |     });
+  11085 |   }
+  11086 | 
+  11087 |   /**
+  11088 |    * Applies the Status enum filter: ensures the menu is open, selects the
+  11089 |    * operator ("Is" | "Is not") and the status value ("Completed" |
+  11090 |    * "Cancelled") from their dropdowns, clicks Filter, and waits for reload.
+  11091 |    * @param operatorLabel "Is" | "Is not".
+  11092 |    * @param statusValue e.g. "Completed".
+  11093 |    * @param operatorListAlreadyOpen true when the operator list was just
+  11094 |    *   left open by openAndVerifyPayoutStatusFilterOperators.
+  11095 |    */
+  11096 |   async applyPayoutStatusFilter(
+  11097 |     operatorLabel: string,
+  11098 |     statusValue: string,
+  11099 |     operatorListAlreadyOpen = false,
+  11100 |   ): Promise<void> {
+  11101 |     if (!(await this.payoutFilterMenu.isVisible())) {
+  11102 |       await this.openPayoutColumnFilterMenu("Status");
+  11103 |     }
+  11104 |     if (!operatorListAlreadyOpen) {
+  11105 |       await this.clickElement(
+  11106 |         this.page,
+  11107 |         this.payoutStatusFilterOperatorDropdown,
+  11108 |         "Status filter operator dropdown",
+  11109 |       );
+  11110 |     }
+  11111 |     await this.clickElement(
+  11112 |       this.page,
+  11113 |       this.payoutFilterOperatorOption(operatorLabel),
+  11114 |       `Status filter operator "${operatorLabel}"`,
+  11115 |     );
+  11116 |     await this.clickElement(
+  11117 |       this.page,
+  11118 |       this.payoutStatusFilterValueDropdown,
+  11119 |       "Status filter value dropdown",
+  11120 |     );
+  11121 |     await this.clickElement(
+  11122 |       this.page,
+  11123 |       this.payoutFilterOperatorOption(statusValue),
+  11124 |       `Status filter value "${statusValue}"`,
+  11125 |     );
+  11126 |     await this.clickElement(
+  11127 |       this.page,
+  11128 |       this.payoutFilterApplyButton,
+  11129 |       "Status filter Filter button",
+  11130 |     );
+```

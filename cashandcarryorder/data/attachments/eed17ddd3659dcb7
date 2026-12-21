@@ -1,0 +1,484 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T122_Cash_and_Carry_Page_Payments_Split_Payment_Functionality.spec.ts >> Hana_T122_Cash_and_Carry_Page_Payments_Split_Payment_Functionality | OLD-TC-122 | Cash and Carry Page - Payments - Split Payment - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T122_Cash_and_Carry_Page_Payments_Split_Payment_Functionality.spec.ts:42:1
+
+# Error details
+
+```
+Error: ❌ Failed to click Process Payment button. Reason: Process payment button should be enabled before clicking
+
+expect(locator).toBeEnabled() failed
+
+Locator:  locator('button#btnProcessPayment')
+Expected: enabled
+Received: disabled
+Timeout:  5000ms
+
+Call log:
+  - Process payment button should be enabled before clicking locator('button#btnProcessPayment') with timeout 5000ms
+  - waiting for locator('button#btnProcessPayment')
+    13 × locator resolved to <button type="button" disabled="disabled" id="btnProcessPayment" class="btn btn-primary">Process Payment</button>
+       - unexpected value "disabled"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - generic [ref=f21e3]:
+      - generic [ref=f21e4] [cursor=pointer]:
+        - generic [ref=f21e5]: 
+        - generic [ref=f21e6]: hana
+      - list [ref=f21e8]:
+        - listitem [ref=f21e9] [cursor=pointer]:
+          - link "Orders" [ref=f21e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f21e13] [cursor=pointer]:
+          - link "Customers" [ref=f21e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f21e17] [cursor=pointer]:
+          - link "Marketing" [ref=f21e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f21e21] [cursor=pointer]:
+          - link "Configuration" [ref=f21e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f21e25] [cursor=pointer]:
+          - link "Proposals (7)" [ref=f21e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f21e28]: Proposals
+            - generic [ref=f21e29]: (7)
+        - listitem [ref=f21e30] [cursor=pointer]:
+          - link "Procurement" [ref=f21e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f21e34] [cursor=pointer]:
+          - generic [ref=f21e35]: Reports
+        - listitem [ref=f21e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f21e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f21e43]:
+        - listitem [ref=f21e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f21e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f21e46]: 
+            - generic [ref=f21e47]: Punch Clock
+    - generic [ref=f21e48]:
+      - navigation [ref=f21e50]:
+        - generic [ref=f21e51]:
+          - generic [ref=f21e52]:
+            - text:    
+            - link " 58" [ref=f21e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f21e54]: 
+              - generic [ref=f21e55]: "58"
+            - text: 
+          - text: 
+        - generic [ref=f21e57]:
+          - list [ref=f21e58]:
+            - listitem [ref=f21e59]:
+              - button "New Order" [expanded] [ref=f21e62] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e63]: 
+                - text: New Order
+            - listitem [ref=f21e65]:
+              - button "Dispatch" [expanded] [ref=f21e68] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e69]: 
+                - text: Dispatch
+            - listitem [ref=f21e71]:
+              - button [expanded] [ref=f21e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e73]: 
+          - list [ref=f21e74]:
+            - listitem
+            - listitem [ref=f21e75]:
+              - generic [ref=f21e76]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f21e77]
+            - listitem [ref=f21e78]:
+              - link "" [ref=f21e79] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f21e81]:
+              - generic [ref=f21e83]:
+                - button "Notifications" [ref=f21e85] [cursor=pointer]:
+                  - generic [ref=f21e90]: "30"
+                - text:                                 
+            - listitem [ref=f21e91]:
+              - button [ref=f21e92] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e93]: 
+              - text:    
+            - listitem [ref=f21e94]:
+              - button [expanded] [ref=f21e95] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e96]: 
+            - listitem [ref=f21e97]:
+              - button [expanded] [ref=f21e98] [cursor=pointer]
+            - listitem [ref=f21e100]:
+              - button "" [ref=f21e101] [cursor=pointer]
+              - text:      
+      - generic [ref=f21e103]:
+        - text:           OFF
+        - generic [ref=f21e105]:
+          - generic [ref=f21e106]:
+            - heading "Split Payment" [level=3] [ref=f21e109]
+            - 'heading "Invoice No : 2061030952" [level=4] [ref=f21e111]'
+          - generic [ref=f21e112]:
+            - generic [ref=f21e113]:
+              - table [ref=f21e115]:
+                - rowgroup [ref=f21e116]:
+                  - row [ref=f21e117]:
+                    - cell "Description" [ref=f21e118]
+                    - cell "Discount" [ref=f21e119]
+                    - cell "Ext Price" [ref=f21e120]
+                - rowgroup [ref=f21e121]:
+                  - row [ref=f21e122]:
+                    - cell "rrd - Red Rose Deluxe 1 X $299.00" [ref=f21e123]
+                    - cell "$0.00" [ref=f21e124]
+                    - cell "$299.00" [ref=f21e125]
+                  - row [ref=f21e126]:
+                    - cell "BalloonsYY - Balloons Small 1 X $40.00" [ref=f21e127]
+                    - cell "$0.00" [ref=f21e128]
+                    - cell "$40.00" [ref=f21e129]
+              - generic [ref=f21e130]:
+                - table [ref=f21e131]:
+                  - rowgroup [ref=f21e132]:
+                    - row [ref=f21e133]:
+                      - cell "Sub-total" [ref=f21e134]
+                      - cell "$305.10" [ref=f21e135]
+                    - row [ref=f21e136]:
+                      - cell "Tax" [ref=f21e137]
+                      - cell "$0.00" [ref=f21e138]
+                    - row [ref=f21e139]:
+                      - cell [ref=f21e140]:
+                        - heading "Grand Total" [level=4] [ref=f21e141]
+                      - cell [ref=f21e142]:
+                        - heading "$305.10" [level=4] [ref=f21e143]
+                - table [ref=f21e144]:
+                  - rowgroup [ref=f21e145]:
+                    - row [ref=f21e146]:
+                      - cell "Email Receipt" [ref=f21e147]
+                      - cell "Payment Id" [ref=f21e148]
+                      - cell "Payment Date" [ref=f21e149]
+                      - cell "Payment Type" [ref=f21e150]
+                      - cell "Paid Amount" [ref=f21e151]
+                  - rowgroup [ref=f21e152]:
+                    - row [ref=f21e153]:
+                      - cell "Email Receipt" [ref=f21e154]
+                      - cell "2277570518" [ref=f21e155]
+                      - cell "12/21/2026" [ref=f21e156]
+                      - cell "Split Payment" [ref=f21e157]
+                      - cell "($305.10)" [ref=f21e158]
+                    - row [ref=f21e159]:
+                      - cell "Email Receipt" [ref=f21e160]
+                      - cell "2277570519" [ref=f21e161]
+                      - cell "12/21/2026" [ref=f21e162]
+                      - cell "Cash" [ref=f21e163]
+                      - cell "($100.00)" [ref=f21e164]
+                    - row [ref=f21e165]:
+                      - cell "Email Receipt" [ref=f21e166]
+                      - cell "2277570521" [ref=f21e167]
+                      - cell "12/21/2026" [ref=f21e168]
+                      - cell "Check" [ref=f21e169]
+                      - cell "($100.00)" [ref=f21e170]
+                    - row [ref=f21e171]:
+                      - cell "Email Receipt" [ref=f21e172]
+                      - cell "2277570523" [ref=f21e173]
+                      - cell "12/21/2026" [ref=f21e174]
+                      - cell "Paid Outside Hana" [ref=f21e175]
+                      - cell "($100.00)" [ref=f21e176]
+                  - rowgroup [ref=f21e177]:
+                    - row [ref=f21e178]:
+                      - cell "Paid Amount" [ref=f21e179]
+                      - cell "$300.00" [ref=f21e180]
+                    - row [ref=f21e181]:
+                      - cell "Balance Amount" [ref=f21e182]
+                      - cell "$5.10" [ref=f21e183]
+            - generic [ref=f21e185]:
+              - list [ref=f21e186]:
+                - listitem [ref=f21e187]:
+                  - link "Credit Card (F2)" [ref=f21e188] [cursor=pointer]:
+                    - /url: /order/ordersnew#tabPayCreditCard
+                - listitem [ref=f21e189]:
+                  - link "Cash (F3)" [ref=f21e190] [cursor=pointer]:
+                    - /url: /order/ordersnew#tabPayCash
+                - listitem [ref=f21e191]:
+                  - link "Check (F4)" [ref=f21e192] [cursor=pointer]:
+                    - /url: /order/ordersnew#tabPayCheck
+                - listitem
+                - listitem [ref=f21e193]:
+                  - link "POH (F7)" [ref=f21e194] [cursor=pointer]:
+                    - /url: /order/ordersnew#tabPayPOH
+                - listitem [ref=f21e195]:
+                  - link "Gift Card (F8)" [expanded] [ref=f21e196] [cursor=pointer]:
+                    - /url: /order/ordersnew#tabPayGiftCard
+                - listitem
+              - generic [ref=f21e197]:
+                - text: "OFF"
+                - form [ref=f21e200]:
+                  - generic [ref=f21e202]:
+                    - button "Click Here to Swipe Gift Card" [ref=f21e203] [cursor=pointer]
+                    - textbox
+                  - generic [ref=f21e205]:
+                    - generic [ref=f21e206]: Card Number
+                    - textbox "Enter Card Number" [ref=f21e207]: "889900889900"
+                  - generic [ref=f21e209]:
+                    - generic [ref=f21e210]: Customer Name
+                    - textbox "Enter Customer Name" [ref=f21e211]: Abish David
+                  - generic [ref=f21e213]:
+                    - generic [ref=f21e214]: Payment Amount
+                    - textbox [active] [ref=f21e215]: "1.00"
+                  - generic [ref=f21e217]:
+                    - generic [ref=f21e218]: Gift Card Current Balance
+                    - textbox [ref=f21e219] [cursor=pointer]: "9975959.66"
+                - generic [ref=f21e222]:
+                  - generic [ref=f21e223]:
+                    - generic [ref=f21e224]: Customer ID
+                    - paragraph [ref=f21e225]: "15047561"
+                  - generic [ref=f21e226]:
+                    - generic [ref=f21e227]: Customer Name
+                    - paragraph [ref=f21e228]: Abish David
+                - generic [ref=f21e229]:
+                  - button "Process Payment" [disabled] [ref=f21e231]
+                  - text:  ON
+                  - generic [ref=f21e232]:
+                    - button "Finish" [ref=f21e233] [cursor=pointer]
+                    - text: ALT+F
+                    - heading [level=3]
+                  - generic [ref=f21e234]: "(Note: please hit the Payment button ONLY once. It might take upto a minute to process the credit card. Please do not hit back button. Do not navigate away from the page to avoid duplicate charges.)"
+        - text:      
+      - text:       
+  - generic [ref=f21e235]:
+    - generic [ref=f21e236]:
+      - strong [ref=f21e237]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f21e238]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f21e239]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF       
+  - iframe [aria-hidden] [ref=f21e240]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default854911&stripe_xdm_p=1#__stripe_transport__
+  - status [ref=f21e241]:
+    - generic [ref=f21e242]: 15047561 Abish David Hana_Sisterchicks (956-655-0756,956-655-0756)
+  - status [ref=f21e243]
+  - status [ref=f21e244]:
+    - generic [ref=f21e245]: rrd
+  - status [ref=f21e246]
+  - iframe [ref=f21e248]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f43e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  446 |    */
+  447 |   async verifyCashTabSection_IsDisplayed() {
+  448 |     await this.verifyVisibility(
+  449 |       this.cashtabsection,
+  450 |       "Cash tab section on payment page",
+  451 |     );
+  452 |   }
+  453 | 
+  454 |   /**
+  455 |    * Performs Extract Grand Total Value on the page.
+  456 |    */
+  457 |   async extractGrandTotalValue() {
+  458 |     const grand = await this.extractLabelText(
+  459 |       this.grandtotal,
+  460 |       "Grand Total label on payment page",
+  461 |     );
+  462 |     const extracted_grandtotal = grand.replace("$", "").trim();
+  463 |     return extracted_grandtotal;
+  464 |   }
+  465 | 
+  466 |   /**
+  467 |    * Sets Given Amount on the page.
+  468 |    * @param cashamount - Amount value used for this action.
+  469 |    */
+  470 |   async setGivenAmount(cashamount: string) {
+  471 |     await this.typeSequentially(
+  472 |       this.givenamount_textbox,
+  473 |       cashamount,
+  474 |       "Given amount textbox field on cash tab payment page",
+  475 |     );
+  476 |     // await this.pressTab(
+  477 |     //   this.givenamount_textbox,
+  478 |     //   "Given amount textbox field on cash tab payment page"
+  479 |     // );
+  480 |   }
+  481 | 
+  482 |   /**
+  483 |    * Verifies Given Amount Value on the page.
+  484 |    * @param expectedGivenAmount - Amount value used for this action.
+  485 |    */
+  486 |   async verifyGivenAmountValue(expectedGivenAmount: string) {
+  487 |     await this.verifyValue(
+  488 |       this.givenamount_textbox,
+  489 |       expectedGivenAmount,
+  490 |       "Given amount textbox field on cash tab payment page",
+  491 |     );
+  492 |   }
+  493 | 
+  494 |   /**
+  495 |    * Performs Validate Entered Given Amount Value on the page.
+  496 |    */
+  497 |   async validateEnteredGivenAmountValue() {
+  498 |     return await this.getInputTextboxValue(
+  499 |       this.givenamount_textbox,
+  500 |       "Given amount textbox field on cash and carry payment page",
+  501 |     );
+  502 |   }
+  503 | 
+  504 |   /**
+  505 |    * Verifies Process Payment Button Is Disabled on the page.
+  506 |    */
+  507 |   async verifyProcessPaymentButtonIsDisabled() {
+  508 |     await expect(
+  509 |       this.processpaymentbutton,
+  510 |       "Process Payment button should be disabled",
+  511 |     ).toBeDisabled();
+  512 |   }
+  513 | 
+  514 |   /**
+  515 |    * Verifies Process Payment Button Is Enabled on the page.
+  516 |    */
+  517 |   async verifyProcessPaymentButtonIsEnabled() {
+  518 |     await expect(
+  519 |       this.processpaymentbutton,
+  520 |       "Process Payment button should be enabled",
+  521 |     ).toBeEnabled();
+  522 |   }
+  523 | 
+  524 |   /**
+  525 |    * Clicks Process Payment Button on the page.
+  526 |    */
+  527 |   async clickProcessPaymentButton() {
+  528 |     try {
+  529 |       // ✅ Wait for button to be visible and enabled
+  530 |       await this.processpaymentbutton.waitFor({
+  531 |         state: "visible",
+  532 |         timeout: 5000,
+  533 |       });
+  534 |       await expect(
+  535 |         this.processpaymentbutton,
+  536 |         "Process payment button should be enabled before clicking",
+  537 |       ).toBeEnabled();
+  538 | 
+  539 |       // ✅ Now click using your reusable utility
+  540 |       await this.clickElement(
+  541 |         this.page,
+  542 |         this.processpaymentbutton,
+  543 |         "Process payment button on payment page",
+  544 |       );
+  545 |     } catch (error: any) {
+> 546 |       throw new Error(
+      |             ^ Error: ❌ Failed to click Process Payment button. Reason: Process payment button should be enabled before clicking
+  547 |         `❌ Failed to click Process Payment button. Reason: ${error.message}`,
+  548 |       );
+  549 |     }
+  550 |   }
+  551 | 
+  552 |   /**
+  553 |    * Verifies Toaster Message Text on the page.
+  554 |    * @param toastermsg - Input value used by this operation.
+  555 |    */
+  556 |   async verifyToasterMessageText(toastermsg: string) {
+  557 |     const fieldName = "Toaster message on cash and carry payment page";
+  558 | 
+  559 |     try {
+  560 |       // Wait maximum 60 seconds for toaster
+  561 |       await this.toastermessage.waitFor({
+  562 |         state: "visible",
+  563 |         timeout: 60000,
+  564 |       });
+  565 |       //      await this.hoverOnElement(this.toastermessage, fieldName);
+  566 |       await this.verifyText(this.toastermessage, toastermsg, fieldName);
+  567 |     } catch (error) {
+  568 |       throw new Error(`
+  569 | ❌ Toaster Message Not Displayed
+  570 | 
+  571 | Field Name : ${fieldName}
+  572 | Expected   : ${toastermsg}
+  573 | Wait Time  : 8 seconds
+  574 | 
+  575 | Reason     : Toaster message did not appear within the expected time.
+  576 | `);
+  577 |     }
+  578 |   }
+  579 | 
+  580 |   /**
+  581 |    * Clicks Process Payment and race-proof-verifies the success toaster.
+  582 |    *
+  583 |    * The success toast (`div.toast-message`) is auto-dismissed a few seconds
+  584 |    * after the payment POST resolves. A `waitFor` registered *after* the click
+  585 |    * (as `clickProcessPaymentButton()` + `verifyToasterMessageText()` does) can
+  586 |    * miss the toast under load — the element flashes and detaches in the gap,
+  587 |    * producing a false "Toaster message did not appear" failure even though the
+  588 |    * order was placed. This registers the toast wait and captures its text
+  589 |    * *before* the click fires, so the fleeting toast is caught reliably, then
+  590 |    * strictly asserts the expected text.
+  591 |    * @param toastermsg - Expected success toaster text.
+  592 |    */
+  593 |   /**
+  594 |    * Clicks Process Payment and verifies success via the payment API response
+  595 |    * body instead of the fleeting `div.toast-message` success toast.
+  596 |    *
+  597 |    * The success toast auto-dismisses within a few seconds of the payment POST
+  598 |    * resolving, so a toast-text assertion is inherently racy and produced false
+  599 |    * failures under load (Hana_T144). The payment is instead confirmed against
+  600 |    * the `/Order/btnSimplePayNew2` POST (the Cash & Carry Process-Payment call).
+  601 |    * The response wait is registered BEFORE the click, then the JSON body is
+  602 |    * strictly asserted:
+  603 |    *   - HTTP status is 200
+  604 |    *   - `IsSuccess === true`
+  605 |    *   - `Message === expectedMessage` (e.g. "Order payment done successfully")
+  606 |    * This surfaces transient 5xx/4xx responses and server-side failures
+  607 |    * (`IsSuccess:false`) that a 200-only or toast check would mask.
+  608 |    * @param expectedMessage - Optional expected `Message` field in the payment
+  609 |    *   response (e.g. "Order payment done successfully"). When omitted, only the
+  610 |    *   HTTP 200 + `IsSuccess===true` gates are asserted (useful for specs that
+  611 |    *   previously verified success only via the Order Confirmation popup).
+  612 |    */
+  613 |   async clickProcessPaymentButtonAndVerifyPaymentApi(expectedMessage?: string) {
+  614 |     const apiPartialUrl = "Order/btnSimplePayNew2";
+  615 | 
+  616 |     // Register the response wait BEFORE the click so a fast response can't be missed.
+  617 |     const responsePromise = this.page.waitForResponse(
+  618 |       (response) =>
+  619 |         response.url().includes(apiPartialUrl) &&
+  620 |         response.request().method() === "POST",
+  621 |       { timeout: 60000 },
+  622 |     );
+  623 | 
+  624 |     await this.clickProcessPaymentButton();
+  625 | 
+  626 |     let response;
+  627 |     try {
+  628 |       response = await responsePromise;
+  629 |     } catch {
+  630 |       throw new Error(
+  631 |         `❌ Cash & Carry payment API (POST ${apiPartialUrl}) was not triggered within 60s of clicking Process Payment.`,
+  632 |       );
+  633 |     }
+  634 | 
+  635 |     const status = response.status();
+  636 |     const rawBody = await response.text();
+  637 | 
+  638 |     console.log(
+  639 |       `\n📡 Cash & Carry Payment API\nURL    : ${response.url()}\nStatus : ${status}\nBody   : ${rawBody}\n`,
+  640 |     );
+  641 | 
+  642 |     expect(
+  643 |       status,
+  644 |       `Payment API ${apiPartialUrl} should return HTTP 200. Body: ${rawBody}`,
+  645 |     ).toBe(200);
+  646 | 
+```

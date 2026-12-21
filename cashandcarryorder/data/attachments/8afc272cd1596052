@@ -1,0 +1,344 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T144_Cash_and_Carry_Page_Payment_Add_New_Customer_Functionality.spec.ts >> Hana_T144_Cash_and_Carry_Page_Payment_Add_New_Customer_Functionality | OLD-TC-144 | Cash and Carry Page - Payment - Add New Customer - Functionality
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T144_Cash_and_Carry_Page_Payment_Add_New_Customer_Functionality.spec.ts:48:1
+
+# Error details
+
+```
+Error: Socket timeout
+```
+
+```
+Error: page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://hanafloralpos3.com/Dashboard/Order", waiting until "load"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f45e1]:
+  - generic [ref=f45e2]:
+    - generic [ref=f45e3]:
+      - generic "Dashboard" [ref=f45e4] [cursor=pointer]:
+        - generic [ref=f45e5]: 
+        - generic [ref=f45e6]: hana
+      - list [ref=f45e8]:
+        - listitem [ref=f45e9] [cursor=pointer]:
+          - link "Orders" [ref=f45e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f45e13] [cursor=pointer]:
+          - link "Customers" [ref=f45e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f45e17] [cursor=pointer]:
+          - link "Wire Services" [ref=f45e18]:
+            - /url: javascript:void(0)
+        - listitem [ref=f45e21] [cursor=pointer]:
+          - link "Marketing" [ref=f45e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f45e25] [cursor=pointer]:
+          - link "Configuration" [ref=f45e26]:
+            - /url: javascript:void(0);
+        - listitem [ref=f45e29] [cursor=pointer]:
+          - link "Proposals" [ref=f45e30]:
+            - /url: /Proposal/Index
+        - listitem [ref=f45e33] [cursor=pointer]:
+          - link "Procurement" [ref=f45e34]:
+            - /url: javascript:void(0);
+        - listitem [ref=f45e37] [cursor=pointer]:
+          - generic [ref=f45e38]: Reports
+        - listitem [ref=f45e41] [cursor=pointer]:
+          - link "Hana Users" [ref=f45e42]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+        - listitem [ref=f45e45] [cursor=pointer]:
+          - link "Hana Admin" [ref=f45e46]:
+            - /url: javascript:void(0);
+      - list [ref=f45e50]:
+        - listitem [ref=f45e51] [cursor=pointer]:
+          - link " Punch Clock" [ref=f45e52]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f45e53]: 
+            - generic [ref=f45e54]: Punch Clock
+    - generic [ref=f45e55]:
+      - navigation [ref=f45e57]:
+        - generic [ref=f45e58]:
+          - generic [ref=f45e59]:
+            - text:    
+            - link "" [ref=f45e60] [cursor=pointer]:
+              - /url: javascript:void(0);
+            - link "New Messages" [ref=f45e63] [cursor=pointer]:
+              - /url: /order/NewMessage
+              - generic [aria-hidden] [ref=f45e64]: 
+          - text: 
+        - generic [ref=f45e66]:
+          - list [ref=f45e67]:
+            - listitem [ref=f45e68]:
+              - button "New Order" [expanded] [ref=f45e71] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f45e72]: 
+                - text: New Order
+            - listitem [ref=f45e74]:
+              - button "Dispatch" [expanded] [ref=f45e77] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f45e78]: 
+                - text: Dispatch
+            - listitem [ref=f45e80]:
+              - button [expanded] [ref=f45e81] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f45e82]: 
+          - list [ref=f45e83]:
+            - listitem
+            - listitem [ref=f45e84]:
+              - generic [ref=f45e85]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f45e86]
+            - listitem [ref=f45e87]:
+              - link "" [ref=f45e88] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f45e91]:
+              - button "Notifications" [ref=f45e95] [cursor=pointer]:
+                - generic [ref=f45e100]: "0"
+            - listitem [ref=f45e101]:
+              - button "Shop Calendar" [ref=f45e102] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f45e103]: 
+              - text:    
+            - listitem [ref=f45e104]:
+              - button "remote" [expanded] [ref=f45e105] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f45e106]: 
+            - listitem [ref=f45e107]:
+              - button "Help" [expanded] [ref=f45e108] [cursor=pointer]
+            - listitem [ref=f45e110]:
+              - button "" [ref=f45e111] [cursor=pointer]
+              - text:      
+      - generic [ref=f45e113]:
+        - generic [ref=f45e119]:
+          - generic [ref=f45e122] [cursor=pointer]:
+            - generic [ref=f45e123]: 
+            - combobox [ref=f45e127]
+          - generic [ref=f45e133]:
+            - generic [ref=f45e134]: Date Selection
+            - textbox [ref=f45e136] [cursor=pointer]
+        - text:                          OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f45e138]:
+    - generic [ref=f45e139]:
+      - strong [ref=f45e140]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f45e141]:
+      - list
+    - text: 
+  - text:      
+```
+
+# Test source
+
+```ts
+  781 |       this.advancedispatchbutton,
+  782 |       "Advanced Dispatch option on Dispatch menu"
+  783 |     );
+  784 |   }
+  785 | 
+  786 |   /**
+  787 |    * Clicks On Advanced Dispatch Button on the page. The dropdown is hover-
+  788 |    * triggered, so a normal (scroll-then-click) attempt can collapse the menu and
+  789 |    * let the parent <li> intercept the pointer. On that interception we fall back
+  790 |    * to a direct DOM-event click on the anchor (it carries a real href +
+  791 |    * navigation handler), which is immune to the hover-overlap race.
+  792 |    */
+  793 |   async clickOnAdvancedDispatchButton(): Promise<void> {
+  794 |     try {
+  795 |       await this.clickElement(
+  796 |         this.page,
+  797 |         this.advancedispatchbutton,
+  798 |         "Advanced Dispatch Button on Hana Dashboard Page"
+  799 |       );
+  800 |     } catch (error: any) {
+  801 |       try {
+  802 |         // The hover-menu collapses once the pointer moves to scroll, so the
+  803 |         // anchor turns invisible and a visibility-gated click can't reach it.
+  804 |         // The anchor stays ATTACHED to the DOM, so dispatch the click straight
+  805 |         // to it — that fires its navigation handler despite the overlap.
+  806 |         await this.advancedispatchbutton.waitFor({
+  807 |           state: "attached",
+  808 |           timeout: 10000,
+  809 |         });
+  810 |         await this.advancedispatchbutton.dispatchEvent("click");
+  811 |         console.log(
+  812 |           "✅ Dispatched DOM click on 'Advanced Dispatch Button on Hana Dashboard Page' (hover-overlap fallback)"
+  813 |         );
+  814 |       } catch (fallbackError: any) {
+  815 |         throw new Error(
+  816 |           `Failed to click on Advanced Dispatch button on Hana Dashboard. Error: ${error.message}; DOM-event fallback error: ${fallbackError.message}`
+  817 |         );
+  818 |       }
+  819 |     }
+  820 |   }
+  821 | 
+  822 |   /**
+  823 |    * Clicks On Quick Dispatch Button on the page.
+  824 |    */
+  825 |   async clickOnQuickDispatchButton(): Promise<void> {
+  826 |     try {
+  827 |       await this.clickElement(
+  828 |         this.page,
+  829 |         this.quickdispatchbutton,
+  830 |         "Quick Dispatch Button on Hana Dashboard Page"
+  831 |       );
+  832 |     } catch (error: any) {
+  833 |       throw new Error(
+  834 |         `Failed to click on Quick Dispatch button on Hana Dashboard. Error: ${error.message}`
+  835 |       );
+  836 |     }
+  837 |   }
+  838 | 
+  839 |   /**
+  840 |    * Clicks Orders Menu on the page.
+  841 |    */
+  842 |   async clickOrdersMenu() {
+  843 |     const maxRetries = 2;
+  844 |     let lastError: any;
+  845 |     for (let attempt = 1; attempt <= maxRetries; attempt++) {
+  846 |       try {
+  847 |         await this.clickElement(
+  848 |           this.page,
+  849 |           this.ordersmenu,
+  850 |           "Orders Menu on Left Side"
+  851 |         );
+  852 |         return;
+  853 |       } catch (error: any) {
+  854 |         lastError = error;
+  855 |         console.warn(`⚠️ Attempt ${attempt}/${maxRetries} failed to click Orders Menu: ${error.message}`);
+  856 |         if (attempt < maxRetries) {
+  857 |           await this.page.waitForTimeout(1000);
+  858 |         }
+  859 |       }
+  860 |     }
+  861 |     throw new Error(
+  862 |       `Unable to click the Orders menu on the left side of Hana Dashboard after ${maxRetries} attempts. Please confirm it is visible and enabled. Details: ${lastError?.message}`
+  863 |     );
+  864 |   }
+  865 | 
+  866 |   /**
+  867 |    * Navigates directly to the Recent Orders (Dashboard/Order) page.
+  868 |    *
+  869 |    * `clickOrdersMenu()` targets the sidebar "Orders" nav-link, which in some
+  870 |    * contexts (e.g. Dashboard/Hana, after payment confirmation) navigates
+  871 |    * straight to the grid, but in other contexts (e.g. Cash And Carry /
+  872 |    * Split Payment landing after Finish) the click only toggles the submenu
+  873 |    * without routing. This helper bypasses that context-sensitive behaviour
+  874 |    * by using the canonical `/Dashboard/Order` URL — same path the sidebar
+  875 |    * "Recent Orders" sub-link navigates to — so specs that drill into the
+  876 |    * orders grid after a Split Payment (or any flow that does not land on
+  877 |    * the main Dashboard) have a deterministic navigation step.
+  878 |    */
+  879 |   async navigateToRecentOrdersPage(): Promise<void> {
+  880 |     const origin = new URL(this.page.url()).origin;
+> 881 |     await this.page.goto(`${origin}/Dashboard/Order`);
+      |                     ^ Error: page.goto: Target page, context or browser has been closed
+  882 |     await this.page.waitForLoadState("domcontentloaded");
+  883 |   }
+  884 | 
+  885 |   /**
+  886 |    * Navigates directly to the Standing / Recurring Orders page
+  887 |    * (`/OrdersManagement/Recurring`). The sidebar exposes this under
+  888 |    * Orders → Standing / Recurring Orders, but the dropdown requires a
+  889 |    * hover-and-click sequence the dashboard layout sometimes mishandles
+  890 |    * after a Place Order flow; using the canonical URL keeps the navigation
+  891 |    * deterministic for specs that come straight from the Order Confirmation
+  892 |    * page. Mirrors {@link navigateToRecentOrdersPage}.
+  893 |    */
+  894 |   async navigateToStandingRecurringOrdersPage(): Promise<void> {
+  895 |     const origin = new URL(this.page.url()).origin;
+  896 |     await this.page.goto(`${origin}/OrdersManagement/Recurring`);
+  897 |     await this.page.waitForLoadState("domcontentloaded");
+  898 |   }
+  899 | 
+  900 |   /**
+  901 |    * Navigates directly to the Sales Review page (`/Dashboard/SalesReview`).
+  902 |    * Sales Review groups every order surface (Cash and Carry → Walkin Sales,
+  903 |    * Phone Order, Web Order, Bloomnet, CFS, Email, Event Proposal, etc.)
+  904 |    * into independent panels and is the canonical place to assert what an
+  905 |    * order looks like from the day-end-summary perspective. Used by the
+  906 |    * cash-and-carry tax-calculation specs.
+  907 |    */
+  908 |   async navigateToSalesReviewPage(): Promise<void> {
+  909 |     const origin = new URL(this.page.url()).origin;
+  910 |     await this.page.goto(`${origin}/Dashboard/SalesReview`);
+  911 |     await this.page.waitForLoadState("domcontentloaded");
+  912 |   }
+  913 | 
+  914 |   /**
+  915 |    * Navigates directly to the Designer's Review page (`/order/DesignReview`).
+  916 |    * The page lists every order still moving through the design workflow in a
+  917 |    * Kendo grid (`#gvDesignerReviewNew`) whose delivery-date filter defaults to
+  918 |    * the current day. Each row carries a 3-dots Action menu that exposes
+  919 |    * "Make Payment" (`a[data-actiontype='recentorderpayment']`) — the same
+  920 |    * unpaid-invoice Make Payment popup the Recent Orders grid opens — which is
+  921 |    * the entry point the *_ViaDesignersReviewPage make-payment specs drive.
+  922 |    */
+  923 |   async navigateToDesignReviewPage(): Promise<void> {
+  924 |     const origin = new URL(this.page.url()).origin;
+  925 |     await this.page.goto(`${origin}/order/DesignReview`);
+  926 |     await this.page.waitForLoadState("domcontentloaded");
+  927 |   }
+  928 | 
+  929 |   /**
+  930 |    * Navigates directly to the Payments Review page (`/order/PaymentReview`).
+  931 |    * The page lists every captured PAYMENT (one row per payment) for the
+  932 |    * selected shop and pay date in a Kendo grid (`#gvPaymentsReview`). Each
+  933 |    * row's 3-dots Action menu exposes "Email Payment Details" and — only when
+  934 |    * the payment is still cancellable (`IsCancelPayment = 0`) — "Cancel Payment"
+  935 |    * (`a.CancelPaymentReview`), which opens the Cancel Order Details popup and
+  936 |    * voids the payment via `POST Dashboard/CanelOrderNew`. Mirrors
+  937 |    * {@link navigateToSalesReviewPage}.
+  938 |    */
+  939 |   async navigateToPaymentReviewPage(): Promise<void> {
+  940 |     const origin = new URL(this.page.url()).origin;
+  941 |     await this.page.goto(`${origin}/order/PaymentReview`);
+  942 |     await this.page.waitForLoadState("domcontentloaded");
+  943 |   }
+  944 | 
+  945 |   /**
+  946 |    * Performs Hover On Orders Menu on the page.
+  947 |    */
+  948 |   async hoverOnOrdersMenu() {
+  949 |     try {
+  950 |       await this.hoverOnElement(
+  951 |         this.ordersmenu,
+  952 |         "Mouse Hover on Orders Menu on Left Side"
+  953 |       );
+  954 |     } catch (error: any) {
+  955 |       throw new Error(
+  956 |         `Unable to hover over the Orders menu on the left side of Hana Dashboard. Please ensure the menu is displayed. Details: ${error.message}`
+  957 |       );
+  958 |     }
+  959 |   }
+  960 | 
+  961 |   /**
+  962 |    * Opens the "Assign Designers" modal (`#AssignDesignerModal`) from the Orders
+  963 |    * left-menu flyout. Hovers the Orders menu to reveal the flyout, then clicks
+  964 |    * the "Assign Designers" item (`a.li_AssignDesignersPopUp`, which fires
+  965 |    * `ShowAssignDesignersModal()`). The modal itself is driven by
+  966 |    * `assignDesignerPage`.
+  967 |    */
+  968 |   async openAssignDesignersModal(): Promise<void> {
+  969 |     await this.hoverOnOrdersMenu();
+  970 |     await this.clickElement(
+  971 |       this.page,
+  972 |       this.assigndesignersmenuitem,
+  973 |       "Assign Designers item in the Orders left menu"
+  974 |     );
+  975 |   }
+  976 | 
+  977 |   /**
+  978 |    * Clicks On Delivery Confirmation Popup on the page.
+  979 |    */
+  980 |   async clickOnDeliveryConfirmationPopup() {
+  981 |     try {
+```
