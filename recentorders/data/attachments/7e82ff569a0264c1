@@ -1,0 +1,227 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3336_Recent_Orders_Filter_Design_Completed_Functionality.spec.ts >> Hana_T3336 | HANA-TC-3336 | Recent Orders -> Filter -> Design Completed - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3336_Recent_Orders_Filter_Design_Completed_Functionality.spec.ts:53:1
+
+# Error details
+
+```
+Error: ❌ Global Search failed for value "2061031194".
+ Reason: locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('li.navbarsearch input#top-search1') to be visible
+
+```
+
+# Test source
+
+```ts
+  2650 |       `Invoice ${opts.invoice} could not be confirmed. In the orders data the ` +
+  2651 |       `${opts.fieldLabel} was ${record ? `"${apiValue}"` : "not found at all"}, and ` +
+  2652 |       `the Recent Orders grid on screen did not show it either (waited ${waited}). ` +
+  2653 |       `Expected "${expected}". This looks like a real application problem, not a slow page.`;
+  2654 |     throw new Error(bug);
+  2655 |   }
+  2656 | 
+  2657 |   private async waitForSuggestionWithRetry(retries = 3) {
+  2658 |     for (let attempt = 1; attempt <= retries; attempt++) {
+  2659 |       try {
+  2660 |         await this.globalsearchsuggestion.waitFor({
+  2661 |           state: "visible",
+  2662 |           timeout: 4000,
+  2663 |         });
+  2664 | 
+  2665 |         console.log(`🟢 Suggestion visible (Attempt ${attempt}/${retries})`);
+  2666 |         return;
+  2667 |       } catch (err) {
+  2668 |         console.warn(
+  2669 |           `⚠ Suggestion not visible (Attempt ${attempt}/${retries}). Retrying...`
+  2670 |         );
+  2671 |         if (attempt === retries) throw err;
+  2672 |       }
+  2673 |     }
+  2674 |   }
+  2675 | 
+  2676 |   // async globalSearchAnyOrder(searchanyorder: string) {
+  2677 |   //   await this.page.waitForLoadState("domcontentloaded");
+  2678 |   //   await this.clickAndType(
+  2679 |   //     this.gloabalsearch,
+  2680 |   //     searchanyorder,
+  2681 |   //     "Global search any order search textbox"
+  2682 |   //   );
+  2683 | 
+  2684 |   //   await this.globalsearchsuggestion.waitFor({ state: "visible" });
+  2685 |   //   await this.clickElement(
+  2686 |   //     this.page,
+  2687 |   //     this.globalsearchsuggestion,
+  2688 |   //     "Global search order invoice autosugesstion dropdown"
+  2689 |   //   );
+  2690 |   // }
+  2691 | 
+  2692 |   /**
+  2693 |    * Performs Global Search Any Order on the page.
+  2694 |    *
+  2695 |    * The top-nav global-search input (`li.navbarsearch input#top-search1`)
+  2696 |    * is rendered late in the page lifecycle — on live env the dashboard
+  2697 |    * finishes DOMContentLoaded well before the right-side nav hydrates.
+  2698 |    * `networkidle` is too aggressive on live (long-poll XHRs keep it
+  2699 |    * open), so we pair `domcontentloaded` with an explicit visibility
+  2700 |    * wait on the search input itself plus one retry of clickAndType
+  2701 |    * before giving up — this clears the T711/T712 "input not
+  2702 |    * actionable" class of flake without waiting on the network bus.
+  2703 |    * @param searchAnyOrder - Input value used by this operation.
+  2704 |    */
+  2705 |   async globalSearchAnyOrder(searchAnyOrder: string) {
+  2706 |     try {
+  2707 |       this.lastSearchedInvoiceNumber = searchAnyOrder.trim();
+  2708 | 
+  2709 |       await this.page.waitForLoadState("domcontentloaded");
+  2710 |       await this.gloabalsearch.waitFor({ state: "visible", timeout: 30000 });
+  2711 |       await this.verifyVisibility(this.gloabalsearch, "Global search textbox");
+  2712 | 
+  2713 |       try {
+  2714 |         await this.clickAndType(
+  2715 |           this.gloabalsearch,
+  2716 |           searchAnyOrder,
+  2717 |           "Global search textbox"
+  2718 |         );
+  2719 |       } catch (firstError) {
+  2720 |         // Top nav search occasionally loses focus when the dashboard
+  2721 |         // re-hydrates async after login. The visibility wait on the input
+  2722 |         // replaces a fixed retry delay.
+  2723 |         await this.gloabalsearch.waitFor({ state: "visible", timeout: 10000 });
+  2724 |         await this.clickAndType(
+  2725 |           this.gloabalsearch,
+  2726 |           searchAnyOrder,
+  2727 |           "Global search textbox (retry)"
+  2728 |         );
+  2729 |       }
+  2730 |       const exactSuggestion = this.globalsearchsuggestion
+  2731 |         .filter({ hasText: this.lastSearchedInvoiceNumber })
+  2732 |         .first();
+  2733 | 
+  2734 |       try {
+  2735 |         await exactSuggestion.waitFor({ state: "visible", timeout: 15000 });
+  2736 |         await this.safeClick(
+  2737 |           exactSuggestion,
+  2738 |           `Global search autosuggestion for invoice ${this.lastSearchedInvoiceNumber}`,
+  2739 |         );
+  2740 |       } catch {
+  2741 |         // Fallback path when suggestion list renders slowly or collapses.
+  2742 |         // A custom-view (e.g. "Walkin Sales") grid AJAX reload can transiently
+  2743 |         // detach/re-render the top-nav search input, so re-wait for it before
+  2744 |         // pressing Enter to avoid a false "Global Search failed" timeout.
+  2745 |         await this.gloabalsearch.waitFor({ state: "visible", timeout: 30000 });
+  2746 |         await this.gloabalsearch.press("Enter");
+  2747 |       }
+  2748 | 
+  2749 |     } catch (error) {
+> 2750 |       throw new Error(
+       |             ^ Error: ❌ Global Search failed for value "2061031194".
+  2751 |         `❌ Global Search failed for value "${searchAnyOrder}".\n Reason: ${
+  2752 |           error instanceof Error ? error.message : error
+  2753 |         }`
+  2754 |       );
+  2755 |     }
+  2756 |   }
+  2757 | 
+  2758 |   /**
+  2759 |    * Verifies Recent Order Invoice Number on the page.
+  2760 |    */
+  2761 |   async verifyRecentOrderInvoiceNumber() {
+  2762 |     // Network-tolerant phase: wait for the document AND the Kendo grid's own
+  2763 |     // loading mask to clear. On a slow connection this is where the real time
+  2764 |     // goes, so it scales with TIMEOUT_FACTOR. Once the grid has finished
+  2765 |     // loading, the invoice element resolves almost immediately and the 60s
+  2766 |     // waitFor below stays a genuine fail-fast check for a missing invoice.
+  2767 |     await this.page.waitForLoadState("domcontentloaded", {
+  2768 |       timeout: this.scaleLoadTimeout(30000),
+  2769 |     });
+  2770 |     await this.waitForKendoLoadingMaskToClear(
+  2771 |       "Recent Orders grid",
+  2772 |       this.scaleLoadTimeout(30000),
+  2773 |     );
+  2774 | 
+  2775 |     const invoiceLocator = this.lastSearchedInvoiceNumber
+  2776 |       ? this.recentorderstablegrid
+  2777 |           .locator("span.set-invoice-number")
+  2778 |           .filter({ hasText: this.lastSearchedInvoiceNumber })
+  2779 |           .first()
+  2780 |       : this.recentorderstablegrid.locator("span.set-invoice-number").first();
+  2781 | 
+  2782 |     try {
+  2783 |       await invoiceLocator.waitFor({
+  2784 |         state: "visible",
+  2785 |         timeout: 60000,
+  2786 |       });
+  2787 |     } catch (error) {
+  2788 |       throw new Error(
+  2789 |         `❌ Verification Failed\n` +
+  2790 |           `Field Name : Invoice number on the Recent Orders list\n` +
+  2791 |           `Expected   : a row for invoice "${this.lastSearchedInvoiceNumber || "(the placed order)"}" to be listed\n` +
+  2792 |           `Actual     : no matching order appeared in the Recent Orders list\n` +
+  2793 |           `Reason     : ${humanizeError(error)}`,
+  2794 |       );
+  2795 |     }
+  2796 | 
+  2797 |     return await this.getLabelTextElement(
+  2798 |       invoiceLocator,
+  2799 |       "Invoice Number on Recent Orders Table Grid"
+  2800 |     );
+  2801 |   }
+  2802 | 
+  2803 |   /**
+  2804 |    * Verifies Invoice Number Displayed On Recent Orders Table Grid on the page.
+  2805 |    * @param invoicenumber - Input value used by this operation.
+  2806 |    */
+  2807 |   async verifyInvoiceNumberDisplayedOnRecentOrdersTableGrid(
+  2808 |     invoicenumber: string
+  2809 |   ) {
+  2810 |     const invoicenumberelement = await this.page.locator(
+  2811 |       `span:has-text("${invoicenumber}")`
+  2812 |     );
+  2813 |     await invoicenumberelement.waitFor({ state: "visible" });
+  2814 |     // await this.highlight(invoicenumberelement);
+  2815 |     await this.verifyVisibility(
+  2816 |       invoicenumberelement,
+  2817 |       `Invoice Number ${invoicenumber} on Recent Orders Table Grid`
+  2818 |     );
+  2819 |   }
+  2820 | 
+  2821 |   /**
+  2822 |    * Checks whether Invoice Number Visible is available or valid on the page.
+  2823 |    * @param invoiceNumber - Input value used by this operation.
+  2824 |    * @returns Returns true when the target condition is satisfied; otherwise false.
+  2825 |    */
+  2826 |   async isInvoiceNumberVisible(invoiceNumber: string): Promise<boolean> {
+  2827 |     const invoiceLocator = this.page.locator(
+  2828 |       `xpath=//span[@class='set-invoice-number' and text()='${invoiceNumber}']`
+  2829 |     );
+  2830 | 
+  2831 |     const maxRetries = 2;
+  2832 |     const retryDelay = 3000;
+  2833 | 
+  2834 |     for (let attempt = 1; attempt <= maxRetries; attempt++) {
+  2835 |       try {
+  2836 |         console.log(
+  2837 |           `🔄 Attempt #${attempt}: Checking invoice '${invoiceNumber}' on All Orders page`
+  2838 |         );
+  2839 | 
+  2840 |         await this.page.waitForLoadState("domcontentloaded");
+  2841 | 
+  2842 |         await invoiceLocator.waitFor({ state: "visible", timeout: 90000 });
+  2843 | 
+  2844 |         const isVisible = await invoiceLocator.isVisible();
+  2845 |         if (isVisible) {
+  2846 |           console.log(
+  2847 |             `✅ Invoice number '${invoiceNumber}' is visible on All Orders Page.`
+  2848 |           );
+  2849 |           return true;
+  2850 |         }
+```

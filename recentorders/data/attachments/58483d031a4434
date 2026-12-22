@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3316_Recent_Orders_Filter_Customer_Functionality.spec.ts >> Hana_T3316 | HANA-TC-3316 | Recent Orders -> Filter -> Customer - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3316_Recent_Orders_Filter_Customer_Functionality.spec.ts:40:1
+
+# Error details
+
+```
+TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('a#btnReset1').first()
+
+```
+
+# Test source
+
+```ts
+  14441 |     await expect(
+  14442 |       firstInvoice,
+  14443 |       "Invoice cell should show the invoice number"
+  14444 |     ).toContainText(/\d{6,}/);
+  14445 |     const balanceCell = this.recentorderstablegrid
+  14446 |       .locator("td.order-invoice-col", { hasText: balanceLabel })
+  14447 |       .first();
+  14448 |     await expect(
+  14449 |       balanceCell,
+  14450 |       `At least one order's Invoice cell should show "${balanceLabel}:$<amount>"`
+  14451 |     ).toContainText(new RegExp(`${balanceLabel}:\\s*\\$\\d[\\d,]*\\.\\d{2}`));
+  14452 |   }
+  14453 | 
+  14454 |   /**
+  14455 |    * Verifies the Apply button (`#btnFilter1`) on the Filter sidebar is
+  14456 |    * disabled — its default state before any criteria are entered (AIO-37590).
+  14457 |    */
+  14458 |   async verifyApplyFilterButtonDisabledOnAllOrdersPage() {
+  14459 |     await this.verifyIsEnabled(
+  14460 |       this.applybuttononfiltersidebar,
+  14461 |       "Apply button (#btnFilter1) on Filter sidebar",
+  14462 |       "disabled"
+  14463 |     );
+  14464 |   }
+  14465 | 
+  14466 |   /**
+  14467 |    * Verifies the Apply button (`#btnFilter1`) on the Filter sidebar is enabled
+  14468 |    * — the state after a filter field is populated and focus leaves it
+  14469 |    * (AIO-37578 / AIO-37591).
+  14470 |    */
+  14471 |   async verifyApplyFilterButtonEnabledOnAllOrdersPage() {
+  14472 |     await this.verifyIsEnabled(
+  14473 |       this.applybuttononfiltersidebar,
+  14474 |       "Apply button (#btnFilter1) on Filter sidebar",
+  14475 |       "enabled"
+  14476 |     );
+  14477 |   }
+  14478 | 
+  14479 |   /**
+  14480 |    * Verifies the Cancel button (`#btnRefreshsavedview`) on the Filter sidebar
+  14481 |    * is displayed (AIO-37585 result #7).
+  14482 |    */
+  14483 |   async verifyCancelButtonOnFilterSidebarDisplayed() {
+  14484 |     await this.verifyVisibility(
+  14485 |       this.cancelbuttononfiltersidebar,
+  14486 |       "Cancel button (#btnRefreshsavedview) on Filter sidebar"
+  14487 |     );
+  14488 |   }
+  14489 | 
+  14490 |   /**
+  14491 |    * Clicks the Cancel button (`#btnRefreshsavedview`) on the Filter sidebar to
+  14492 |    * discard entered criteria and close the panel without applying (AIO-37592).
+  14493 |    */
+  14494 |   async clickCancelButtonOnFilterSidebar() {
+  14495 |     await this.waitUntilStableAndVisible(
+  14496 |       this.cancelbuttononfiltersidebar,
+  14497 |       "Cancel button (#btnRefreshsavedview) on Filter sidebar"
+  14498 |     );
+  14499 |     await this.clickElement(
+  14500 |       this.page,
+  14501 |       this.cancelbuttononfiltersidebar,
+  14502 |       "Cancel button on Filter sidebar"
+  14503 |     );
+  14504 |     await this.waitForPageToBeStable();
+  14505 |   }
+  14506 | 
+  14507 |   /**
+  14508 |    * Verifies the Filter sidebar is closed — the inner `#divAllOrdersFilters`
+  14509 |    * panel is no longer visible (AIO-37592 result #1).
+  14510 |    */
+  14511 |   async verifyFilterSidebarClosed() {
+  14512 |     // The filter sidebar slides shut by flipping the container's data-status to
+  14513 |     // "closed" — the inner #divAllOrdersFilters stays in the DOM (still
+  14514 |     // "visible" to Playwright), so assert the container state, not visibility.
+  14515 |     await expect
+  14516 |       .poll(
+  14517 |         async () =>
+  14518 |           await this.dashboardgridfilterstatusroot.getAttribute("data-status"),
+  14519 |         {
+  14520 |           message:
+  14521 |             "Filter sidebar container (#DashBoardGridFilter) should be data-status='closed'",
+  14522 |           timeout: 15000,
+  14523 |           intervals: [400, 800, 1500],
+  14524 |         }
+  14525 |       )
+  14526 |       .toBe("closed");
+  14527 |   }
+  14528 | 
+  14529 |   /**
+  14530 |    * Clicks the grid-toolbar "X" clear-filters control (`#btnClearFilters`,
+  14531 |    * onclick `ClearFilter()`) to remove all applied filter criteria and reload
+  14532 |    * the full, unfiltered order list (AIO-37580 / AIO-37600).
+  14533 |    */
+  14534 |   async clickClearAllFiltersOnGridToolbar() {
+  14535 |     // #btnReset1 ("Reset Filters") is the functional clear-all control, but the
+  14536 |     // app renders it as a 0x0 icon-anchor (visibility:visible yet zero-size), so
+  14537 |     // Playwright's actionable click rejects it. Trigger its bound click handler
+  14538 |     // via a scoped JS click — confirmed on live to clear every applied filter
+  14539 |     // and reload the full order list. (Same class of problem the existing
+  14540 |     // closeFilterSidebarOnAllOrdersPage helper solves with a JS click.)
+> 14541 |     await this.clearfiltersgridtoolbarbutton.waitFor({
+        |                                              ^ TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+  14542 |       state: "attached",
+  14543 |       timeout: 15000,
+  14544 |     });
+  14545 |     // Capture the grid's (unfiltered) data call fired by Clear so the restored
+  14546 |     // count can be read from the API if the grid is slow. Best-effort.
+  14547 |     await this.captureGridApiUrlBestEffort(async () => {
+  14548 |       await this.clearfiltersgridtoolbarbutton.evaluate((el) =>
+  14549 |         (el as HTMLElement).click()
+  14550 |       );
+  14551 |       await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14552 |       await this.waitForPageToBeStable();
+  14553 |     });
+  14554 |   }
+  14555 | 
+  14556 |   /**
+  14557 |    * Reads the grid pager info (`.k-pager-info`, e.g. "1 - 3 of 3 items") and
+  14558 |    * returns the TOTAL item count (the number after "of"). Used to assert the
+  14559 |    * result count narrows on Apply and returns to the unfiltered total on Clear.
+  14560 |    */
+  14561 |   async getGridTotalItemsCount(): Promise<number> {
+  14562 |     // Pager-first: read the on-screen "... of N items" count. If the grid is still
+  14563 |     // loading past the limit, fall back to the TRUE total from the orders API
+  14564 |     // ('Total' field) so a slow grid never fails or blocks the count — page-loading
+  14565 |     // slowness becomes a note, not a failure. Both sources give the same real total.
+  14566 |     const uiCount = await this.readGridPagerCount(this.scaleLoadTimeout(15000));
+  14567 |     if (uiCount !== null) return uiCount;
+  14568 |     if (this.lastOrdersGridApiUrl) {
+  14569 |       const total = await this.getOrdersTotalCountViaApi();
+  14570 |       await allure.attachment(
+  14571 |         "Order count read from API (grid was slow)",
+  14572 |         `The grid on screen did not finish loading in time, so the true order ` +
+  14573 |           `count (${total}) was read from the orders API instead. This is ` +
+  14574 |           `page-loading slowness, not a data problem.`,
+  14575 |         "text/plain"
+  14576 |       );
+  14577 |       return total;
+  14578 |     }
+  14579 |     // No captured API URL to fall back to — surface the original pager failure.
+  14580 |     const pagerText = await this.extractLabelText(
+  14581 |       this.gridpagerinfo,
+  14582 |       "Grid pager info (.k-pager-info)"
+  14583 |     );
+  14584 |     throw new Error(
+  14585 |       `❌ Could not read the total item count — the grid pager never settled ` +
+  14586 |         `(last read: "${pagerText}").`
+  14587 |     );
+  14588 |   }
+  14589 | 
+  14590 |   /**
+  14591 |    * Verifies every visible row's Recipient cell (`td.order-recipient-col`)
+  14592 |    * contains the given recipient fragment — proving the grid was narrowed to
+  14593 |    * only matching recipients after Apply (AIO-37579 result #1).
+  14594 |    * @param recipient - Recipient fragment the filter was applied with.
+  14595 |    */
+  14596 |   async verifyAllGridRowsRecipientContains(recipient: string) {
+  14597 |     await this.verifyFilteredOrdersFieldApiFirstThenUI({
+  14598 |       fieldLabel: "Recipient",
+  14599 |       expectedContains: recipient,
+  14600 |       readApiValue: (r) => String(r.RECIPIENTNAME ?? ""),
+  14601 |       uiVerify: () => this.verifyAllGridRowsRecipientContains_UI(recipient),
+  14602 |     });
+  14603 |   }
+  14604 | 
+  14605 |   /** Original on-screen assertion (used as the UI confirm of the API-first check). */
+  14606 |   private async verifyAllGridRowsRecipientContains_UI(recipient: string) {
+  14607 |     // The grid reloads asynchronously after Apply — let the Kendo overlay clear
+  14608 |     // so we count the filtered rows, not the pre-filter set.
+  14609 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14610 |     await this.waitForPageToBeStable();
+  14611 |     const recipientCells = this.recentorderstablegrid.locator(
+  14612 |       "tbody tr td.order-recipient-col"
+  14613 |     );
+  14614 |     const count = await recipientCells.count();
+  14615 |     expect(
+  14616 |       count,
+  14617 |       `At least one order row should match recipient "${recipient}"`
+  14618 |     ).toBeGreaterThan(0);
+  14619 |     for (let i = 0; i < count; i++) {
+  14620 |       await expect(
+  14621 |         recipientCells.nth(i),
+  14622 |         `Row ${i + 1} recipient cell should contain "${recipient}"`
+  14623 |       ).toContainText(recipient, { ignoreCase: true });
+  14624 |     }
+  14625 |   }
+  14626 | 
+  14627 |   /**
+  14628 |    * Enters a value into the Invoice filter textbox in the Filter sidebar.
+  14629 |    *
+  14630 |    * Precondition pattern (T1689):
+  14631 |    *   1. typeSequentially fires real keystrokes (jsClearAndType bypasses
+  14632 |    *      the jQuery `input`/`change` handler that enables the Apply button).
+  14633 |    *   2. verifyValue confirms the keystrokes actually landed.
+  14634 |    *   3. dispatchChangeEvent + pressTab fire `change`/`blur` so handlers
+  14635 |    *      bound on those events also wake — the downstream
+  14636 |    *      `clickApplyFilterButtonOnAllOrdersPage` then asserts the Apply
+  14637 |    *      button reaches the enabled state within 60 s.
+  14638 |    *
+  14639 |    * @param invoiceNumber - Runtime invoice number to type.
+  14640 |    */
+  14641 |   async enterInvoiceFilterValue(invoiceNumber: string) {
+```

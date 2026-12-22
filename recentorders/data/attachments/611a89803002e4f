@@ -1,0 +1,225 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3353_Recent_Orders_Pagination_Next_And_Previous_Functionality.spec.ts >> Hana_T3353 | HANA-TC-3353 | Recent Orders -> Pagination -> Next and previous - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3353_Recent_Orders_Pagination_Next_And_Previous_Functionality.spec.ts:37:1
+
+# Error details
+
+```
+Error: Grid pager should settle on page 1
+
+Timeout 30000ms exceeded while waiting on the predicate
+```
+
+# Test source
+
+```ts
+  12563 |       )
+  12564 |       .toBeGreaterThan(0);
+  12565 |   }
+  12566 | 
+  12567 |   /**
+  12568 |    * Asserts the first visible row's invoice number differs from the supplied
+  12569 |    * baseline — proof the sort-direction toggle reversed the grid
+  12570 |    * (HANA-TC-3350).
+  12571 |    * @param baselineInvoice - First-row invoice captured before the toggle.
+  12572 |    */
+  12573 |   async verifyFirstRowInvoiceChangedFrom(baselineInvoice: string) {
+  12574 |     const current = await this.getFirstRowInvoiceNumber();
+  12575 |     expect(
+  12576 |       current,
+  12577 |       "The first grid row should change when the sort direction is reversed"
+  12578 |     ).not.toBe(baselineInvoice);
+  12579 |   }
+  12580 | 
+  12581 |   /**
+  12582 |    * Asserts the first visible row's invoice number equals the supplied
+  12583 |    * baseline — proof a second toggle restored the original order
+  12584 |    * (HANA-TC-3350).
+  12585 |    * @param baselineInvoice - First-row invoice captured before any toggle.
+  12586 |    */
+  12587 |   async verifyFirstRowInvoiceRestoredTo(baselineInvoice: string) {
+  12588 |     const current = await this.getFirstRowInvoiceNumber();
+  12589 |     expect(
+  12590 |       current,
+  12591 |       "The first grid row should return to its original value after toggling back"
+  12592 |     ).toBe(baselineInvoice);
+  12593 |   }
+  12594 | 
+  12595 |   /**
+  12596 |    * Reloads the Recent Orders (All Orders) page and waits for the grid to be
+  12597 |    * ready again — the cleanup step that clears any applied view / sort
+  12598 |    * (HANA-TC-3348..3350).
+  12599 |    */
+  12600 |   async reloadAllOrdersPageAndWaitForGrid() {
+  12601 |     await this.page.reload();
+  12602 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (reload)");
+  12603 |     await this.verifyRecentOrdersTableGrid_IsDisplayed();
+  12604 |   }
+  12605 | 
+  12606 |   /**
+  12607 |    * Reads the grid pager's current page number from the highlighted page
+  12608 |    * indicator (`.k-pager-numbers .k-state-selected`). MCP-verified on live.
+  12609 |    */
+  12610 |   async getCurrentGridPageNumber(): Promise<number> {
+  12611 |     await this.waitUntilStableAndVisible(
+  12612 |       this.gridpagerselectedpage,
+  12613 |       "Current grid page indicator"
+  12614 |     );
+  12615 |     const text = (await this.gridpagerselectedpage.innerText()).trim();
+  12616 |     return parseInt(text, 10);
+  12617 |   }
+  12618 | 
+  12619 |   /**
+  12620 |    * Reads the last page number from the "Go to the last page" pager arrow's
+  12621 |    * `data-page` attribute (`a.k-pager-last`) — the dynamic total page count
+  12622 |    * (HANA-TC-3354). MCP-verified on live: e.g. data-page="78".
+  12623 |    */
+  12624 |   async getLastGridPageNumber(): Promise<number> {
+  12625 |     await this.gridpagerlastbutton.waitFor({ state: "attached", timeout: 15000 });
+  12626 |     const dataPage =
+  12627 |       (await this.gridpagerlastbutton.getAttribute("data-page")) ?? "";
+  12628 |     const n = parseInt(dataPage, 10);
+  12629 |     expect(
+  12630 |       Number.isFinite(n) && n > 0,
+  12631 |       `Last-page arrow should expose a numeric data-page (got "${dataPage}")`
+  12632 |     ).toBe(true);
+  12633 |     return n;
+  12634 |   }
+  12635 | 
+  12636 |   /**
+  12637 |    * Returns the grid pager info text (`.k-pager-info`, e.g. "1 - 25 of 1934
+  12638 |    * items") — the before/after signal for page navigation.
+  12639 |    */
+  12640 |   async getGridPagerInfoText(): Promise<string> {
+  12641 |     return (await this.gridpagerinfo.innerText()).trim();
+  12642 |   }
+  12643 | 
+  12644 |   /**
+  12645 |    * Asserts the grid pager has advanced/settled onto the given page number,
+  12646 |    * polling the highlighted indicator because Kendo updates the page span
+  12647 |    * asynchronously after the loading mask clears.
+  12648 |    * @param pageNumber - Expected current page number.
+  12649 |    */
+  12650 |   async verifyCurrentGridPageIs(pageNumber: number) {
+  12651 |     await expect
+  12652 |       .poll(
+  12653 |         async () => {
+  12654 |           const t = (await this.gridpagerselectedpage.innerText()).trim();
+  12655 |           return parseInt(t, 10);
+  12656 |         },
+  12657 |         {
+  12658 |           message: `Grid pager should settle on page ${pageNumber}`,
+  12659 |           timeout: 30000,
+  12660 |           intervals: [500, 1000, 2000],
+  12661 |         }
+  12662 |       )
+> 12663 |       .toBe(pageNumber);
+        |        ^ Error: Grid pager should settle on page 1
+  12664 |   }
+  12665 | 
+  12666 |   /**
+  12667 |    * Clicks the pager "next page" arrow (`a.k-pager-nav` with the arrow-e icon)
+  12668 |    * and waits for the grid to reload (HANA-TC-3351 / 3353).
+  12669 |    */
+  12670 |   async clickNextPageOnAllOrdersGrid() {
+  12671 |     await this.waitUntilStableAndVisible(
+  12672 |       this.gridpagernextbutton,
+  12673 |       "Grid pager next-page arrow"
+  12674 |     );
+  12675 |     await this.clickElement(
+  12676 |       this.page,
+  12677 |       this.gridpagernextbutton,
+  12678 |       "Grid pager next-page arrow"
+  12679 |     );
+  12680 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (next page)");
+  12681 |     await this.waitForPageToBeStable();
+  12682 |   }
+  12683 | 
+  12684 |   /**
+  12685 |    * Clicks the pager "previous page" arrow (`a.k-pager-nav` with the arrow-w
+  12686 |    * icon) and waits for the grid to reload (HANA-TC-3353).
+  12687 |    */
+  12688 |   async clickPreviousPageOnAllOrdersGrid() {
+  12689 |     await this.waitUntilStableAndVisible(
+  12690 |       this.gridpagerprevbutton,
+  12691 |       "Grid pager previous-page arrow"
+  12692 |     );
+  12693 |     await this.clickElement(
+  12694 |       this.page,
+  12695 |       this.gridpagerprevbutton,
+  12696 |       "Grid pager previous-page arrow"
+  12697 |     );
+  12698 |     await this.waitForKendoLoadingMaskToClear(
+  12699 |       "Recent Orders grid (previous page)"
+  12700 |     );
+  12701 |     await this.waitForPageToBeStable();
+  12702 |   }
+  12703 | 
+  12704 |   /**
+  12705 |    * Clicks the pager "first page" arrow (`a.k-pager-first`) and waits for the
+  12706 |    * grid to reload (HANA-TC-3354).
+  12707 |    */
+  12708 |   async clickFirstPageOnAllOrdersGrid() {
+  12709 |     await this.waitUntilStableAndVisible(
+  12710 |       this.gridpagerfirstbutton,
+  12711 |       "Grid pager first-page arrow"
+  12712 |     );
+  12713 |     await this.clickElement(
+  12714 |       this.page,
+  12715 |       this.gridpagerfirstbutton,
+  12716 |       "Grid pager first-page arrow"
+  12717 |     );
+  12718 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (first page)");
+  12719 |     await this.waitForPageToBeStable();
+  12720 |   }
+  12721 | 
+  12722 |   /**
+  12723 |    * Clicks the pager "last page" arrow (`a.k-pager-last`) and waits for the
+  12724 |    * grid to reload (HANA-TC-3354).
+  12725 |    */
+  12726 |   async clickLastPageOnAllOrdersGrid() {
+  12727 |     await this.waitUntilStableAndVisible(
+  12728 |       this.gridpagerlastbutton,
+  12729 |       "Grid pager last-page arrow"
+  12730 |     );
+  12731 |     await this.clickElement(
+  12732 |       this.page,
+  12733 |       this.gridpagerlastbutton,
+  12734 |       "Grid pager last-page arrow"
+  12735 |     );
+  12736 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (last page)");
+  12737 |     await this.waitForPageToBeStable();
+  12738 |   }
+  12739 | 
+  12740 |   /**
+  12741 |    * Asserts the pager info (`.k-pager-info`) matches the given regular
+  12742 |    * expression — used to prove page navigation / page-size changes updated the
+  12743 |    * "start - end of N items" range (HANA-TC-3351 / 3352 / 3353).
+  12744 |    * @param pattern - Regex the pager info must match (e.g. /^26 - 50 of/).
+  12745 |    * @param description - Human-readable label for the assertion message.
+  12746 |    */
+  12747 |   async verifyGridPagerInfoMatches(pattern: RegExp, description: string) {
+  12748 |     await expect
+  12749 |       .poll(async () => (await this.gridpagerinfo.innerText()).trim(), {
+  12750 |         message: `Grid pager info should match ${description}`,
+  12751 |         timeout: 30000,
+  12752 |         intervals: [500, 1000, 2000],
+  12753 |       })
+  12754 |       .toMatch(pattern);
+  12755 |   }
+  12756 | 
+  12757 |   /**
+  12758 |    * Verifies the grid page-size dropdown lists exactly the expected options.
+  12759 |    * The visible Kendo widget is backed by a hidden native `<select>` whose
+  12760 |    * option labels are read directly (HANA-TC-3352). MCP-verified on live:
+  12761 |    * 25, 50, 100, 150, 200, 250.
+  12762 |    * @param expectedOptions - Ordered page-size labels from testData.
+  12763 |    */
+```

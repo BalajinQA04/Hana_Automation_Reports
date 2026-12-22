@@ -1,0 +1,225 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3321_Recent_Orders_Filter_Recipient_City_State_Zip_Functionality.spec.ts >> Hana_T3321 | HANA-TC-3321 | Recent Orders -> Filter -> Recipient City State Zip - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3321_Recent_Orders_Filter_Recipient_City_State_Zip_Functionality.spec.ts:53:1
+
+# Error details
+
+```
+Error: ❌ Unable to access 'Recent Orders table grid'.
+Possible reasons: element not found, not visible, or selector is incorrect.
+Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+```
+
+# Test source
+
+```ts
+  1555 |       throw new Error(message);
+  1556 |     }
+  1557 |   }
+  1558 | 
+  1559 |   /**
+  1560 |    * Switch to a tab by its index position in the context.
+  1561 |    * Index 0 = parent tab, 1 = first child tab, etc.
+  1562 |    * @author Balaji N
+  1563 |    */
+  1564 |   async switchToTabByIndex(index: number): Promise<Page> {
+  1565 |     const pages = this.context.pages();
+  1566 |     if (index < 0 || index >= pages.length) {
+  1567 |       throw new Error(
+  1568 |         `❌ Invalid tab index: ${index}. Currently open tabs: ${pages.length}`,
+  1569 |       );
+  1570 |     }
+  1571 |     const targetPage = pages[index];
+  1572 |     await targetPage.bringToFront();
+  1573 |     console.log(
+  1574 |       `✅ Switched to tab [${index}] with title: ${await targetPage.title()}`,
+  1575 |     );
+  1576 |     return targetPage;
+  1577 |   }
+  1578 | 
+  1579 |   /**
+  1580 |    * Waits for a new tab to open and switches to it by index.
+  1581 |    * Returns the new Page instance.
+  1582 |    */
+  1583 |   async waitAndSwitchToNewTab(action: () => Promise<void>): Promise<Page> {
+  1584 |     await Promise.all([
+  1585 |       this.context.waitForEvent("page"),
+  1586 |       action(), // example: () => this.page.click("a[target='_blank']")
+  1587 |     ]);
+  1588 |     const newPage = await this.switchToTabByIndex(
+  1589 |       this.context.pages().length - 1,
+  1590 |     );
+  1591 |     await newPage.waitForLoadState("domcontentloaded");
+  1592 |     return newPage;
+  1593 |   }
+  1594 | 
+  1595 |   async waitAndSwitchToNewTabEvent(
+  1596 |     clickAction: () => Promise<void>,
+  1597 |     timeout: number = 15000,
+  1598 |   ): Promise<Page> {
+  1599 |     const [newPage] = await Promise.all([
+  1600 |       this.page.context().waitForEvent("page", { timeout }),
+  1601 |       clickAction(),
+  1602 |     ]);
+  1603 | 
+  1604 |     await newPage.waitForLoadState("domcontentloaded");
+  1605 |     // await newPage.waitForLoadState("networkidle").catch(() => {});
+  1606 |     await newPage.bringToFront();
+  1607 | 
+  1608 |     return newPage;
+  1609 |   }
+  1610 | 
+  1611 |   /**
+  1612 |    * Highlight and hover over an element.
+  1613 |    * @author Balaji N
+  1614 |    * @param page Playwright Page
+  1615 |    * @param element Locator for the element
+  1616 |    * @param fieldName Name of the field (for logs/reports)
+  1617 |    */
+  1618 |   async hoverOnElement(element: Locator, fieldName: string): Promise<void> {
+  1619 |     try {
+  1620 |       // ✅ Wait until element is visible
+  1621 |       await element.waitFor({ state: "visible" });
+  1622 | 
+  1623 |       // ✅ Highlight element with red border
+  1624 |       await this.highlight(element);
+  1625 | 
+  1626 |       // ✅ Perform hover
+  1627 |       await element.hover();
+  1628 | 
+  1629 |       //console.log(`✅ Hovered on '${fieldName}' successfully`);
+  1630 |     } catch (error: any) {
+  1631 |       throw new Error(
+  1632 |         `❌ Failed to hover on '${fieldName}'. Reason: ${humanizeError(error)}`,
+  1633 |       );
+  1634 |     }
+  1635 |   }
+  1636 | 
+  1637 |   /**
+  1638 |    * Check element is visible.
+  1639 |    * @author Balaji N
+  1640 |    * @param locator Playwright Locator
+  1641 |    * @param fieldName Logical name of the field (for logs/reports)
+  1642 |    * @returns Locator for reuse
+  1643 |    */
+  1644 |   async validateElementVisible(
+  1645 |     locator: Locator,
+  1646 |     fieldName: string,
+  1647 |   ): Promise<Locator> {
+  1648 |     try {
+  1649 |       await locator.waitFor({ state: "visible" });
+  1650 |       return locator;
+  1651 |     } catch (error: any) {
+  1652 |       const readableMessage = `❌ Unable to access '${fieldName}'.\nPossible reasons: element not found, not visible, or selector is incorrect.\nDetails: ${humanizeError(error)}`;
+  1653 |       console.error(readableMessage);
+  1654 |       await this.attachHardFailureEvidence(fieldName, locator);
+> 1655 |       throw new Error(readableMessage);
+       |             ^ Error: ❌ Unable to access 'Recent Orders table grid'.
+  1656 |     }
+  1657 |   }
+  1658 | 
+  1659 |   async isElementVisible(
+  1660 |     locator: Locator,
+  1661 |     fieldName: string,
+  1662 |   ): Promise<boolean> {
+  1663 |     try {
+  1664 |       const visible = await locator.isVisible();
+  1665 |       console.log(
+  1666 |         `✅ '${fieldName}' is ${visible ? "visible" : "not visible"}`,
+  1667 |       );
+  1668 |       return visible;
+  1669 |     } catch (error: any) {
+  1670 |       const readableMessage = `❌ Unable to access '${fieldName}'. Possible reasons: element not found, not visible, or selector is incorrect.\nDetails: ${humanizeError(error)}`;
+  1671 |       console.error(readableMessage);
+  1672 |       return false;
+  1673 |     }
+  1674 |   }
+  1675 | 
+  1676 |   /**
+  1677 |    * Get an input textbox field locator and log its current value.
+  1678 |    * @author Balaji N
+  1679 |    * @param locator Locator for input textbox
+  1680 |    * @param fieldName Field name (for logs/reports)
+  1681 |    * @returns Locator for reuse
+  1682 |    */
+  1683 |   async getLabelTextElement(
+  1684 |     locator: Locator,
+  1685 |     fieldName: string,
+  1686 |   ): Promise<Locator> {
+  1687 |     try {
+  1688 |       // await this.highlight(locator);
+  1689 |       return locator;
+  1690 |     } catch (error: any) {
+  1691 |       throw new Error(
+  1692 |         `❌ Could not locate '${fieldName}' label. Reason: ${humanizeError(error)}`,
+  1693 |       );
+  1694 |     }
+  1695 |   }
+  1696 | 
+  1697 |   /**
+  1698 |    * Get an input textbox field locator and log its current value.
+  1699 |    * @author Balaji N
+  1700 |    * @param locator Locator for input textbox
+  1701 |    * @param fieldName Field name (for logs/reports)
+  1702 |    * @returns Locator for reuse
+  1703 |    */
+  1704 |   async getInputTextboxValue(
+  1705 |     locator: Locator,
+  1706 |     fieldName = "input",
+  1707 |     required = false,
+  1708 |   ) {
+  1709 |     try {
+  1710 |       await locator.waitFor({ state: "visible" });
+  1711 |       // `required` reads (e.g. money amounts that feed a grand-total compare) are
+  1712 |       // computed ASYNCHRONOUSLY on this app — the field is briefly empty while the
+  1713 |       // recalc is in flight. Wait until it is actually populated before reading,
+  1714 |       // so a transient empty settles rather than being read as $0.00. A field that
+  1715 |       // never populates falls through to the clear "Field Read Failed" throw.
+  1716 |       if (required) {
+  1717 |         await expect
+  1718 |           .poll(async () => ((await locator.inputValue()) ?? "").trim(), {
+  1719 |             message: `${fieldName} should be populated on the page`,
+  1720 |             timeout: 15000,
+  1721 |           })
+  1722 |           .not.toBe("");
+  1723 |       }
+  1724 |       // await this.highlight(locator);
+  1725 |       const value = await locator.inputValue();
+  1726 |       // console.log(`Read value from '${fieldName}': '${value}'.`);
+  1727 |       return value;
+  1728 |     } catch (err: any) {
+  1729 |       // `required` callers (e.g. money reads that feed a grand-total compare)
+  1730 |       // throw a CLEAR message instead of silently returning "" — which would
+  1731 |       // otherwise surface downstream as an opaque empty-value/number mismatch.
+  1732 |       if (required) {
+  1733 |         throw new Error(
+  1734 |           `❌ Field Read Failed\n` +
+  1735 |             `Field Name : ${fieldName}\n` +
+  1736 |             `Expected   : a readable value on the page\n` +
+  1737 |             `Actual     : EMPTY (the field was not shown or could not be read)\n` +
+  1738 |             `Reason     : ${humanizeError(err)}`,
+  1739 |         );
+  1740 |       }
+  1741 |       const message = `Unable to read input value from '${fieldName}'. Details: ${humanizeError(err)}`;
+  1742 |       console.error(message);
+  1743 |       return "";
+  1744 |     }
+  1745 |   }
+  1746 | 
+  1747 |   /**
+  1748 |    * Extracts inner text from a given locator with auto-waiting.
+  1749 |    * Provides user-friendly error handling and logging.
+  1750 |    * @author Balaji N
+  1751 |    * @param locator Playwright locator for the element
+  1752 |    * @param fieldName Logical name of the element (for logs/reports)
+  1753 |    * @returns Extracted inner text as string
+  1754 |    */
+  1755 |   async extractLabelText(
+```

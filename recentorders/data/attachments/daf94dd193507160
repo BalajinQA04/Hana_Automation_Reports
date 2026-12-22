@@ -1,0 +1,229 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T1685.spec.ts >> All Orders View-> Today Non Deliveries View
+- Location: tests\recentOrdersTestcases\Hana_T1685.spec.ts:60:1
+
+# Error details
+
+```
+Error: ❌ Unable to open order '2061031127' from Pending Deliveries.
+Possible reasons: the order isn't listed yet, the grid hasn't finished loading, or the selector changed.
+Action tip: verify the order exists in the grid and try waiting for the grid to load before clicking.
+Details: locator.waitFor: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('//div[@id=\'kendoUndispatchOrders\']//td[2]//span[text()=\'2061031127\']/following::td[1]') to be visible
+
+```
+
+# Test source
+
+```ts
+  495 |         .split("/")
+  496 |         .map((part, i) => (i < 2 ? String(parseInt(part, 10)) : part))
+  497 |         .join("/");
+  498 |     const expected = stripZeros(expectedDate);
+  499 |     const actual = stripZeros(
+  500 |       await this.dispatchdeliverydatepicker.inputValue()
+  501 |     );
+  502 |     expect(
+  503 |       actual,
+  504 |       `Delivery Date field should show '${expected}' but showed '${actual}'.`
+  505 |     ).toBe(expected);
+  506 |   }
+  507 | 
+  508 |   /**
+  509 |    * Selects Shop On Quick Dispatch Popup on the page.
+  510 |    * @param shopName - Name value used for this action.
+  511 |    */
+  512 |   async selectShopOnQuickDispatchPopup(shopName: string): Promise<void> {
+  513 |     await this.selectDropdownByText(
+  514 |       this.shopdropdownonquickdispatch,
+  515 |       shopName,
+  516 |       "Shop dropdown on Quick Dispatch Popup"
+  517 |     );
+  518 |   }
+  519 | 
+  520 |   /**
+  521 |    * Verifies Selected Shop On Quick Dispatch Popup on the page.
+  522 |    * @param expectedshopname - Name value used for this action.
+  523 |    */
+  524 |   async verifySelectedShopOnQuickDispatchPopup(
+  525 |     expectedshopname: string
+  526 |   ): Promise<void> {
+  527 |     try {
+  528 |       await this.verifyDropdownValue(
+  529 |         this.shopdropdownonquickdispatch,
+  530 |         expectedshopname,
+  531 |         "Shop dropdown on Quick Dispatch Popup"
+  532 |       );
+  533 |     } catch (error) {
+  534 |       throw new Error(
+  535 |         `❌ Failed to get selected shop name on Quick Dispatch Popup. Reason: ${error}`
+  536 |       );
+  537 |     }
+  538 |   }
+  539 | 
+  540 |   /**
+  541 |    * Selects Driver On Quick Dispatch Popup on the page.
+  542 |    * @param driverName - Name value used for this action.
+  543 |    */
+  544 |   async selectDriverOnQuickDispatchPopup(driverName: string): Promise<void> {
+  545 |     await this.selectDropdownByText(
+  546 |       this.driverdropdownonquickdispatch,
+  547 |       driverName,
+  548 |       "Driver dropdown on Quick Dispatch Popup"
+  549 |     );
+  550 |   }
+  551 | 
+  552 |   /**
+  553 |    * Verifies Selected Driver On Quick Dispatch Popup on the page.
+  554 |    * @param expectedDriverName - Name value used for this action.
+  555 |    */
+  556 |   async verifySelectedDriverOnQuickDispatchPopup(
+  557 |     expectedDriverName: string
+  558 |   ): Promise<void> {
+  559 |     try {
+  560 |       await this.verifyDropdownValue(
+  561 |         this.driverdropdownonquickdispatch,
+  562 |         expectedDriverName,
+  563 |         "Driver dropdown on Quick Dispatch Popup"
+  564 |       );
+  565 |     } catch (error) {
+  566 |       throw new Error(
+  567 |         `❌ Failed to get selected driver name on Quick Dispatch Popup. Reason: ${error}`
+  568 |       );
+  569 |     }
+  570 |   }
+  571 | 
+  572 |   /**
+  573 |    * Clicks On Order Number In Pending Deliveries on the page.
+  574 |    * @param orderNumber - Input value used by this operation.
+  575 |    */
+  576 |   async clickOnOrderNumberInPendingDeliveries(
+  577 |     orderNumber: string
+  578 |   ): Promise<void> {
+  579 |     const fieldName = `Order Number '${orderNumber}' in Pending Deliveries on Quick Dispatch Popup`;
+  580 |     try {
+  581 |       const orderNumberLocator = this.page.locator(
+  582 |         `//div[@id='kendoUndispatchOrders']//td[2]//span[text()='${orderNumber}']/following::td[1]`
+  583 |       );
+  584 | 
+  585 |       // Ensure the target cell is visible before clicking to avoid flaky failures
+  586 |       await orderNumberLocator.waitFor({ state: "visible", timeout: 8000 });
+  587 |       await this.clickElement(this.page, orderNumberLocator, fieldName);
+  588 |     } catch (error: any) {
+  589 |       const details = error?.message || String(error);
+  590 |       const friendly = `❌ Unable to open order '${orderNumber}' from Pending Deliveries.
+  591 | Possible reasons: the order isn't listed yet, the grid hasn't finished loading, or the selector changed.
+  592 | Action tip: verify the order exists in the grid and try waiting for the grid to load before clicking.
+  593 | Details: ${details}`;
+  594 |       console.error(friendly);
+> 595 |       throw new Error(friendly);
+      |             ^ Error: ❌ Unable to open order '2061031127' from Pending Deliveries.
+  596 |     }
+  597 |   }
+  598 | 
+  599 |   /**
+  600 |    * Performs Enter Order Number In Scan Order Textbox on the page.
+  601 |    * @param orderNumber - Input value used by this operation.
+  602 |    */
+  603 |   async enterOrderNumberInScanOrderTextbox(orderNumber: string): Promise<void> {
+  604 |     await this.typeSequentially(
+  605 |       this.scanordertextbox,
+  606 |       orderNumber,
+  607 |       "Scan Order Textbox on Quick Dispatch Popup"
+  608 |     );
+  609 |     await this.page.waitForTimeout(1000);
+  610 |     await this.scanordertextbox.press("Enter");
+  611 |   }
+  612 | 
+  613 |   /**
+  614 |    * Verifies Current Dispatch Table Grid Displayed on the page.
+  615 |    */
+  616 |   async verifyCurrentDispatchTableGridDisplayed(): Promise<void> {
+  617 |     const fieldName = "Current Dispatch Table Grid on Quick Dispatch Popup";
+  618 |     try {
+  619 |       // await this.currentdispatchtablegrid.waitFor({
+  620 |       //   state: "visible",
+  621 |       //   timeout: 10000,
+  622 |       // });
+  623 |       await this.verifyVisibility(this.currentdispatchtablegrid, fieldName);
+  624 |     } catch (error: any) {
+  625 |       const details = error?.message || String(error);
+  626 |       throw new Error(
+  627 |         `❌ ${fieldName} was not displayed within 10 seconds. ` +
+  628 |           `Possible reasons: popup not fully loaded, grid has no data, or locator changed. ` +
+  629 |           `Details: ${details}`
+  630 |       );
+  631 |     }
+  632 |   }
+  633 | 
+  634 |   /**
+  635 |    * Verifies Invoice Number In Current Dispatch Table Grid on the page.
+  636 |    * @param expectedInvoiceNumber - Input value used by this operation.
+  637 |    */
+  638 |   async verifyInvoiceNumberInCurrentDispatchTableGrid(
+  639 |     expectedInvoiceNumber: string
+  640 |   ): Promise<void> {
+  641 |     await this.verifyText(
+  642 |       this.currentdispatchtablegridinvoicenumberrow1,
+  643 |       expectedInvoiceNumber,
+  644 |       "Invoice Number in Current Dispatch Table Grid"
+  645 |     );
+  646 |   }
+  647 | 
+  648 |   /**
+  649 |    * Verifies Name Address In Current Dispatch Table Grid on the page.
+  650 |    * @param expectedNameAddress - Name value used for this action.
+  651 |    */
+  652 |   async verifyNameAddressInCurrentDispatchTableGrid(
+  653 |     expectedNameAddress: string
+  654 |   ): Promise<void> {
+  655 |     await this.verifyText(
+  656 |       this.currentdispatchtablegridnameaddressrow1,
+  657 |       expectedNameAddress,
+  658 |       "Name and Address in Current Dispatch Table Grid"
+  659 |     );
+  660 |   }
+  661 | 
+  662 |   /**
+  663 |    * Verifies City In Current Dispatch Table Grid on the page.
+  664 |    * @param expectedCity - Input value used by this operation.
+  665 |    */
+  666 |   async verifyCityInCurrentDispatchTableGrid(
+  667 |     expectedCity: string
+  668 |   ): Promise<void> {
+  669 |     await this.verifyText(
+  670 |       this.currentdispatchtablegridcityrow1,
+  671 |       expectedCity,
+  672 |       "City in Current Dispatch Table Grid"
+  673 |     );
+  674 |   }
+  675 | 
+  676 |   /**
+  677 |    * Verifies State In Current Dispatch Table Grid on the page.
+  678 |    * @param expectedState - Input value used by this operation.
+  679 |    */
+  680 |   async verifyStateInCurrentDispatchTableGrid(
+  681 |     expectedState: string
+  682 |   ): Promise<void> {
+  683 |     await this.verifyText(
+  684 |       this.currentdispatchtablegridstaterow1,
+  685 |       expectedState,
+  686 |       "State in Current Dispatch Table Grid"
+  687 |     );
+  688 |   }
+  689 | 
+  690 |   /**
+  691 |    * Verifies Zip Code In Current Dispatch Table Grid on the page.
+  692 |    * @param expectedZipCode - Input value used by this operation.
+  693 |    */
+  694 |   async verifyZipCodeInCurrentDispatchTableGrid(
+  695 |     expectedZipCode: string
+```

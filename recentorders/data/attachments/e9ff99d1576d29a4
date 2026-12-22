@@ -1,0 +1,225 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3382_Recent_Orders_Bulk_Action_Execution_And_Selection_Guard_Functionality.spec.ts >> Hana_T3382 | HANA-TC-3382 | Recent Orders -> Bulk -> Bulk action execution and selection guard - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3382_Recent_Orders_Bulk_Action_Execution_And_Selection_Guard_Functionality.spec.ts:66:1
+
+# Error details
+
+```
+Error: Confirm Delivery bulk button should be disabled
+
+Timeout 15000ms exceeded while waiting on the predicate
+```
+
+# Test source
+
+```ts
+  5510 |       this.selectallgridcheckbox,
+  5511 |       "Grid header select-all checkbox"
+  5512 |     );
+  5513 |     await this.clickElement(
+  5514 |       this.page,
+  5515 |       this.selectallgridcheckbox,
+  5516 |       "Grid header select-all checkbox"
+  5517 |     );
+  5518 |   }
+  5519 | 
+  5520 |   /** Returns how many per-row grid checkboxes are currently checked. */
+  5521 |   private async countCheckedGridRowCheckboxes(): Promise<number> {
+  5522 |     return await this.gridrowcheckboxes.evaluateAll(
+  5523 |       (els) => els.filter((e) => (e as HTMLInputElement).checked).length
+  5524 |     );
+  5525 |   }
+  5526 | 
+  5527 |   /**
+  5528 |    * Asserts every per-row checkbox on the current grid page is checked
+  5529 |    * (select-all selected all rows) — HANA-TC-3380.
+  5530 |    */
+  5531 |   async verifyAllGridRowCheckboxesChecked(): Promise<void> {
+  5532 |     const total = await this.gridrowcheckboxes.count();
+  5533 |     expect(total, "The grid should render at least one row checkbox").toBeGreaterThan(
+  5534 |       0
+  5535 |     );
+  5536 |     await expect
+  5537 |       .poll(async () => await this.countCheckedGridRowCheckboxes(), {
+  5538 |         message: "All row checkboxes should become checked after select-all",
+  5539 |         timeout: 15000,
+  5540 |         intervals: [300, 700, 1500],
+  5541 |       })
+  5542 |       .toBe(total);
+  5543 |   }
+  5544 | 
+  5545 |   /**
+  5546 |    * Asserts no per-row checkbox on the current grid page is checked
+  5547 |    * (all rows deselected) — HANA-TC-3380.
+  5548 |    */
+  5549 |   async verifyNoGridRowCheckboxesChecked(): Promise<void> {
+  5550 |     await expect
+  5551 |       .poll(async () => await this.countCheckedGridRowCheckboxes(), {
+  5552 |         message: "No row checkbox should remain checked after deselect",
+  5553 |         timeout: 15000,
+  5554 |         intervals: [300, 700, 1500],
+  5555 |       })
+  5556 |       .toBe(0);
+  5557 |   }
+  5558 | 
+  5559 |   /**
+  5560 |    * Checks an individual grid row checkbox by its zero-based position
+  5561 |    * (HANA-TC-3380 / 3381).
+  5562 |    * @param index - Zero-based row index.
+  5563 |    */
+  5564 |   async selectGridRowCheckboxByIndex(index: number): Promise<void> {
+  5565 |     const cb = this.gridrowcheckboxes.nth(index);
+  5566 |     await this.waitUntilStableAndVisible(cb, `Grid row checkbox #${index + 1}`);
+  5567 |     await this.clickElement(this.page, cb, `Grid row checkbox #${index + 1}`);
+  5568 |   }
+  5569 | 
+  5570 |   /**
+  5571 |    * Asserts the number of currently-checked per-row grid checkboxes equals
+  5572 |    * `expected` — proof individual rows select independently (HANA-TC-3380).
+  5573 |    * @param expected - Expected checked count.
+  5574 |    */
+  5575 |   async verifyGridRowCheckboxCheckedCount(expected: number): Promise<void> {
+  5576 |     await expect
+  5577 |       .poll(async () => await this.countCheckedGridRowCheckboxes(), {
+  5578 |         message: `Exactly ${expected} row checkbox(es) should be checked`,
+  5579 |         timeout: 15000,
+  5580 |         intervals: [300, 700, 1500],
+  5581 |       })
+  5582 |       .toBe(expected);
+  5583 |   }
+  5584 | 
+  5585 |   /**
+  5586 |    * Asserts the contextual Confirm Delivery bulk-action button
+  5587 |    * (`#deliveryConfiurationNew`) enabled state. In the Pending Deliveries view it
+  5588 |    * is present-but-disabled until a pending-delivery order is selected, then it
+  5589 |    * enables — proof the bulk action is offered only for an applicable selection.
+  5590 |    * MCP-verified live 2026-07-29 (HANA-TC-3381).
+  5591 |    * @param shouldBeEnabled - true = expect enabled, false = expect disabled.
+  5592 |    */
+  5593 |   async verifyConfirmDeliveryBulkActionEnabled(
+  5594 |     shouldBeEnabled: boolean
+  5595 |   ): Promise<void> {
+  5596 |     await expect
+  5597 |       .poll(
+  5598 |         async () =>
+  5599 |           await this.confirmdeliverybulkbutton.evaluate(
+  5600 |             (b) => !(b as HTMLButtonElement).disabled
+  5601 |           ),
+  5602 |         {
+  5603 |           message: `Confirm Delivery bulk button should be ${
+  5604 |             shouldBeEnabled ? "enabled" : "disabled"
+  5605 |           }`,
+  5606 |           timeout: 15000,
+  5607 |           intervals: [300, 700, 1500],
+  5608 |         }
+  5609 |       )
+> 5610 |       .toBe(shouldBeEnabled);
+       |        ^ Error: Confirm Delivery bulk button should be disabled
+  5611 |   }
+  5612 | 
+  5613 |   /**
+  5614 |    * Asserts a non-applicable bulk action is NOT offered for the current
+  5615 |    * selection: the Pending-Confirmations Confirm button
+  5616 |    * (`#deliveryConfiurationForOutDeliveryNew`) stays disabled while a
+  5617 |    * Pending-Deliveries order is selected — proof the grid offers only the
+  5618 |    * bulk actions applicable to the selected order type/state (HANA-TC-3381).
+  5619 |    */
+  5620 |   async verifyNonApplicableBulkActionNotOffered(): Promise<void> {
+  5621 |     await expect
+  5622 |       .poll(
+  5623 |         async () =>
+  5624 |           await this.confirmdeliveryoutbulkbutton.evaluate(
+  5625 |             (b) => !!(b as HTMLButtonElement).disabled
+  5626 |           ),
+  5627 |         {
+  5628 |           message:
+  5629 |             "The non-applicable (Pending-Confirmations) bulk action should stay disabled for a Pending-Deliveries selection",
+  5630 |           timeout: 15000,
+  5631 |           intervals: [300, 700, 1500],
+  5632 |         }
+  5633 |       )
+  5634 |       .toBe(true);
+  5635 |   }
+  5636 | 
+  5637 |   /**
+  5638 |    * Verifies the contextual Confirm Delivery bulk button is visible and carries
+  5639 |    * the expected label — proof the bulk action offered matches the selected
+  5640 |    * (delivery) order type (HANA-TC-3381).
+  5641 |    * @param label - Expected button label (testData, "Confirm Delivery").
+  5642 |    */
+  5643 |   async verifyConfirmDeliveryBulkButtonLabel(label: string): Promise<void> {
+  5644 |     await this.verifyVisibility(
+  5645 |       this.confirmdeliverybulkbutton,
+  5646 |       "Confirm Delivery bulk-action button"
+  5647 |     );
+  5648 |     await expect(
+  5649 |       this.confirmdeliverybulkbutton,
+  5650 |       `Confirm Delivery bulk button should read "${label}"`
+  5651 |     ).toContainText(label, { ignoreCase: true });
+  5652 |   }
+  5653 | 
+  5654 |   /**
+  5655 |    * Asserts the bulk "Assign Designer" button enabled state. The button
+  5656 |    * (`#btnAwaitingDeliveryOptionBtns button.awaitingorders`) enables only in the
+  5657 |    * Pending Orders / Awaiting view when >=1 row is checked AND a specific
+  5658 |    * (non-"All") shop is selected — it stays disabled in the Pending Deliveries
+  5659 |    * view. MCP-verified live 2026-07-30 (HANA-TC-3398).
+  5660 |    * @param shouldBeEnabled - true = expect enabled, false = expect disabled.
+  5661 |    */
+  5662 |   async verifyAssignDesignerBulkButtonEnabled(
+  5663 |     shouldBeEnabled: boolean
+  5664 |   ): Promise<void> {
+  5665 |     await this.verifyVisibility(
+  5666 |       this.assigndesignerbulkbutton,
+  5667 |       "Assign Designer bulk-action button"
+  5668 |     );
+  5669 |     await expect
+  5670 |       .poll(
+  5671 |         async () =>
+  5672 |           await this.assigndesignerbulkbutton.evaluate(
+  5673 |             (b) => !(b as HTMLButtonElement).disabled
+  5674 |           ),
+  5675 |         {
+  5676 |           message: `Assign Designer bulk button should be ${
+  5677 |             shouldBeEnabled ? "enabled" : "disabled"
+  5678 |           }`,
+  5679 |           timeout: 15000,
+  5680 |           intervals: [300, 700, 1500],
+  5681 |         }
+  5682 |       )
+  5683 |       .toBe(shouldBeEnabled);
+  5684 |   }
+  5685 | 
+  5686 |   /**
+  5687 |    * Clicks the bulk "Assign Designer" button, which opens the shared Fulfillment
+  5688 |    * Details popup (`#tranfar-order`) for the selected order — where a designer is
+  5689 |    * chosen and Submitted via the existing fulfillment helpers. MCP-verified live
+  5690 |    * 2026-07-30 (HANA-TC-3398).
+  5691 |    */
+  5692 |   async clickAssignDesignerBulkButton(): Promise<void> {
+  5693 |     await this.waitUntilStableAndVisible(
+  5694 |       this.assigndesignerbulkbutton,
+  5695 |       "Assign Designer bulk-action button"
+  5696 |     );
+  5697 |     await this.clickElement(
+  5698 |       this.page,
+  5699 |       this.assigndesignerbulkbutton,
+  5700 |       "Assign Designer bulk-action button"
+  5701 |     );
+  5702 |   }
+  5703 | 
+  5704 |   /**
+  5705 |    * Filters the All Orders grid to a single Delivery Type via the Filters panel
+  5706 |    * (open panel → select type → verify chip → Apply → wait for grid). Reuses the
+  5707 |    * proven Delivery Type filter helpers (HANA-TC-3379).
+  5708 |    * @param deliveryType - "Delivery" | "Pick Up" | "Wire In" | "Wire Out".
+  5709 |    */
+  5710 |   async filterGridByDeliveryType(deliveryType: string): Promise<void> {
+```

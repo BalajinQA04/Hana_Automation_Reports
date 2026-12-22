@@ -1,0 +1,223 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3317_Recent_Orders_Filter_Customer_Address_Functionality.spec.ts >> Hana_T3317 | HANA-TC-3317 | Recent Orders -> Filter -> Customer Address - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3317_Recent_Orders_Filter_Customer_Address_Functionality.spec.ts:40:1
+
+# Error details
+
+```
+Error: The Customer filter result could not be confirmed. In the orders data 0 of 50 orders had Customer containing "Blvd", and the grid on screen did not confirm it either (waited 15 seconds). Expected every row to match. This looks like a real application problem, not a slow page.
+```
+
+# Test source
+
+```ts
+  2328 |           problems.map((p) => `  • ${p}`).join("\n")
+  2329 |       );
+  2330 |     }
+  2331 | 
+  2332 |     await allure.attachment(
+  2333 |       `Dispatched order ${invoice} verified via the orders data (API-level)`,
+  2334 |       `All ${25} order-detail fields (status, driver, recipient, customer, occasion, ` +
+  2335 |         `location, card message, item, fees, totals, paid/balance, MOP) match the ` +
+  2336 |         `expected values in the GetOrdersNew_V3 feed. Grand total ` +
+  2337 |         `"${money(record.TOTALAMOUNT)}", driver "${text(record.DriverName)}", ` +
+  2338 |         `route "${text(record.ROUTECONTROLNUM)}".`,
+  2339 |       "text/plain"
+  2340 |     );
+  2341 |   }
+  2342 | 
+  2343 |   /**
+  2344 |    * Verifies a FILTERED grid result API-first: confirms in the orders API that
+  2345 |    * every returned order's field (e.g. Customer) contains the filter value, then
+  2346 |    * confirms on screen. Same three outcomes as {@link verifyOrderFieldApiFirstThenUI}
+  2347 |    * — a correct-in-API but slow grid is reported as slowness (not a failure); a
+  2348 |    * mismatch at BOTH levels is flagged as an application bug.
+  2349 |    * @param opts.fieldLabel       Plain field name (e.g. "Customer").
+  2350 |    * @param opts.expectedContains The filter value every row should contain.
+  2351 |    * @param opts.readApiValue     Reads that field from an API record.
+  2352 |    * @param opts.uiVerify         The existing on-screen assertion for the filtered rows.
+  2353 |    * @param opts.uiTimeoutMs      Grid paint time limit before calling it "slow".
+  2354 |    * @param opts.treatGridSlownessAsFailure Default false.
+  2355 |    * @param opts.skipUi           Default false — verify via API only (data-only steps).
+  2356 |    */
+  2357 |   async verifyFilteredOrdersFieldApiFirstThenUI(opts: {
+  2358 |     fieldLabel: string;
+  2359 |     expectedContains: string;
+  2360 |     readApiValue: (record: any) => string;
+  2361 |     uiVerify: () => Promise<void>;
+  2362 |     uiTimeoutMs?: number;
+  2363 |     treatGridSlownessAsFailure?: boolean;
+  2364 |     skipUi?: boolean;
+  2365 |   }): Promise<void> {
+  2366 |     const expected = opts.expectedContains.trim();
+  2367 |     const records = await this.fetchOrdersGridRecordsViaApi(this.verificationApiUrl());
+  2368 |     const total = records.length;
+  2369 |     const matching = records.filter((r) =>
+  2370 |       String(opts.readApiValue(r) ?? "")
+  2371 |         .toLowerCase()
+  2372 |         .includes(expected.toLowerCase())
+  2373 |     ).length;
+  2374 |     const apiConfirmed = total > 0 && matching === total;
+  2375 | 
+  2376 |     if (opts.skipUi) {
+  2377 |       if (apiConfirmed) {
+  2378 |         await allure.attachment(
+  2379 |           `${opts.fieldLabel} filter verified via API (on-screen check skipped)`,
+  2380 |           `All ${total} filtered orders have ${opts.fieldLabel} containing ` +
+  2381 |             `"${expected}" (checked via the orders API).`,
+  2382 |           "text/plain"
+  2383 |         );
+  2384 |         return;
+  2385 |       }
+  2386 |       throw new Error(
+  2387 |         `The ${opts.fieldLabel} filter result is wrong: only ${matching} of ${total} ` +
+  2388 |           `orders had ${opts.fieldLabel} containing "${expected}" in the orders data. ` +
+  2389 |           `Expected every row to match.`
+  2390 |       );
+  2391 |     }
+  2392 | 
+  2393 |     const uiTimeLimitMs = this.scaleLoadTimeout(opts.uiTimeoutMs ?? 15000);
+  2394 |     const startedAt = Date.now();
+  2395 |     let uiError: unknown;
+  2396 |     try {
+  2397 |       await this.runWithTimeLimit(Promise.resolve(opts.uiVerify()), uiTimeLimitMs);
+  2398 |     } catch (error) {
+  2399 |       uiError = error;
+  2400 |     }
+  2401 |     const waited = this.describeDuration(Date.now() - startedAt);
+  2402 | 
+  2403 |     if (!uiError) {
+  2404 |       await allure.attachment(
+  2405 |         `${opts.fieldLabel} filter verified in API and on screen`,
+  2406 |         `All ${total} filtered orders have ${opts.fieldLabel} containing ` +
+  2407 |           `"${expected}" in the orders data and the grid on screen shows the filtered rows.`,
+  2408 |         "text/plain"
+  2409 |       );
+  2410 |       return;
+  2411 |     }
+  2412 |     if (apiConfirmed) {
+  2413 |       const note =
+  2414 |         `Verified in the API: all ${total} filtered orders have ${opts.fieldLabel} ` +
+  2415 |         `containing "${expected}", as expected. But the grid on screen kept loading ` +
+  2416 |         `for ${waited} and reached the time limit, so the on-screen check could not ` +
+  2417 |         `finish. This is a page-loading slowness issue, not a data problem.`;
+  2418 |       await allure.attachment(
+  2419 |         `${opts.fieldLabel} filter correct in API, grid was slow`,
+  2420 |         note,
+  2421 |         "text/plain"
+  2422 |       );
+  2423 |       if (opts.treatGridSlownessAsFailure) {
+  2424 |         throw new Error(note);
+  2425 |       }
+  2426 |       return;
+  2427 |     }
+> 2428 |     throw new Error(
+       |           ^ Error: The Customer filter result could not be confirmed. In the orders data 0 of 50 orders had Customer containing "Blvd", and the grid on screen did not confirm it either (waited 15 seconds). Expected every row to match. This looks like a real application problem, not a slow page.
+  2429 |       `The ${opts.fieldLabel} filter result could not be confirmed. In the orders ` +
+  2430 |         `data ${matching} of ${total} orders had ${opts.fieldLabel} containing ` +
+  2431 |         `"${expected}", and the grid on screen did not confirm it either (waited ` +
+  2432 |         `${waited}). Expected every row to match. This looks like a real application ` +
+  2433 |         `problem, not a slow page.`
+  2434 |     );
+  2435 |   }
+  2436 | 
+  2437 |   /**
+  2438 |    * Verifies the Customer filter result API-first (every returned order's customer
+  2439 |    * contains the value), then confirms on screen. See
+  2440 |    * {@link verifyFilteredOrdersFieldApiFirstThenUI}.
+  2441 |    * @param customer - Customer filter value every row should contain.
+  2442 |    */
+  2443 |   async verifyCustomerInGridApiFirst(customer: string): Promise<void> {
+  2444 |     await this.verifyFilteredOrdersFieldApiFirstThenUI({
+  2445 |       fieldLabel: "Customer",
+  2446 |       expectedContains: customer,
+  2447 |       readApiValue: (r) => String(r.CUSTOMERNAME ?? ""),
+  2448 |       uiVerify: () => this.verifyAllGridRowsSenderContains(customer),
+  2449 |     });
+  2450 |   }
+  2451 | 
+  2452 |   /**
+  2453 |    * Reads the Recent Orders grid data straight from the server (authenticated —
+  2454 |    * `page.request` carries the logged-in session cookie). Returns every order
+  2455 |    * record the grid would show for the currently selected shop. Uses a generous,
+  2456 |    * scaled timeout and retries transient slowness, and caches the result per URL
+  2457 |    * so one grid action reads the (heavy) feed only once.
+  2458 |    * @param apiUrl - The grid's own GetOrdersNew_V3 URL.
+  2459 |    */
+  2460 |   async fetchOrdersGridRecordsViaApi(
+  2461 |     apiUrl: string,
+  2462 |     forceRefresh = false
+  2463 |   ): Promise<any[]> {
+  2464 |     if (!forceRefresh && this.lastOrdersGridRecords?.url === apiUrl) {
+  2465 |       return this.lastOrdersGridRecords.records;
+  2466 |     }
+  2467 |     const json = await this.fetchOrdersApiJson(apiUrl);
+  2468 |     const records = Array.isArray(json?.lstInvoices) ? json.lstInvoices : [];
+  2469 |     this.lastOrdersGridRecords = { url: apiUrl, records };
+  2470 |     return records;
+  2471 |   }
+  2472 | 
+  2473 |   /**
+  2474 |    * Robust authenticated GET of the orders feed: generous scaled timeout + 3
+  2475 |    * retries for transient slowness. Returns the parsed JSON (records live in
+  2476 |    * `lstInvoices`, the true row count in `Total`).
+  2477 |    */
+  2478 |   private async fetchOrdersApiJson(apiUrl: string): Promise<any> {
+  2479 |     const timeout = this.scaleLoadTimeout(60000);
+  2480 |     let lastError: unknown;
+  2481 |     for (let attempt = 1; attempt <= 3; attempt++) {
+  2482 |       try {
+  2483 |         const response = await this.page.request.get(apiUrl, { timeout });
+  2484 |         if (response.ok()) {
+  2485 |           return JSON.parse(await response.text());
+  2486 |         }
+  2487 |         lastError = new Error(`the orders API returned HTTP ${response.status()}`);
+  2488 |       } catch (error) {
+  2489 |         lastError = error;
+  2490 |       }
+  2491 |       await this.page.waitForTimeout(this.scaleLoadTimeout(1000) * attempt);
+  2492 |     }
+  2493 |     throw new Error(
+  2494 |       `Could not read the orders from the server after 3 tries — the orders API ` +
+  2495 |         `did not respond in time. This is a slow-server / network issue. ` +
+  2496 |         `(Technical detail — ${String(lastError)})`
+  2497 |     );
+  2498 |   }
+  2499 | 
+  2500 |   /**
+  2501 |    * The TRUE total order count for the current grid query, read from the API's
+  2502 |    * `Total` field — accurate regardless of page size and sub-second (reads a
+  2503 |    * 1-row page). Independent of the on-screen grid.
+  2504 |    */
+  2505 |   async getOrdersTotalCountViaApi(): Promise<number> {
+  2506 |     const json = await this.fetchOrdersApiJson(
+  2507 |       this.reducePageSize(this.requireLastOrdersGridApiUrl(), 1)
+  2508 |     );
+  2509 |     const total = Number(json?.Total);
+  2510 |     if (Number.isFinite(total)) return total;
+  2511 |     return Array.isArray(json?.lstInvoices) ? json.lstInvoices.length : 0;
+  2512 |   }
+  2513 | 
+  2514 |   /** Finds one order record in the API feed by its invoice number. */
+  2515 |   private findOrderRecordByInvoice(records: any[], invoice: string): any | undefined {
+  2516 |     const wanted = invoice.trim();
+  2517 |     return records.find((r) => String(r?.INVOICE ?? "").trim() === wanted);
+  2518 |   }
+  2519 | 
+  2520 |   /**
+  2521 |    * Verifies one field of an order (e.g. Invoice, Status, Order Type, MOP) using
+  2522 |    * the API FIRST, then the on-screen grid — the core "API-first, UI-thin" check.
+  2523 |    *
+  2524 |    * Three outcomes:
+  2525 |    *  1. Data correct in API AND shown on screen -> PASS.
+  2526 |    *  2. Data correct in API but the grid is still loading past the time limit ->
+  2527 |    *     reported as a page-loading slowness note, PASS (the data is proven right).
+  2528 |    *  3. Data wrong/missing in the API AND on screen -> fails as a real app bug.
+```
