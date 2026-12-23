@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content="Hana POS Bug Summary Report" />
+<title>Hana Floral POS — Bug Summary</title>
+<style>
+  :root{--ink:#1f2430;--mut:#6b7280;--line:#e6e8ec;--bg:#f6f7f9;--card:#fff;
+        --brand1:#4f46e5;--brand2:#7c3aed;--good:#0a7d33;--bad:#b3261e;}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 20px 72px}
+  header.top{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;
+    border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(79,70,229,.25)}
+  header.top h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
+  header.top .sub{opacity:.92;font-size:14px}
+  .kpis{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px;flex:1}
+  .kpi .n{font-size:28px;font-weight:700}
+  .kpi .l{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+  .kpi.defect .n{color:var(--bad)}
+  .toolbar{display:flex;gap:10px;margin:14px 0 6px}
+  .toolbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;
+    font-size:13px;cursor:pointer;color:var(--ink)}
+  .toolbar button:hover{border-color:var(--brand1);color:var(--brand1)}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+  .mod-h{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;
+    padding:16px 18px;font-size:16px;font-weight:600;color:var(--ink);text-align:left}
+  .mod-h:hover{background:#faf9ff}
+  .mod-h .chev{display:inline-block;transition:transform .18s ease;color:var(--brand1);font-size:13px}
+  .mod-h[aria-expanded="true"] .chev{transform:rotate(90deg)}
+  .mod-name{flex:1}
+  .mod-count{font-size:12.5px;font-weight:600;color:#fff;background:var(--bad);border-radius:20px;padding:3px 11px}
+  .mod-body{padding:4px 18px 18px;border-top:1px solid var(--line)}
+  .bug{border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:10px;
+    padding:16px 18px;margin:14px 0;background:#fff}
+  .bug-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .bugid{font-weight:700;font-size:15px;color:var(--brand1);letter-spacing:.3px}
+  .affn{font-size:12px;color:var(--mut);margin-left:auto}
+  .tag{font-size:11.5px;font-weight:600;border-radius:20px;padding:3px 10px}
+  .tag-defect{background:#fde8e6;color:#b3261e}
+  .tag-net{background:#e7f0ff;color:#1b4ea0}
+  .tag-data{background:#fff4e0;color:#8a5a00}
+  .tag-auto{background:#eee9ff;color:#5b3fc4}
+  .tag-triage{background:#eef1f4;color:#5a6472}
+  .row{display:grid;grid-template-columns:180px 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+  .row:first-of-type{border-top:0}
+  .row .k{font-weight:600;color:var(--mut);font-size:13px}
+  .row .v{font-size:14.5px}
+  .row .v.good{color:var(--good)}
+  .row .v.bad{color:var(--bad)}
+  .chip{display:inline-block;background:#f1f0fb;color:#4b4b63;border-radius:7px;padding:2px 9px;
+    font-size:12px;margin:0 6px 6px 0;font-weight:600}
+  .urlnote{font-size:12px;color:var(--mut);margin-top:6px}
+  .shot img{max-width:420px;width:100%;border:1px solid var(--line);border-radius:8px;cursor:zoom-in;display:block}
+  .shot .cap{font-size:11.5px;color:var(--mut);margin-top:5px;max-width:420px}
+  .muted{color:var(--mut);font-size:13px;font-style:italic}
+  details summary{cursor:pointer;color:var(--brand1);font-size:13px;font-weight:600;padding:4px 0}
+  .logblk{margin:8px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .logblk-h{font-size:12px;font-weight:600;padding:6px 10px;background:#f6f7f9;color:var(--mut)}
+  .logblk-err .logblk-h{background:#fde8e6;color:#b3261e}
+  .logblk-api .logblk-h{background:#e7f0ff;color:#1b4ea0}
+  .logblk pre{margin:0;padding:10px 12px;font:12px/1.5 "SF Mono",Consolas,Menlo,monospace;
+    white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;background:#fff}
+  .empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--mut)}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px}
+  footer a{color:var(--brand1);font-weight:600;text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  #lb{position:fixed;inset:0;background:rgba(15,17,26,.86);display:none;align-items:center;justify-content:center;
+    z-index:50;padding:24px;cursor:zoom-out}
+  #lb img{max-width:96vw;max-height:94vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>🐞 Hana Floral POS — Bug Summary Report</h1>
+    <div class="sub">Environment: live &nbsp;·&nbsp; 88 &nbsp;·&nbsp; Executed By: Balaji N &nbsp;·&nbsp; Executed: Dec 23, 2026, 05:50 PM &nbsp;·&nbsp; Generated: Dec 23, 2026, 05:55 PM</div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">0</div><div class="l">Unique Bugs</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Failed Scenarios</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Modules Affected</div></div>
+    <div class="kpi defect"><div class="n">0</div><div class="l">Confirmed Defects</div></div>
+  </div>
+
+  <div class="empty">🎉 No failed or broken scenarios were found in this run — no bugs to report.</div>
+
+  <footer>Technical Allure report: <a href="https://balajinqa04.github.io/Hana_Automation_Reports/smokeAPI/" target="_blank" rel="noopener">https://balajinqa04.github.io/Hana_Automation_Reports/smokeAPI/</a></footer>
+</div>
+
+<div id="lb" onclick="this.style.display='none'"><img id="lbimg" src="" alt="" /></div>
+
+<script>
+  function toggleMod(i){
+    var sec=document.querySelector('.mod[data-mod="'+i+'"]');
+    var btn=sec.querySelector('.mod-h');
+    var body=document.getElementById('mb-'+i);
+    var open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded', open?'false':'true');
+    body.hidden=open;
+  }
+  function setAll(open){
+    document.querySelectorAll('.mod').forEach(function(sec){
+      var i=sec.getAttribute('data-mod');
+      sec.querySelector('.mod-h').setAttribute('aria-expanded', open?'true':'false');
+      document.getElementById('mb-'+i).hidden=!open;
+    });
+  }
+  function zoom(src){ var lb=document.getElementById('lb'); document.getElementById('lbimg').src=src; lb.style.display='flex'; }
+</script>
+</body>
+</html>
