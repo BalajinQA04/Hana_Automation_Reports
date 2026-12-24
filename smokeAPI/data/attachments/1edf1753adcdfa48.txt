@@ -1,0 +1,33 @@
+↻ API login not established yet (attempt 1/8, last POST HTTP 200) — shared-account login throttle; retrying in 2285 ms.
+↻ API login not established yet (attempt 2/8, last POST HTTP 200) — shared-account login throttle; retrying in 2242 ms.
+✅ API login established after 3 attempt(s) — shared-account throttle cleared.
+✅ API login reached the Hana Dashboard (https://hanafloralpos3.com/Dashboard/Hana).
+✅ Existing customer found via API: "Lillian Pierce" (id 18374391) [pinned to expected id 18374391].
+✅ Product variant found via API: "Red Rose Deluxe" (id 4046631, variant 2384600, price 299).
+📊 Baseline Pending Pickup → all-shops=99, Automation Shop=87
+✅ Pickup order placed via API — invoice 2061032086, recipient "Lillian Pierce", grand total $269.10.
+🧾 Placed pickup order invoice 2061032086 on Automation Shop.
+✅ Order 2061032086 consistent across scopes at placement — type "Pick Up", status "New".
+✅ Automation Shop Pending Pickup after placing: 88 (was 87, expected ≥ 88)
+✅ All-shops Pending Pickup after placing: 100 (was 99, expected ≥ 100)
+✅ Pickup confirmed via API for invoice 2061032086 (HTTP 200).
+✅ Order 2061032086 after confirm — status "Delivered" consistent across scopes (was "New").
+✅ Automation Shop Pending Pickup after confirm: 87 (was 88, expected ≤ 87)
+✅ All-shops Pending Pickup after confirm: 99 (was 100, expected ≤ 99)
+
+📨 PENDING PICKUP LIFECYCLE — 12/24/2026   invoice 2061032086
+Seeding shop: Automation Shop (2061)   |   All-shops: 2061,2069,2068,2066
+========================================================================
+Stage              ALL-SHOPS    Automation Shop
+Baseline               99        87
+After place           100        88
+After confirm          99        87
+Status at place → confirm: "New" → (transitioned)
+========================================================================
+
+Evidence:
+  ✅ Automation Shop Pending Pickup after placing: 88 (was 87, expected ≥ 88)
+  ✅ All-shops Pending Pickup after placing: 100 (was 99, expected ≥ 100)
+  ✅ Automation Shop Pending Pickup after confirm: 87 (was 88, expected ≤ 87)
+  ✅ All-shops Pending Pickup after confirm: 99 (was 100, expected ≤ 99)
+
