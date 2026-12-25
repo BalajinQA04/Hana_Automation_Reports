@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3383_Recent_Orders_Grid_Open_Order_Via_Row_Edit_Icon_UI.spec.ts >> Hana_T3383 | HANA-TC-3383 | Recent Orders -> Grid -> Open order via the row edit icon - UI
+- Location: tests\recentOrdersTestcases\Hana_T3383_Recent_Orders_Grid_Open_Order_Via_Row_Edit_Icon_UI.spec.ts:37:1
+
+# Error details
+
+```
+TimeoutError: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('div#DivDashBoard').locator('tbody .set-invoice-number').first()
+
+```
+
+# Test source
+
+```ts
+  13459 |   }
+  13460 | 
+  13461 |   /**
+  13462 |    * Selects a key in the native `#ddlSortBy` "Sort by" dropdown by its visible
+  13463 |    * label and waits for the grid to reload. MCP-verified on live: changing the
+  13464 |    * key server-reloads the grid (Kendo mask cycles, tbody empties then
+  13465 |    * repopulates), so we wait the mask out and poll until data rows return.
+  13466 |    * @param label - Option label: "Order Date", "Delivery Date", "Delivery
+  13467 |    *   Type", "Invoice", "OrderNum" or "Type".
+  13468 |    */
+  13469 |   async selectSortByKeyOnAllOrdersPage(label: string) {
+  13470 |     await this.waitUntilStableAndVisible(
+  13471 |       this.sortbydropdownonallorderspage,
+  13472 |       "Sort By dropdown on All Orders page"
+  13473 |     );
+  13474 |     await this.sortbydropdownonallorderspage.selectOption({ label });
+  13475 |     await this.verifySortByDropdownSelectedValue(label);
+  13476 |     await this.waitForKendoLoadingMaskToClear(
+  13477 |       `Recent Orders grid (sort by ${label})`
+  13478 |     );
+  13479 |     await this.waitForPageToBeStable();
+  13480 |     await expect
+  13481 |       .poll(
+  13482 |         async () =>
+  13483 |           await this.recentorderstablegrid
+  13484 |             .locator("tbody .set-invoice-number")
+  13485 |             .count(),
+  13486 |         {
+  13487 |           message: `Grid should repopulate after sorting by "${label}"`,
+  13488 |           timeout: 30000,
+  13489 |           intervals: [500, 1000, 2000],
+  13490 |         }
+  13491 |       )
+  13492 |       .toBeGreaterThan(0);
+  13493 |   }
+  13494 | 
+  13495 |   /**
+  13496 |    * Returns the visible rows' invoice numbers in grid order — the ordering
+  13497 |    * signal used to prove a sort key actually reordered the grid.
+  13498 |    */
+  13499 |   async getVisibleRowInvoiceSequence(): Promise<string[]> {
+  13500 |     const spans = this.recentorderstablegrid.locator(
+  13501 |       "tbody .set-invoice-number"
+  13502 |     );
+  13503 |     const raw = await spans.allTextContents();
+  13504 |     return raw.map((t) => t.trim()).filter(Boolean);
+  13505 |   }
+  13506 | 
+  13507 |   /**
+  13508 |    * Asserts the current visible invoice order differs from the supplied
+  13509 |    * baseline sequence — the deterministic proof that a sort key reordered the
+  13510 |    * grid (HANA-TC-3348 Delivery Date / Delivery Type; HANA-TC-3349 OrderNum /
+  13511 |    * Type). MCP-verified on live that each of these keys yields an order
+  13512 |    * distinct from the default Order-Date listing. (Invoice is asserted
+  13513 |    * separately via {@link verifyVisibleInvoicesSortedDescending} because its
+  13514 |    * order coincides with the newest-first default.)
+  13515 |    * @param baselineSequence - Invoice order captured under the previous sort.
+  13516 |    */
+  13517 |   async verifyGridRowOrderChangedFrom(baselineSequence: string[]) {
+  13518 |     const current = await this.getVisibleRowInvoiceSequence();
+  13519 |     expect(
+  13520 |       current.length,
+  13521 |       "Grid should list order rows after the sort reload"
+  13522 |     ).toBeGreaterThan(0);
+  13523 |     expect(
+  13524 |       current.join(","),
+  13525 |       "The grid row order should change after applying the sort key"
+  13526 |     ).not.toBe(baselineSequence.join(","));
+  13527 |   }
+  13528 | 
+  13529 |   /**
+  13530 |    * Asserts the visible rows' invoice numbers are in strictly non-increasing
+  13531 |    * (descending) numeric order — the coincidence-proof check that the
+  13532 |    * "Invoice" sort key was applied (HANA-TC-3349). MCP-verified on live: the
+  13533 |    * Invoice key sorts newest-invoice-first.
+  13534 |    */
+  13535 |   async verifyVisibleInvoicesSortedDescending() {
+  13536 |     const seq = await this.getVisibleRowInvoiceSequence();
+  13537 |     expect(
+  13538 |       seq.length,
+  13539 |       "Grid should list order rows to verify invoice sort"
+  13540 |     ).toBeGreaterThan(0);
+  13541 |     const numeric = seq.map((s) => Number(s.replace(/\D/g, "")));
+  13542 |     for (let i = 1; i < numeric.length; i++) {
+  13543 |       expect(
+  13544 |         numeric[i],
+  13545 |         `Invoice sort should be descending, but row ${i + 1} (${seq[i]}) > row ${i} (${seq[i - 1]})`
+  13546 |       ).toBeLessThanOrEqual(numeric[i - 1]);
+  13547 |     }
+  13548 |   }
+  13549 | 
+  13550 |   /**
+  13551 |    * Returns the first visible row's invoice number — the before/after signal
+  13552 |    * for the sort-direction toggle (HANA-TC-3350).
+  13553 |    */
+  13554 |   async getFirstRowInvoiceNumber(): Promise<string> {
+  13555 |     const first = this.recentorderstablegrid
+  13556 |       .locator("tbody .set-invoice-number")
+  13557 |       .first();
+  13558 |     await this.verifyVisibility(first, "First order row invoice number");
+> 13559 |     return (await first.innerText()).trim();
+        |                         ^ TimeoutError: locator.innerText: Timeout 30000ms exceeded.
+  13560 |   }
+  13561 | 
+  13562 |   /**
+  13563 |    * Returns the invoice number of the first order row whose Action menu exposes
+  13564 |    * the "Make Payment" item (`data-actiontype='recentorderpayment'`). Make
+  13565 |    * Payment only renders for orders with an unpaid balance, so this yields a
+  13566 |    * deterministic order whose Make Payment window shows the full unpaid-invoice
+  13567 |    * label set (Balance Amount / Selected Invoices Total / Apply Credit On File
+  13568 |    * Balance / Total Due) instead of the fully-paid empty state ("No Unpaid
+  13569 |    * Invoices Found."). MCP-verified live: the top grid row is frequently a
+  13570 |    * fully-paid order with no Make Payment action (HANA-TC-3369).
+  13571 |    */
+  13572 |   async getFirstInvoiceWithMakePaymentAction(): Promise<string> {
+  13573 |     // The Recent Orders grid reloads asynchronously after a shop switch and
+  13574 |     // refreshes in real time, so the Make Payment action links can momentarily
+  13575 |     // be absent (0 matches) right when this runs — a fail-fast read here throws
+  13576 |     // a false "no unpaid order" error. Settle the grid, then poll until at least
+  13577 |     // one unpaid-balance row (with the Make Payment action) is present before
+  13578 |     // reading it.
+  13579 |     await this.waitForKendoLoadingMaskToClear(
+  13580 |       "Recent Orders grid (locate unpaid order)"
+  13581 |     );
+  13582 |     await this.waitForPageToBeStable();
+  13583 |     const unpaidActions = this.recentorderstablegrid.locator(
+  13584 |       "a.hana-invoice-action[data-actiontype='recentorderpayment']"
+  13585 |     );
+  13586 |     await expect
+  13587 |       .poll(async () => await unpaidActions.count(), {
+  13588 |         message:
+  13589 |           "Recent Orders grid should list at least one order with an outstanding balance (Make Payment action)",
+  13590 |         timeout: 30000,
+  13591 |         intervals: [500, 1000, 2000],
+  13592 |       })
+  13593 |       .toBeGreaterThan(0);
+  13594 |     const row = this.recentorderstablegrid
+  13595 |       .locator("tbody tr")
+  13596 |       .filter({
+  13597 |         has: this.page.locator(
+  13598 |           "a.hana-invoice-action[data-actiontype='recentorderpayment']"
+  13599 |         ),
+  13600 |       })
+  13601 |       .first();
+  13602 |     const invoice = row.locator(".set-invoice-number").first();
+  13603 |     await this.verifyVisibility(
+  13604 |       invoice,
+  13605 |       "First order row with a Make Payment action (unpaid balance)"
+  13606 |     );
+  13607 |     return (await invoice.innerText()).trim();
+  13608 |   }
+  13609 | 
+  13610 |   /**
+  13611 |    * Returns the invoice number of the first (top) order row currently shown in
+  13612 |    * the Recent Orders grid, after settling the async grid reload. Throws if the
+  13613 |    * grid has no orders within 30s. Used by the card-data security checks
+  13614 |    * (HANA-TC-3416 / 3417) to pick a deterministic order to inspect.
+  13615 |    */
+  13616 |   async getFirstInvoiceNumberOnGrid(): Promise<string> {
+  13617 |     // Prefer the API feed (newest-first) — fast and grid-independent. Fall back to
+  13618 |     // the on-screen grid if no API URL was captured / the read fails.
+  13619 |     if (this.lastOrdersGridApiUrl) {
+  13620 |       try {
+  13621 |         const records = await this.fetchOrdersGridRecordsViaApi(
+  13622 |           this.verificationApiUrl()
+  13623 |         );
+  13624 |         if (records.length > 0) return String(records[0].INVOICE ?? "").trim();
+  13625 |       } catch {
+  13626 |         // fall back to the on-screen grid below
+  13627 |       }
+  13628 |     }
+  13629 |     await this.waitForKendoLoadingMaskToClear(
+  13630 |       "Recent Orders grid (first invoice)"
+  13631 |     );
+  13632 |     await this.waitForPageToBeStable();
+  13633 |     const invoiceCells = this.recentorderstablegrid.locator(
+  13634 |       "span.set-invoice-number"
+  13635 |     );
+  13636 |     await expect
+  13637 |       .poll(async () => await invoiceCells.count(), {
+  13638 |         message: "Recent Orders grid should list at least one order",
+  13639 |         timeout: 30000,
+  13640 |         intervals: [500, 1000, 2000],
+  13641 |       })
+  13642 |       .toBeGreaterThan(0);
+  13643 |     return (await invoiceCells.first().innerText()).trim();
+  13644 |   }
+  13645 | 
+  13646 |   /**
+  13647 |    * Returns the number of order rows currently shown in the Recent Orders grid
+  13648 |    * (a `span.set-invoice-number` per order). Used to detect whether a MOP/Card
+  13649 |    * filter matched any card-paid order (HANA-TC-3416 / 3417).
+  13650 |    */
+  13651 |   async getGridOrderRowCount(): Promise<number> {
+  13652 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (row count)");
+  13653 |     await this.waitForPageToBeStable();
+  13654 |     return await this.recentorderstablegrid
+  13655 |       .locator("span.set-invoice-number")
+  13656 |       .count();
+  13657 |   }
+  13658 | 
+  13659 |   /**
+```

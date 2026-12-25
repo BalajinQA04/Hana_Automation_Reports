@@ -1,0 +1,309 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3415_Recent_Orders_Security_Filter_And_Search_Injection_Handling_Security.spec.ts >> Hana_T3415 | HANA-TC-3415 | Recent Orders -> Security -> Filter and search injection handling
+- Location: tests\recentOrdersTestcases\Hana_T3415_Recent_Orders_Security_Filter_And_Search_Injection_Handling_Security.spec.ts:50:1
+
+# Error details
+
+```
+TimeoutError: locator.press: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#txtOrderGridSearch').first()
+    - locator resolved to <input type="text" id="txtOrderGridSearch" onchange="RecentOrderGridSmartSearch();" onkeypress="RecentOrderGridhandle(event);" class="form-control txtOrderGridSearch no-padding" placeholder="Type at least 3 characters to search"/>
+  - elementHandle.press("Enter")
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f44e2]:
+  - generic [ref=f44e3]:
+    - generic "Dashboard" [ref=f44e4] [cursor=pointer]:
+      - generic [ref=f44e5]: 
+      - generic [ref=f44e6]: hana
+    - list [ref=f44e8]:
+      - listitem [ref=f44e9] [cursor=pointer]:
+        - link "Orders" [ref=f44e10]:
+          - /url: javascript:void(0)
+      - listitem [ref=f44e13] [cursor=pointer]:
+        - link "Customers" [ref=f44e14]:
+          - /url: /Dashboard/CustomerNew
+      - listitem [ref=f44e17] [cursor=pointer]:
+        - link "Wire Services" [ref=f44e18]:
+          - /url: javascript:void(0)
+      - listitem [ref=f44e21] [cursor=pointer]:
+        - link "Marketing" [ref=f44e22]:
+          - /url: javascript:void(0);
+      - listitem [ref=f44e25] [cursor=pointer]:
+        - link "Configuration" [ref=f44e26]:
+          - /url: javascript:void(0);
+      - listitem [ref=f44e29] [cursor=pointer]:
+        - link "Proposals" [ref=f44e30]:
+          - /url: /Proposal/Index
+      - listitem [ref=f44e33] [cursor=pointer]:
+        - link "Procurement" [ref=f44e34]:
+          - /url: javascript:void(0);
+      - listitem [ref=f44e37] [cursor=pointer]:
+        - generic [ref=f44e38]: Reports
+      - listitem [ref=f44e41] [cursor=pointer]:
+        - link "Hana Users" [ref=f44e42]:
+          - /url: https://www.facebook.com/groups/845049833221837/
+      - listitem [ref=f44e45] [cursor=pointer]:
+        - link "Hana Admin" [ref=f44e46]:
+          - /url: javascript:void(0);
+    - list [ref=f44e50]:
+      - listitem [ref=f44e51] [cursor=pointer]:
+        - link " Punch Clock" [ref=f44e52]:
+          - /url: /Dashboard/punch_clock
+          - generic [ref=f44e53]: 
+          - generic [ref=f44e54]: Punch Clock
+  - navigation [ref=f44e57]:
+    - generic [ref=f44e58]:
+      - generic [ref=f44e59]:
+        - text:    
+        - link "" [ref=f44e60] [cursor=pointer]:
+          - /url: javascript:void(0);
+        - link "New Messages" [ref=f44e63] [cursor=pointer]:
+          - /url: /order/NewMessage
+          - generic [aria-hidden] [ref=f44e64]: 
+      - text: 
+    - generic [ref=f44e66]:
+      - list [ref=f44e67]:
+        - listitem [ref=f44e68]:
+          - button "New Order" [expanded] [ref=f44e71] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f44e72]: 
+            - text: New Order
+        - listitem [ref=f44e74]:
+          - button "Dispatch" [expanded] [ref=f44e77] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f44e78]: 
+            - text: Dispatch
+        - listitem [ref=f44e80]:
+          - button [expanded] [ref=f44e81] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f44e82]: 
+      - list [ref=f44e83]:
+        - listitem
+        - listitem [ref=f44e84]:
+          - generic [ref=f44e85]:
+            - generic: 
+            - textbox "Search for any order..." [ref=f44e86]
+        - listitem [ref=f44e87]:
+          - link "" [ref=f44e88] [cursor=pointer]:
+            - /url: javascript:void(0);
+        - listitem [ref=f44e91]:
+          - button "Notifications" [ref=f44e95] [cursor=pointer]:
+            - generic [ref=f44e100]: "0"
+```
+
+# Test source
+
+```ts
+  1024 |     // These waits are legitimately LOAD-bound, not element-not-found waits: on a
+  1025 |     // slow/flaky connection the <option> list is filled by an AJAX call that can
+  1026 |     // land several seconds AFTER the <select> itself is already visible. The
+  1027 |     // classic slow-internet symptom was a timeout whose own error text showed the
+  1028 |     // option WAS present — it just arrived a beat after a fixed 10s budget. So we
+  1029 |     // scale the budget by the slow-internet factor (TIMEOUT_FACTOR, clamped 1-5)
+  1030 |     // instead of failing with the option "almost there".
+  1031 |     const timeout = this.scaleLoadTimeout(10000);
+  1032 | 
+  1033 |     // A <select> that is re-bound by jQuery/Kendo right after its AJAX load can
+  1034 |     // DETACH the element mid-operation (stale handle → "not attached" / select
+  1035 |     // target closed). Re-resolve against the LIVE locator and retry the whole
+  1036 |     // select a bounded number of times so one transient re-render on a weak link
+  1037 |     // self-heals instead of failing the test.
+  1038 |     const maxAttempts = 3;
+  1039 |     let lastError: unknown;
+  1040 | 
+  1041 |     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+  1042 |       try {
+  1043 |         // 1. Wait for the dropdown to be visible (scaled for slow load).
+  1044 |         await dropdown.waitFor({ state: "visible", timeout });
+  1045 | 
+  1046 |         // 2. Wait for page DOM ready.
+  1047 |         await dropdown.page().waitForLoadState("domcontentloaded");
+  1048 | 
+  1049 |         // 3. Poll the LIVE locator (never a captured elementHandle) until the
+  1050 |         //    target option text has been populated into the <select>. Polling the
+  1051 |         //    locator survives a re-render that would stale a cached handle.
+  1052 |         await expect
+  1053 |           .poll(
+  1054 |             async () =>
+  1055 |               (await dropdown.locator("option").allTextContents()).map((t) =>
+  1056 |                 t.trim(),
+  1057 |               ),
+  1058 |             { timeout },
+  1059 |           )
+  1060 |           .toContain(optionText.trim());
+  1061 | 
+  1062 |         // 4. Select the option (scaled timeout for a slow change-handler rebind).
+  1063 |         await dropdown.selectOption({ label: optionText }, { timeout });
+  1064 | 
+  1065 |         if (attempt > 1) {
+  1066 |           console.log(
+  1067 |             `✅ Selected '${optionText}' in '${fieldName}' on attempt ${attempt}/${maxAttempts}.`,
+  1068 |           );
+  1069 |         }
+  1070 |         return;
+  1071 |       } catch (error: any) {
+  1072 |         lastError = error;
+  1073 |         const msg = error instanceof Error ? error.message : String(error);
+  1074 |         // Retry ONLY transient races (element detached/re-rendered mid-select, or
+  1075 |         // the option just missed the budget on a slow link) — never a genuine
+  1076 |         // "option does not exist" which would just waste time three times over.
+  1077 |         const retriable =
+  1078 |           attempt < maxAttempts &&
+  1079 |           /detach|not attached|element is not|stale|Target closed|Timeout\s+\d+\s*ms\s+exceeded|waiting for|intercept/i.test(
+  1080 |             msg,
+  1081 |           );
+  1082 |         if (!retriable) break;
+  1083 | 
+  1084 |         console.warn(
+  1085 |           `⚠️ selectDropdownByText('${fieldName}') attempt ${attempt}/${maxAttempts} ` +
+  1086 |             `failed (${humanizeError(error)}). Re-resolving and retrying…`,
+  1087 |         );
+  1088 |         await dropdown
+  1089 |           .page()
+  1090 |           .waitForTimeout(this.scaleLoadTimeout(1000) * attempt);
+  1091 |       }
+  1092 |     }
+  1093 | 
+  1094 |     const availableOptions = await dropdown
+  1095 |       .locator("option")
+  1096 |       .allTextContents()
+  1097 |       .catch(() => [] as string[]);
+  1098 | 
+  1099 |     const readableMessage = this.buildFailureReport({
+  1100 |       fieldName,
+  1101 |       expected: `The '${fieldName}' should let us choose "${optionText}".`,
+  1102 |       actual: `"${optionText}" could not be selected in the '${fieldName}'.`,
+  1103 |       description: `The option could not be selected from the '${fieldName}'. ${humanizeError(lastError)}`,
+  1104 |       impact:
+  1105 |         "The user may be unable to choose this option, blocking the rest of the flow.",
+  1106 |       technical: `Available options: [${availableOptions.map((o) => o.trim()).join(", ")}]`,
+  1107 |     });
+  1108 | 
+  1109 |     console.error(readableMessage);
+  1110 |     throw new Error(readableMessage);
+  1111 |   }
+  1112 | 
+  1113 |   /**
+  1114 |    * Press Tab key on the locator
+  1115 |    * @param locator
+  1116 |    * @param fieldDescription
+  1117 |    */
+  1118 |   async pressTab(locator: Locator, fieldDescription: string) {
+  1119 |     await locator.press("Tab");
+  1120 |     console.log(`Pressed TAB key on ${fieldDescription}`);
+  1121 |   }
+  1122 | 
+  1123 |   async pressEnter(locator: Locator, fieldDescription: string) {
+> 1124 |     await locator.press("Enter");
+       |                   ^ TimeoutError: locator.press: Timeout 30000ms exceeded.
+  1125 |     console.log(`Pressed ENTER key on ${fieldDescription}`);
+  1126 |   }
+  1127 | 
+  1128 |   /**
+  1129 |    * Uploads a file to a (possibly hidden) `<input type="file">` element.
+  1130 |    *
+  1131 |    * Waits for the input to be attached to the DOM before setting the file —
+  1132 |    * file inputs are frequently visually hidden behind a styled button, so this
+  1133 |    * deliberately waits for `attached` rather than `visible`. The attach wait is
+  1134 |    * capped at 7 000 ms so a missing/renamed input surfaces a clear error fast
+  1135 |    * rather than hanging (see memory: feedback-locator-wait-cap).
+  1136 |    *
+  1137 |    * @param locator    Playwright Locator for the file input element
+  1138 |    * @param filePath   Absolute path to the file to upload
+  1139 |    * @param fieldName  Logical field name used in logs and error messages
+  1140 |    */
+  1141 |   async uploadFile(
+  1142 |     locator: Locator,
+  1143 |     filePath: string,
+  1144 |     fieldName: string,
+  1145 |   ): Promise<void> {
+  1146 |     try {
+  1147 |       await locator.waitFor({ state: "attached", timeout: 7000 });
+  1148 |       await locator.setInputFiles(filePath);
+  1149 |       console.log(`Uploaded ${fieldName}: ${filePath}`);
+  1150 |     } catch (error: any) {
+  1151 |       const message =
+  1152 |         `❌ Failed to upload file for '${fieldName}'\n` +
+  1153 |         `File Path : ${filePath}\n` +
+  1154 |         `Reason    : ${humanizeError(error)}`;
+  1155 |       console.error(message);
+  1156 |       throw new Error(message);
+  1157 |     }
+  1158 |   }
+  1159 | 
+  1160 |   /**
+  1161 |    * Dispatches a bubbled `change` DOM event on the element.
+  1162 |    *
+  1163 |    * Why this exists: some Hana POS forms enable/disable downstream controls
+  1164 |    * via jQuery `change` handlers. typeSequentially fires keyup/input events
+  1165 |    * but does not always fire `change` until the field is blurred. This helper
+  1166 |    * lets the POM force the change event explicitly so handlers wake up.
+  1167 |    *
+  1168 |    * @param locator      Playwright Locator for the input/textarea/select
+  1169 |    * @param fieldName    Logical field name used in logs and error messages
+  1170 |    */
+  1171 |   async dispatchChangeEvent(locator: Locator, fieldName: string): Promise<void> {
+  1172 |     try {
+  1173 |       await locator.evaluate((el: Element) => {
+  1174 |         el.dispatchEvent(new Event("change", { bubbles: true }));
+  1175 |       });
+  1176 |       console.log(`✅ Dispatched 'change' event on '${fieldName}'`);
+  1177 |     } catch (error: any) {
+  1178 |       const message =
+  1179 |         `❌ Failed to dispatch 'change' event on '${fieldName}'\n` +
+  1180 |         `Reason : ${humanizeError(error)}`;
+  1181 |       console.error(message);
+  1182 |       throw new Error(message);
+  1183 |     }
+  1184 |   }
+  1185 | 
+  1186 |   /**
+  1187 |    * Waits until the given control becomes enabled (i.e. no `disabled`
+  1188 |    * attribute) within the given timeout. Throws a structured exception
+  1189 |    * immediately if the control is still disabled when the timeout elapses
+  1190 |    * — never silently keeps retrying.
+  1191 |    *
+  1192 |    * The cap is bounded to 60 000 ms by default to honour the project rule
+  1193 |    * that "element not found / not interactable" errors must surface within
+  1194 |    * one minute (see memory: feedback-locator-wait-cap).
+  1195 |    *
+  1196 |    * @param locator     Playwright Locator for the control (button, input, …)
+  1197 |    * @param fieldName   Logical field name used in logs and error messages
+  1198 |    * @param timeoutMs   Max wait in ms (default 60_000; do not raise)
+  1199 |    */
+  1200 |   async waitUntilEnabled(
+  1201 |     locator: Locator,
+  1202 |     fieldName: string,
+  1203 |     timeoutMs: number = 60000,
+  1204 |   ): Promise<void> {
+  1205 |     const cap = Math.min(timeoutMs, 60000);
+  1206 |     try {
+  1207 |       await expect(locator).toBeEnabled({ timeout: cap });
+  1208 |       console.log(`✅ '${fieldName}' is enabled (within ${cap}ms).`);
+  1209 |     } catch (error: any) {
+  1210 |       const message =
+  1211 |         `❌ Precondition Failed: '${fieldName}' is still disabled after ${cap}ms.\n` +
+  1212 |         `Field Name : ${fieldName}\n` +
+  1213 |         `URL        : ${this.page.url()}\n` +
+  1214 |         `Reason     : The expected enabling event (change/keyup/blur) was not\n` +
+  1215 |         `             observed by the application's handler within the cap.\n` +
+  1216 |         `Details    : ${humanizeError(error)}`;
+  1217 |       console.error(message);
+  1218 |       throw new Error(message);
+  1219 |     }
+  1220 |   }
+  1221 | 
+  1222 |   /**
+  1223 |    * Extracts the visible text of the selected option from a dropdown.
+  1224 |    * @author Balaji N
+```

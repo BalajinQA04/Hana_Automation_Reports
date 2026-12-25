@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3328_Recent_Orders_Filter_Delivery_Date_Custom_Range_Functionality.spec.ts >> Hana_T3328 | HANA-TC-3328 | Recent Orders -> Filter -> Delivery Date custom range - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3328_Recent_Orders_Filter_Delivery_Date_Custom_Range_Functionality.spec.ts:60:1
+
+# Error details
+
+```
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#txtOrderGridSearch').first()
+
+```
+
+# Test source
+
+```ts
+  14713 |  * Optimization:
+  14714 |  * - Removes unnecessary full-page stability wait.
+  14715 |  * - Waits only for the Kendo grid loading mask.
+  14716 |  * - Uses targeted locator synchronization.
+  14717 |  * - Validates all displayed invoice cells.
+  14718 |  */
+  14719 | private async verifyAllGridRowsInvoiceContains_UI(
+  14720 |   invoiceNumber: string
+  14721 | ): Promise<void> {
+  14722 |   const startTime = Date.now();
+  14723 | 
+  14724 |   console.log(
+  14725 |     `⏳ Verifying invoice "${invoiceNumber}" in Recent Orders grid...`
+  14726 |   );
+  14727 | 
+  14728 |   try {
+  14729 |     // Wait only for the grid loading mask to disappear.
+  14730 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14731 | 
+  14732 |     const invoiceCells = this.recentorderstablegrid.locator(
+  14733 |       "span.set-invoice-number"
+  14734 |     );
+  14735 | 
+  14736 |     // Wait for at least one invoice cell to become visible.
+  14737 |     await expect(
+  14738 |       invoiceCells.first(),
+  14739 |       `Invoice cells should be visible for invoice "${invoiceNumber}"`
+  14740 |     ).toBeVisible({
+  14741 |       timeout: this.scaleLoadTimeout(15000),
+  14742 |     });
+  14743 | 
+  14744 |     const count = await invoiceCells.count();
+  14745 | 
+  14746 |     // Validate all displayed invoice cells.
+  14747 |     for (let i = 0; i < count; i++) {
+  14748 |       await expect(
+  14749 |         invoiceCells.nth(i),
+  14750 |         `Row ${i + 1} invoice cell should be "${invoiceNumber}"`
+  14751 |       ).toHaveText(invoiceNumber, {
+  14752 |         timeout: this.scaleLoadTimeout(5000),
+  14753 |       });
+  14754 |     }
+  14755 | 
+  14756 |     console.log(
+  14757 |       `✅ Invoice "${invoiceNumber}" verified successfully. ` +
+  14758 |       `Rows: ${count}. Duration: ${Date.now() - startTime} ms`
+  14759 |     );
+  14760 | 
+  14761 |   } catch (error) {
+  14762 |     throw new Error(
+  14763 |       this.buildFailureReport({
+  14764 |         moduleName: "Recent Orders",
+  14765 |         fieldName: "Invoice Number",
+  14766 |         expected: `The invoice "${invoiceNumber}" should be found and verified on the Recent Orders page.`,
+  14767 |         actual: "The invoice could not be verified.",
+  14768 |         description: `The invoice "${invoiceNumber}" could not be verified on the Recent Orders page.`,
+  14769 |         impact: "The user may be unable to confirm this order.",
+  14770 |         technical: `Invoice verification failed for "${invoiceNumber}". Duration: ${Date.now() - startTime} ms. Reason: ${humanizeError(error)}`,
+  14771 |       })
+  14772 |     );
+  14773 |   }
+  14774 | }
+  14775 | 
+  14776 | 
+  14777 | 
+  14778 |   /**
+  14779 |    * Verifies the given invoice is present in the current (filtered) grid —
+  14780 |    * used by the Product Code / Description / Card Message filter cases whose
+  14781 |    * matched value is NOT rendered in any visible grid cell, so the matching
+  14782 |    * order is asserted by its invoice instead (the freshly-created order sorts
+  14783 |    * newest-first, so it lands on page 1 of the filtered result).
+  14784 |    * @param invoiceNumber - Invoice captured at order creation.
+  14785 |    */
+  14786 |   async verifyInvoicePresentInFilteredGrid(invoiceNumber: string) {
+  14787 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14788 |     await this.waitForPageToBeStable();
+  14789 |     const invoiceCell = this.recentorderstablegrid
+  14790 |       .locator("span.set-invoice-number")
+  14791 |       .filter({ hasText: invoiceNumber })
+  14792 |       .first();
+  14793 |     await this.verifyVisibility(
+  14794 |       invoiceCell,
+  14795 |       `Filtered grid should list the created order invoice "${invoiceNumber}"`
+  14796 |     );
+  14797 |   }
+  14798 | 
+  14799 |   /**
+  14800 |    * Asserts a freshly-seeded invoice is present ANYWHERE in the current filtered
+  14801 |    * result set (not just page 1). On the shared live tenant a large filtered
+  14802 |    * result (e.g. 500+ orders) pushes the just-created order off page 1, so the
+  14803 |    * page-1-only {@link verifyInvoicePresentInFilteredGrid} races concurrent
+  14804 |    * orders. This narrows to the invoice via the grid search box
+  14805 |    * (`#txtOrderGridSearch`, min-3-char typeahead → GetRecOrder), asserts it, then
+  14806 |    * clears ONLY the grid search (not the filters) so the caller's filtered-count
+  14807 |    * assertion still sees the full filtered total. Do NOT use for single-match
+  14808 |    * page-1 cases — keep {@link verifyInvoicePresentInFilteredGrid} for those.
+  14809 |    */
+  14810 |   async verifyInvoicePresentInFilteredGridAcrossPages(invoiceNumber: string) {
+  14811 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14812 |     await this.waitForPageToBeStable();
+> 14813 |     await this.gridsearchbox.click();
+        |                              ^ TimeoutError: locator.click: Timeout 30000ms exceeded.
+  14814 |     await this.gridsearchbox.fill(invoiceNumber);
+  14815 |     await this.page.keyboard.press("Enter");
+  14816 |     await this.waitForKendoLoadingMaskToClear(
+  14817 |       "Recent Orders grid (invoice search)"
+  14818 |     );
+  14819 |     await this.waitForPageToBeStable();
+  14820 |     const invoiceCell = this.recentorderstablegrid
+  14821 |       .locator("span.set-invoice-number")
+  14822 |       .filter({ hasText: invoiceNumber })
+  14823 |       .first();
+  14824 |     await this.verifyVisibility(
+  14825 |       invoiceCell,
+  14826 |       `Filtered grid should list the created order invoice "${invoiceNumber}" (searched across pages)`
+  14827 |     );
+  14828 |     // Restore the date-filtered view so the caller's count assertion is valid.
+  14829 |     await this.gridsearchbox.fill("");
+  14830 |     await this.page.keyboard.press("Enter");
+  14831 |     await this.waitForKendoLoadingMaskToClear(
+  14832 |       "Recent Orders grid (search cleared)"
+  14833 |     );
+  14834 |     await this.waitForPageToBeStable();
+  14835 |   }
+  14836 | 
+  14837 |   /**
+  14838 |    * Verifies the given invoice is NOT present in the current (shop-scoped) grid.
+  14839 |    * Used by the cross-shop visibility case (OLD-TC-1648): after selecting a shop
+  14840 |    * that does NOT own the invoice, the shop-scoped Recent Orders grid must not
+  14841 |    * list it. Polls until the invoice cell count settles at zero so a slow grid
+  14842 |    * re-bind after the shop/filter change isn't mistaken for an absent invoice.
+  14843 |    * @param invoiceNumber - Invoice created under a different shop.
+  14844 |    */
+  14845 |   async verifyInvoiceAbsentInFilteredGrid(invoiceNumber: string) {
+  14846 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14847 |     await this.waitForPageToBeStable();
+  14848 |     const invoiceCells = this.recentorderstablegrid
+  14849 |       .locator("span.set-invoice-number")
+  14850 |       .filter({ hasText: invoiceNumber });
+  14851 |     await expect
+  14852 |       .poll(async () => invoiceCells.count(), {
+  14853 |         timeout: 20000,
+  14854 |         message: `Invoice "${invoiceNumber}" must NOT appear in the current shop's Recent Orders grid`,
+  14855 |       })
+  14856 |       .toBe(0);
+  14857 |   }
+  14858 | 
+  14859 |   /**
+  14860 |    * Verifies EVERY order listed in the current (filtered) grid has the given
+  14861 |    * Delivery Type — used to prove a pending-pickup view shows pickup orders
+  14862 |    * ALONE. Each `td.order-orderdetail-col` renders "Type: … Delivery Type: …
+  14863 |    * MOP: …"; the Delivery Type token is isolated and matched against the
+  14864 |    * expected value. Fails listing any mismatching rows.
+  14865 |    * @param deliveryType - Expected delivery type for all rows (e.g. "Pick Up").
+  14866 |    */
+  14867 |   async verifyAllListedOrdersHaveDeliveryType(
+  14868 |     deliveryType: string
+  14869 |   ): Promise<void> {
+  14870 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid");
+  14871 |     await this.waitForPageToBeStable();
+  14872 |     const cells = this.recentorderstablegrid.locator(
+  14873 |       "td.order-orderdetail-col"
+  14874 |     );
+  14875 |     const count = await cells.count();
+  14876 |     expect(
+  14877 |       count,
+  14878 |       `The filtered grid should list at least one order to verify all are "${deliveryType}"`
+  14879 |     ).toBeGreaterThan(0);
+  14880 | 
+  14881 |     const mismatches: string[] = [];
+  14882 |     for (let i = 0; i < count; i++) {
+  14883 |       const text = (await cells.nth(i).innerText()).replace(/\s+/g, " ").trim();
+  14884 |       const match = text.match(/Delivery Type:\s*(.+?)(?:\s+MOP:|$)/i);
+  14885 |       const value = (match ? match[1] : text).trim();
+  14886 |       if (!new RegExp(deliveryType, "i").test(value)) {
+  14887 |         mismatches.push(`row ${i + 1}: "${value}"`);
+  14888 |       }
+  14889 |     }
+  14890 |     expect(
+  14891 |       mismatches,
+  14892 |       `All listed orders should be "${deliveryType}" only. Mismatching rows: ${mismatches.join("; ")}`
+  14893 |     ).toHaveLength(0);
+  14894 |   }
+  14895 | 
+  14896 |   /**
+  14897 |    * Enters a value into the Product Name/Code filter textbox
+  14898 |    * (`#txtFilterProductNameorCode`) using the Apply-gating keystroke pattern
+  14899 |    * (AIO-37606-style). @param value - Product name or code token.
+  14900 |    */
+  14901 |   async enterProductCodeFilterValue(value: string) {
+  14902 |     const box = this.page.locator("#txtFilterProductNameorCode").first();
+  14903 |     await this.waitUntilStableAndVisible(
+  14904 |       box,
+  14905 |       "Product Name/Code filter textbox on Filter sidebar"
+  14906 |     );
+  14907 |     await this.typeSequentially(
+  14908 |       box,
+  14909 |       value,
+  14910 |       "Product Name/Code filter textbox on Filter sidebar"
+  14911 |     );
+  14912 |     await this.verifyValue(
+  14913 |       box,
+```

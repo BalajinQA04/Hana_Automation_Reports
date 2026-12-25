@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3358_Recent_Orders_Shop_And_Date_Combined_Functionality.spec.ts >> Hana_T3358 | HANA-TC-3358 | Recent Orders -> Shop and Date combined - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3358_Recent_Orders_Shop_And_Date_Combined_Functionality.spec.ts:37:1
+
+# Error details
+
+```
+TimeoutError: locator.innerText: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('select#ddlShop').locator('option:checked')
+
+```
+
+# Test source
+
+```ts
+  14239 |       shown,
+  14240 |       `The single matching row should be invoice "${invoiceNumber}"`
+  14241 |     ).toBe(invoiceNumber);
+  14242 |   }
+  14243 | 
+  14244 |   /**
+  14245 |    * Verifies the Date Selection field (`#txtDelDate`) equals today's date (the
+  14246 |    * default). MCP-verified on live: the field renders M/D/YYYY (no leading
+  14247 |    * zeros, e.g. "7/28/2026"); parsed numerically to compare against the EST
+  14248 |    * clock so leading-zero formatting never causes a false mismatch
+  14249 |    * (HANA-TC-3357).
+  14250 |    */
+  14251 |   async verifyDateSelectionFieldEqualsToday() {
+  14252 |     const todayEst = await this.getFutureDateESTasString(0); // MM/DD/YYYY
+  14253 |     const [tm, td, ty] = todayEst.split("/").map((n) => parseInt(n, 10));
+  14254 |     const actual = (await this.dateselectionfield.inputValue()).trim();
+  14255 |     const [am, ad, ay] = actual.split("/").map((n) => parseInt(n, 10));
+  14256 |     expect(
+  14257 |       [am, ad, ay],
+  14258 |       `Date Selection should default to today (${todayEst}) but was "${actual}"`
+  14259 |     ).toEqual([tm, td, ty]);
+  14260 |   }
+  14261 | 
+  14262 |   /**
+  14263 |    * Returns the current Date Selection field (`#txtDelDate`) value.
+  14264 |    */
+  14265 |   async getDateSelectionFieldValue(): Promise<string> {
+  14266 |     return (await this.dateselectionfield.inputValue()).trim();
+  14267 |   }
+  14268 | 
+  14269 |   /**
+  14270 |    * Verifies the Date Selection field value is NOT today — proof a different
+  14271 |    * date was applied (HANA-TC-3357 / 3358). Compared numerically so formatting
+  14272 |    * differences do not mask a real change.
+  14273 |    */
+  14274 |   async verifyDateSelectionFieldIsNotToday() {
+  14275 |     const todayEst = await this.getFutureDateESTasString(0);
+  14276 |     const [tm, td, ty] = todayEst.split("/").map((n) => parseInt(n, 10));
+  14277 |     const actual = (await this.dateselectionfield.inputValue()).trim();
+  14278 |     const [am, ad, ay] = actual.split("/").map((n) => parseInt(n, 10));
+  14279 |     expect(
+  14280 |       [am, ad, ay],
+  14281 |       `Date Selection should have changed away from today (${todayEst}) but was still "${actual}"`
+  14282 |     ).not.toEqual([tm, td, ty]);
+  14283 |   }
+  14284 | 
+  14285 |   /**
+  14286 |    * Opens the Date Selection calendar, navigates to the previous month and
+  14287 |    * selects the 1st — a date guaranteed to be strictly in the past (so the
+  14288 |    * grid re-queries for a non-today date). MCP-verified on live: the
+  14289 |    * bootstrap-datepicker (`.datepicker-dropdown`) exposes `th.prev` /
+  14290 |    * `td.day`, and picking a day triggers a full page reload of the grid.
+  14291 |    * @returns the resulting Date Selection field value (e.g. "06/01/2026").
+  14292 |    */
+  14293 |   async selectFirstDayOfPreviousMonthInDateSelection(): Promise<string> {
+  14294 |     await this.clickElement(
+  14295 |       this.page,
+  14296 |       this.dateselectionfield,
+  14297 |       "Date Selection field (#txtDelDate)"
+  14298 |     );
+  14299 |     await this.waitUntilStableAndVisible(
+  14300 |       this.dateselectioncalendar,
+  14301 |       "Date Selection calendar"
+  14302 |     );
+  14303 |     const prev = this.dateselectioncalendar.locator(
+  14304 |       ".datepicker-days th.prev"
+  14305 |     );
+  14306 |     await this.clickElement(
+  14307 |       this.page,
+  14308 |       prev,
+  14309 |       "Date Selection calendar previous-month arrow"
+  14310 |     );
+  14311 |     // Pick the 1st of the (now previous) month — exclude adjacent-month cells.
+  14312 |     const dayOne = this.dateselectioncalendar
+  14313 |       .locator(".datepicker-days td.day:not(.old):not(.new)", {
+  14314 |         hasText: /^\s*1\s*$/,
+  14315 |       })
+  14316 |       .first();
+  14317 |     await this.clickElement(
+  14318 |       this.page,
+  14319 |       dayOne,
+  14320 |       "Date Selection calendar day 1 of previous month"
+  14321 |     );
+  14322 |     // Selecting a day reloads the whole page; wait for the grid to return.
+  14323 |     await this.waitForKendoLoadingMaskToClear(
+  14324 |       "Recent Orders grid (date change reload)"
+  14325 |     );
+  14326 |     await this.verifyRecentOrdersTableGrid_IsDisplayed();
+  14327 |     return this.getDateSelectionFieldValue();
+  14328 |   }
+  14329 | 
+  14330 |   /**
+  14331 |    * Verifies the Shop dropdown's selected option label equals the expected
+  14332 |    * shop — proof the Shop control scoped the grid (HANA-TC-3356 / 3358).
+  14333 |    * @param expectedShop - Expected selected shop label (e.g. "All",
+  14334 |    *   "Automation Shop").
+  14335 |    */
+  14336 |   async verifyShopDropdownSelectedValue(expectedShop: string) {
+  14337 |     const selected = await this.allordersshopselector
+  14338 |       .locator("option:checked")
+> 14339 |       .innerText();
+        |        ^ TimeoutError: locator.innerText: Timeout 30000ms exceeded.
+  14340 |     expect(
+  14341 |       selected.trim(),
+  14342 |       `Shop dropdown should have "${expectedShop}" selected`
+  14343 |     ).toBe(expectedShop);
+  14344 |   }
+  14345 | 
+  14346 |   /**
+  14347 |    * Cleanup helper for the Date Selection cases: the app persists the chosen
+  14348 |    * date in `localStorage.LastSelectedDate`, so a plain reload does NOT restore
+  14349 |    * today (contra the AIO). This clears that key and reloads, returning the
+  14350 |    * grid to the default (today's) date (HANA-TC-3357 / 3358 cleanup).
+  14351 |    */
+  14352 |   async resetDateSelectionToTodayAndReload() {
+  14353 |     await this.page.evaluate(() =>
+  14354 |       window.localStorage.removeItem("LastSelectedDate")
+  14355 |     );
+  14356 |     await this.page.reload();
+  14357 |     await this.waitForKendoLoadingMaskToClear(
+  14358 |       "Recent Orders grid (date reset reload)"
+  14359 |     );
+  14360 |     await this.verifyRecentOrdersTableGrid_IsDisplayed();
+  14361 |   }
+  14362 | 
+  14363 |   /**
+  14364 |    * Verifies a column header is present in the All Orders grid.
+  14365 |    * Accepts the canonical labels: "Action", "Invoice", "Status",
+  14366 |    * "Order Details", "Recipient", "Sender/Customer", "Date", "Value".
+  14367 |    * The header value is a runtime arg — anchor to the constructor-declared
+  14368 |    * grid header row, then filter by visible text.
+  14369 |    * @param header - Runtime-supplied expected column header label.
+  14370 |    */
+  14371 |   async verifyOrdersGridColumnHeaderDisplayed(header: string) {
+  14372 |     const col = this.ordersgridheaderrow
+  14373 |       .locator("th, [role='columnheader']", {
+  14374 |         hasText: new RegExp(`^\\s*${header}\\s*$`, "i"),
+  14375 |       })
+  14376 |       .first();
+  14377 |     await this.verifyVisibility(
+  14378 |       col,
+  14379 |       `All Orders grid column header "${header}"`
+  14380 |     );
+  14381 |   }
+  14382 | 
+  14383 |   // ===========================================================================
+  14384 |   // Filter sidebar UI element verifiers + invoice filter flow (T1688 / T1689)
+  14385 |   // ===========================================================================
+  14386 | 
+  14387 |   /**
+  14388 |    * Verifies a label/field is visible inside the open Filter sidebar.
+  14389 |    * Anchored to the constructor-declared `filtersidebarroot` so the lookup
+  14390 |    * is bounded to the sidebar even when the label text also appears on
+  14391 |    * the main page. The label string is a runtime arg.
+  14392 |    * @param labelText - Runtime-supplied visible label text to assert.
+  14393 |    */
+  14394 |   async verifyFilterSidebarLabelDisplayed(labelText: string) {
+  14395 |     const label = this.filtersidebarroot
+  14396 |       .locator(
+  14397 |         `xpath=.//*[self::label or self::span or self::div or self::p][normalize-space(text())='${labelText}']`
+  14398 |       )
+  14399 |       .first();
+  14400 |     await this.verifyVisibility(
+  14401 |       label,
+  14402 |       `Filter sidebar label "${labelText}"`
+  14403 |     );
+  14404 |   }
+  14405 | 
+  14406 |   /**
+  14407 |    * Verifies the Apply button on the Filter sidebar is displayed.
+  14408 |    */
+  14409 |   async verifyApplyButtonOnFilterSidebarDisplayed() {
+  14410 |     await this.verifyVisibility(
+  14411 |       this.applybuttononfiltersidebar,
+  14412 |       "Apply button on Filter sidebar"
+  14413 |     );
+  14414 |   }
+  14415 | 
+  14416 |   // ---------------------------------------------------------------------------
+  14417 |   // Recent Orders (All Orders) Filter panel — HANA-TC-3311..3314
+  14418 |   // (Recipient filter, Apply enablement/Cancel, Clear-all-filters, pager count)
+  14419 |   // NOTE: shop selection reuses the pre-existing selectShopOnAllOrdersPage
+  14420 |   // (allordersshopselector = #ddlShop) defined earlier in this class.
+  14421 |   // ---------------------------------------------------------------------------
+  14422 | 
+  14423 |   /**
+  14424 |    * Enters a value into the Recipient filter textbox (`#txtFilterRecipient`)
+  14425 |    * in the Filter sidebar, using the same keystroke + change/blur pattern as
+  14426 |    * `enterInvoiceFilterValue` so the jQuery handler that gates `#btnFilter1`
+  14427 |    * (Apply) actually fires (typeSequentially → verifyValue → dispatchChangeEvent
+  14428 |    * → Tab). Per AIO-37578 the entered value is a known recipient last name.
+  14429 |    * @param recipient - Recipient name fragment (typically the last name).
+  14430 |    */
+  14431 |   async enterRecipientFilterValue(recipient: string) {
+  14432 |     await this.waitUntilStableAndVisible(
+  14433 |       this.recipientfiltertextbox,
+  14434 |       "Recipient filter textbox on Filter sidebar"
+  14435 |     );
+  14436 |     await this.typeSequentially(
+  14437 |       this.recipientfiltertextbox,
+  14438 |       recipient,
+  14439 |       "Recipient filter textbox on Filter sidebar"
+```

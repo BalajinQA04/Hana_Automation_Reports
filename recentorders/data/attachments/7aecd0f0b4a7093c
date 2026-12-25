@@ -1,0 +1,588 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3385_Recent_Orders_Update_Order_Change_Product_Quantity_Functionality.spec.ts >> Hana_T3385 | HANA-TC-3385 | Recent Orders -> Update Order -> Change product quantity - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3385_Recent_Orders_Update_Order_Change_Product_Quantity_Functionality.spec.ts:69:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Recent Orders
+**Field / Feature Name:** Update Order window closes after a successful save
+**Expected Behavior:** The 'Update Order window closes after a successful save' should no longer be shown on the page.
+**Actual Behavior:** The 'Update Order window closes after a successful save' was still showing.
+**Test Failure Description:** The 'Update Order window closes after a successful save' was expected to be hidden but it remained visible.
+**Impact:** The user may still see content or an option that should have been removed.
+**Status:** Failed
+
+(Technical detail — Hidden verification failed — Field: Update Order window closes after a successful save; Attached: true; Visible: true; Waited: 5.05s; expect(locator).toBeHidden() failed · Locator:  locator('#grid-action-mid-modal').first() · Expected: hidden · Received: visible · Timeout:  5000ms)
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f20e1]:
+  - generic [ref=f20e2]:
+    - generic [ref=f20e3]:
+      - generic [ref=f20e4] [cursor=pointer]:
+        - generic [ref=f20e5]: 
+        - generic [ref=f20e6]: hana
+      - list [ref=f20e8]:
+        - listitem [ref=f20e9] [cursor=pointer]:
+          - link "Orders" [ref=f20e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f20e13] [cursor=pointer]:
+          - link "Customers" [ref=f20e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f20e17] [cursor=pointer]:
+          - link "Marketing" [ref=f20e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f20e21] [cursor=pointer]:
+          - link "Configuration" [ref=f20e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f20e25] [cursor=pointer]:
+          - link "Proposals (8)" [ref=f20e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f20e28]: Proposals
+            - generic [ref=f20e29]: (8)
+        - listitem [ref=f20e30] [cursor=pointer]:
+          - link "Procurement" [ref=f20e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f20e34] [cursor=pointer]:
+          - generic [ref=f20e35]: Reports
+        - listitem [ref=f20e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f20e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f20e43]:
+        - listitem [ref=f20e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f20e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f20e46]: 
+            - generic [ref=f20e47]: Punch Clock
+    - generic [ref=f20e48]:
+      - navigation [ref=f20e50]:
+        - generic [ref=f20e51]:
+          - generic [ref=f20e52]:
+            - text:   
+            - link " 2" [ref=f20e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f20e54]: 
+              - generic [ref=f20e55]: "2"
+            - link " 68" [ref=f20e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f20e58]: 
+              - generic [ref=f20e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f20e61]:
+          - list [ref=f20e62]:
+            - listitem [ref=f20e63]:
+              - button "New Order" [expanded] [ref=f20e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f20e67]: 
+                - text: New Order
+            - listitem [ref=f20e69]:
+              - button "Dispatch" [expanded] [ref=f20e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f20e73]: 
+                - text: Dispatch
+            - listitem [ref=f20e75]:
+              - button [expanded] [ref=f20e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f20e77]: 
+          - list [ref=f20e78]:
+            - listitem
+            - listitem [ref=f20e79]:
+              - generic [ref=f20e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f20e81]
+            - listitem [ref=f20e82]:
+              - link "" [ref=f20e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f20e85]:
+              - generic [ref=f20e87]:
+                - button "Notifications" [ref=f20e89] [cursor=pointer]:
+                  - generic [ref=f20e94]: "30"
+                - text:                                 
+            - listitem [ref=f20e95]:
+              - button [ref=f20e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f20e97]: 
+              - text:    
+            - listitem [ref=f20e98]:
+              - button [expanded] [ref=f20e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f20e100]: 
+            - listitem [ref=f20e101]:
+              - button [expanded] [ref=f20e102] [cursor=pointer]
+            - listitem [ref=f20e104]:
+              - button "" [ref=f20e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f20e107]:
+        - generic [ref=f20e112]:
+          - generic [ref=f20e113]:
+            - generic [ref=f20e116] [cursor=pointer]:
+              - generic [ref=f20e117]: 
+              - combobox [ref=f20e121]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f20e127]:
+              - generic [ref=f20e128]: Date Selection
+              - textbox [ref=f20e130] [cursor=pointer]: 12/25/2026
+          - generic [ref=f20e131]:
+            - generic [ref=f20e133] [cursor=pointer]:
+              - generic [ref=f20e134]: Pending Pickups
+              - generic [ref=f20e136]: "2"
+            - generic [ref=f20e139] [cursor=pointer]:
+              - generic [ref=f20e140]: Pending Deliveries
+              - generic [ref=f20e142]: "78"
+            - generic [ref=f20e145] [cursor=pointer]:
+              - generic [ref=f20e146]: Pending Confirmations
+              - generic [ref=f20e148]: "4"
+            - generic [ref=f20e151] [cursor=pointer]:
+              - generic [ref=f20e152]: Non Deliveries
+              - generic [ref=f20e154]: "1"
+        - generic [ref=f20e160]:
+          - generic [ref=f20e161]:
+            - generic [ref=f20e163]:
+              - button "Select View" [ref=f20e166] [cursor=pointer]
+              - generic [ref=f20e170]:
+                - generic: 
+                - textbox "Type at least 3 characters to search" [ref=f20e171]
+              - generic [ref=f20e172]:
+                - generic [ref=f20e173]:
+                  - text:   
+                  - generic [ref=f20e174]:
+                    - generic [ref=f20e175] [cursor=pointer]:
+                      - generic [aria-hidden] [ref=f20e176]: 
+                      - text: ..
+                    - link [ref=f20e177] [cursor=pointer]:
+                      - /url: "#"
+                      - generic [aria-hidden] [ref=f20e178]: 
+                - generic [ref=f20e179] [cursor=pointer]:
+                  - button [ref=f20e181]
+                  - generic [ref=f20e183]: Filters
+                  - text: "|"
+                - generic [ref=f20e184]:
+                  - generic [ref=f20e185]:
+                    - generic [aria-hidden] [ref=f20e187] [cursor=pointer]
+                    - generic [ref=f20e189]: "Sort by :"
+                  - combobox [ref=f20e190]:
+                    - option "Delivery Date"
+                    - option "Delivery Type"
+                    - option "Invoice"
+                    - option "Order Date" [selected]
+                    - option "OrderNum"
+                    - option "Type"
+            - generic [ref=f20e192]:
+              - grid [ref=f20e195]:
+                - rowgroup [ref=f20e206]:
+                  - row [ref=f20e207]:
+                    - columnheader [ref=f20e208]:
+                      - checkbox [ref=f20e209] [cursor=pointer]
+                    - columnheader "Action" [ref=f20e210]
+                    - columnheader "Invoice" [ref=f20e211]
+                    - columnheader "Status" [ref=f20e212]
+                    - columnheader "Order Details" [ref=f20e213]
+                    - columnheader "Recipient" [ref=f20e214]
+                    - columnheader "Sender/Customer" [ref=f20e215]
+                    - columnheader "Date" [ref=f20e216]
+                    - columnheader "Value" [ref=f20e217]
+              - grid [ref=f20e219]:
+                - rowgroup [ref=f20e230]:
+                  - row [ref=f20e231]:
+                    - gridcell [ref=f20e232]:
+                      - checkbox [ref=f20e233] [cursor=pointer]
+                    - gridcell "    " [ref=f20e234]:
+                      - link "" [ref=f20e238] [cursor=pointer]:
+                        - /url: ""
+                      - generic [ref=f20e241]:
+                        - link "" [ref=f20e243] [cursor=pointer]:
+                          - /url: ""
+                        - generic [ref=f20e246]:
+                          - link "" [ref=f20e247] [cursor=pointer]:
+                            - /url: ""
+                          - generic [ref=f20e249] [cursor=pointer]:
+                            - text: 
+                            - generic [ref=f20e250]: 
+                    - 'gridcell "2061032312  Bal Amt: $269.10 Exactly At 5:30 PM Church" [ref=f20e251]':
+                      - text: "2061032312"
+                      - generic [ref=f20e252]: 
+                      - text: "Bal Amt:"
+                      - generic [ref=f20e255]: $269.10
+                      - generic [ref=f20e256]: Exactly At 5:30 PM Church
+                    - gridcell "New" [ref=f20e257]
+                    - gridcell [ref=f20e258]:
+                      - table [ref=f20e259]:
+                        - rowgroup [ref=f20e260]:
+                          - row [ref=f20e261]:
+                            - cell "Type:" [ref=f20e262]
+                            - cell "Phone Order" [ref=f20e263]
+                          - row [ref=f20e264]:
+                            - cell "Delivery Type:" [ref=f20e265]
+                            - cell "Delivery" [ref=f20e266]
+                          - row [ref=f20e267]:
+                            - cell "MOP:" [ref=f20e268]
+                            - cell "Invoice/House Account" [ref=f20e269]
+                    - gridcell [ref=f20e270]:
+                      - text: Harvey Kuhn600 Blue Jay Dr 534 Luettgen Pass Washington MO 63090
+                      - link "916-537-1630" [ref=f20e271] [cursor=pointer]:
+                        - /url: tel:916-537-1630
+                    - gridcell [ref=f20e274]:
+                      - text: Pemberton Petals Floral (QA) | Dahlia Pemberton742 Magnolia Ave Saint Louis MO 63110
+                      - link "636-555-0174" [ref=f20e275] [cursor=pointer]:
+                        - /url: tel:636-555-0174
+                    - gridcell [ref=f20e278]:
+                      - table [ref=f20e279]:
+                        - rowgroup [ref=f20e280]:
+                          - row [ref=f20e281]:
+                            - cell "Friday" [ref=f20e282]
+                          - row [ref=f20e283]:
+                            - cell [ref=f20e284]:
+                              - text: "Delivery:"
+                              - generic [ref=f20e285]: 12/25/2026
+                          - row [ref=f20e286]:
+                            - 'cell "Order Date: 12/25/2026 02:12:15 AM" [ref=f20e287]'
+                          - row [ref=f20e288]:
+                            - 'cell "Sales Person: Stuart Markwood" [ref=f20e289]'
+                    - gridcell "$269.10" [ref=f20e290]
+              - generic [ref=f20e291]:
+                - link "Go to the first page" [ref=f20e292]:
+                  - /url: "#"
+                  - generic [ref=f20e293]: 
+                - link "Go to the previous page" [ref=f20e294]:
+                  - /url: "#"
+                  - generic [ref=f20e295]: 
+                - list [ref=f20e296]:
+                  - listitem [ref=f20e297]:
+                    - generic [ref=f20e298] [cursor=pointer]: "1"
+                - link "Go to the next page" [ref=f20e299]:
+                  - /url: "#"
+                  - generic [ref=f20e300]: 
+                - link "Go to the last page" [ref=f20e301]:
+                  - /url: "#"
+                  - generic [ref=f20e302]: 
+                - listbox [ref=f20e304] [cursor=pointer]:
+                  - generic [ref=f20e305]:
+                    - generic [ref=f20e306]: "500"
+                    - generic "select" [ref=f20e307]: 
+                - link "" [ref=f20e309] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f20e311]: 1 - 1 of 1 items
+          - text: "OFF"
+        - text:     OFF  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF      
+        - generic [ref=f20e314]:
+          - text: 
+          - generic [ref=f20e315]:
+            - generic [ref=f20e316]:
+              - heading "Filters" [level=2] [ref=f20e318]
+              - link [ref=f20e320] [cursor=pointer]:
+                - /url: javascript:Void(0);
+                - generic [aria-hidden] [ref=f20e321]: 
+            - generic [ref=f20e322]:
+              - button "Apply" [disabled] [ref=f20e324]
+              - button "Cancel" [ref=f20e326] [cursor=pointer]
+          - text:    
+        - text:   OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f20e327]:
+    - generic [ref=f20e328]:
+      - strong [ref=f20e329]: Copyright
+      - text: Hana © 2026
+    - list [ref=f20e331]:
+      - list [ref=f20e335]:
+        - listitem [ref=f20e336]:
+          - generic [aria-hidden] [ref=f20e337]: 
+          - link "Christmas Holiday – Support Team Closure" [ref=f20e338] [cursor=pointer]:
+            - /url: /Account/ViewNews?id=276
+    - text: 
+  - text:       ;
+  - status [ref=f20e339]
+  - text:  
+  - dialog [active] [aria-hidden] [ref=f20e340]:
+    - generic [ref=f20e343]:
+      - text: 
+      - generic [ref=f20e345]:
+        - generic [ref=f20e346]:
+          - heading [level=5] [ref=f20e348]:
+            - strong [ref=f20e349]: Update Order
+            - text: "- Invoice #: 2061032312"
+            - generic [aria-hidden] [ref=f20e351] [cursor=pointer]: 
+          - generic [ref=f20e353]:
+            - generic [ref=f20e354]:
+              - generic [ref=f20e355]:
+                - heading [level=5] [ref=f20e356]:
+                  - generic [ref=f20e357]: (Delivery Phone Order)
+                - text: "OFF"
+                - generic [ref=f20e358] [cursor=pointer]:
+                  - generic [ref=f20e359]: "OFF"
+                  - text: Print Super Ticket
+              - text: OFF  ON  ON  ON  ON 
+            - generic [ref=f20e361]:
+              - text: 
+              - generic [ref=f20e362] [cursor=pointer]: 
+        - text:      
+      - generic [ref=f20e364]:
+        - generic [ref=f20e365]: OFF OFF OFF OFF
+        - generic [ref=f20e367]:
+          - heading [level=2] [ref=f20e368]: Confirmation
+          - generic [ref=f20e369]:
+            - text: Are you sure you want to update the order?
+            - table [ref=f20e370]:
+              - rowgroup [ref=f20e371]:
+                - row [ref=f20e372]:
+                  - cell [ref=f20e373]: Sub Total
+                  - cell [ref=f20e374]: $598.00
+                  - cell [ref=f20e375]: Discount
+                  - cell [ref=f20e376]: $59.80
+                - row [ref=f20e377]:
+                  - cell [ref=f20e378]: Relay Fee
+                  - cell [ref=f20e379]: $0.00
+                  - cell [ref=f20e380]: Delivery Fee
+                  - cell [ref=f20e381]: $0.00
+                - row [ref=f20e382]:
+                  - cell [ref=f20e383]: Tax
+                  - cell [ref=f20e384]: $0.00
+                  - cell [ref=f20e385]: Late Fee
+                  - cell [ref=f20e386]: $0.00
+                - row [ref=f20e387]:
+                  - cell [ref=f20e388]: Grand Total
+                  - cell [ref=f20e389]: $538.20
+          - generic [ref=f20e390]:
+            - generic [ref=f20e391] [cursor=pointer]: "Yes"
+            - generic [ref=f20e392] [cursor=pointer]: "No"
+      - text: 
+  - text: OFF               OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF   OFF     
+  - dialog [ref=f20e393]:
+    - generic [ref=f20e395]:
+      - generic [ref=f20e396]:
+        - button "×" [ref=f20e397] [cursor=pointer]
+        - heading "Transaction" [level=4] [ref=f20e398]
+      - generic [ref=f20e401]:
+        - generic [ref=f20e402]: Your transaction is in process...
+        - paragraph [ref=f20e403]: DO NOT navigate away from this screen. Closing or navigating away from this screen might cause duplicate transactions.
+  - iframe [aria-hidden] [ref=f20e406]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default459735&stripe_xdm_p=1#__stripe_transport__
+  - status [ref=f20e407]
+  - status [ref=f20e408]
+  - iframe [ref=f20e410]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f42e1] [cursor=pointer]
+  - status [ref=f20e411]
+  - status [ref=f20e412]
+```
+
+# Test source
+
+```ts
+  4090 |    */
+  4091 |   assertTimestampMatchesZoneNow(
+  4092 |     observed: string,
+  4093 |     iana: string,
+  4094 |     toleranceMinutes = 10,
+  4095 |     contextLabel = "order timestamp",
+  4096 |   ): void {
+  4097 |     const m = observed.match(
+  4098 |       /(\d{1,2})\/(\d{1,2})\/(\d{4})\D+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)/i,
+  4099 |     );
+  4100 |     if (!m) {
+  4101 |       throw new Error(
+  4102 |         `Could not parse ${contextLabel} '${observed}' as MM/DD/YYYY hh:mm AM/PM.`,
+  4103 |       );
+  4104 |     }
+  4105 |     const [, mo, da, yr, hhStr, mmStr, , ap] = m;
+  4106 |     let hh = parseInt(hhStr, 10) % 12;
+  4107 |     if (/pm/i.test(ap)) hh += 12;
+  4108 |     const obsMinutes = hh * 60 + parseInt(mmStr, 10);
+  4109 |     const obsDate = `${mo.padStart(2, "0")}/${da.padStart(2, "0")}/${yr}`;
+  4110 |     const nowZ = this.getNowInZone(iana);
+  4111 |     let delta = Math.abs(obsMinutes - nowZ.minutes);
+  4112 |     if (delta > 720) delta = 1440 - delta; // wrap across midnight
+  4113 |     const sameDate = obsDate === nowZ.date;
+  4114 |     // Near midnight the calendar date can legitimately differ by a day when
+  4115 |     // observed/now straddle 00:00 — accept that iff the time delta is in tolerance.
+  4116 |     if (delta > toleranceMinutes || (!sameDate && delta > toleranceMinutes)) {
+  4117 |       throw new Error(
+  4118 |         `${contextLabel} '${observed}' does not match ${iana} now ('${nowZ.formatted}'): ` +
+  4119 |           `date ${sameDate ? "ok" : "DIFFERS"}, time delta ${delta} min > tolerance ${toleranceMinutes} min.`,
+  4120 |       );
+  4121 |     }
+  4122 |     console.log(
+  4123 |       `✅ ${contextLabel} '${observed}' matches ${iana} now ('${nowZ.formatted}') within ${toleranceMinutes} min.`,
+  4124 |     );
+  4125 |   }
+  4126 | 
+  4127 |   async verifyIsEnabled(
+  4128 |     locator: Locator,
+  4129 |     fieldName: string,
+  4130 |     expectedState: "enabled" | "disabled",
+  4131 |   ) {
+  4132 |     try {
+  4133 |       await this.highlight(locator);
+  4134 | 
+  4135 |       const isEnabled = await locator.isEnabled();
+  4136 | 
+  4137 |       if (expectedState === "enabled") {
+  4138 |         await expect(locator, `${fieldName} should be enabled`).toBeEnabled();
+  4139 |         console.log(`✅ ${fieldName} is enabled as expected`);
+  4140 |       } else {
+  4141 |         // Playwright doesn’t have toBeDisabled(), so we assert using isEnabled = false
+  4142 |         expect(isEnabled, `${fieldName} should be disabled`).toBeFalsy();
+  4143 |         console.log(`✅ ${fieldName} is disabled as expected`);
+  4144 |       }
+  4145 |     } catch (error: any) {
+  4146 |       let errorType = "Unknown Error";
+  4147 |       const rawDetails =
+  4148 |         error instanceof Error ? error.message : String(error ?? "");
+  4149 |       let details = humanizeError(error);
+  4150 | 
+  4151 |       if (rawDetails.includes("Timeout")) {
+  4152 |         errorType = "Timeout";
+  4153 |         details = `Timed out waiting for "${fieldName}" to be ${expectedState}. Locator: ${locator}`;
+  4154 |       } else if (
+  4155 |         rawDetails.includes("not enabled") ||
+  4156 |         rawDetails.includes("not disabled")
+  4157 |       ) {
+  4158 |         errorType = "State Assertion";
+  4159 |         details = `"${fieldName}" is not ${expectedState} on the page. Locator: ${locator}`;
+  4160 |       }
+  4161 | 
+  4162 |       // Save screenshot in a separate folder for failed screenshots
+  4163 |       const screenshotPath = `failedScreenshots/${fieldName}_state_error.png`;
+  4164 |       await this.page.screenshot({ path: screenshotPath });
+  4165 | 
+  4166 |       throw new Error(
+  4167 |         `State Check Failed for "${fieldName}"\nError Type: ${errorType}\nDetails: ${details}`,
+  4168 |       );
+  4169 |     }
+  4170 |   }
+  4171 | 
+  4172 |   async verifyHidden(locator: Locator, fieldName: string) {
+  4173 |     const startTime = Date.now();
+  4174 | 
+  4175 |     try {
+  4176 |       await expect(locator).toBeHidden({ timeout: 5000 });
+  4177 |       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+  4178 | 
+  4179 |       console.log(
+  4180 |         `✅ Hidden verification passed\n` +
+  4181 |           `Field Name : ${fieldName}\n` +
+  4182 |           `Time Taken : ${duration}s`,
+  4183 |       );
+  4184 |     } catch (error: any) {
+  4185 |       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+  4186 | 
+  4187 |       const isVisible = await locator.isVisible().catch(() => false);
+  4188 |       const isAttached = await locator.count().catch(() => 0);
+  4189 | 
+> 4190 |       throw new Error(
+       |             ^ Error: ### Automation Test Failure Report
+  4191 |         this.buildFailureReport({
+  4192 |           fieldName,
+  4193 |           expected: `The '${fieldName}' should no longer be shown on the page.`,
+  4194 |           actual: `The '${fieldName}' was still showing.`,
+  4195 |           description: `The '${fieldName}' was expected to be hidden but it remained visible.`,
+  4196 |           impact:
+  4197 |             "The user may still see content or an option that should have been removed.",
+  4198 |           technical: `Hidden verification failed — Field: ${fieldName}; Attached: ${
+  4199 |             isAttached > 0
+  4200 |           }; Visible: ${isVisible}; Waited: ${duration}s; ${humanizeError(
+  4201 |             error,
+  4202 |           )}`,
+  4203 |         }),
+  4204 |       );
+  4205 |     }
+  4206 |   }
+  4207 | 
+  4208 |   /**
+  4209 |    * Generic boolean assertion — asserts `condition` is true with a structured
+  4210 |    * error. Keeps raw `expect(...)` out of spec files: page objects call this
+  4211 |    * from their own intention-revealing verify methods.
+  4212 |    * @param condition - Boolean result to assert truthy.
+  4213 |    * @param fieldName - Logical description for logs/reports.
+  4214 |    */
+  4215 |   async verifyCondition(
+  4216 |     condition: boolean,
+  4217 |     fieldName: string,
+  4218 |     opts: {
+  4219 |       moduleName?: string;
+  4220 |       expectedText?: string;
+  4221 |       actualText?: string;
+  4222 |       description?: string;
+  4223 |       impact?: string;
+  4224 |     } = {},
+  4225 |   ): Promise<void> {
+  4226 |     try {
+  4227 |       expect(condition, `${fieldName} should be satisfied (true)`).toBeTruthy();
+  4228 |       console.log(`✅ Condition verified: ${fieldName}`);
+  4229 |     } catch (error: any) {
+  4230 |       throw new Error(
+  4231 |         this.buildFailureReport({
+  4232 |           moduleName: opts.moduleName,
+  4233 |           fieldName,
+  4234 |           expected:
+  4235 |             opts.expectedText ?? `The '${fieldName}' condition should be met.`,
+  4236 |           actual: opts.actualText ?? `The '${fieldName}' condition was not met.`,
+  4237 |           description:
+  4238 |             opts.description ?? `The expected '${fieldName}' was not satisfied.`,
+  4239 |           impact: opts.impact,
+  4240 |           technical: `Condition check failed — Field: ${fieldName}; Expected: true; Actual: ${condition}; ${humanizeError(
+  4241 |             error,
+  4242 |           )}`,
+  4243 |         }),
+  4244 |       );
+  4245 |     }
+  4246 |   }
+  4247 | 
+  4248 |   /**
+  4249 |    * Generic equality assertion (strict). Keeps raw `expect(...)` out of spec
+  4250 |    * files.
+  4251 |    * @param actual - Observed value.
+  4252 |    * @param expected - Expected value.
+  4253 |    * @param fieldName - Logical description for logs/reports.
+  4254 |    */
+  4255 |   async verifyEquals<T>(
+  4256 |     actual: T,
+  4257 |     expected: T,
+  4258 |     fieldName: string,
+  4259 |     opts: {
+  4260 |       moduleName?: string;
+  4261 |       expectedText?: string;
+  4262 |       actualText?: string;
+  4263 |       description?: string;
+  4264 |       impact?: string;
+  4265 |     } = {},
+  4266 |   ): Promise<void> {
+  4267 |     try {
+  4268 |       expect(actual, fieldName).toBe(expected);
+  4269 |       console.log(`✅ Equality verified: ${fieldName} = ${String(actual)}`);
+  4270 |     } catch (error: any) {
+  4271 |       throw new Error(
+  4272 |         this.buildFailureReport({
+  4273 |           moduleName: opts.moduleName,
+  4274 |           fieldName,
+  4275 |           expected:
+  4276 |             opts.expectedText ??
+  4277 |             `The '${fieldName}' should be ${String(expected)}.`,
+  4278 |           actual:
+  4279 |             opts.actualText ?? `The '${fieldName}' was ${String(actual)}.`,
+  4280 |           description:
+  4281 |             opts.description ??
+  4282 |             `The '${fieldName}' did not match the expected value.`,
+  4283 |           impact: opts.impact,
+  4284 |           technical: `Equality check failed — Field: ${fieldName}; Expected: ${String(
+  4285 |             expected,
+  4286 |           )}; Actual: ${String(actual)}; ${humanizeError(error)}`,
+  4287 |         }),
+  4288 |       );
+  4289 |     }
+  4290 |   }
+```

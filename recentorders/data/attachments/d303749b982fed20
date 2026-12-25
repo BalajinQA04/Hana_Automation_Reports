@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3395_Recent_Orders_Make_Payment_Apply_Credit_On_File_Balance_Functionality.spec.ts >> Hana_T3395 | HANA-TC-3395 | Recent Orders -> Make Payment -> Apply Credit On File balance - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3395_Recent_Orders_Make_Payment_Apply_Credit_On_File_Balance_Functionality.spec.ts:77:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Recent Orders
+**Field / Feature Name:** Payment Confirmation Message
+**Expected Behavior:** The Make Payment popup should show "Payment processed successfully..." after the payment is processed.
+**Actual Behavior:** The confirmation message did not appear within 30 seconds.
+**Test Failure Description:** The payment success message was not shown, so the payment may not have gone through.
+**Impact:** The user cannot confirm the payment was accepted for this order.
+**Status:** Failed
+
+(Technical detail — waited 30s · locator.waitFor: Timeout 30000ms exceeded. · Call log: ·   - waiting for locator('div.alert.alert-success.text-center span, div.toast-message').filter({ hasText: 'Payment processed successfully...' }).first() to be visible ·     7 × locator resolved to hidden <span>Payment processed successfully...</span>)
+```
+
+# Test source
+
+```ts
+  10076 |   /**
+  10077 |    * Clicks On Submit Payment Button On Make Payment Popup on the page.
+  10078 |    */
+  10079 |   async clickOnSubmitPaymentButtonOnMakePaymentPopup() {
+  10080 |     try {
+  10081 |       await this.clickElement(
+  10082 |         this.page,
+  10083 |         this.submitpaymentbuttononmakepaymentpopup,
+  10084 |         "Submit Payment button on Make Payment popup"
+  10085 |       );
+  10086 |     } catch (error: any) {
+  10087 |       throw new Error(
+  10088 |         this.buildFailureReport({
+  10089 |           moduleName: "Recent Orders",
+  10090 |           fieldName: "Submit Payment button on Make Payment popup",
+  10091 |           expected: "The Submit Payment button should be clickable to record the payment.",
+  10092 |           actual: "The Submit Payment button could not be clicked.",
+  10093 |           description: "The Submit Payment button on the Make Payment popup did not respond when selected.",
+  10094 |           impact: "The payment cannot be recorded against the order.",
+  10095 |           technical: `Failed to click on Submit Payment button on Make Payment popup: ${error.message}`,
+  10096 |         })
+  10097 |       );
+  10098 |     }
+  10099 |   }
+  10100 | 
+  10101 |   /**
+  10102 |    * Clicks Submit on the Make Payment popup (which places the proposal order and
+  10103 |    * records the payment) and captures + returns the server API response message
+  10104 |    * for verification. Wraps clickOnSubmitPaymentButtonOnMakePaymentPopup in the
+  10105 |    * network-capture helper so the make-payment API is proven in-report.
+  10106 |    */
+  10107 |   async clickOnSubmitPaymentButtonAndCaptureApiStatus(): Promise<number> {
+  10108 |     // The payment (which also places the proposal order) is written by
+  10109 |     // POST /Dashboard/UpdateInvoicePaymentnew. HTTP status is the success oracle;
+  10110 |     // the full request/response is attached to Allure by the helper.
+  10111 |     const calls = await this.captureApiCallsAndAttachToAllure(
+  10112 |       "Proposal Make Payment (Submit)",
+  10113 |       async () => {
+  10114 |         await this.clickOnSubmitPaymentButtonOnMakePaymentPopup();
+  10115 |       },
+  10116 |       { anchorMethod: "POST", settleMs: 1500 }
+  10117 |     );
+  10118 |     const call = calls.find(
+  10119 |       (c) => c.method === "POST" && /UpdateInvoicePaymentnew/i.test(c.url)
+  10120 |     );
+  10121 |     return call ? call.status : 0;
+  10122 |   }
+  10123 | 
+  10124 |   /**
+  10125 |    * Clicks OK on the Verify Password popup (committing the cancel) and returns
+  10126 |    * the HTTP status AND raw response body of the cancel-order write
+  10127 |    * POST /Order/UpdateOrders (whose body is
+  10128 |    * {OperationStatus:true, OperationMessage:"Order Cancelled Successfully", ...}).
+  10129 |    * The full request/response is also attached to Allure by the capture helper.
+  10130 |    */
+  10131 |   async clickOKButtonOnVerifyPasswordPopupAndCaptureCancelOrderApi(): Promise<{
+  10132 |     status: number;
+  10133 |     body: string;
+  10134 |   }> {
+  10135 |     const calls = await this.captureApiCallsAndAttachToAllure(
+  10136 |       "Cancel Order (UpdateOrders)",
+  10137 |       async () => {
+  10138 |         await this.clickOKButtonOnVerifyPasswordPopup();
+  10139 |       },
+  10140 |       { anchorMethod: "POST", settleMs: 1500 }
+  10141 |     );
+  10142 |     const call = calls.find(
+  10143 |       (c) => c.method === "POST" && /Order\/UpdateOrders/i.test(c.url)
+  10144 |     );
+  10145 |     return { status: call ? call.status : 0, body: call ? call.responseBody : "" };
+  10146 |   }
+  10147 | 
+  10148 |   /**
+  10149 |    * Verifies Success Message On Make Payment Popup on the page.
+  10150 |    *
+  10151 |    * Hana POS renders the post-submit success message in two equivalent
+  10152 |    * ways depending on build: (a) an inline `div.alert.alert-success.
+  10153 |    * text-center span` banner inside the popup, or (b) a top-right
+  10154 |    * toast via `div.toast-message` with matching text. The old helper
+  10155 |    * only looked at (a) with a 10s window — failing every time a build
+  10156 |    * shipped with (b), which is what broke T283 / T243 / T272 on live.
+  10157 |    * A union locator scoped by `hasText` matches either surface; we
+  10158 |    * also widen the timeout to 30s since payment processing can take
+  10159 |    * several seconds end-to-end on live.
+  10160 |    * @param expectedmessage - Input value used by this operation.
+  10161 |    */
+  10162 |   async verifySuccessMessageOnMakePaymentPopup(expectedmessage: string) {
+  10163 |     const unionSuccess = this.page
+  10164 |       .locator(
+  10165 |         "div.alert.alert-success.text-center span, div.toast-message",
+  10166 |       )
+  10167 |       .filter({ hasText: expectedmessage })
+  10168 |       .first();
+  10169 |     // Payment processing can take several seconds on live; scale the wait by the
+  10170 |     // slow-connection factor instead of a fixed value, and report the actual budget.
+  10171 |     const waitMs = this.scaleLoadTimeout(30000);
+  10172 |     const waitSecs = Math.round(waitMs / 1000);
+  10173 |     try {
+  10174 |       await unionSuccess.waitFor({ state: "visible", timeout: waitMs });
+  10175 |     } catch (error: any) {
+> 10176 |       throw new Error(
+        |             ^ Error: ### Automation Test Failure Report
+  10177 |         this.buildFailureReport({
+  10178 |           fieldName: "Payment Confirmation Message",
+  10179 |           expected: `The Make Payment popup should show "${expectedmessage}" after the payment is processed.`,
+  10180 |           actual: `The confirmation message did not appear within ${waitSecs} seconds.`,
+  10181 |           description:
+  10182 |             "The payment success message was not shown, so the payment may not have gone through.",
+  10183 |           impact:
+  10184 |             "The user cannot confirm the payment was accepted for this order.",
+  10185 |           technical: `waited ${waitSecs}s · ${String(error?.message ?? error)}`,
+  10186 |         }),
+  10187 |       );
+  10188 |     }
+  10189 |     await this.verifyText(
+  10190 |       unionSuccess,
+  10191 |       expectedmessage,
+  10192 |       "Success Message on Make Payment popup",
+  10193 |     );
+  10194 |   }
+  10195 | 
+  10196 |   /**
+  10197 |    * Clicks On Close Icon On Make Payment Popup on the page.
+  10198 |    */
+  10199 |   async clickOnCloseIconOnMakePaymentPopup() {
+  10200 |     await this.clickElement(
+  10201 |       this.page,
+  10202 |       this.closeicononmakepaymentpopup,
+  10203 |       "Close icon on Make Payment popup"
+  10204 |     );
+  10205 |   }
+  10206 | 
+  10207 |   /**
+  10208 |    * Performs Enter Check Number On Make Payment Popup on the page.
+  10209 |    * @param checkNumber - Input value used by this operation.
+  10210 |    */
+  10211 |   async enterCheckNumberOnMakePaymentPopup(checkNumber: string) {
+  10212 |     await this.typeSequentially(
+  10213 |       this.checknumbertextboxonmakepaymentpopup,
+  10214 |       checkNumber,
+  10215 |       "Check Number textbox on Make Payment popup"
+  10216 |     );
+  10217 |   }
+  10218 | 
+  10219 |   /**
+  10220 |    * Verifies Check Number On Make Payment Popup on the page.
+  10221 |    * @param checkNumber - Input value used by this operation.
+  10222 |    */
+  10223 |   async verifyCheckNumberOnMakePaymentPopup(checkNumber: string) {
+  10224 |     await this.verifyValue(
+  10225 |       this.checknumbertextboxonmakepaymentpopup,
+  10226 |       checkNumber,
+  10227 |       "Check Number textbox on Make Payment popup"
+  10228 |     );
+  10229 |   }
+  10230 | 
+  10231 |   /**
+  10232 |    * Performs Enter Bank Name On Make Payment Popup on the page.
+  10233 |    * @param bankName - Name value used for this action.
+  10234 |    */
+  10235 |   async enterBankNameOnMakePaymentPopup(bankName: string) {
+  10236 |     await this.typeSequentially(
+  10237 |       this.banknametextboxonmakepaymentpopup,
+  10238 |       bankName,
+  10239 |       "Bank Name textbox on Make Payment popup"
+  10240 |     );
+  10241 |   }
+  10242 | 
+  10243 |   /**
+  10244 |    * Verifies Bank Name On Make Payment Popup on the page.
+  10245 |    * @param bankName - Name value used for this action.
+  10246 |    */
+  10247 |   async verifyBankNameOnMakePaymentPopup(bankName: string) {
+  10248 |     await this.verifyValue(
+  10249 |       this.banknametextboxonmakepaymentpopup,
+  10250 |       bankName,
+  10251 |       "Bank Name textbox on Make Payment popup"
+  10252 |     );
+  10253 |   }
+  10254 | 
+  10255 |   /**
+  10256 |    * Performs Enter Name On Check On Make Payment Popup on the page.
+  10257 |    * @param nameOnCheck - Name value used for this action.
+  10258 |    */
+  10259 |   async enterNameOnCheckOnMakePaymentPopup(nameOnCheck: string) {
+  10260 |     await this.typeSequentially(
+  10261 |       this.nameonchecktextboxonmakepaymentpopup,
+  10262 |       nameOnCheck,
+  10263 |       "Name on Check textbox on Make Payment popup"
+  10264 |     );
+  10265 |   }
+  10266 | 
+  10267 |   /**
+  10268 |    * Verifies Name On Check On Make Payment Popup on the page.
+  10269 |    * @param nameOnCheck - Name value used for this action.
+  10270 |    */
+  10271 |   async verifyNameOnCheckOnMakePaymentPopup(nameOnCheck: string) {
+  10272 |     await this.verifyValue(
+  10273 |       this.nameonchecktextboxonmakepaymentpopup,
+  10274 |       nameOnCheck,
+  10275 |       "Name on Check textbox on Make Payment popup"
+  10276 |     );
+```

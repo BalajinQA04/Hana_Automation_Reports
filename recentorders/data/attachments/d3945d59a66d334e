@@ -1,0 +1,295 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3359_Recent_Orders_Quick_View_Wait_Queue_Functionality.spec.ts >> Hana_T3359 | HANA-TC-3359 | Recent Orders -> Quick View -> Wait Queue - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3359_Recent_Orders_Quick_View_Wait_Queue_Functionality.spec.ts:59:1
+
+# Error details
+
+```
+Error: Unable to log in to the Hana Dashboard after 8 attempts. This is the shared-account login throttle under parallel execution. Last outcome: subscription alert popup. Current URL: https://hanafloralpos3.com/
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link [ref=f3e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f3e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f3e10]:
+      - generic [ref=f3e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f3e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f3e16]
+        - generic [ref=f3e18]:
+          - textbox "Username" [ref=f3e20]: bestflorist
+          - textbox "Password" [ref=f3e22]: QmVzdGZsb3Jpc3QxMjMhQCM=
+          - generic [ref=f3e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f3e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f3e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f3e27] [cursor=pointer]:
+            - /url: Account/ForgotUserName
+          - link "Forgot password?" [ref=f3e28] [cursor=pointer]:
+            - /url: Account/ForgotPassword
+          - paragraph [ref=f3e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f3e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f3e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f3e32]:
+        - img "Hana Software" [ref=f3e33]
+        - generic [ref=f3e34]:
+          - text: Need Help?
+          - paragraph [ref=f3e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f3e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f3e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - dialog [ref=f3e38]:
+    - generic [ref=f3e40]:
+      - generic [ref=f3e41]:
+        - button "×" [ref=f3e42] [cursor=pointer]
+        - heading "Subscription Alert" [level=4] [ref=f3e43]
+      - generic [ref=f3e44]:
+        - heading "Your subscription payment is overdue. Please make payment using Hana Client Portal below." [level=2] [ref=f3e47]
+        - generic [ref=f3e48]:
+          - heading "Client Portal:" [level=3] [ref=f3e50]
+          - heading [level=3] [ref=f3e52]:
+            - link "Click here to Make Payment" [ref=f3e53] [cursor=pointer]:
+              - /url: Account/SAMLUserLogin?Email=ZmxvcmlzdHBhbmVsQGdtYWlsLmNvbQ==
+          - heading "Your Login Email:" [level=3] [ref=f3e55]
+          - heading "floristpanel@gmail.com" [level=3] [ref=f3e57]
+          - heading "Already Paid?:" [level=3] [ref=f3e59]
+          - heading "Click here if you already made payment online." [level=3] [ref=f3e61]
+        - generic [ref=f3e63]:
+          - heading "Account Balance:" [level=3] [ref=f3e65]
+          - generic [ref=f3e66]:
+            - heading "bestflorist" [level=3] [ref=f3e67]
+            - heading [level=3] [ref=f3e68]:
+              - strong [ref=f3e69]: $243.32
+      - heading "It typically takes 15 minutes after payment before it is reflected in Hana. Please wait at least 15 mins after payment before you try to login." [level=3] [ref=f3e74]
+  - text: ;   
+  - iframe [ref=f3e77]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f5e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  290 |     } catch (error: any) {
+  291 |       throw new Error(
+  292 |         `Login was not successful or navigation to the Hana Dashboard failed. Please check the credentials or application status. Details: ${error.message}`,
+  293 |       );
+  294 |     }
+  295 |   }
+  296 | 
+  297 |   /**
+  298 |    * Performs Login To Hana Dashboard on the page.
+  299 |    *
+  300 |    * Hardened for PARALLEL execution (multiple workers). All workers share the
+  301 |    * single `automationshop` account, and the app enforces a per-account login
+  302 |    * throttle: when several workers submit Login within the same short window the
+  303 |    * server rejects the extra attempts and re-renders the login page with
+  304 |    * "Please wait a few seconds before trying again." (URL falls back to "/").
+  305 |    * The naive implementation clicks Login once and then asserts the dashboard
+  306 |    * URL, so any throttled worker fails outright with
+  307 |    * "home icon not displayed / Current URL: https://hanafloralpos3.com/".
+  308 |    *
+  309 |    * There is NO cross-worker lock. Instead we REACT to the throttle: the moment
+  310 |    * the "Please wait a few seconds before trying again." banner appears we retry
+  311 |    * IMMEDIATELY — mirror the manual workaround by (WITHOUT reloading) REMOVING
+  312 |    * the entered password, RE-ENTERING it, and clicking Login again. The app
+  313 |    * clears/invalidates the password on a throttled submit, so a fresh password
+  314 |    * entry is what re-arms the form; a plain re-click or a page reload does not
+  315 |    * recover. {@link waitForLoginOutcome} returns as soon as either the dashboard
+  316 |    * loads or the banner shows, so a throttled attempt retries fast instead of
+  317 |    * burning the full timeout.
+  318 |    *
+  319 |    * @param username - Name value used for this action.
+  320 |    * @param password - Input value used by this operation.
+  321 |    * @param environment - Input value used by this operation.
+  322 |    * @param expectedDashboardUrl - URL value used for this action.
+  323 |    */
+  324 |   async loginToHanaDashboard(
+  325 |     username: string,
+  326 |     password: string,
+  327 |     environment: string,
+  328 |     expectedDashboardUrl: string,
+  329 |   ) {
+  330 |     const MAX_ATTEMPTS = 8;
+  331 |     let lastReason = "";
+  332 | 
+  333 |     // The overdue-subscription popup ("Subscription Alert") only appears for the
+  334 |     // `bestflorist` shop (its subscription is overdue), so the dismiss-and-retry
+  335 |     // handling is scoped to that account ONLY — every other login ignores it.
+  336 |     const isBestflorist = username.trim().toLowerCase() === "bestflorist";
+  337 | 
+  338 |     // Attempt 1 — the normal full login. Arm the server-health monitor FIRST so
+  339 |     // it sees the login POST + dashboard navigation responses.
+  340 |     this.startServerHealthMonitor();
+  341 |     try {
+  342 |       await this.loginPageIsDisplayed();
+  343 |       await this.enterUserName(username, environment);
+  344 |       await this.verifyUsernameValue(username);
+  345 |       await this.enterPassword(password);
+  346 |       await this.verifyPasswordValue(password);
+  347 |       await this.clickLogin();
+  348 | 
+  349 |       for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  350 |         const outcome = await this.waitForLoginOutcome(
+  351 |           expectedDashboardUrl,
+  352 |           isBestflorist,
+  353 |         );
+  354 |         if (outcome.success) {
+  355 |           if (attempt > 1) {
+  356 |             console.log(`✅ Login reached the dashboard on attempt ${attempt}.`);
+  357 |           }
+  358 |           return;
+  359 |         }
+  360 |         // A 5xx on the login POST / dashboard document / page-load health probe
+  361 |         // means the server is DOWN — fail fast and clearly, don't burn the 8×
+  362 |         // throttle retries on an outage.
+  363 |         await this.throwIfServerDownDuringLogin();
+  364 |         lastReason = outcome.reason;
+  365 |         if (attempt === MAX_ATTEMPTS) break;
+  366 | 
+  367 |         if (isBestflorist && outcome.reason.includes("subscription")) {
+  368 |           // Overdue-subscription popup (e.g. bestflorist): dismiss it, then re-arm
+  369 |           // ONLY the password and re-click Login (the username is preserved).
+  370 |           console.log(
+  371 |             `💳 Subscription Alert blocked the login. Dismissing it and re-arming ` +
+  372 |               `the password, then re-clicking Login (attempt ${attempt + 1}/${MAX_ATTEMPTS}).`,
+  373 |           );
+  374 |           await this.recoverFromSubscriptionAlert(password);
+  375 |         } else {
+  376 |           // Throttled ("Please wait a few seconds before trying again."). Retry
+  377 |           // IMMEDIATELY — no fixed cooldown — by clearing + re-entering the password
+  378 |           // and re-clicking Login (no reload).
+  379 |           console.log(
+  380 |             `⏳ Login error/validation label detected (${lastReason}). Retrying ` +
+  381 |               `immediately: clearing + re-entering the password and re-clicking ` +
+  382 |               `Login (attempt ${attempt + 1}/${MAX_ATTEMPTS}).`,
+  383 |           );
+  384 |           await this.recoverFromLoginThrottle(username, password, environment);
+  385 |         }
+  386 |       }
+  387 | 
+  388 |       // Exhausted retries — if the server was erroring, report THAT, else the throttle.
+  389 |       await this.throwIfServerDownDuringLogin();
+> 390 |       throw new Error(
+      |             ^ Error: Unable to log in to the Hana Dashboard after 8 attempts. This is the shared-account login throttle under parallel execution. Last outcome: subscription alert popup. Current URL: https://hanafloralpos3.com/
+  391 |         `Unable to log in to the Hana Dashboard after ${MAX_ATTEMPTS} attempts. ` +
+  392 |           `This is the shared-account login throttle under parallel execution. ` +
+  393 |           `Last outcome: ${lastReason}. Current URL: ${this.page.url()}`,
+  394 |       );
+  395 |     } finally {
+  396 |       this.stopServerHealthMonitor();
+  397 |     }
+  398 |   }
+  399 | 
+  400 |   /**
+  401 |    * Session-aware variant of {@link loginToHanaDashboard} (ADDITIVE — the
+  402 |    * original method is unchanged and is still used here as the real-login
+  403 |    * fallback). Gated by the HANA_SESSION_REUSE flag:
+  404 |    *
+  405 |    *  - flag OFF -> delegates verbatim to {@link loginToHanaDashboard}. Zero
+  406 |    *               behavioral change; this is the safe-revert path.
+  407 |    *  - flag ON  -> (1) if the page is already authenticated (the common case
+  408 |    *               when running on a reused worker context), returns immediately
+  409 |    *               with no UI login; (2) else if a fresh cookie snapshot exists,
+  410 |    *               injects it and re-navigates; (3) else performs the real UI
+  411 |    *               login and persists the resulting session for later reuse.
+  412 |    *
+  413 |    * Every reuse path is validated against the live login page, so a stale /
+  414 |    * expired server session self-heals into a normal login instead of failing —
+  415 |    * worst case a test is as slow as today, it never flakes from reuse.
+  416 |    */
+  417 |   async loginToHanaDashboardWithSessionReuse(
+  418 |     username: string,
+  419 |     password: string,
+  420 |     environment: string,
+  421 |     expectedDashboardUrl: string,
+  422 |   ): Promise<void> {
+  423 |     if (!isSessionReuseEnabled()) {
+  424 |       await this.loginToHanaDashboard(
+  425 |         username,
+  426 |         password,
+  427 |         environment,
+  428 |         expectedDashboardUrl,
+  429 |       );
+  430 |       return;
+  431 |     }
+  432 | 
+  433 |     await this.page.waitForLoadState("domcontentloaded").catch(() => {});
+  434 | 
+  435 |     // (1) Already authenticated on this (reused) context? The warm worker
+  436 |     //     context carries the ASP.NET_SessionId, so a fresh tab lands on the
+  437 |     //     dashboard, not the login page.
+  438 |     if (!(await this.isLoginPageVisible())) {
+  439 |       console.log(
+  440 |         "♻️ Session reuse HIT (already authenticated) — skipping UI login.",
+  441 |       );
+  442 |       await saveSessionCookies(this.page.context(), username); // slide freshness window
+  443 |       return;
+  444 |     }
+  445 | 
+  446 |     // (2) Cold tab but a recent snapshot exists — inject cookies and re-navigate.
+  447 |     const cookies = loadSessionCookies(username);
+  448 |     if (cookies) {
+  449 |       try {
+  450 |         await this.page.context().addCookies(cookies);
+  451 |         await this.page.goto(expectedDashboardUrl, {
+  452 |           waitUntil: "domcontentloaded",
+  453 |           timeout: 60000,
+  454 |         });
+  455 |         if (!(await this.isLoginPageVisible())) {
+  456 |           console.log(
+  457 |             "♻️ Session reuse HIT (cookie snapshot) — skipping UI login.",
+  458 |           );
+  459 |           await saveSessionCookies(this.page.context(), username);
+  460 |           return;
+  461 |         }
+  462 |         console.log("⚠️ Cookie snapshot was stale — falling back to full login.");
+  463 |       } catch (error: any) {
+  464 |         console.log(
+  465 |           `⚠️ Cookie injection failed (${error?.message}) — falling back to full login.`,
+  466 |         );
+  467 |       }
+  468 |     }
+  469 | 
+  470 |     // (3) Fallback: the real, unchanged UI login — then persist for reuse.
+  471 |     await this.loginToHanaDashboard(
+  472 |       username,
+  473 |       password,
+  474 |       environment,
+  475 |       expectedDashboardUrl,
+  476 |     );
+  477 |     await saveSessionCookies(this.page.context(), username);
+  478 |   }
+  479 | 
+  480 |   /**
+  481 |    * Logs in to the **Hana Support Portal** (super-admin) used by the SEO
+  482 |    * Dashboard. Unlike {@link loginToHanaDashboard}, the admin account
+  483 |    * (`hanaadmin`) does NOT land on `/Dashboard/Hana` — it lands on the Support
+  484 |    * Portal root — so success is detected by simply leaving the Login page.
+  485 |    * Shares the same immediate throttle-recovery as the dashboard login.
+  486 |    *
+  487 |    * @param username - Admin username (config.seoadmin_username).
+  488 |    * @param password - Admin password (config.seoadmin_password).
+  489 |    * @param environment - Runtime environment (config.environment).
+  490 |    */
+```

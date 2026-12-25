@@ -1,0 +1,227 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3415_Recent_Orders_Security_Filter_And_Search_Injection_Handling_Security.spec.ts >> Hana_T3415 | HANA-TC-3415 | Recent Orders -> Security -> Filter and search injection handling
+- Location: tests\recentOrdersTestcases\Hana_T3415_Recent_Orders_Security_Filter_And_Search_Injection_Handling_Security.spec.ts:50:1
+
+# Error details
+
+```
+Test timeout of 600000ms exceeded.
+```
+
+```
+Error: locator.count: Target page, context or browser has been closed
+```
+
+# Test source
+
+```ts
+  13556 |       .locator("tbody .set-invoice-number")
+  13557 |       .first();
+  13558 |     await this.verifyVisibility(first, "First order row invoice number");
+  13559 |     return (await first.innerText()).trim();
+  13560 |   }
+  13561 | 
+  13562 |   /**
+  13563 |    * Returns the invoice number of the first order row whose Action menu exposes
+  13564 |    * the "Make Payment" item (`data-actiontype='recentorderpayment'`). Make
+  13565 |    * Payment only renders for orders with an unpaid balance, so this yields a
+  13566 |    * deterministic order whose Make Payment window shows the full unpaid-invoice
+  13567 |    * label set (Balance Amount / Selected Invoices Total / Apply Credit On File
+  13568 |    * Balance / Total Due) instead of the fully-paid empty state ("No Unpaid
+  13569 |    * Invoices Found."). MCP-verified live: the top grid row is frequently a
+  13570 |    * fully-paid order with no Make Payment action (HANA-TC-3369).
+  13571 |    */
+  13572 |   async getFirstInvoiceWithMakePaymentAction(): Promise<string> {
+  13573 |     // The Recent Orders grid reloads asynchronously after a shop switch and
+  13574 |     // refreshes in real time, so the Make Payment action links can momentarily
+  13575 |     // be absent (0 matches) right when this runs — a fail-fast read here throws
+  13576 |     // a false "no unpaid order" error. Settle the grid, then poll until at least
+  13577 |     // one unpaid-balance row (with the Make Payment action) is present before
+  13578 |     // reading it.
+  13579 |     await this.waitForKendoLoadingMaskToClear(
+  13580 |       "Recent Orders grid (locate unpaid order)"
+  13581 |     );
+  13582 |     await this.waitForPageToBeStable();
+  13583 |     const unpaidActions = this.recentorderstablegrid.locator(
+  13584 |       "a.hana-invoice-action[data-actiontype='recentorderpayment']"
+  13585 |     );
+  13586 |     await expect
+  13587 |       .poll(async () => await unpaidActions.count(), {
+  13588 |         message:
+  13589 |           "Recent Orders grid should list at least one order with an outstanding balance (Make Payment action)",
+  13590 |         timeout: 30000,
+  13591 |         intervals: [500, 1000, 2000],
+  13592 |       })
+  13593 |       .toBeGreaterThan(0);
+  13594 |     const row = this.recentorderstablegrid
+  13595 |       .locator("tbody tr")
+  13596 |       .filter({
+  13597 |         has: this.page.locator(
+  13598 |           "a.hana-invoice-action[data-actiontype='recentorderpayment']"
+  13599 |         ),
+  13600 |       })
+  13601 |       .first();
+  13602 |     const invoice = row.locator(".set-invoice-number").first();
+  13603 |     await this.verifyVisibility(
+  13604 |       invoice,
+  13605 |       "First order row with a Make Payment action (unpaid balance)"
+  13606 |     );
+  13607 |     return (await invoice.innerText()).trim();
+  13608 |   }
+  13609 | 
+  13610 |   /**
+  13611 |    * Returns the invoice number of the first (top) order row currently shown in
+  13612 |    * the Recent Orders grid, after settling the async grid reload. Throws if the
+  13613 |    * grid has no orders within 30s. Used by the card-data security checks
+  13614 |    * (HANA-TC-3416 / 3417) to pick a deterministic order to inspect.
+  13615 |    */
+  13616 |   async getFirstInvoiceNumberOnGrid(): Promise<string> {
+  13617 |     // Prefer the API feed (newest-first) — fast and grid-independent. Fall back to
+  13618 |     // the on-screen grid if no API URL was captured / the read fails.
+  13619 |     if (this.lastOrdersGridApiUrl) {
+  13620 |       try {
+  13621 |         const records = await this.fetchOrdersGridRecordsViaApi(
+  13622 |           this.verificationApiUrl()
+  13623 |         );
+  13624 |         if (records.length > 0) return String(records[0].INVOICE ?? "").trim();
+  13625 |       } catch {
+  13626 |         // fall back to the on-screen grid below
+  13627 |       }
+  13628 |     }
+  13629 |     await this.waitForKendoLoadingMaskToClear(
+  13630 |       "Recent Orders grid (first invoice)"
+  13631 |     );
+  13632 |     await this.waitForPageToBeStable();
+  13633 |     const invoiceCells = this.recentorderstablegrid.locator(
+  13634 |       "span.set-invoice-number"
+  13635 |     );
+  13636 |     await expect
+  13637 |       .poll(async () => await invoiceCells.count(), {
+  13638 |         message: "Recent Orders grid should list at least one order",
+  13639 |         timeout: 30000,
+  13640 |         intervals: [500, 1000, 2000],
+  13641 |       })
+  13642 |       .toBeGreaterThan(0);
+  13643 |     return (await invoiceCells.first().innerText()).trim();
+  13644 |   }
+  13645 | 
+  13646 |   /**
+  13647 |    * Returns the number of order rows currently shown in the Recent Orders grid
+  13648 |    * (a `span.set-invoice-number` per order). Used to detect whether a MOP/Card
+  13649 |    * filter matched any card-paid order (HANA-TC-3416 / 3417).
+  13650 |    */
+  13651 |   async getGridOrderRowCount(): Promise<number> {
+  13652 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (row count)");
+  13653 |     await this.waitForPageToBeStable();
+  13654 |     return await this.recentorderstablegrid
+  13655 |       .locator("span.set-invoice-number")
+> 13656 |       .count();
+        |        ^ Error: locator.count: Target page, context or browser has been closed
+  13657 |   }
+  13658 | 
+  13659 |   /**
+  13660 |    * Clicks the sort-direction toggle (`span#lbtnSortOrder`) next to the "Sort
+  13661 |    * by" dropdown and waits for the grid to reload. MCP-verified on live: the
+  13662 |    * toggle reverses the sort (the grid re-queries and the first row changes).
+  13663 |    */
+  13664 |   async clickSortDirectionToggleOnAllOrdersPage() {
+  13665 |     await this.waitUntilStableAndVisible(
+  13666 |       this.sortdirectiontoggleonallorderspage,
+  13667 |       "Sort-direction toggle on All Orders page"
+  13668 |     );
+  13669 |     await this.clickElement(
+  13670 |       this.page,
+  13671 |       this.sortdirectiontoggleonallorderspage,
+  13672 |       "Sort-direction toggle on All Orders page"
+  13673 |     );
+  13674 |     await this.waitForKendoLoadingMaskToClear(
+  13675 |       "Recent Orders grid (sort direction toggle)"
+  13676 |     );
+  13677 |     await this.waitForPageToBeStable();
+  13678 |     await expect
+  13679 |       .poll(
+  13680 |         async () =>
+  13681 |           await this.recentorderstablegrid
+  13682 |             .locator("tbody .set-invoice-number")
+  13683 |             .count(),
+  13684 |         {
+  13685 |           message: "Grid should repopulate after toggling sort direction",
+  13686 |           timeout: 30000,
+  13687 |           intervals: [500, 1000, 2000],
+  13688 |         }
+  13689 |       )
+  13690 |       .toBeGreaterThan(0);
+  13691 |   }
+  13692 | 
+  13693 |   /**
+  13694 |    * Asserts the first visible row's invoice number differs from the supplied
+  13695 |    * baseline — proof the sort-direction toggle reversed the grid
+  13696 |    * (HANA-TC-3350).
+  13697 |    * @param baselineInvoice - First-row invoice captured before the toggle.
+  13698 |    */
+  13699 |   async verifyFirstRowInvoiceChangedFrom(baselineInvoice: string) {
+  13700 |     const current = await this.getFirstRowInvoiceNumber();
+  13701 |     expect(
+  13702 |       current,
+  13703 |       "The first grid row should change when the sort direction is reversed"
+  13704 |     ).not.toBe(baselineInvoice);
+  13705 |   }
+  13706 | 
+  13707 |   /**
+  13708 |    * Asserts the first visible row's invoice number equals the supplied
+  13709 |    * baseline — proof a second toggle restored the original order
+  13710 |    * (HANA-TC-3350).
+  13711 |    * @param baselineInvoice - First-row invoice captured before any toggle.
+  13712 |    */
+  13713 |   async verifyFirstRowInvoiceRestoredTo(baselineInvoice: string) {
+  13714 |     const current = await this.getFirstRowInvoiceNumber();
+  13715 |     expect(
+  13716 |       current,
+  13717 |       "The first grid row should return to its original value after toggling back"
+  13718 |     ).toBe(baselineInvoice);
+  13719 |   }
+  13720 | 
+  13721 |   /**
+  13722 |    * Reloads the Recent Orders (All Orders) page and waits for the grid to be
+  13723 |    * ready again — the cleanup step that clears any applied view / sort
+  13724 |    * (HANA-TC-3348..3350).
+  13725 |    */
+  13726 |   async reloadAllOrdersPageAndWaitForGrid() {
+  13727 |     await this.page.reload();
+  13728 |     await this.waitForKendoLoadingMaskToClear("Recent Orders grid (reload)");
+  13729 |     await this.verifyRecentOrdersTableGrid_IsDisplayed();
+  13730 |   }
+  13731 | 
+  13732 |   /**
+  13733 |    * Reads the grid pager's current page number from the highlighted page
+  13734 |    * indicator (`.k-pager-numbers .k-state-selected`). MCP-verified on live.
+  13735 |    */
+  13736 |   async getCurrentGridPageNumber(): Promise<number> {
+  13737 |     await this.waitUntilStableAndVisible(
+  13738 |       this.gridpagerselectedpage,
+  13739 |       "Current grid page indicator"
+  13740 |     );
+  13741 |     const text = (await this.gridpagerselectedpage.innerText()).trim();
+  13742 |     return parseInt(text, 10);
+  13743 |   }
+  13744 | 
+  13745 |   /**
+  13746 |    * Reads the last page number from the "Go to the last page" pager arrow's
+  13747 |    * `data-page` attribute (`a.k-pager-last`) — the dynamic total page count
+  13748 |    * (HANA-TC-3354). MCP-verified on live: e.g. data-page="78".
+  13749 |    */
+  13750 |   async getLastGridPageNumber(): Promise<number> {
+  13751 |     await this.gridpagerlastbutton.waitFor({ state: "attached", timeout: 15000 });
+  13752 |     const dataPage =
+  13753 |       (await this.gridpagerlastbutton.getAttribute("data-page")) ?? "";
+  13754 |     const n = parseInt(dataPage, 10);
+  13755 |     expect(
+  13756 |       Number.isFinite(n) && n > 0,
+```
