@@ -1,0 +1,238 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3378_Recent_Orders_Action_Menu_Transfer_Order_No_Transfer_Shop_Functionality.spec.ts >> Hana_T3378 | HANA-TC-3378 | Recent Orders -> Action Menu -> Transfer Order without transfer shop - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3378_Recent_Orders_Action_Menu_Transfer_Order_No_Transfer_Shop_Functionality.spec.ts:37:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Recent Orders
+**Field / Feature Name:** Transfer Order error toast "Transfer Shop Not Found"
+**Expected Behavior:** The 'Transfer Order error toast "Transfer Shop Not Found"' should be visible on the page.
+**Actual Behavior:** The 'Transfer Order error toast "Transfer Shop Not Found"' was not visible (Locator Not Found / Incorrect Locator).
+**Test Failure Description:** expect(locator).toBeVisible() failed
+
+Locator: locator('div.toast-message, div.toast-error, .alert-danger').filter({ hasText: 'Transfer Shop Not Found' }).first()
+Expected: visible
+Timeout: 4462ms
+Error: element(s) not found
+**Impact:** The user cannot see the 'Transfer Order error toast "Transfer Shop Not Found"', so the related information or action is unavailable.
+**Status:** Failed
+
+(Technical detail — Locator Not Found / Incorrect Locator | Attempts 3 (each 10s) | Max Wait 30s | URL https://hanafloralpos3.com/Dashboard/Order | ReadyState complete | Matches 0 | Visible false | expect(locator).toBeVisible() failed · Locator: locator('div.toast-message, div.toast-error, .alert-danger').filter({ hasText: 'Transfer Shop Not Found' }).first() · Expected: visible · Timeout: 4462ms · Error: element(s) not found · Call log: ·   - Expect "toBeVisible" locator('div.toast-message, div.toast-error, .alert-danger').filter({ hasText: 'Transfer Shop Not Found' }).first() with timeout 4462ms ·   - waiting for locator('div.toast-message, div.toast-error, .alert-danger').filter({ hasText: 'Transfer Shop Not Found' }).first())
+```
+
+# Test source
+
+```ts
+  2077 | 
+  2078 |   async verifyVisibility(
+  2079 |     locator: Locator,
+  2080 |     fieldName: string,
+  2081 |     retryAttempts: number = 2,
+  2082 |     timeout: number = 10000,
+  2083 |   ): Promise<void> {
+  2084 |     // Validate locator
+  2085 |     if (!locator || typeof locator.waitFor !== "function") {
+  2086 |       throw new Error(
+  2087 |         `❌ Invalid locator provided\n` +
+  2088 |           `Field Name : ${fieldName}\n` +
+  2089 |           `Locator    : ${locator}`,
+  2090 |       );
+  2091 |     }
+  2092 | 
+  2093 |     const maxAttempts = 3;
+  2094 |     const attempts = Math.max(1, Math.min(retryAttempts + 1, maxAttempts));
+  2095 |     const timeoutPerAttemptMs = Math.max(1000, Math.min(timeout, 10000));
+  2096 |     const totalTimeoutMs = attempts * timeoutPerAttemptMs;
+  2097 |     const deadline = Date.now() + totalTimeoutMs;
+  2098 | 
+  2099 |     let lastError: any;
+  2100 | 
+  2101 |     for (let attempt = 1; attempt <= attempts; attempt++) {
+  2102 |       try {
+  2103 |         const remainingMs = Math.max(0, deadline - Date.now());
+  2104 |         if (remainingMs <= 0) {
+  2105 |           throw new Error(
+  2106 |             `Overall visibility deadline exceeded (${totalTimeoutMs / 1000}s).`,
+  2107 |           );
+  2108 |         }
+  2109 | 
+  2110 |         const attemptTimeout = Math.min(timeoutPerAttemptMs, remainingMs);
+  2111 | 
+  2112 |         // Small stabilization wait (handles animation / DOM update)
+  2113 |         await this.page.waitForTimeout(200);
+  2114 | 
+  2115 |         await expect(locator).toBeVisible({ timeout: attemptTimeout });
+  2116 |         return; // SUCCESS
+  2117 |       } catch (error: any) {
+  2118 |         lastError = error;
+  2119 | 
+  2120 |         console.warn(
+  2121 |           `⚠️ Visibility retry ${attempt}/${attempts} failed\n` +
+  2122 |             `Field Name : ${fieldName}\n` +
+  2123 |             `Reason     : ${humanizeError(error)}`,
+  2124 |         );
+  2125 | 
+  2126 |         // Retry if attempts remaining
+  2127 |         if (attempt < attempts) {
+  2128 |           try {
+  2129 |             await locator.scrollIntoViewIfNeeded({
+  2130 |               timeout: Math.min(2000, Math.max(1, deadline - Date.now())),
+  2131 |             });
+  2132 |           } catch {
+  2133 |             // ignore scroll failures
+  2134 |           }
+  2135 | 
+  2136 |           await this.page.waitForTimeout(500);
+  2137 |         }
+  2138 |       }
+  2139 |     }
+  2140 | 
+  2141 |     // Final failure classification
+  2142 |     const errorMessage = lastError?.message || "Unknown error";
+  2143 | 
+  2144 |     let errorType = "Visibility Failure";
+  2145 | 
+  2146 |     if (/strict mode violation/i.test(errorMessage)) {
+  2147 |       errorType = "Locator Ambiguous (Multiple Matches)";
+  2148 |     } else if (/resolved to 0 elements|No node found|not found/i.test(errorMessage)) {
+  2149 |       errorType = "Locator Not Found / Incorrect Locator";
+  2150 |     } else if (errorMessage.includes("Timeout"))
+  2151 |       errorType = "Timeout - Element not visible";
+  2152 |     else if (errorMessage.includes("detached"))
+  2153 |       errorType = "DOM Detached / Stale Locator";
+  2154 |     else if (
+  2155 |       /intercepts pointer events|another element would receive|overlay|obscures|outside of the viewport/i.test(
+  2156 |         errorMessage,
+  2157 |       )
+  2158 |     )
+  2159 |       errorType = "Element Overlapped / Not Interactable";
+  2160 |     else if (errorMessage.includes("not visible"))
+  2161 |       errorType = "Element Not Visible";
+  2162 | 
+  2163 |     const [readyState, locatorCount, isVisible] = await Promise.all([
+  2164 |       this.page.evaluate(() => document.readyState).catch(() => "unknown") as Promise<string>,
+  2165 |       locator.count().catch(() => -1),
+  2166 |       locator.isVisible().catch(() => false),
+  2167 |     ]);
+  2168 | 
+  2169 |     // Highlight element before failing (optional but useful)
+  2170 |     try {
+  2171 |       await this.highlightElement(locator);
+  2172 |     } catch {
+  2173 |       // ignore highlight failures
+  2174 |     }
+  2175 | 
+  2176 |     // Structured final error (standard Automation Test Failure Report)
+> 2177 |     throw new Error(
+       |           ^ Error: ### Automation Test Failure Report
+  2178 |       this.buildFailureReport({
+  2179 |         fieldName,
+  2180 |         expected: `The '${fieldName}' should be visible on the page.`,
+  2181 |         actual: `The '${fieldName}' was not visible (${errorType}).`,
+  2182 |         description: humanizeError(lastError),
+  2183 |         impact:
+  2184 |           `The user cannot see the '${cleanReportFieldLabel(fieldName)}', so the related information or action is unavailable.`,
+  2185 |         technical:
+  2186 |           `${errorType} | Attempts ${attempts} (each ${timeoutPerAttemptMs / 1000}s) | ` +
+  2187 |           `Max Wait ${totalTimeoutMs / 1000}s | URL ${this.page.url()} | ReadyState ${readyState} | ` +
+  2188 |           `Matches ${locatorCount} | Visible ${isVisible} | ${errorMessage}`,
+  2189 |       }),
+  2190 |     );
+  2191 |   }
+  2192 | 
+  2193 |   /**
+  2194 |    * Captures a full-page screenshot immediately and attaches it to the Allure
+  2195 |    * report as its own step. Invoked automatically by every soft verification
+  2196 |    * helper so that a visual snapshot of the page state at the moment of the
+  2197 |    * (possibly failing) soft assertion is always preserved in the report —
+  2198 |    * soft assertions don't throw, so this is the only reliable point of capture.
+  2199 |    *
+  2200 |    * Never throws — screenshot/attach failures are swallowed and logged so they
+  2201 |    * can never mask the underlying soft-assertion result.
+  2202 |    *
+  2203 |    * @param fieldName Human label used to name the Allure step + attachment.
+  2204 |    */
+  2205 |   private async attachSoftAssertionScreenshot(
+  2206 |     fieldName: string,
+  2207 |     locator?: Locator,
+  2208 |   ): Promise<void> {
+  2209 |     try {
+  2210 |       await test.step(`📸 Failed-step evidence: ${fieldName}`, async () => {
+  2211 |         const url = this.page.url();
+  2212 |         // Manual-tester-style evidence: frame the exact element that failed in a
+  2213 |         // bold RED box so anyone reviewing the report instantly sees WHAT was
+  2214 |         // wrong and WHERE. The original inline styles are restored right after
+  2215 |         // the capture so the box never bleeds into later screenshots.
+  2216 |         let handle: any = null;
+  2217 |         if (locator) {
+  2218 |           handle = await locator.elementHandle().catch(() => null);
+  2219 |           if (handle) {
+  2220 |             await this.page
+  2221 |               .evaluate((el: any) => {
+  2222 |                 const e = el as HTMLElement;
+  2223 |                 e.dataset.prevOutline = e.style.outline;
+  2224 |                 e.dataset.prevOutlineOffset = e.style.outlineOffset;
+  2225 |                 e.dataset.prevBoxShadow = e.style.boxShadow;
+  2226 |                 e.style.outline = "4px solid #ff0000";
+  2227 |                 e.style.outlineOffset = "2px";
+  2228 |                 e.style.boxShadow = "0 0 0 4px #ff000055";
+  2229 |                 e.scrollIntoView({ block: "center", inline: "center" });
+  2230 |               }, handle)
+  2231 |               .catch(() => {});
+  2232 |           }
+  2233 |         }
+  2234 |         const screenshot = await this.page.screenshot({ fullPage: true });
+  2235 |         await allure.attachment(
+  2236 |           `${fieldName} - FAILED step screenshot (highlighted)`,
+  2237 |           screenshot,
+  2238 |           "image/png",
+  2239 |         );
+  2240 |         // Note the page address too, exactly the way a tester records the URL of
+  2241 |         // a failed step alongside the screenshot.
+  2242 |         await allure.attachment(
+  2243 |           `${fieldName} - page address (URL)`,
+  2244 |           `This screenshot was taken on page: ${url}`,
+  2245 |           "text/plain",
+  2246 |         );
+  2247 |         if (handle) {
+  2248 |           await this.page
+  2249 |             .evaluate((el: any) => {
+  2250 |               const e = el as HTMLElement;
+  2251 |               e.style.outline = e.dataset.prevOutline ?? "";
+  2252 |               e.style.outlineOffset = e.dataset.prevOutlineOffset ?? "";
+  2253 |               e.style.boxShadow = e.dataset.prevBoxShadow ?? "";
+  2254 |               delete e.dataset.prevOutline;
+  2255 |               delete e.dataset.prevOutlineOffset;
+  2256 |               delete e.dataset.prevBoxShadow;
+  2257 |             }, handle)
+  2258 |             .catch(() => {});
+  2259 |         }
+  2260 |       });
+  2261 |     } catch (error) {
+  2262 |       console.warn(
+  2263 |         `⚠️ Could not capture/attach failed-step screenshot for "${fieldName}": ${humanizeError(
+  2264 |           error,
+  2265 |         )}`,
+  2266 |       );
+  2267 |     }
+  2268 |   }
+  2269 | 
+  2270 |   /**
+  2271 |    * HARD-failure evidence: frame the exact element that failed in a bold RED box,
+  2272 |    * record the current page URL, and attach a full-page screenshot to the Allure
+  2273 |    * report — the same manual-tester evidence the soft verifiers produce, but for
+  2274 |    * a throwing (hard) failure. Call this from a base-class catch block JUST
+  2275 |    * BEFORE re-throwing, while the page/element are still alive (the spec's
+  2276 |    * afterEach closes the context afterwards).
+  2277 |    *
+```

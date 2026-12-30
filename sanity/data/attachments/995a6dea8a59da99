@@ -1,0 +1,982 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Deliveries & Pending Confirmations count lifecycle across Place → Dispatch → Confirm
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Delivery_Confirmation_Count_Lifecycle.spec.ts:141:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Dashboard
+**Field / Feature Name:** Toast message on recent order page
+**Expected Behavior:** The 'Toast message on recent order page' should show "Delivery Confirmation done successfully".
+**Actual Behavior:** The 'Toast message on recent order page' showed "nothing" instead of "Delivery Confirmation done successfully".
+**Test Failure Description:** On the page, the "Toast message on recent order page" read "nothing" but should have read "Delivery Confirmation done successfully".
+**Impact:** The user may see the wrong information, or the page may not have finished switching to the expected view/state.
+**Status:** Failed
+
+(Technical detail — text match (playwright-normalized | exact) | expect(locator).toHaveText(expected) failed · Locator: locator('div.toast-message') · Expected: "Delivery Confirmation done successfully" · Timeout: 10000ms · Error: element(s) not found)
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f101e1]:
+  - generic [ref=f101e2]:
+    - generic [ref=f101e3]:
+      - generic [ref=f101e4] [cursor=pointer]:
+        - generic [ref=f101e5]: 
+        - generic [ref=f101e6]: hana
+      - list [ref=f101e8]:
+        - listitem [ref=f101e9] [cursor=pointer]:
+          - link "Orders" [ref=f101e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f101e13] [cursor=pointer]:
+          - link "Customers" [ref=f101e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f101e17] [cursor=pointer]:
+          - link "Marketing" [ref=f101e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f101e21] [cursor=pointer]:
+          - link "Configuration" [ref=f101e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f101e25] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f101e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f101e28]: Proposals
+            - generic [ref=f101e29]: (9)
+        - listitem [ref=f101e30] [cursor=pointer]:
+          - link "Procurement" [ref=f101e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f101e34] [cursor=pointer]:
+          - generic [ref=f101e35]: Reports
+        - listitem [ref=f101e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f101e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f101e43]:
+        - listitem [ref=f101e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f101e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f101e46]: 
+            - generic [ref=f101e47]: Punch Clock
+    - generic [ref=f101e48]:
+      - navigation [ref=f101e50]:
+        - generic [ref=f101e51]:
+          - generic [ref=f101e52]:
+            - text:   
+            - link " 18" [ref=f101e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f101e54]: 
+              - generic [ref=f101e55]: "18"
+            - link " 68" [ref=f101e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f101e58]: 
+              - generic [ref=f101e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f101e61]:
+          - list [ref=f101e62]:
+            - listitem [ref=f101e63]:
+              - button "New Order" [expanded] [ref=f101e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f101e67]: 
+                - text: New Order
+            - listitem [ref=f101e69]:
+              - button "Dispatch" [expanded] [ref=f101e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f101e73]: 
+                - text: Dispatch
+            - listitem [ref=f101e75]:
+              - button [expanded] [ref=f101e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f101e77]: 
+          - list [ref=f101e78]:
+            - listitem
+            - listitem [ref=f101e79]:
+              - generic [ref=f101e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f101e81]
+            - listitem [ref=f101e82]:
+              - link "" [ref=f101e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f101e85]:
+              - generic [ref=f101e87]:
+                - button "Notifications" [ref=f101e89] [cursor=pointer]:
+                  - generic [ref=f101e94]: "30"
+                - text:                                 
+            - listitem [ref=f101e95]:
+              - button [ref=f101e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f101e97]: 
+              - text:    
+            - listitem [ref=f101e98]:
+              - button [expanded] [ref=f101e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f101e100]: 
+            - listitem [ref=f101e101]:
+              - button [expanded] [ref=f101e102] [cursor=pointer]
+            - listitem [ref=f101e104]:
+              - button "" [ref=f101e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f101e107]:
+        - generic [ref=f101e113]:
+          - generic [ref=f101e114]:
+            - generic [ref=f101e117] [cursor=pointer]:
+              - generic [ref=f101e118]: 
+              - combobox [ref=f101e122]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f101e128]:
+              - generic [ref=f101e129]: Date Selection
+              - textbox [ref=f101e131] [cursor=pointer]: 12/30/2026
+          - generic [ref=f101e132]:
+            - generic [ref=f101e134] [cursor=pointer]:
+              - generic [ref=f101e135]: Pending Pickups
+              - generic [ref=f101e137]: "18"
+            - generic [ref=f101e140] [cursor=pointer]:
+              - generic [ref=f101e141]: Pending Deliveries
+              - generic [ref=f101e143]: "13"
+            - generic [ref=f101e146] [cursor=pointer]:
+              - generic [ref=f101e147]: Pending Confirmations
+              - generic [ref=f101e149]: "2"
+            - generic [ref=f101e152] [cursor=pointer]:
+              - generic [ref=f101e153]: Non Deliveries
+              - generic [ref=f101e155]: "14"
+        - generic [ref=f101e158]:
+          - generic [ref=f101e160]:
+            - generic [ref=f101e161]:
+              - paragraph [ref=f101e162]:
+                - text: Sales Summary
+                - generic [ref=f101e163]: (based on order date)
+              - combobox [ref=f101e165]:
+                - option "List view"
+                - option "Hourly"
+                - option "Last 7 Days"
+                - option "Last Month"
+                - option "Last 2 Month" [selected]
+            - img [ref=f101e167] [cursor=pointer]:
+              - generic [ref=f101e168]:
+                - generic [ref=f101e169]: Avg. Daily Sales
+                - generic [ref=f101e171]: Dec 30
+                - generic [ref=f101e173]: "0"
+                - generic [ref=f101e175]: "25000"
+                - generic [ref=f101e177]: "50000"
+                - generic [ref=f101e179]: "75000"
+                - generic [ref=f101e181]: "100000"
+                - generic [ref=f101e183]: "125000"
+          - generic [ref=f101e188]:
+            - generic [ref=f101e189]:
+              - paragraph [ref=f101e190]:
+                - text: Customers
+                - generic [ref=f101e191]: (based on order date)
+              - combobox [ref=f101e193]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f101e195] [cursor=pointer]:
+              - generic [ref=f101e196]: 0%
+              - generic [ref=f101e197]: 25%
+              - generic [ref=f101e198]: 50%
+              - generic [ref=f101e199]: 75%
+              - generic [ref=f101e200]: 100%
+          - generic [ref=f101e204]:
+            - paragraph [ref=f101e206]:
+              - text: Item Sales
+              - generic [ref=f101e207]: (based on order date)
+            - table [ref=f101e209]:
+              - rowgroup [ref=f101e210]:
+                - row [ref=f101e211]:
+                  - columnheader "Title" [ref=f101e212]
+                  - columnheader "Count/Item" [ref=f101e213]
+              - rowgroup [ref=f101e214]:
+                - row [ref=f101e215]:
+                  - cell "Total Item Sold" [ref=f101e216]
+                  - cell "455" [ref=f101e217]
+                - row [ref=f101e218]:
+                  - cell "Total Item Sales" [ref=f101e219]
+                  - cell "$120,864.96" [ref=f101e220]
+                - row [ref=f101e221]:
+                  - cell "Top-Selling Category" [ref=f101e222]
+                  - cell "Mother's Day" [ref=f101e223]
+                - row [ref=f101e224]:
+                  - cell "Top-Selling Category Sales" [ref=f101e225]
+                  - cell "$113,375.00" [ref=f101e226]
+                - row [ref=f101e227]:
+                  - cell "Top-Selling Item" [ref=f101e228]
+                  - cell "Red Rose" [ref=f101e229]
+                - row [ref=f101e230]:
+                  - cell "Top-Selling Item Sales" [ref=f101e231]
+                  - cell "$109,295.00" [ref=f101e232]
+          - generic [ref=f101e234]:
+            - generic [ref=f101e235]:
+              - paragraph [ref=f101e236]:
+                - text: Employees
+                - generic [ref=f101e237]: (based on order date)
+              - combobox [ref=f101e239]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f101e241] [cursor=pointer]:
+              - generic [ref=f101e242]: "0"
+              - generic [ref=f101e243]: 50,000
+              - generic [ref=f101e244]: 100,000
+              - generic [ref=f101e245]: 150,000
+              - generic [ref=f101e246]: 200,000
+              - generic [ref=f101e247]: Stuart ...
+              - generic [ref=f101e248]: Automat...
+              - generic [ref=f101e249]: Abish D...
+              - generic [ref=f101e250]: Ofelia ...
+          - generic [ref=f101e256]:
+            - generic [ref=f101e257]:
+              - paragraph [ref=f101e258]:
+                - text: Total Deliveries
+                - generic [ref=f101e259]: (based on delivery date)
+              - combobox [ref=f101e261]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f101e263]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f101e267]:
+              - generic [ref=f101e319]:
+                - generic [ref=f101e320]: undefined
+                - generic [ref=f101e321]: "208474"
+                - generic [ref=f101e322]: "40246"
+                - generic [ref=f101e323]: "63084"
+                - generic [ref=f101e324]: "68398"
+                - generic [ref=f101e325]: "77201"
+                - generic [ref=f101e326]: "86407"
+                - generic [ref=f101e327]: "0"
+                - generic [ref=f101e328]: "50"
+                - generic [ref=f101e329]: "100"
+                - generic [ref=f101e330]: "150"
+                - generic [ref=f101e331]: Count
+          - generic [ref=f101e333]:
+            - generic [ref=f101e334]:
+              - paragraph [ref=f101e335]:
+                - text: Pending Deliveries
+                - generic [ref=f101e336]: (based on delivery date)
+              - combobox [ref=f101e338]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f101e340]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f101e344]:
+              - generic [ref=f101e354]:
+                - generic [ref=f101e355]: "63069"
+                - generic [ref=f101e356]: "63084"
+                - generic [ref=f101e357]: "63089"
+                - generic [ref=f101e358]: "63090"
+                - generic [ref=f101e359]: "0"
+                - generic [ref=f101e360]: "2"
+                - generic [ref=f101e361]: "4"
+                - generic [ref=f101e362]: "6"
+                - generic [ref=f101e363]: Count
+          - generic [ref=f101e365]:
+            - generic [ref=f101e366]:
+              - paragraph [ref=f101e367]:
+                - text: Orders Summary
+                - generic [ref=f101e368]: (based on delivery date)
+              - combobox [ref=f101e370]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f101e374]:
+              - generic [ref=f101e375]:
+                - generic [ref=f101e378]: Count
+                - generic [ref=f101e380]: Amount
+              - generic [ref=f101e398]:
+                - generic [ref=f101e399]: Event proposal
+                - generic [ref=f101e400]: Transferred Order
+                - generic [ref=f101e401]: "0"
+                - generic [ref=f101e402]: "50"
+                - generic [ref=f101e403]: "100"
+                - generic [ref=f101e404]: "150"
+                - generic [ref=f101e405]: "200"
+                - generic [ref=f101e406]: "0"
+                - generic [ref=f101e407]: 20K
+                - generic [ref=f101e408]: 40K
+                - generic [ref=f101e409]: 60K
+          - generic [ref=f101e412]:
+            - paragraph [ref=f101e413]:
+              - text: Pending Timed Deliveries
+              - generic [ref=f101e414]: (based on delivery date)
+            - table [ref=f101e417]:
+              - rowgroup [ref=f101e418]:
+                - row [ref=f101e419]:
+                  - columnheader "Invoice" [ref=f101e420]
+                  - columnheader "Recipient Name" [ref=f101e421]
+                  - columnheader "Time" [ref=f101e422]
+                  - columnheader "Location" [ref=f101e423]
+                  - columnheader "Address" [ref=f101e424]
+                  - columnheader "Total" [ref=f101e425]
+              - rowgroup [ref=f101e426]:
+                - row [ref=f101e427]:
+                  - cell "2061033576" [ref=f101e428] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e429]
+                  - cell "Exactly At 5:30 PM" [ref=f101e430]
+                  - cell "Church" [ref=f101e431]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e432]
+                  - cell "$269.10" [ref=f101e433]
+                - row [ref=f101e434]:
+                  - cell "2061033596" [ref=f101e435] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e436]
+                  - cell "Exactly At 5:30 PM" [ref=f101e437]
+                  - cell "Church" [ref=f101e438]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e439]
+                  - cell "$269.10" [ref=f101e440]
+                - row [ref=f101e441]:
+                  - cell "2061033636" [ref=f101e442] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e443]
+                  - cell "Exactly At 5:30 PM" [ref=f101e444]
+                  - cell "Church" [ref=f101e445]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e446]
+                  - cell "$269.10" [ref=f101e447]
+                - row [ref=f101e448]:
+                  - cell "2061033653" [ref=f101e449] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e450]
+                  - cell "Exactly At 5:30 PM" [ref=f101e451]
+                  - cell "Church" [ref=f101e452]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e453]
+                  - cell "$269.10" [ref=f101e454]
+                - row [ref=f101e455]:
+                  - cell "2061033757" [ref=f101e456] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e457]
+                  - cell "Exactly At 5:30 PM" [ref=f101e458]
+                  - cell "Church" [ref=f101e459]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e460]
+                  - cell "$269.10" [ref=f101e461]
+                - row [ref=f101e462]:
+                  - cell "2061033764" [ref=f101e463] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e464]
+                  - cell "Exactly At 5:30 PM" [ref=f101e465]
+                  - cell "Church" [ref=f101e466]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e467]
+                  - cell "$269.10" [ref=f101e468]
+                - row [ref=f101e469]:
+                  - cell "2061033809" [ref=f101e470] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e471]
+                  - cell "Exactly At 5:30 PM" [ref=f101e472]
+                  - cell "Church" [ref=f101e473]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e474]
+                  - cell "$269.10" [ref=f101e475]
+                - row [ref=f101e476]:
+                  - cell "2061033830" [ref=f101e477] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e478]
+                  - cell "Exactly At 5:30 PM" [ref=f101e479]
+                  - cell "Church" [ref=f101e480]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e481]
+                  - cell "$269.10" [ref=f101e482]
+                - row [ref=f101e483]:
+                  - cell "2061033864" [ref=f101e484] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f101e485]
+                  - cell "Exactly At 5:30 PM" [ref=f101e486]
+                  - cell "Church" [ref=f101e487]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e488]
+                  - cell "$269.10" [ref=f101e489]
+                - row [ref=f101e490]:
+                  - cell "2061033284" [ref=f101e491] [cursor=pointer]
+                  - cell "Raleigh666115 Stamm" [ref=f101e492]
+                  - cell "Exactly At 5:30 PM" [ref=f101e493]
+                  - cell "Church" [ref=f101e494]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e495]
+                  - cell "$304.98" [ref=f101e496]
+                - row [ref=f101e497]:
+                  - cell "2061033285" [ref=f101e498] [cursor=pointer]
+                  - cell "Yadira667909 Harber" [ref=f101e499]
+                  - cell "Exactly At 5:30 PM" [ref=f101e500]
+                  - cell "Church" [ref=f101e501]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e502]
+                  - cell "$304.98" [ref=f101e503]
+                - row [ref=f101e504]:
+                  - cell "2061033286" [ref=f101e505] [cursor=pointer]
+                  - cell "Antonetta707707 Auer" [ref=f101e506]
+                  - cell "Exactly At 5:30 PM" [ref=f101e507]
+                  - cell "Church" [ref=f101e508]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e509]
+                  - cell "$304.98" [ref=f101e510]
+                - row [ref=f101e511]:
+                  - cell "2061033287" [ref=f101e512] [cursor=pointer]
+                  - cell "Terry925599 Jacobson" [ref=f101e513]
+                  - cell "Exactly At 5:30 PM" [ref=f101e514]
+                  - cell "Church" [ref=f101e515]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e516]
+                  - cell "$304.98" [ref=f101e517]
+                - row [ref=f101e518]:
+                  - cell "2061033578" [ref=f101e519] [cursor=pointer]
+                  - cell "Dane Pfeffer" [ref=f101e520]
+                  - cell "Exactly At 5:30 PM" [ref=f101e521]
+                  - cell "Church" [ref=f101e522]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e523]
+                  - cell "$299.00" [ref=f101e524]
+                - row [ref=f101e525]:
+                  - cell "2061033637" [ref=f101e526] [cursor=pointer]
+                  - cell "Charlie Stiedemann" [ref=f101e527]
+                  - cell "Exactly At 5:30 PM" [ref=f101e528]
+                  - cell "Church" [ref=f101e529]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e530]
+                  - cell "$299.00" [ref=f101e531]
+                - row [ref=f101e532]:
+                  - cell "2061033866" [ref=f101e533] [cursor=pointer]
+                  - cell "Garrett Gorczany" [ref=f101e534]
+                  - cell "Exactly At 5:30 PM" [ref=f101e535]
+                  - cell "Church" [ref=f101e536]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f101e537]
+                  - cell "$299.00" [ref=f101e538]
+                - row [ref=f101e539]:
+                  - cell "2061033870" [ref=f101e540] [cursor=pointer]
+                  - cell "Berry Lynch" [ref=f101e541]
+                  - cell "Exactly At 5:30 PM" [ref=f101e542]
+                  - cell "Church" [ref=f101e543]
+                  - cell "1217 W Main St 9568 Newton Forges Union MO 63084" [ref=f101e544]
+                  - cell "$289.10" [ref=f101e545]
+                - row [ref=f101e546]:
+                  - cell "2061033871" [ref=f101e547] [cursor=pointer]
+                  - cell "Cloyd Bosco" [ref=f101e548]
+                  - cell "Exactly At 5:30 PM" [ref=f101e549]
+                  - cell "Church" [ref=f101e550]
+                  - cell "1555 Denmark Rd 1330 First Street Union MO 63084" [ref=f101e551]
+                  - cell "$289.10" [ref=f101e552]
+                - row [ref=f101e553]:
+                  - cell "2061033872" [ref=f101e554] [cursor=pointer]
+                  - cell "Luigi Hand" [ref=f101e555]
+                  - cell "Exactly At 5:30 PM" [ref=f101e556]
+                  - cell "Church" [ref=f101e557]
+                  - cell "1650 Denmark Rd 2024 Nightingale Close Union MO 63084" [ref=f101e558]
+                  - cell "$289.10" [ref=f101e559]
+                - row [ref=f101e560]:
+                  - cell "2061033873" [ref=f101e561] [cursor=pointer]
+                  - cell "Bonnie Ryan" [ref=f101e562]
+                  - cell "Exactly At 5:30 PM" [ref=f101e563]
+                  - cell "Church" [ref=f101e564]
+                  - cell "201 S Oak St 695 Lelah Circles Union MO 63084" [ref=f101e565]
+                  - cell "$289.10" [ref=f101e566]
+                - row [ref=f101e567]:
+                  - cell "2061033874" [ref=f101e568] [cursor=pointer]
+                  - cell "Ludwig Green" [ref=f101e569]
+                  - cell "Exactly At 5:30 PM" [ref=f101e570]
+                  - cell "Church" [ref=f101e571]
+                  - cell "501 E Main St 778 Jaskolski Lakes Union MO 63084" [ref=f101e572]
+                  - cell "$289.10" [ref=f101e573]
+                - row [ref=f101e574]:
+                  - cell "2061033876" [ref=f101e575] [cursor=pointer]
+                  - cell "Haley Glover" [ref=f101e576]
+                  - cell "Exactly At 5:30 PM" [ref=f101e577]
+                  - cell "Church" [ref=f101e578]
+                  - cell "3333 MO-100 52168 Harley Motorway Villa Ridge MO 63089" [ref=f101e579]
+                  - cell "$289.10" [ref=f101e580]
+                - row [ref=f101e581]:
+                  - cell "2061033879" [ref=f101e582] [cursor=pointer]
+                  - cell "Jedidiah Rowe" [ref=f101e583]
+                  - cell "Exactly At 5:30 PM" [ref=f101e584]
+                  - cell "Church" [ref=f101e585]
+                  - cell "405 Jefferson St 1368 Roob Shoals Washington MO 63090" [ref=f101e586]
+                  - cell "$289.10" [ref=f101e587]
+                - row [ref=f101e588]:
+                  - cell "2061033893" [ref=f101e589] [cursor=pointer]
+                  - cell "Geovany Doyle" [ref=f101e590]
+                  - cell "Exactly At 5:30 PM" [ref=f101e591]
+                  - cell "Church" [ref=f101e592]
+                  - cell "600 Blue Jay Dr 8543 Tania Court Washington MO 63090" [ref=f101e593]
+                  - cell "$289.10" [ref=f101e594]
+                - row [ref=f101e595]:
+                  - cell "2061033904" [ref=f101e596] [cursor=pointer]
+                  - cell "Malika Torp" [ref=f101e597]
+                  - cell "Exactly At 5:30 PM" [ref=f101e598]
+                  - cell "Church" [ref=f101e599]
+                  - cell "600 Blue Jay Dr 164 S Maple Street Washington MO 63090" [ref=f101e600]
+                  - cell "$289.10" [ref=f101e601]
+                - row [ref=f101e602]:
+                  - cell "2061033903" [ref=f101e603] [cursor=pointer]
+                  - cell "Micah Lynch" [ref=f101e604]
+                  - cell "Exactly At 5:30 PM" [ref=f101e605]
+                  - cell "Church" [ref=f101e606]
+                  - cell "600 Blue Jay Dr 2293 Heron Close Washington MO 63090" [ref=f101e607]
+                  - cell "$289.10" [ref=f101e608]
+                - row [ref=f101e609]:
+                  - cell "2061033905" [ref=f101e610] [cursor=pointer]
+                  - cell "Jerrell Thiel" [ref=f101e611]
+                  - cell "Exactly At 5:30 PM" [ref=f101e612]
+                  - cell "Church" [ref=f101e613]
+                  - cell "600 Blue Jay Dr 831 Brandi Hollow Washington MO 63090" [ref=f101e614]
+                  - cell "$289.10" [ref=f101e615]
+                - row [ref=f101e616]:
+                  - cell "2061033877" [ref=f101e617] [cursor=pointer]
+                  - cell "Lonny Hayes" [ref=f101e618]
+                  - cell "Exactly At 5:30 PM" [ref=f101e619]
+                  - cell "Church" [ref=f101e620]
+                  - cell "3324 MO-100 48108 Satterfield Burg Villa Ridge MO 63089" [ref=f101e621]
+                  - cell "$289.10" [ref=f101e622]
+                - row [ref=f101e623]:
+                  - cell "2061033910" [ref=f101e624] [cursor=pointer]
+                  - cell "Keenan Orn" [ref=f101e625]
+                  - cell "Exactly At 5:30 PM" [ref=f101e626]
+                  - cell "Church" [ref=f101e627]
+                  - cell "600 Blue Jay Dr 398 Jayden Burg Washington MO 63090" [ref=f101e628]
+                  - cell "$289.10" [ref=f101e629]
+                - row [ref=f101e630]:
+                  - cell "2061033518" [ref=f101e631] [cursor=pointer]
+                  - cell "Denis Thiel" [ref=f101e632]
+                  - cell "06:30 PM" [ref=f101e633]
+                  - cell "Unknown" [ref=f101e634]
+                  - cell "PICK UP" [ref=f101e635]
+                  - cell "$530.39" [ref=f101e636]
+                - row [ref=f101e637]:
+                  - cell "2061033520" [ref=f101e638] [cursor=pointer]
+                  - cell "Heidi Wuckert" [ref=f101e639]
+                  - cell "06:30 PM" [ref=f101e640]
+                  - cell "Unknown" [ref=f101e641]
+                  - cell "PICK UP" [ref=f101e642]
+                  - cell "$530.39" [ref=f101e643]
+          - generic [ref=f101e646]:
+            - paragraph [ref=f101e647]:
+              - text: Sales by MOP
+              - generic [ref=f101e648]: (based on order date)
+            - img [ref=f101e652]:
+              - generic [ref=f101e659]: Sales
+              - generic [ref=f101e661]: Quantity
+              - generic [ref=f101e663]:
+                - generic [ref=f101e664]:
+                  - generic [ref=f101e665] [cursor=pointer]
+                  - generic [ref=f101e666] [cursor=pointer]
+                  - generic [ref=f101e667] [cursor=pointer]
+                  - generic [ref=f101e668] [cursor=pointer]
+                  - generic [ref=f101e669] [cursor=pointer]
+                  - generic [ref=f101e670] [cursor=pointer]
+                  - generic [ref=f101e671] [cursor=pointer]
+                  - generic [ref=f101e672] [cursor=pointer]
+                  - generic [ref=f101e673] [cursor=pointer]
+                  - generic [ref=f101e674] [cursor=pointer]
+                - generic [ref=f101e675]:
+                  - generic [ref=f101e676] [cursor=pointer]
+                  - generic [ref=f101e677] [cursor=pointer]
+                  - generic [ref=f101e678] [cursor=pointer]
+                  - generic [ref=f101e679] [cursor=pointer]
+                  - generic [ref=f101e680] [cursor=pointer]
+                  - generic [ref=f101e681] [cursor=pointer]
+                  - generic [ref=f101e682] [cursor=pointer]
+                  - generic [ref=f101e683] [cursor=pointer]
+                  - generic [ref=f101e684] [cursor=pointer]
+                  - generic [ref=f101e685] [cursor=pointer]
+              - generic [ref=f101e686]:
+                - generic "Invoice/House Account" [ref=f101e687] [cursor=pointer]: Invoice/Hou…
+                - generic [ref=f101e688] [cursor=pointer]: Cash
+                - generic [ref=f101e689] [cursor=pointer]: Check
+                - generic "Paid Outside Hana" [ref=f101e690] [cursor=pointer]: Paid Outside…
+                - generic [ref=f101e691] [cursor=pointer]: Donation
+                - generic [ref=f101e692] [cursor=pointer]: Split Payment
+                - generic [ref=f101e693] [cursor=pointer]: Gift Card
+                - generic [ref=f101e694] [cursor=pointer]: FSN
+                - generic "COD - Cash On Delivery" [ref=f101e695] [cursor=pointer]: COD - Cash…
+                - generic [ref=f101e696] [cursor=pointer]: XER
+              - generic [ref=f101e697]:
+                - generic [ref=f101e698]: $20,000.00
+                - generic [ref=f101e699]: $40,000.00
+                - generic [ref=f101e700]: $60,000.00
+              - generic [ref=f101e701]:
+                - generic [ref=f101e702]: "0"
+                - generic [ref=f101e703]: "80"
+                - generic [ref=f101e704]: "160"
+                - generic [ref=f101e705]: "240"
+          - generic [ref=f101e708]:
+            - paragraph [ref=f101e709]:
+              - text: Payments by MOP
+              - generic [ref=f101e710]: (based on payment date)
+            - img [ref=f101e714]:
+              - generic [ref=f101e721]: Payment
+              - generic [ref=f101e723]: Quantity
+              - generic [ref=f101e725]:
+                - generic [ref=f101e726]:
+                  - generic [ref=f101e727] [cursor=pointer]
+                  - generic [ref=f101e728] [cursor=pointer]
+                  - generic [ref=f101e729] [cursor=pointer]
+                  - generic [ref=f101e730] [cursor=pointer]
+                  - generic [ref=f101e731] [cursor=pointer]
+                  - generic [ref=f101e732] [cursor=pointer]
+                  - generic [ref=f101e733] [cursor=pointer]
+                  - generic [ref=f101e734] [cursor=pointer]
+                  - generic [ref=f101e735] [cursor=pointer]
+                  - generic [ref=f101e736] [cursor=pointer]
+                - generic [ref=f101e737]:
+                  - generic [ref=f101e738] [cursor=pointer]
+                  - generic [ref=f101e739] [cursor=pointer]
+                  - generic [ref=f101e740] [cursor=pointer]
+                  - generic [ref=f101e741] [cursor=pointer]
+                  - generic [ref=f101e742] [cursor=pointer]
+                  - generic [ref=f101e743] [cursor=pointer]
+                  - generic [ref=f101e744] [cursor=pointer]
+                  - generic [ref=f101e745] [cursor=pointer]
+                  - generic [ref=f101e746] [cursor=pointer]
+                  - generic [ref=f101e747] [cursor=pointer]
+              - generic [ref=f101e748]:
+                - generic [ref=f101e749] [cursor=pointer]: Gift Card
+                - generic [ref=f101e750] [cursor=pointer]: FSN
+                - generic [ref=f101e751] [cursor=pointer]: Cash
+                - generic [ref=f101e752] [cursor=pointer]: Check
+                - generic [ref=f101e753] [cursor=pointer]: Split Payment
+                - generic [ref=f101e754] [cursor=pointer]: Paid Outside Hana
+                - generic [ref=f101e755] [cursor=pointer]: Donation
+                - generic [ref=f101e756] [cursor=pointer]: XER
+                - generic [ref=f101e757] [cursor=pointer]: E-Bank Transfer
+                - generic [ref=f101e758] [cursor=pointer]: Credit On File
+              - generic [ref=f101e759]:
+                - generic [ref=f101e760]: $20,000.00
+                - generic [ref=f101e761]: $40,000.00
+              - generic [ref=f101e762]:
+                - generic [ref=f101e763]: "0"
+                - generic [ref=f101e764]: "80"
+                - generic [ref=f101e765]: "160"
+        - text:  
+  - generic [ref=f101e766]:
+    - generic [ref=f101e767]:
+      - strong [ref=f101e768]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f101e769]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f101e770]
+  - text:         
+  - dialog [aria-hidden] [ref=f101e771]:
+    - generic [ref=f101e773]:
+      - generic [ref=f101e774]:
+        - generic [ref=f101e775]: 
+        - heading [level=4] [ref=f101e776]: Delivery Confirmation Details
+      - generic [ref=f101e777]:
+        - generic [ref=f101e778]:
+          - generic [ref=f101e779]:
+            - generic [ref=f101e781]:
+              - generic [ref=f101e782]: Shop
+              - combobox [ref=f101e783]
+            - generic [ref=f101e785]:
+              - generic [ref=f101e786]: Status
+              - combobox [ref=f101e787]
+            - generic [ref=f101e789]:
+              - generic [ref=f101e790]: Delivery From
+              - generic [ref=f101e791]:
+                - generic [ref=f101e792]: 
+                - textbox [ref=f101e794]: 12/30/2026
+            - generic [ref=f101e796]:
+              - generic [ref=f101e797]: Delivery To
+              - generic [ref=f101e798]:
+                - generic [ref=f101e799]: 
+                - textbox [ref=f101e801]: 12/30/2026
+            - generic [ref=f101e803]:
+              - generic [ref=f101e804]: Driver
+              - combobox [ref=f101e805]
+            - generic [ref=f101e807]:
+              - generic [ref=f101e808]: Filter by
+              - combobox [ref=f101e809]
+            - generic [ref=f101e811]:
+              - generic [ref=f101e812]: Contains
+              - textbox [ref=f101e813]
+            - button [ref=f101e816] [cursor=pointer]: Search
+          - generic [ref=f101e817]:
+            - generic [ref=f101e819]:
+              - generic [ref=f101e820]: Sort
+              - generic [ref=f101e821]:
+                - combobox [ref=f101e822]
+                - generic [aria-hidden] [ref=f101e824] [cursor=pointer]: 
+            - generic [ref=f101e828]:
+              - button [ref=f101e830] [cursor=pointer]:
+                - generic [ref=f101e831]: 
+                - text: Manually add Deliveries
+              - text:   OFF 
+        - generic [ref=f101e834]:
+          - generic [ref=f101e836]:
+            - grid [ref=f101e839]:
+              - rowgroup [ref=f101e847]:
+                - row [ref=f101e848]:
+                  - columnheader [ref=f101e849]:
+                    - generic [ref=f101e850]:
+                      - checkbox [checked] [ref=f101e851] [cursor=pointer]: 
+                      - generic [ref=f101e852] [cursor=pointer]: 
+                  - columnheader [ref=f101e853]:
+                    - generic [ref=f101e854]: Recipient
+                    - textbox [ref=f101e855] [cursor=pointer]
+                  - columnheader [ref=f101e856]:
+                    - generic [ref=f101e857]: Delivery Code
+                    - combobox [ref=f101e858]
+                  - columnheader [ref=f101e859]:
+                    - generic [ref=f101e860]: Driver
+                    - combobox [ref=f101e861]
+                  - columnheader [ref=f101e862]:
+                    - generic [ref=f101e863]:
+                      - generic [ref=f101e864]: Delivery Date Time
+                      - generic [ref=f101e867]:
+                        - combobox [ref=f101e868]
+                        - generic [ref=f101e869]:
+                          - generic [ref=f101e870]: 
+                          - generic [ref=f101e872]: 
+                  - columnheader [ref=f101e874]:
+                    - generic [ref=f101e875]: Delivery Note
+                    - textbox [ref=f101e876] [cursor=pointer]
+            - grid [ref=f101e878]:
+              - rowgroup [ref=f101e886]:
+                - row [ref=f101e887]:
+                  - gridcell [ref=f101e888]:
+                    - generic [ref=f101e889]:
+                      - checkbox [checked] [ref=f101e890] [cursor=pointer]: 
+                      - generic [ref=f101e891] [cursor=pointer]: 
+                  - gridcell [ref=f101e892]: Lonny Hayes 2061033877
+                  - gridcell [ref=f101e893]:
+                    - combobox [ref=f101e894]
+                  - gridcell [ref=f101e895]:
+                    - combobox [ref=f101e896]
+                  - gridcell [ref=f101e897]:
+                    - generic [ref=f101e901]:
+                      - combobox [ref=f101e902]: 12/30/2026 04:00 PM
+                      - generic [ref=f101e903]:
+                        - generic [ref=f101e904] [cursor=pointer]: 
+                        - generic [ref=f101e906] [cursor=pointer]: 
+                  - gridcell [ref=f101e908]:
+                    - textbox [ref=f101e909] [cursor=pointer]
+            - generic [ref=f101e910]:
+              - link [ref=f101e911]:
+                - /url: "#"
+                - generic [ref=f101e912]: 
+              - link [ref=f101e913]:
+                - /url: "#"
+                - generic [ref=f101e914]: 
+              - list [ref=f101e915]:
+                - listitem [ref=f101e916]:
+                  - generic [ref=f101e917] [cursor=pointer]: "1"
+              - link [ref=f101e918]:
+                - /url: "#"
+                - generic [ref=f101e919]: 
+              - link [ref=f101e920]:
+                - /url: "#"
+                - generic [ref=f101e921]: 
+              - listbox [ref=f101e923] [cursor=pointer]:
+                - generic [ref=f101e924]:
+                  - generic [ref=f101e925]: "25"
+                  - generic [ref=f101e926]: 
+              - link [ref=f101e928] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=f101e929]: 
+              - generic [ref=f101e930]: 1 - 1 of 1 items
+          - generic [ref=f101e933]:
+            - button [active] [ref=f101e934] [cursor=pointer]: Confirm Selected Deliveries
+            - tooltip [ref=f101e935]:
+              - generic [ref=f101e937]: This will complete delivery confirmation on all your selected deliveries
+  - text:              OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f101e938]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default239950&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f101e940]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f117e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  2796 |         this.buildFailureReport({
+  2797 |           moduleName: opts.moduleName,
+  2798 |           fieldName,
+  2799 |           expected: opts.expectedText ?? `The '${fieldName}' should contain ${String(needle)}.`,
+  2800 |           actual: opts.actualText ?? `The '${fieldName}' was ${shown}.`,
+  2801 |           description: opts.description ?? `The '${fieldName}' did not contain the expected value.`,
+  2802 |           impact: opts.impact ?? "The user may see incorrect or missing information on this screen.",
+  2803 |           technical: `soft contains — expected to contain ${String(needle)}, actual ${shown}`,
+  2804 |         }),
+  2805 |       )
+  2806 |       .toContain(needle);
+  2807 |     if (this.currentSoftErrorCount() > errorsBefore) {
+  2808 |       await this.attachSoftAssertionScreenshot(fieldName);
+  2809 |     }
+  2810 |   }
+  2811 | 
+  2812 |   async verifyText(
+  2813 |     locator: Locator,
+  2814 |     expected: string,
+  2815 |     fieldName: string,
+  2816 |     options: {
+  2817 |       exact?: boolean;
+  2818 |       timeout?: number;
+  2819 |       normalize?: boolean;
+  2820 |       raw?: boolean;
+  2821 |       ignoreWhitespace?: boolean;
+  2822 |     } = {},
+  2823 |   ) {
+  2824 |     const {
+  2825 |       exact = true,
+  2826 |       timeout = 10000,
+  2827 |       normalize = true,
+  2828 |       raw = false,
+  2829 |       ignoreWhitespace = false,
+  2830 |     } = options;
+  2831 | 
+  2832 |     const normalizeText = (text: string) => text.trim().replace(/\s+/g, " ");
+  2833 |     const stripWhitespace = (text: string) => text.replace(/\s+/g, "");
+  2834 |     const expectedValue = normalize ? normalizeText(expected) : expected;
+  2835 | 
+  2836 |     if (!fieldName?.trim()) {
+  2837 |       throw new Error(`❌ verifyText: fieldName is required`);
+  2838 |     }
+  2839 | 
+  2840 |     try {
+  2841 |       if (ignoreWhitespace) {
+  2842 |         await expect(locator).toBeVisible({ timeout });
+  2843 |         const actualForCompare = (await locator.innerText()) ?? "";
+  2844 |         const expectedCompare = stripWhitespace(expectedValue);
+  2845 |         const actualCompare = stripWhitespace(actualForCompare);
+  2846 | 
+  2847 |         if (exact) {
+  2848 |           expect(actualCompare).toBe(expectedCompare);
+  2849 |         } else {
+  2850 |           expect(actualCompare).toContain(expectedCompare);
+  2851 |         }
+  2852 | 
+  2853 |         return;
+  2854 |       }
+  2855 | 
+  2856 |       if (raw) {
+  2857 |         const actualRaw = (await locator.textContent()) ?? "";
+  2858 | 
+  2859 |         if (exact) {
+  2860 |           expect(actualRaw).toBe(expectedValue);
+  2861 |         } else {
+  2862 |           expect(actualRaw).toContain(expectedValue);
+  2863 |         }
+  2864 | 
+  2865 |         return;
+  2866 |       }
+  2867 | 
+  2868 |       if (exact) {
+  2869 |         await expect(locator).toHaveText(expectedValue, {
+  2870 |           timeout,
+  2871 |         });
+  2872 |       } else {
+  2873 |         await expect(locator).toContainText(expectedValue, {
+  2874 |           timeout,
+  2875 |         });
+  2876 |       }
+  2877 | 
+  2878 |     } catch (error: any) {
+  2879 |       const errText = error?.message ?? String(error);
+  2880 |       // Prefer the value Playwright ACTUALLY saw during the wait ("Received: …") —
+  2881 |       // that is the truthful on-screen value while the assertion was retrying. A
+  2882 |       // post-timeout innerText re-read can pick up a value that only appeared AFTER
+  2883 |       // the wait window closed (e.g. a slow saved-view that finally loaded), which
+  2884 |       // would misleadingly equal the expected value and read as "expected X, got X".
+  2885 |       const received = errText.match(/Received:\s*"([\s\S]*?)"\s*(?:\n|$)/i);
+  2886 |       const postActual = raw
+  2887 |         ? ((await locator.textContent().catch(() => "")) || "")
+  2888 |         : ((await locator.innerText().catch(() => "")) || "");
+  2889 |       const actual = (received ? received[1] : postActual).trim() || "nothing";
+  2890 |       const timedOut = /Timeout\s+\d+\s*ms\s+exceeded|\bexceeded\b/i.test(errText);
+  2891 |       const seconds = Math.round(timeout / 1000);
+  2892 | 
+  2893 |       const mode = `${
+  2894 |         ignoreWhitespace ? "ignore-whitespace" : raw ? "raw" : "playwright-normalized"
+  2895 |       } | ${exact ? "exact" : "contains"}`;
+> 2896 |       throw new Error(
+       |             ^ Error: ### Automation Test Failure Report
+  2897 |         this.buildFailureReport({
+  2898 |           fieldName,
+  2899 |           expected: `The '${fieldName}' should ${exact ? "show" : "contain"} "${expected}".`,
+  2900 |           actual: timedOut
+  2901 |             ? `The '${fieldName}' still showed "${actual}" after waiting ${seconds} seconds — it never updated to "${expected}".`
+  2902 |             : `The '${fieldName}' showed "${actual}" instead of "${expected}".`,
+  2903 |           description: timedOut
+  2904 |             ? `On the page, the "${fieldName}" did not change to "${expected}" within the ${seconds} seconds allowed — it stayed on "${actual}". This usually means that part of the page was slow to load, so re-running may pass; if it keeps happening, the value on screen is genuinely wrong.`
+  2905 |             : `On the page, the "${fieldName}" read "${actual}" but should have read "${expected}".`,
+  2906 |           impact:
+  2907 |             "The user may see the wrong information, or the page may not have finished switching to the expected view/state.",
+  2908 |           technical: `text match (${mode}) | ${humanizeError(error)}`,
+  2909 |         }),
+  2910 |       );
+  2911 |     }
+  2912 |   }
+  2913 | 
+  2914 |   /**
+  2915 |    * Verifies text content of an element using a case-insensitive comparison.
+  2916 |    * Prefer this when the rendered value may be auto-transformed (e.g. Title
+  2917 |    * Case on an Order Details popup) but the business intent is case-agnostic.
+  2918 |    * @param locator - Playwright Locator of the element to read text from.
+  2919 |    * @param expected - Expected text value (compared after .toLowerCase/trim).
+  2920 |    * @param fieldName - Business-friendly field name for logs and error output.
+  2921 |    * @param timeoutMs - Optional timeout in milliseconds (default 10000).
+  2922 |    */
+  2923 |   async verifyTextIgnoreCase(
+  2924 |     locator: Locator,
+  2925 |     expected: string,
+  2926 |     fieldName: string,
+  2927 |     timeoutMs: number = 10000,
+  2928 |   ): Promise<void> {
+  2929 |     try {
+  2930 |       await expect
+  2931 |         .poll(async () => ((await locator.innerText()) || "").trim().toLowerCase(), {
+  2932 |           timeout: timeoutMs,
+  2933 |           message: `Expected text for '${fieldName}' to equal (ignore-case) '${expected}'`,
+  2934 |         })
+  2935 |         .toBe(expected.trim().toLowerCase());
+  2936 | 
+  2937 |       console.log(
+  2938 |         `✅ Verified '${fieldName}' matches (ignore-case) '${expected}'`,
+  2939 |       );
+  2940 |     } catch (error) {
+  2941 |       const actual =
+  2942 |         (await locator.innerText().catch(() => "")).trim() || "EMPTY";
+  2943 |       throw new Error(
+  2944 |         this.buildFailureReport({
+  2945 |           fieldName,
+  2946 |           expected: `The '${fieldName}' should read "${expected}" (case-insensitive).`,
+  2947 |           actual: `The '${fieldName}' showed "${actual}".`,
+  2948 |           description: `The '${fieldName}' did not match the expected text.`,
+  2949 |           impact: "The user may see incorrect information on the page.",
+  2950 |           technical: `Text verification failed (ignore-case) — Field: ${fieldName}; Expected: "${expected}"; Actual: "${actual}"; ${humanizeError(
+  2951 |             error,
+  2952 |           )}`,
+  2953 |         }),
+  2954 |       );
+  2955 |     }
+  2956 |   }
+  2957 | 
+  2958 |   async verifyLabelText(
+  2959 |     locator: Locator,
+  2960 |     expected: string,
+  2961 |     fieldName: string,
+  2962 |     options: {
+  2963 |       exact?: boolean;
+  2964 |       timeout?: number;
+  2965 |       normalize?: boolean;
+  2966 |     } = {},
+  2967 |   ) {
+  2968 |     const { exact = true, timeout = 10000, normalize = false } = options;
+  2969 | 
+  2970 |     try {
+  2971 |       await locator.waitFor({ state: "visible", timeout });
+  2972 | 
+  2973 |       let actual = (await locator.innerText()) || "";
+  2974 | 
+  2975 |       if (exact) {
+  2976 |         expect(actual.trim()).toBe(expected.trim());
+  2977 |       } else {
+  2978 |         expect(actual).toContain(expected);
+  2979 |       }
+  2980 |     } catch (error: any) {
+  2981 |       const actual = (await locator.innerText().catch(() => "")) || "";
+  2982 | 
+  2983 |       throw new Error(
+  2984 |         `❌ TEXT VERIFICATION FAILED\n` +
+  2985 |           `Field Name : ${fieldName}\n` +
+  2986 |           `Expected   : "${expected}"\n` +
+  2987 |           `Actual     : "${actual.trim() || "EMPTY"}"\n` +
+  2988 |           `Reason     : ${humanizeError(error)}`,
+  2989 |       );
+  2990 |     }
+  2991 |   }
+  2992 | 
+  2993 |   /**
+  2994 |    * Verifies that the expected text appears in ANY of the inner texts of the
+  2995 |    * elements matching the given locator. Use this when the same selector can
+  2996 |    * match more than one paragraph/cell on the page (e.g. multi-record
+```

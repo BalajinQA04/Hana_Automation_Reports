@@ -1,0 +1,823 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: checkoutTestcases\checkout_tax_calculation.spec.ts >> Checkout Tax Calculation Functionality >> Zone based standard tax
+- Location: tests\checkoutTestcases\checkout_tax_calculation.spec.ts:448:3
+
+# Error details
+
+```
+Error: ❌ Failed to extract label text for the label: Total Tax Amount displayed on Payment tab section
+Field/Label Name : Total Tax Amount displayed on Payment tab section
+Timeout    : 8s
+Reason     : expect(locator).toBeVisible() failed
+
+Locator:  locator('#lblTax')
+Expected: visible
+Received: hidden
+Timeout:  8000ms
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e2]:
+    - generic [ref=f21e3]:
+      - generic [ref=f21e4] [cursor=pointer]:
+        - generic [ref=f21e5]: 
+        - generic [ref=f21e6]: hana
+      - list [ref=f21e8]:
+        - listitem [ref=f21e9] [cursor=pointer]:
+          - link "Orders" [ref=f21e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f21e13] [cursor=pointer]:
+          - link "Customers" [ref=f21e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f21e17] [cursor=pointer]:
+          - link "Marketing" [ref=f21e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f21e21] [cursor=pointer]:
+          - link "Configuration" [ref=f21e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f21e25] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f21e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f21e28]: Proposals
+            - generic [ref=f21e29]: (9)
+        - listitem [ref=f21e30] [cursor=pointer]:
+          - link "Procurement" [ref=f21e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f21e34] [cursor=pointer]:
+          - generic [ref=f21e35]: Reports
+        - listitem [ref=f21e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f21e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f21e43]:
+        - listitem [ref=f21e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f21e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f21e46]: 
+            - generic [ref=f21e47]: Punch Clock
+    - generic [ref=f21e48]:
+      - navigation [ref=f21e50]:
+        - generic [ref=f21e51]:
+          - generic [ref=f21e52]:
+            - text:   
+            - link " 18" [ref=f21e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f21e54]: 
+              - generic [ref=f21e55]: "18"
+            - link " 68" [ref=f21e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f21e58]: 
+              - generic [ref=f21e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f21e61]:
+          - list [ref=f21e62]:
+            - listitem [ref=f21e63]:
+              - button "New Order" [expanded] [ref=f21e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e67]: 
+                - text: New Order
+            - listitem [ref=f21e69]:
+              - button "Dispatch" [expanded] [ref=f21e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e73]: 
+                - text: Dispatch
+            - listitem [ref=f21e75]:
+              - button [expanded] [ref=f21e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e77]: 
+          - list [ref=f21e78]:
+            - listitem
+            - listitem [ref=f21e79]:
+              - generic [ref=f21e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f21e81]
+            - listitem [ref=f21e82]:
+              - link "" [ref=f21e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f21e85]:
+              - generic [ref=f21e87]:
+                - button "Notifications" [ref=f21e89] [cursor=pointer]:
+                  - generic [ref=f21e94]: "30"
+                - text:                                 
+            - listitem [ref=f21e95]:
+              - button [ref=f21e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e97]: 
+              - text:    
+            - listitem [ref=f21e98]:
+              - button [expanded] [ref=f21e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f21e100]: 
+            - listitem [ref=f21e101]:
+              - button [expanded] [ref=f21e102] [cursor=pointer]
+            - listitem [ref=f21e104]:
+              - button "" [ref=f21e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f21e107]:
+        - generic [ref=f21e113]:
+          - generic [ref=f21e114]:
+            - generic [ref=f21e117] [cursor=pointer]:
+              - generic [ref=f21e118]: 
+              - combobox [ref=f21e122]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f21e128]:
+              - generic [ref=f21e129]: Date Selection
+              - textbox [ref=f21e131] [cursor=pointer]: 12/30/2026
+          - generic [ref=f21e132]:
+            - generic [ref=f21e134] [cursor=pointer]:
+              - generic [ref=f21e135]: Pending Pickups
+              - generic [ref=f21e137]: "18"
+            - generic [ref=f21e140] [cursor=pointer]:
+              - generic [ref=f21e141]: Pending Deliveries
+              - generic [ref=f21e143]: "10"
+            - generic [ref=f21e146] [cursor=pointer]:
+              - generic [ref=f21e147]: Pending Confirmations
+              - generic [ref=f21e149]: "1"
+            - generic [ref=f21e152] [cursor=pointer]:
+              - generic [ref=f21e153]: Non Deliveries
+              - generic [ref=f21e155]: "14"
+        - generic [ref=f21e158]:
+          - generic [ref=f21e160]:
+            - generic [ref=f21e161]:
+              - paragraph [ref=f21e162]:
+                - text: Sales Summary
+                - generic [ref=f21e163]: (based on order date)
+              - combobox [ref=f21e165]:
+                - option "List view"
+                - option "Hourly"
+                - option "Last 7 Days"
+                - option "Last Month"
+                - option "Last 2 Month" [selected]
+            - img [ref=f21e167] [cursor=pointer]:
+              - generic [ref=f21e168]:
+                - generic [ref=f21e169]: Avg. Daily Sales
+                - generic [ref=f21e171]: Dec 30
+                - generic [ref=f21e173]: "0"
+                - generic [ref=f21e175]: "25000"
+                - generic [ref=f21e177]: "50000"
+                - generic [ref=f21e179]: "75000"
+                - generic [ref=f21e181]: "100000"
+                - generic [ref=f21e183]: "125000"
+          - generic [ref=f21e188]:
+            - generic [ref=f21e189]:
+              - paragraph [ref=f21e190]:
+                - text: Customers
+                - generic [ref=f21e191]: (based on order date)
+              - combobox [ref=f21e193]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f21e195] [cursor=pointer]:
+              - generic [ref=f21e196]: 0%
+              - generic [ref=f21e197]: 25%
+              - generic [ref=f21e198]: 50%
+              - generic [ref=f21e199]: 75%
+              - generic [ref=f21e200]: 100%
+          - generic [ref=f21e204]:
+            - paragraph [ref=f21e206]:
+              - text: Item Sales
+              - generic [ref=f21e207]: (based on order date)
+            - table [ref=f21e209]:
+              - rowgroup [ref=f21e210]:
+                - row [ref=f21e211]:
+                  - columnheader "Title" [ref=f21e212]
+                  - columnheader "Count/Item" [ref=f21e213]
+              - rowgroup [ref=f21e214]:
+                - row [ref=f21e215]:
+                  - cell "Total Item Sold" [ref=f21e216]
+                  - cell "441" [ref=f21e217]
+                - row [ref=f21e218]:
+                  - cell "Total Item Sales" [ref=f21e219]
+                  - cell "$116,678.96" [ref=f21e220]
+                - row [ref=f21e221]:
+                  - cell "Top-Selling Category" [ref=f21e222]
+                  - cell "Mother's Day" [ref=f21e223]
+                - row [ref=f21e224]:
+                  - cell "Top-Selling Category Sales" [ref=f21e225]
+                  - cell "$109,189.00" [ref=f21e226]
+                - row [ref=f21e227]:
+                  - cell "Top-Selling Item" [ref=f21e228]
+                  - cell "Red Rose" [ref=f21e229]
+                - row [ref=f21e230]:
+                  - cell "Top-Selling Item Sales" [ref=f21e231]
+                  - cell "$105,109.00" [ref=f21e232]
+          - generic [ref=f21e234]:
+            - generic [ref=f21e235]:
+              - paragraph [ref=f21e236]:
+                - text: Employees
+                - generic [ref=f21e237]: (based on order date)
+              - combobox [ref=f21e239]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f21e241] [cursor=pointer]:
+              - generic [ref=f21e242]: "0"
+              - generic [ref=f21e243]: 50,000
+              - generic [ref=f21e244]: 100,000
+              - generic [ref=f21e245]: 150,000
+              - generic [ref=f21e246]: 200,000
+              - generic [ref=f21e247]: Stuart ...
+              - generic [ref=f21e248]: Automat...
+              - generic [ref=f21e249]: Abish D...
+          - generic [ref=f21e266]:
+            - generic [ref=f21e267]:
+              - paragraph [ref=f21e268]:
+                - text: Total Deliveries
+                - generic [ref=f21e269]: (based on delivery date)
+              - combobox [ref=f21e271]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f21e273]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - generic [ref=f21e276]:
+              - paragraph [ref=f21e277]: Data
+              - paragraph [ref=f21e278]: Not Found
+          - generic [ref=f21e292]:
+            - generic [ref=f21e293]:
+              - paragraph [ref=f21e294]:
+                - text: Pending Deliveries
+                - generic [ref=f21e295]: (based on delivery date)
+              - combobox [ref=f21e297]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f21e299]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f21e303]:
+              - generic [ref=f21e313]:
+                - generic [ref=f21e314]: "63069"
+                - generic [ref=f21e315]: "63084"
+                - generic [ref=f21e316]: "63089"
+                - generic [ref=f21e317]: "63090"
+                - generic [ref=f21e318]: "0"
+                - generic [ref=f21e319]: "2"
+                - generic [ref=f21e320]: "4"
+                - generic [ref=f21e321]: "6"
+                - generic [ref=f21e322]: Count
+            - generic [ref=f21e324]:
+              - paragraph [ref=f21e325]: Data
+              - paragraph [ref=f21e326]: Not Found
+          - generic [ref=f21e340]:
+            - generic [ref=f21e341]:
+              - paragraph [ref=f21e342]:
+                - text: Orders Summary
+                - generic [ref=f21e343]: (based on delivery date)
+              - combobox [ref=f21e345]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f21e349]:
+              - generic [ref=f21e350]:
+                - generic [ref=f21e353]: Count
+                - generic [ref=f21e355]: Amount
+              - generic [ref=f21e373]:
+                - generic [ref=f21e374]: Event proposal
+                - generic [ref=f21e375]: Transferred Order
+                - generic [ref=f21e376]: "0"
+                - generic [ref=f21e377]: "50"
+                - generic [ref=f21e378]: "100"
+                - generic [ref=f21e379]: "150"
+                - generic [ref=f21e380]: "200"
+                - generic [ref=f21e381]: "0"
+                - generic [ref=f21e382]: 20K
+                - generic [ref=f21e383]: 40K
+                - generic [ref=f21e384]: 60K
+            - generic [ref=f21e386]:
+              - paragraph [ref=f21e387]: Data
+              - paragraph [ref=f21e388]: Not Found
+          - generic [ref=f21e403]:
+            - paragraph [ref=f21e404]:
+              - text: Pending Timed Deliveries
+              - generic [ref=f21e405]: (based on delivery date)
+            - table [ref=f21e408]:
+              - rowgroup [ref=f21e409]:
+                - row [ref=f21e410]:
+                  - columnheader "Invoice" [ref=f21e411]
+                  - columnheader "Recipient Name" [ref=f21e412]
+                  - columnheader "Time" [ref=f21e413]
+                  - columnheader "Location" [ref=f21e414]
+                  - columnheader "Address" [ref=f21e415]
+                  - columnheader "Total" [ref=f21e416]
+              - rowgroup [ref=f21e417]:
+                - row [ref=f21e418]:
+                  - cell "2061033576" [ref=f21e419] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e420]
+                  - cell "Exactly At 5:30 PM" [ref=f21e421]
+                  - cell "Church" [ref=f21e422]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e423]
+                  - cell "$269.10" [ref=f21e424]
+                - row [ref=f21e425]:
+                  - cell "2061033596" [ref=f21e426] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e427]
+                  - cell "Exactly At 5:30 PM" [ref=f21e428]
+                  - cell "Church" [ref=f21e429]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e430]
+                  - cell "$269.10" [ref=f21e431]
+                - row [ref=f21e432]:
+                  - cell "2061033636" [ref=f21e433] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e434]
+                  - cell "Exactly At 5:30 PM" [ref=f21e435]
+                  - cell "Church" [ref=f21e436]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e437]
+                  - cell "$269.10" [ref=f21e438]
+                - row [ref=f21e439]:
+                  - cell "2061033653" [ref=f21e440] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e441]
+                  - cell "Exactly At 5:30 PM" [ref=f21e442]
+                  - cell "Church" [ref=f21e443]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e444]
+                  - cell "$269.10" [ref=f21e445]
+                - row [ref=f21e446]:
+                  - cell "2061033757" [ref=f21e447] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e448]
+                  - cell "Exactly At 5:30 PM" [ref=f21e449]
+                  - cell "Church" [ref=f21e450]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e451]
+                  - cell "$269.10" [ref=f21e452]
+                - row [ref=f21e453]:
+                  - cell "2061033764" [ref=f21e454] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e455]
+                  - cell "Exactly At 5:30 PM" [ref=f21e456]
+                  - cell "Church" [ref=f21e457]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e458]
+                  - cell "$269.10" [ref=f21e459]
+                - row [ref=f21e460]:
+                  - cell "2061033809" [ref=f21e461] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e462]
+                  - cell "Exactly At 5:30 PM" [ref=f21e463]
+                  - cell "Church" [ref=f21e464]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e465]
+                  - cell "$269.10" [ref=f21e466]
+                - row [ref=f21e467]:
+                  - cell "2061033830" [ref=f21e468] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e469]
+                  - cell "Exactly At 5:30 PM" [ref=f21e470]
+                  - cell "Church" [ref=f21e471]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e472]
+                  - cell "$269.10" [ref=f21e473]
+                - row [ref=f21e474]:
+                  - cell "2061033864" [ref=f21e475] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f21e476]
+                  - cell "Exactly At 5:30 PM" [ref=f21e477]
+                  - cell "Church" [ref=f21e478]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e479]
+                  - cell "$269.10" [ref=f21e480]
+                - row [ref=f21e481]:
+                  - cell "2061033284" [ref=f21e482] [cursor=pointer]
+                  - cell "Raleigh666115 Stamm" [ref=f21e483]
+                  - cell "Exactly At 5:30 PM" [ref=f21e484]
+                  - cell "Church" [ref=f21e485]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e486]
+                  - cell "$304.98" [ref=f21e487]
+                - row [ref=f21e488]:
+                  - cell "2061033285" [ref=f21e489] [cursor=pointer]
+                  - cell "Yadira667909 Harber" [ref=f21e490]
+                  - cell "Exactly At 5:30 PM" [ref=f21e491]
+                  - cell "Church" [ref=f21e492]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e493]
+                  - cell "$304.98" [ref=f21e494]
+                - row [ref=f21e495]:
+                  - cell "2061033286" [ref=f21e496] [cursor=pointer]
+                  - cell "Antonetta707707 Auer" [ref=f21e497]
+                  - cell "Exactly At 5:30 PM" [ref=f21e498]
+                  - cell "Church" [ref=f21e499]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e500]
+                  - cell "$304.98" [ref=f21e501]
+                - row [ref=f21e502]:
+                  - cell "2061033287" [ref=f21e503] [cursor=pointer]
+                  - cell "Terry925599 Jacobson" [ref=f21e504]
+                  - cell "Exactly At 5:30 PM" [ref=f21e505]
+                  - cell "Church" [ref=f21e506]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e507]
+                  - cell "$304.98" [ref=f21e508]
+                - row [ref=f21e509]:
+                  - cell "2061033578" [ref=f21e510] [cursor=pointer]
+                  - cell "Dane Pfeffer" [ref=f21e511]
+                  - cell "Exactly At 5:30 PM" [ref=f21e512]
+                  - cell "Church" [ref=f21e513]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e514]
+                  - cell "$299.00" [ref=f21e515]
+                - row [ref=f21e516]:
+                  - cell "2061033637" [ref=f21e517] [cursor=pointer]
+                  - cell "Charlie Stiedemann" [ref=f21e518]
+                  - cell "Exactly At 5:30 PM" [ref=f21e519]
+                  - cell "Church" [ref=f21e520]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e521]
+                  - cell "$299.00" [ref=f21e522]
+                - row [ref=f21e523]:
+                  - cell "2061033866" [ref=f21e524] [cursor=pointer]
+                  - cell "Garrett Gorczany" [ref=f21e525]
+                  - cell "Exactly At 5:30 PM" [ref=f21e526]
+                  - cell "Church" [ref=f21e527]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f21e528]
+                  - cell "$299.00" [ref=f21e529]
+                - row [ref=f21e530]:
+                  - cell "2061033870" [ref=f21e531] [cursor=pointer]
+                  - cell "Berry Lynch" [ref=f21e532]
+                  - cell "Exactly At 5:30 PM" [ref=f21e533]
+                  - cell "Church" [ref=f21e534]
+                  - cell "1217 W Main St 9568 Newton Forges Union MO 63084" [ref=f21e535]
+                  - cell "$289.10" [ref=f21e536]
+                - row [ref=f21e537]:
+                  - cell "2061033871" [ref=f21e538] [cursor=pointer]
+                  - cell "Cloyd Bosco" [ref=f21e539]
+                  - cell "Exactly At 5:30 PM" [ref=f21e540]
+                  - cell "Church" [ref=f21e541]
+                  - cell "1555 Denmark Rd 1330 First Street Union MO 63084" [ref=f21e542]
+                  - cell "$289.10" [ref=f21e543]
+                - row [ref=f21e544]:
+                  - cell "2061033872" [ref=f21e545] [cursor=pointer]
+                  - cell "Luigi Hand" [ref=f21e546]
+                  - cell "Exactly At 5:30 PM" [ref=f21e547]
+                  - cell "Church" [ref=f21e548]
+                  - cell "1650 Denmark Rd 2024 Nightingale Close Union MO 63084" [ref=f21e549]
+                  - cell "$289.10" [ref=f21e550]
+                - row [ref=f21e551]:
+                  - cell "2061033873" [ref=f21e552] [cursor=pointer]
+                  - cell "Bonnie Ryan" [ref=f21e553]
+                  - cell "Exactly At 5:30 PM" [ref=f21e554]
+                  - cell "Church" [ref=f21e555]
+                  - cell "201 S Oak St 695 Lelah Circles Union MO 63084" [ref=f21e556]
+                  - cell "$289.10" [ref=f21e557]
+                - row [ref=f21e558]:
+                  - cell "2061033874" [ref=f21e559] [cursor=pointer]
+                  - cell "Ludwig Green" [ref=f21e560]
+                  - cell "Exactly At 5:30 PM" [ref=f21e561]
+                  - cell "Church" [ref=f21e562]
+                  - cell "501 E Main St 778 Jaskolski Lakes Union MO 63084" [ref=f21e563]
+                  - cell "$289.10" [ref=f21e564]
+                - row [ref=f21e565]:
+                  - cell "2061033876" [ref=f21e566] [cursor=pointer]
+                  - cell "Haley Glover" [ref=f21e567]
+                  - cell "Exactly At 5:30 PM" [ref=f21e568]
+                  - cell "Church" [ref=f21e569]
+                  - cell "3333 MO-100 52168 Harley Motorway Villa Ridge MO 63089" [ref=f21e570]
+                  - cell "$289.10" [ref=f21e571]
+                - row [ref=f21e572]:
+                  - cell "2061033879" [ref=f21e573] [cursor=pointer]
+                  - cell "Jedidiah Rowe" [ref=f21e574]
+                  - cell "Exactly At 5:30 PM" [ref=f21e575]
+                  - cell "Church" [ref=f21e576]
+                  - cell "405 Jefferson St 1368 Roob Shoals Washington MO 63090" [ref=f21e577]
+                  - cell "$289.10" [ref=f21e578]
+                - row [ref=f21e579]:
+                  - cell "2061033893" [ref=f21e580] [cursor=pointer]
+                  - cell "Geovany Doyle" [ref=f21e581]
+                  - cell "Exactly At 5:30 PM" [ref=f21e582]
+                  - cell "Church" [ref=f21e583]
+                  - cell "600 Blue Jay Dr 8543 Tania Court Washington MO 63090" [ref=f21e584]
+                  - cell "$289.10" [ref=f21e585]
+                - row [ref=f21e586]:
+                  - cell "2061033877" [ref=f21e587] [cursor=pointer]
+                  - cell "Lonny Hayes" [ref=f21e588]
+                  - cell "Exactly At 5:30 PM" [ref=f21e589]
+                  - cell "Church" [ref=f21e590]
+                  - cell "3324 MO-100 48108 Satterfield Burg Villa Ridge MO 63089" [ref=f21e591]
+                  - cell "$289.10" [ref=f21e592]
+                - row [ref=f21e593]:
+                  - cell "2061033518" [ref=f21e594] [cursor=pointer]
+                  - cell "Denis Thiel" [ref=f21e595]
+                  - cell "06:30 PM" [ref=f21e596]
+                  - cell "Unknown" [ref=f21e597]
+                  - cell "PICK UP" [ref=f21e598]
+                  - cell "$530.39" [ref=f21e599]
+                - row [ref=f21e600]:
+                  - cell "2061033520" [ref=f21e601] [cursor=pointer]
+                  - cell "Heidi Wuckert" [ref=f21e602]
+                  - cell "06:30 PM" [ref=f21e603]
+                  - cell "Unknown" [ref=f21e604]
+                  - cell "PICK UP" [ref=f21e605]
+                  - cell "$530.39" [ref=f21e606]
+          - generic [ref=f21e609]:
+            - paragraph [ref=f21e610]:
+              - text: Sales by MOP
+              - generic [ref=f21e611]: (based on order date)
+            - img [ref=f21e615]:
+              - generic [ref=f21e622]: Sales
+              - generic [ref=f21e624]: Quantity
+              - generic [ref=f21e626]:
+                - generic [ref=f21e627]:
+                  - generic [ref=f21e628] [cursor=pointer]
+                  - generic [ref=f21e629] [cursor=pointer]
+                  - generic [ref=f21e630] [cursor=pointer]
+                  - generic [ref=f21e631] [cursor=pointer]
+                  - generic [ref=f21e632] [cursor=pointer]
+                  - generic [ref=f21e633] [cursor=pointer]
+                  - generic [ref=f21e634] [cursor=pointer]
+                  - generic [ref=f21e635] [cursor=pointer]
+                  - generic [ref=f21e636] [cursor=pointer]
+                  - generic [ref=f21e637] [cursor=pointer]
+                - generic [ref=f21e638]:
+                  - generic [ref=f21e639] [cursor=pointer]
+                  - generic [ref=f21e640] [cursor=pointer]
+                  - generic [ref=f21e641] [cursor=pointer]
+                  - generic [ref=f21e642] [cursor=pointer]
+                  - generic [ref=f21e643] [cursor=pointer]
+                  - generic [ref=f21e644] [cursor=pointer]
+                  - generic [ref=f21e645] [cursor=pointer]
+                  - generic [ref=f21e646] [cursor=pointer]
+                  - generic [ref=f21e647] [cursor=pointer]
+                  - generic [ref=f21e648] [cursor=pointer]
+              - generic [ref=f21e649]:
+                - generic "Invoice/House Account" [ref=f21e650] [cursor=pointer]: Invoice/Hou…
+                - generic [ref=f21e651] [cursor=pointer]: Cash
+                - generic [ref=f21e652] [cursor=pointer]: Check
+                - generic "Paid Outside Hana" [ref=f21e653] [cursor=pointer]: Paid Outside…
+                - generic [ref=f21e654] [cursor=pointer]: Donation
+                - generic [ref=f21e655] [cursor=pointer]: Split Payment
+                - generic [ref=f21e656] [cursor=pointer]: Gift Card
+                - generic [ref=f21e657] [cursor=pointer]: FSN
+                - generic "COD - Cash On Delivery" [ref=f21e658] [cursor=pointer]: COD - Cash…
+                - generic [ref=f21e659] [cursor=pointer]: XER
+              - generic [ref=f21e660]:
+                - generic [ref=f21e661]: $20,000.00
+                - generic [ref=f21e662]: $40,000.00
+                - generic [ref=f21e663]: $60,000.00
+              - generic [ref=f21e664]:
+                - generic [ref=f21e665]: "0"
+                - generic [ref=f21e666]: "60"
+                - generic [ref=f21e667]: "120"
+                - generic [ref=f21e668]: "180"
+          - generic [ref=f21e683]:
+            - paragraph [ref=f21e684]:
+              - text: Payments by MOP
+              - generic [ref=f21e685]: (based on payment date)
+            - img [ref=f21e689]:
+              - generic [ref=f21e696]: Payment
+              - generic [ref=f21e698]: Quantity
+              - generic [ref=f21e700]:
+                - generic [ref=f21e701]:
+                  - generic [ref=f21e702] [cursor=pointer]
+                  - generic [ref=f21e703] [cursor=pointer]
+                  - generic [ref=f21e704] [cursor=pointer]
+                  - generic [ref=f21e705] [cursor=pointer]
+                  - generic [ref=f21e706] [cursor=pointer]
+                  - generic [ref=f21e707] [cursor=pointer]
+                  - generic [ref=f21e708] [cursor=pointer]
+                  - generic [ref=f21e709] [cursor=pointer]
+                  - generic [ref=f21e710] [cursor=pointer]
+                  - generic [ref=f21e711] [cursor=pointer]
+                - generic [ref=f21e712]:
+                  - generic [ref=f21e713] [cursor=pointer]
+                  - generic [ref=f21e714] [cursor=pointer]
+                  - generic [ref=f21e715] [cursor=pointer]
+                  - generic [ref=f21e716] [cursor=pointer]
+                  - generic [ref=f21e717] [cursor=pointer]
+                  - generic [ref=f21e718] [cursor=pointer]
+                  - generic [ref=f21e719] [cursor=pointer]
+                  - generic [ref=f21e720] [cursor=pointer]
+                  - generic [ref=f21e721] [cursor=pointer]
+                  - generic [ref=f21e722] [cursor=pointer]
+              - generic [ref=f21e723]:
+                - generic [ref=f21e724] [cursor=pointer]: Gift Card
+                - generic [ref=f21e725] [cursor=pointer]: FSN
+                - generic [ref=f21e726] [cursor=pointer]: Cash
+                - generic [ref=f21e727] [cursor=pointer]: Check
+                - generic [ref=f21e728] [cursor=pointer]: Split Payment
+                - generic [ref=f21e729] [cursor=pointer]: Paid Outside Hana
+                - generic [ref=f21e730] [cursor=pointer]: Donation
+                - generic [ref=f21e731] [cursor=pointer]: XER
+                - generic [ref=f21e732] [cursor=pointer]: E-Bank Transfer
+                - generic [ref=f21e733] [cursor=pointer]: Credit On File
+              - generic [ref=f21e734]:
+                - generic [ref=f21e735]: $20,000.00
+                - generic [ref=f21e736]: $40,000.00
+              - generic [ref=f21e737]:
+                - generic [ref=f21e738]: "0"
+                - generic [ref=f21e739]: "80"
+                - generic [ref=f21e740]: "160"
+        - text:  
+  - generic [ref=f21e753]:
+    - generic [ref=f21e754]:
+      - strong [ref=f21e755]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f21e756]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f21e757]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f21e758]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default348196&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f21e760]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f37e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1887 |       console.log(
+  1888 |         `✅ '${fieldName}' is ${visible ? "visible" : "not visible"}`,
+  1889 |       );
+  1890 |       return visible;
+  1891 |     } catch (error: any) {
+  1892 |       const readableMessage = `❌ Unable to access '${fieldName}'. Possible reasons: element not found, not visible, or selector is incorrect.\nDetails: ${humanizeError(error)}`;
+  1893 |       console.error(readableMessage);
+  1894 |       return false;
+  1895 |     }
+  1896 |   }
+  1897 | 
+  1898 |   /**
+  1899 |    * Get an input textbox field locator and log its current value.
+  1900 |    * @author Balaji N
+  1901 |    * @param locator Locator for input textbox
+  1902 |    * @param fieldName Field name (for logs/reports)
+  1903 |    * @returns Locator for reuse
+  1904 |    */
+  1905 |   async getLabelTextElement(
+  1906 |     locator: Locator,
+  1907 |     fieldName: string,
+  1908 |   ): Promise<Locator> {
+  1909 |     try {
+  1910 |       // await this.highlight(locator);
+  1911 |       return locator;
+  1912 |     } catch (error: any) {
+  1913 |       throw new Error(
+  1914 |         `❌ Could not locate '${fieldName}' label. Reason: ${humanizeError(error)}`,
+  1915 |       );
+  1916 |     }
+  1917 |   }
+  1918 | 
+  1919 |   /**
+  1920 |    * Get an input textbox field locator and log its current value.
+  1921 |    * @author Balaji N
+  1922 |    * @param locator Locator for input textbox
+  1923 |    * @param fieldName Field name (for logs/reports)
+  1924 |    * @returns Locator for reuse
+  1925 |    */
+  1926 |   async getInputTextboxValue(
+  1927 |     locator: Locator,
+  1928 |     fieldName = "input",
+  1929 |     required = false,
+  1930 |   ) {
+  1931 |     try {
+  1932 |       await locator.waitFor({ state: "visible" });
+  1933 |       // `required` reads (e.g. money amounts that feed a grand-total compare) are
+  1934 |       // computed ASYNCHRONOUSLY on this app — the field is briefly empty while the
+  1935 |       // recalc is in flight. Wait until it is actually populated before reading,
+  1936 |       // so a transient empty settles rather than being read as $0.00. A field that
+  1937 |       // never populates falls through to the clear "Field Read Failed" throw.
+  1938 |       if (required) {
+  1939 |         await expect
+  1940 |           .poll(async () => ((await locator.inputValue()) ?? "").trim(), {
+  1941 |             message: `${fieldName} should be populated on the page`,
+  1942 |             timeout: 15000,
+  1943 |           })
+  1944 |           .not.toBe("");
+  1945 |       }
+  1946 |       // await this.highlight(locator);
+  1947 |       const value = await locator.inputValue();
+  1948 |       // console.log(`Read value from '${fieldName}': '${value}'.`);
+  1949 |       return value;
+  1950 |     } catch (err: any) {
+  1951 |       // `required` callers (e.g. money reads that feed a grand-total compare)
+  1952 |       // throw a CLEAR message instead of silently returning "" — which would
+  1953 |       // otherwise surface downstream as an opaque empty-value/number mismatch.
+  1954 |       if (required) {
+  1955 |         throw new Error(
+  1956 |           `❌ Field Read Failed\n` +
+  1957 |             `Field Name : ${fieldName}\n` +
+  1958 |             `Expected   : a readable value on the page\n` +
+  1959 |             `Actual     : EMPTY (the field was not shown or could not be read)\n` +
+  1960 |             `Reason     : ${humanizeError(err)}`,
+  1961 |         );
+  1962 |       }
+  1963 |       const message = `Unable to read input value from '${fieldName}'. Details: ${humanizeError(err)}`;
+  1964 |       console.error(message);
+  1965 |       return "";
+  1966 |     }
+  1967 |   }
+  1968 | 
+  1969 |   /**
+  1970 |    * Extracts inner text from a given locator with auto-waiting.
+  1971 |    * Provides user-friendly error handling and logging.
+  1972 |    * @author Balaji N
+  1973 |    * @param locator Playwright locator for the element
+  1974 |    * @param fieldName Logical name of the element (for logs/reports)
+  1975 |    * @returns Extracted inner text as string
+  1976 |    */
+  1977 |   async extractLabelText(
+  1978 |     locator: Locator,
+  1979 |     fieldName: string,
+  1980 |     timeout: number = 8000,
+  1981 |   ): Promise<string> {
+  1982 |     try {
+  1983 |       await expect(locator).toBeVisible({ timeout });
+  1984 |       const text = (await locator.textContent())?.trim() ?? "";
+  1985 |       return text;
+  1986 |     } catch (error: any) {
+> 1987 |       throw new Error(
+       |             ^ Error: ❌ Failed to extract label text for the label: Total Tax Amount displayed on Payment tab section
+  1988 |         `❌ Failed to extract label text for the label: ${fieldName}\n` +
+  1989 |           `Field/Label Name : ${fieldName}\n` +
+  1990 |           `Timeout    : ${timeout / 1000}s\n` +
+  1991 |           `Reason     : ${humanizeError(error)}`,
+  1992 |       );
+  1993 |     }
+  1994 |   }
+  1995 | 
+  1996 |   // Method to get numeric value from a locator by reading and parsing the input text
+  1997 |   async getNumericValueFromLocator(
+  1998 |     locator: Locator,
+  1999 |     fieldName = "input",
+  2000 |     required = false,
+  2001 |   ): Promise<number> {
+  2002 |     const valueStr = await this.getInputTextboxValue(locator, fieldName, required);
+  2003 |     const numericValue = parseFloat(valueStr.replace(/[^\d.-]/g, ""));
+  2004 |     if (isNaN(numericValue)) {
+  2005 |       // A real "$0.00" parses to 0 (not NaN); NaN means the amount was blank /
+  2006 |       // unreadable. `required` callers throw a CLEAR message instead of silently
+  2007 |       // returning 0 (which would misstate a grand-total compare).
+  2008 |       if (required) {
+  2009 |         throw new Error(
+  2010 |           `❌ Field Read Failed\n` +
+  2011 |             `Field Name : ${fieldName}\n` +
+  2012 |             `Expected   : a numeric amount (e.g. $0.00)\n` +
+  2013 |             `Actual     : "${valueStr || "EMPTY"}"\n` +
+  2014 |             `Reason     : the amount could not be read from the page`,
+  2015 |         );
+  2016 |       }
+  2017 |       console.warn(
+  2018 |         `Parsed value from '${fieldName}' is not a valid number: '${valueStr}'`,
+  2019 |       );
+  2020 |       return 0;
+  2021 |     }
+  2022 |     return numericValue;
+  2023 |   }
+  2024 | 
+  2025 |   // async verifyVisibility(locator: Locator, fieldName: string) {
+  2026 |   //   try {
+  2027 |   //     await expect(locator, `${fieldName} should be visible`).toBeVisible();
+  2028 |   //     console.log(`✅ Verified '${fieldName}' is visible`);
+  2029 |   //   } catch (error: any) {
+  2030 |   //     await this.highlightElement(locator);
+  2031 |   //     let errorType = "Unknown Error";
+  2032 |   //     let details = error.message;
+  2033 | 
+  2034 |   //     if (details.includes("Timeout")) {
+  2035 |   //       errorType = "Timeout";
+  2036 |   //       details = `Timed out waiting for "${fieldName}" to be visible. Locator: ${locator}`;
+  2037 |   //     } else if (details.includes("not visible")) {
+  2038 |   //       errorType = "Visibility Assertion";
+  2039 |   //       details = `"${fieldName}" is not visible on the page. Locator: ${locator}`;
+  2040 |   //     }
+  2041 | 
+  2042 |   //     throw new Error(
+  2043 |   //       `Visibility Check Failed for "${fieldName}"\nError Type: ${errorType}\nDetails: ${details}`
+  2044 |   //     );
+  2045 |   //   }
+  2046 |   // }
+  2047 | 
+  2048 |   async verifyCurrentURL(
+  2049 |     expectedURL: string | RegExp,
+  2050 |     pageName: string,
+  2051 |   ): Promise<void> {
+  2052 |     try {
+  2053 |       await expect(
+  2054 |         this.page,
+  2055 |         `URL should be ${expectedURL} for ${pageName}`,
+  2056 |       ).toHaveURL(expectedURL, { timeout: 10000 });
+  2057 |       console.log(
+  2058 |         `✅ Verified current URL is '${expectedURL}' for ${pageName}`,
+  2059 |       );
+  2060 |     } catch (error: any) {
+  2061 |       const actualURL = this.page.url();
+  2062 |       const readableMessage = this.buildFailureReport({
+  2063 |         fieldName: `${pageName} page URL`,
+  2064 |         expected: `The browser should be on the ${pageName} page (${expectedURL}).`,
+  2065 |         actual: `The browser was on ${actualURL || "an empty URL"}.`,
+  2066 |         description: `The ${pageName} page did not open as expected.`,
+  2067 |         impact:
+  2068 |           "The user may not have reached the correct page to continue.",
+  2069 |         technical: `URL verification failed — Expected: ${expectedURL}; Actual: ${
+  2070 |           actualURL || "EMPTY"
+  2071 |         }; ${humanizeError(error)}`,
+  2072 |       });
+  2073 |       console.error(readableMessage);
+  2074 |       throw new Error(readableMessage);
+  2075 |     }
+  2076 |   }
+  2077 | 
+  2078 |   async verifyVisibility(
+  2079 |     locator: Locator,
+  2080 |     fieldName: string,
+  2081 |     retryAttempts: number = 2,
+  2082 |     timeout: number = 10000,
+  2083 |   ): Promise<void> {
+  2084 |     // Validate locator
+  2085 |     if (!locator || typeof locator.waitFor !== "function") {
+  2086 |       throw new Error(
+  2087 |         `❌ Invalid locator provided\n` +
+```

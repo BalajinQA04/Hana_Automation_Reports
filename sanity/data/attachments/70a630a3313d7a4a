@@ -1,0 +1,267 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T547_delivery_products_section_create_recipe_markup_settings_functionality_test.spec.ts >> Hana_T547 | OLD-TC-547 | Delivery | Products Section Create Recipe Markup Settings functionality
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T547_delivery_products_section_create_recipe_markup_settings_functionality_test.spec.ts:49:1
+
+# Error details
+
+```
+Error: Create Recipe popup should be hidden after confirming 'Not Needed'
+
+expect(locator).toBeHidden() failed
+
+Locator:  locator('div#_addRecipe')
+Expected: hidden
+Received: visible
+Timeout:  10000ms
+
+Call log:
+  - Create Recipe popup should be hidden after confirming 'Not Needed' locator('div#_addRecipe') with timeout 10000ms
+  - waiting for locator('div#_addRecipe')
+    21 × locator resolved to <div role="dialog" id="_addRecipe" class="modal fade in">…</div>
+       - unexpected value "visible"
+
+```
+
+```yaml
+- dialog:
+  - text: Create Recipe
+  - button
+  - text: Recipe name
+  - textbox "Type recipe name" [required]: TestAuto_T548_DisplayON_9728
+  - text: Quantity
+  - spinbutton "Type quantity": "1"
+  - text: Search recipe
+  - textbox "Type to search recipe"
+  - button "Recalculate"
+  - button "Settings"
+  - button "Save As" [expanded]
+  - separator
+  - text: Component gallery
+  - combobox
+  - separator
+  - text: 
+  - textbox "Type to search"
+  - grid
+  - grid
+  - text: Add notes
+  - separator
+  - list
+  - textbox "Type description"
+  - text: Recipe total details
+  - table
+  - text: Save to product ON Display images ON
+```
+
+# Test source
+
+```ts
+  8351 |     );
+  8352 |   }
+  8353 | 
+  8354 |   /**
+  8355 |    * Asserts the Markup Settings modal is hidden (used after Save or
+  8356 |    * Close to prove the popup actually dismissed).
+  8357 |    */
+  8358 |   async verifyMarkupSettingsPopupHidden(): Promise<void> {
+  8359 |     await expect(
+  8360 |       this.markupSettingsModal,
+  8361 |       "Markup Settings popup should be hidden",
+  8362 |     ).toBeHidden({ timeout: 10000 });
+  8363 |   }
+  8364 | 
+  8365 |   /**
+  8366 |    * Asserts the Create Recipe popup is fully dismissed (its `#_addRecipe`
+  8367 |    * Bootstrap modal is hidden). Used after the close-icon + SweetAlert
+  8368 |    * "Not Needed" path to satisfy the manual's "Create Recipe pop-up should
+  8369 |    * be closed" expected result (e.g. T547 AIO-8303).
+  8370 |    */
+  8371 |   async verifyCreateRecipePopupHidden(): Promise<void> {
+  8372 |     await expect(
+  8373 |       this.createRecipeModal,
+  8374 |       "Create Recipe popup should be hidden",
+  8375 |     ).toBeHidden({ timeout: 15000 });
+  8376 |   }
+  8377 | 
+  8378 |   /**
+  8379 |    * Clicks the close (×) icon in the Markup Settings modal header
+  8380 |    * (T380, AIO-5593). Used to dismiss without saving when the test
+  8381 |    * wants to verify the Close-button path.
+  8382 |    */
+  8383 |   async closeMarkupSettingsPopup(): Promise<void> {
+  8384 |     await this.clickElement(
+  8385 |       this.page,
+  8386 |       this.markupSettingsCloseButton,
+  8387 |       "Close icon on Markup Settings popup",
+  8388 |     );
+  8389 |     await this.verifyMarkupSettingsPopupHidden();
+  8390 |   }
+  8391 | 
+  8392 |   /**
+  8393 |    * Clicks the close (×) icon on the Create Recipe modal header.
+  8394 |    * If `IsRecipeDetailsEdit` is true (recipe has been modified), a
+  8395 |    * SweetAlert v1 confirmation appears with Ok / `Not Needed` buttons —
+  8396 |    * chain {@link clickSweetAlertNotNeededButton} to finish the dismissal
+  8397 |    * (AIO-5594: "click on No need button").
+  8398 |    */
+  8399 |   async clickCreateRecipeCloseIcon(): Promise<void> {
+  8400 |     await this.clickElement(
+  8401 |       this.page,
+  8402 |       this.createRecipeCloseButton,
+  8403 |       "Close icon on Create Recipe popup",
+  8404 |     );
+  8405 |   }
+  8406 | 
+  8407 |   /**
+  8408 |    * Verifies the SweetAlert v1 "Your changes will be unsaved..."
+  8409 |    * confirmation dialog is visible after attempting to close the Create
+  8410 |    * Recipe popup mid-edit.
+  8411 |    */
+  8412 |   async verifyCloseRecipeConfirmationDialogDisplayed(): Promise<void> {
+  8413 |     await this.verifyVisibility(
+  8414 |       this.sweetAlertDialog,
+  8415 |       "Create Recipe close-confirmation SweetAlert dialog",
+  8416 |     );
+  8417 |   }
+  8418 | 
+  8419 |   /**
+  8420 |    * Clicks the `Not Needed` cancel button on the SweetAlert close-
+  8421 |    * confirmation (T380, AIO-5594 — manual wording is "No need"). Cancel
+  8422 |    * resolves the callback with `isConfirm = false`, which flips
+  8423 |    * `IsRecipeDetailsEdit = false` and actually hides the Create Recipe
+  8424 |    * modal.
+  8425 |    *
+  8426 |    * Important: the Hana POS build uses SweetAlert v1, whose dialog
+  8427 |    * markup places `.sweet-alert` inside `.sweet-overlay`. Playwright's
+  8428 |    * default pointer-intercept check walks the DOM and flags the
+  8429 |    * overlay as an interceptor even though real browsers forward the
+  8430 |    * click to the `.sweet-alert` stacking context correctly (the button
+  8431 |    * is genuinely clickable for a human user). Using
+  8432 |    * `locator.click({ force: true })` here skips only the actionability
+  8433 |    * check — Playwright still dispatches a real mouse event at the
+  8434 |    * button's bounding box, which is what the SweetAlert handler
+  8435 |    * expects. This is NOT a precondition workaround (the dialog is
+  8436 |    * visible and the button is enabled); it is a targeted fix for a
+  8437 |    * known SweetAlert v1 / Playwright interaction.
+  8438 |    */
+  8439 |   async clickSweetAlertNotNeededButton(): Promise<void> {
+  8440 |     await this.waitUntilStableAndVisible(
+  8441 |       this.sweetAlertNotNeededButton,
+  8442 |       "'Not Needed' (cancel) button on close-confirmation SweetAlert",
+  8443 |     );
+  8444 |     await this.sweetAlertNotNeededButton.click({ force: true });
+  8445 |     console.log(
+  8446 |       "✅ Clicked on ''Not Needed' (cancel) button on close-confirmation SweetAlert' successfully (force: true — see method JSDoc for SweetAlert v1 overlay rationale)",
+  8447 |     );
+  8448 |     await expect(
+  8449 |       this.createRecipeModal,
+  8450 |       "Create Recipe popup should be hidden after confirming 'Not Needed'",
+> 8451 |     ).toBeHidden({ timeout: 10000 });
+       |       ^ Error: Create Recipe popup should be hidden after confirming 'Not Needed'
+  8452 |   }
+  8453 | 
+  8454 |   /**
+  8455 |    * Verifies the `Display images` toggle on the Create Recipe popup is
+  8456 |    * displayed (T381/T382, AIO-5616/5647 precondition). The toggle is a
+  8457 |    * Bootstrap-style switch whose checkbox input (`#VisibleForCust`) is
+  8458 |    * visually hidden — use {@link verifyDisplayImagesToggleState} to check
+  8459 |    * state rather than visibility of the raw input.
+  8460 |    */
+  8461 |   async verifyDisplayImagesToggleDisplayed(): Promise<void> {
+  8462 |     await this.verifyVisibility(
+  8463 |       this.displayImagesToggleLabel,
+  8464 |       "Display images toggle on Create Recipe popup",
+  8465 |     );
+  8466 |   }
+  8467 | 
+  8468 |   /**
+  8469 |    * Reads the current `Display images` toggle state (T381/T382).
+  8470 |    * @returns `true` if the underlying checkbox is checked (ON).
+  8471 |    */
+  8472 |   async getDisplayImagesToggleState(): Promise<boolean> {
+  8473 |     return await this.displayImagesToggle.isChecked();
+  8474 |   }
+  8475 | 
+  8476 |   /**
+  8477 |    * Asserts the `Display images` toggle is in the expected state
+  8478 |    * (T381 AIO-5616 expects ON; T382 AIO-5647 expects default OFF).
+  8479 |    * @param expectedOn - `true` when the toggle must be ON.
+  8480 |    */
+  8481 |   async verifyDisplayImagesToggleState(expectedOn: boolean): Promise<void> {
+  8482 |     const label = expectedOn ? "ON" : "OFF";
+  8483 |     if (expectedOn) {
+  8484 |       await expect(
+  8485 |         this.displayImagesToggle,
+  8486 |         `Display images toggle should be ${label} on Create Recipe popup`,
+  8487 |       ).toBeChecked({ timeout: 5000 });
+  8488 |     } else {
+  8489 |       await expect(
+  8490 |         this.displayImagesToggle,
+  8491 |         `Display images toggle should be ${label} on Create Recipe popup`,
+  8492 |       ).not.toBeChecked({ timeout: 5000 });
+  8493 |     }
+  8494 |   }
+  8495 | 
+  8496 |   /**
+  8497 |    * Ensures the `Save to product` toggle on the Create Recipe popup is
+  8498 |    * ON (T381/T382 precondition). Without this the saved recipe lives
+  8499 |    * on the current order row only — any later proposal that selects
+  8500 |    * the same product will not inherit its components, which breaks
+  8501 |    * the Customer Proposal View image-visibility assertion.
+  8502 |    */
+  8503 |   async enableSaveToProductToggle(): Promise<void> {
+  8504 |     if (await this.saveToProductToggle.isChecked()) return;
+  8505 |     await this.clickElement(
+  8506 |       this.page,
+  8507 |       this.saveToProductToggleLabel,
+  8508 |       "Save to product toggle label on Create Recipe popup",
+  8509 |     );
+  8510 |     await expect(
+  8511 |       this.saveToProductToggle,
+  8512 |       "Save to product toggle should be ON after click",
+  8513 |     ).toBeChecked({ timeout: 5000 });
+  8514 |   }
+  8515 | 
+  8516 |   /**
+  8517 |    * Ensures the `Save to product` toggle on the Create Recipe popup is
+  8518 |    * OFF. Idempotent — no-op if the toggle is already OFF. Note: for
+  8519 |    * products whose recipe popup renders the toggle in a UI-locked state
+  8520 |    * (label carries the `disabled` CSS class and the `.recipeSaveSwitchWrap`
+  8521 |    * wrapper intercepts pointer events), this method is unable to flip the
+  8522 |    * toggle; callers running against such products should use
+  8523 |    * `verifySaveToProductToggleControlIsDisabled()` instead.
+  8524 |    */
+  8525 |   async disableSaveToProductToggle(): Promise<void> {
+  8526 |     if (!(await this.saveToProductToggle.isChecked())) return;
+  8527 |     await this.clickElement(
+  8528 |       this.page,
+  8529 |       this.saveToProductToggleLabel,
+  8530 |       "Save to product toggle label on Create Recipe popup",
+  8531 |     );
+  8532 |     await expect(
+  8533 |       this.saveToProductToggle,
+  8534 |       "Save to product toggle should be OFF after click",
+  8535 |     ).not.toBeChecked({ timeout: 5000 });
+  8536 |   }
+  8537 | 
+  8538 |   /**
+  8539 |    * Verifies that the `Save to product` toggle control on the Create
+  8540 |    * Recipe popup is UI-disabled (the label element carries the `disabled`
+  8541 |    * CSS class, signalling the user cannot click to flip the toggle). Used
+  8542 |    * by T383 (AIO-5678) to match the manual's expected outcome
+  8543 |    * "Respective toggle button should be Disabled." — in the current app
+  8544 |    * the toggle is locked in its default state for products whose recipe
+  8545 |    * always persists to the product master, which matches the manual
+  8546 |    * case's intent of "user cannot turn off product-level save".
+  8547 |    */
+  8548 |   async verifySaveToProductToggleControlIsDisabled(): Promise<void> {
+  8549 |     await expect(
+  8550 |       this.saveToProductToggleLabel,
+  8551 |       "Save to product toggle label should carry the 'disabled' CSS class (UI-locked)",
+```

@@ -1,0 +1,224 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T138_POH_Payment_Section_Functionality_Test.spec.ts >> Cash & Carry: Record a Paid-on-House (no-charge) order — Default
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T138_POH_Payment_Section_Functionality_Test.spec.ts:26:3
+
+# Error details
+
+```
+Error: ❌ DOM-event click failed for "Action menu print payment receipt option"
+Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+```
+
+# Test source
+
+```ts
+  1278 |    * Extracts the visible text of the selected option from a dropdown.
+  1279 |    * @author Balaji N
+  1280 |    * @param dropdownLocator Playwright Locator for the <select> element
+  1281 |    * @param fieldName Field name for logs and error messages
+  1282 |    * @returns string Selected option's visible text
+  1283 |    */
+  1284 |   static async extractSelectedVisibleLabelText(
+  1285 |     dropdownLocator: Locator,
+  1286 |     fieldName: string,
+  1287 |   ): Promise<string> {
+  1288 |     try {
+  1289 |       // ✅ Find the selected <option>
+  1290 |       const selectedOptionLocator = dropdownLocator.locator("option:checked");
+  1291 | 
+  1292 |       // ✅ Extract its text content
+  1293 |       const selectedText =
+  1294 |         (await selectedOptionLocator.textContent())?.trim() ?? "";
+  1295 | 
+  1296 |       if (!selectedText) {
+  1297 |         console.warn(
+  1298 |           `⚠️ '${fieldName}' dropdown has no option selected or text is empty`,
+  1299 |         );
+  1300 |       } else {
+  1301 |         console.log(
+  1302 |           `✅ Extracted selected option from '${fieldName}' dropdown: '${selectedText}'`,
+  1303 |         );
+  1304 |       }
+  1305 | 
+  1306 |       return selectedText;
+  1307 |     } catch (error: any) {
+  1308 |       throw new Error(
+  1309 |         `❌ Failed to extract selected option text from '${fieldName}' dropdown. Reason: ${humanizeError(error)}`,
+  1310 |       );
+  1311 |     }
+  1312 |   }
+  1313 | 
+  1314 |   /**
+  1315 |    * Gets the locator for the selected option in a dropdown.
+  1316 |    * @author Balaji N
+  1317 |    * @param dropdownLocator Locator for dropdown element
+  1318 |    * @param fieldName Logical name of the field (for logs/reports)
+  1319 |    * @returns Locator for selected option
+  1320 |    */
+  1321 |   async getSelectedOptionLocator(
+  1322 |     dropdownLocator: Locator,
+  1323 |     fieldName: string,
+  1324 |   ): Promise<Locator> {
+  1325 |     try {
+  1326 |       const selectedOptionLocator = dropdownLocator.locator("option:checked");
+  1327 |       console.log(
+  1328 |         `✅ '${fieldName}' selected option locator is ready for further actions.`,
+  1329 |       );
+  1330 |       return selectedOptionLocator;
+  1331 |     } catch (error: any) {
+  1332 |       const readableMessage = `❌ Error accessing selected option from '${fieldName}'. Details: ${humanizeError(error)}`;
+  1333 |       console.error(readableMessage);
+  1334 |       throw new Error(readableMessage);
+  1335 |     }
+  1336 |   }
+  1337 | 
+  1338 |   async clickWithoutScroll(locator: Locator, fieldname: string) {
+  1339 |     try {
+  1340 |       await locator.waitFor({ state: "visible", timeout: 10000 });
+  1341 | 
+  1342 |       // Scroll up slightly to avoid sticky header overlap
+  1343 |       await this.page.evaluate(() => {
+  1344 |         window.scrollBy(0, -250); // adjust if header height differs
+  1345 |       });
+  1346 |       // Click without triggering auto-scroll
+  1347 |       await locator.dispatchEvent("click");
+  1348 |     } catch (error) {
+  1349 |       throw new Error(
+  1350 |         `❌ Failed to click ${fieldname}
+  1351 | Reason: Header overlap prevents interaction.
+  1352 | Details: ${humanizeError(error)}`,
+  1353 |       );
+  1354 |     }
+  1355 |   }
+  1356 | 
+  1357 |   /**
+  1358 |    * Clicks an element by dispatching a raw DOM click event, bypassing
+  1359 |    * Playwright's auto-wait for any navigation triggered by the click.
+  1360 |    *
+  1361 |    * Use for anchors/menu items whose JS handler opens an in-page popup
+  1362 |    * (e.g. "Print Payment Receipt") rather than navigating: a normal
+  1363 |    * `.click()` stalls the full action timeout "waiting for scheduled
+  1364 |    * navigations to finish" because no navigation ever completes.
+  1365 |    * @author Balaji N
+  1366 |    * @param locator Locator for the element
+  1367 |    * @param fieldName Logical name of the field (for logs/reports)
+  1368 |    */
+  1369 |   async clickViaDomEvent(locator: Locator, fieldName: string): Promise<void> {
+  1370 |     try {
+  1371 |       await locator.waitFor({ state: "visible", timeout: 30000 });
+  1372 |       await locator.dispatchEvent("click");
+  1373 |       console.log(`✅ Dispatched DOM click on '${fieldName}' successfully`);
+  1374 |     } catch (error: unknown) {
+  1375 |       const details = humanizeError(error);
+  1376 |       const message = `❌ DOM-event click failed for "${fieldName}"\nDetails: ${details}`;
+  1377 |       console.error(message);
+> 1378 |       throw new Error(message);
+       |             ^ Error: ❌ DOM-event click failed for "Action menu print payment receipt option"
+  1379 |     }
+  1380 |   }
+  1381 | 
+  1382 |   /**
+  1383 |    * Performs a real (trusted) drag-and-drop from `source` to `target` by
+  1384 |    * driving the raw mouse (move → down → incremental moves → up). Widgets that
+  1385 |    * start a drag only after the pointer crosses a movement-distance threshold —
+  1386 |    * notably kendo grid column reordering (`kendo.ui.Draggable`, which listens on
+  1387 |    * mousedown/mousemove/mouseup, NOT HTML5 drag events) — require these stepped,
+  1388 |    * *trusted* mouse moves; a dispatched MouseEvent sequence or `locator.dragTo()`
+  1389 |    * (HTML5 dragstart/drop) does not trigger the reorder. Drops onto the right
+  1390 |    * 75% of the target so kendo registers an "insert after" position.
+  1391 |    * @param source Element to pick up.
+  1392 |    * @param target Element to drop onto.
+  1393 |    * @param description Logical name for logs/errors.
+  1394 |    */
+  1395 |   async dragAndDropByMouse(
+  1396 |     source: Locator,
+  1397 |     target: Locator,
+  1398 |     description: string,
+  1399 |   ): Promise<void> {
+  1400 |     const src = await source.boundingBox();
+  1401 |     const dst = await target.boundingBox();
+  1402 |     if (!src || !dst) {
+  1403 |       throw new Error(
+  1404 |         `❌ Cannot drag '${description}': ${
+  1405 |           !src ? "source" : "target"
+  1406 |         } element has no bounding box (not visible / zero-size).`,
+  1407 |       );
+  1408 |     }
+  1409 |     const sx = src.x + src.width / 2;
+  1410 |     const sy = src.y + src.height / 2;
+  1411 |     const dx = dst.x + dst.width * 0.75;
+  1412 |     const dy = dst.y + dst.height / 2;
+  1413 | 
+  1414 |     await this.page.mouse.move(sx, sy);
+  1415 |     await this.page.mouse.down();
+  1416 |     // Stepped moves cross the drag threshold and let the drag hint track.
+  1417 |     for (let i = 1; i <= 12; i++) {
+  1418 |       await this.page.mouse.move(sx + ((dx - sx) * i) / 12, sy + ((dy - sy) * i) / 12);
+  1419 |       await this.page.waitForTimeout(40);
+  1420 |     }
+  1421 |     await this.page.mouse.move(dx, dy);
+  1422 |     await this.page.waitForTimeout(250);
+  1423 |     await this.page.mouse.up();
+  1424 |     await this.page.waitForTimeout(500);
+  1425 |     console.log(`✅ Drag-and-drop completed: '${description}'`);
+  1426 |   }
+  1427 | 
+  1428 |   /**
+  1429 |    * Waits for the Kendo grid loading overlay (`.k-loading-mask`) to clear.
+  1430 |    *
+  1431 |    * Kendo grids on the Customer/Recent-Orders pages render a loading mask
+  1432 |    * that intercepts pointer events while the grid hydrates; clicking a row
+  1433 |    * cell during that window throws ELEMENT NOT INTERACTABLE. Call this
+  1434 |    * before interacting with a freshly-loaded/refiltered grid.
+  1435 |    * @param fieldName Logical name for logs/reports.
+  1436 |    * @param timeoutMs Max time to wait for the mask to detach (default 30s).
+  1437 |    */
+  1438 |   async waitForKendoLoadingMaskToClear(
+  1439 |     fieldName: string,
+  1440 |     timeoutMs = 30000,
+  1441 |   ): Promise<void> {
+  1442 |     try {
+  1443 |       await this.page
+  1444 |         .locator(".k-loading-mask")
+  1445 |         .last()
+  1446 |         .waitFor({ state: "hidden", timeout: timeoutMs });
+  1447 |     } catch {
+  1448 |       // Mask may never have appeared, or already detached — both are fine.
+  1449 |       console.log(
+  1450 |         `ℹ️ Kendo loading mask not present/already cleared before '${fieldName}'`,
+  1451 |       );
+  1452 |     }
+  1453 |   }
+  1454 | 
+  1455 |   /**
+  1456 |    * Waits for the jQuery blockUI overlay (`div.blockUI.blockOverlay`) to clear.
+  1457 |    * Hana throws this full-page overlay during AJAX (e.g. the customer-notes save
+  1458 |    * / order-total recalculation on the phone-order page). While it is up it
+  1459 |    * intercepts pointer events and blocks every click. Call this before
+  1460 |    * interacting with controls that the overlay can cover. No-op when the overlay
+  1461 |    * never appeared or already detached.
+  1462 |    * @param fieldName Logical name of the field about to be interacted with (logs).
+  1463 |    * @param timeoutMs Max time to wait for the overlay to hide.
+  1464 |    */
+  1465 |   async waitForBlockUIOverlayToClear(
+  1466 |     fieldName: string,
+  1467 |     timeoutMs = 30000,
+  1468 |   ): Promise<void> {
+  1469 |     try {
+  1470 |       await this.page
+  1471 |         .locator("div.blockUI.blockOverlay")
+  1472 |         .last()
+  1473 |         .waitFor({ state: "hidden", timeout: timeoutMs });
+  1474 |     } catch {
+  1475 |       // Overlay may never have appeared, or already detached — both are fine.
+  1476 |       console.log(
+  1477 |         `ℹ️ blockUI overlay not present/already cleared before '${fieldName}'`,
+  1478 |       );
+```

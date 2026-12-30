@@ -1,0 +1,42 @@
+⏳ Login error/validation label detected (login banner: "Please wait a few seconds before trying again."). Retrying immediately: clearing + re-entering the password and re-clicking Login (attempt 2/8).
+✅ Login reached the dashboard on attempt 2.
+✅ Dashboard API scope discovered: shops=2061,2069,2068,2066 date=12/30/2026 (shop "Automation Shop").
+✅ New customer created via API: "Cade QACreditBechtelar7668" (id 18690728, company "Collier, Witting And Lebsack").
+✅ Existing customer found via API: "Cade QACreditBechtelar7668" (id 18690728) [pinned to expected id 18690728].
+✅ Product variant found via API: "Red Rose Deluxe" (id 4046631, variant 2384600, price 299).
+✅ Delivery order placed via API (attempt 1) — invoice 2061034115, recipient "Frank Cruickshank", grand total $299.00.
+✅ Pattern verified: Seeded order invoice number = "2061034115"
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ Order verified in the Recent Orders feed over the API — invoice 2061034115: all 0 supplied field(s) matched.
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ Hidden verification passed
+Field Name : Make Payment Payment Type dropdown (hidden when credit fully covers)
+Time Taken : 0.01s
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ 'Credit On File applied amount on the Make Payment window' is visible after stabilization.
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ 'Total Due on the Make Payment window' is visible after stabilization.
+✅ Numeric check verified: Credit On File balance available = 1000 > 0
+✅ Numeric check verified: Credit On File applied = 299 > 0
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ 'Total Due on the Make Payment window' is visible after stabilization.
+✅ Condition verified: Total Due after applying credit
+✅ Clicked on 'Make Payment Submit button' successfully
+
+📡 Network trace for action: Make Payment (Submit)
+============================================================
+#1  [200]  GET  https://hanafloralpos3.com/Order/GetUpdatedIDFromInvoice?invoice=2061034115&IsMultiInvoice=true
+#2  [200]  POST  https://hanafloralpos3.com/Dashboard/UpdateInvoicePaymentnew
+#3  [200]  GET  https://hanafloralpos3.com/Common/GetServerTime
+#4  [200]  POST  https://hanafloralpos3.com/Common/GetTimeZoneBaseOnShopId
+#5  [200]  GET  https://hanafloralpos3.com/Common/GetServerTime
+#6  [200]  POST  https://hanafloralpos3.com/Common/GetTimeZoneBaseOnShopId
+#7  [200]  GET  https://hanafloralpos3.com/Dashboard/GetPaymentConfirmation?PaymentID=2277649604-,0&Type=CF&CustID=18690728&shop_num=2061
+============================================================
+
+✅ Pattern verified: Invoice number after payment = "2061034115"

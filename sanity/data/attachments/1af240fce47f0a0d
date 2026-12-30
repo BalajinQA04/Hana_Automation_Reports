@@ -1,0 +1,854 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Pickup_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Pickups count lifecycle across Place → Confirm Pickup
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Pickup_Count_Lifecycle.spec.ts:54:1
+
+# Error details
+
+```
+Error: Dashboard Pending Pickups should increase by at least 1 after placing our pickup order (before 18)
+
+expect(received).toBeGreaterThan(expected)
+
+Expected: > 18
+Received:   18
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f59e1]:
+  - generic [ref=f59e2]:
+    - generic [ref=f59e3]:
+      - generic [ref=f59e4] [cursor=pointer]:
+        - generic [ref=f59e5]: 
+        - generic [ref=f59e6]: hana
+      - list [ref=f59e8]:
+        - listitem [ref=f59e9] [cursor=pointer]:
+          - link "Orders" [ref=f59e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f59e13] [cursor=pointer]:
+          - link "Customers" [ref=f59e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f59e17] [cursor=pointer]:
+          - link "Marketing" [ref=f59e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e21] [cursor=pointer]:
+          - link "Configuration" [ref=f59e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e25] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f59e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f59e28]: Proposals
+            - generic [ref=f59e29]: (9)
+        - listitem [ref=f59e30] [cursor=pointer]:
+          - link "Procurement" [ref=f59e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f59e34] [cursor=pointer]:
+          - generic [ref=f59e35]: Reports
+        - listitem [ref=f59e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f59e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f59e43]:
+        - listitem [ref=f59e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f59e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f59e46]: 
+            - generic [ref=f59e47]: Punch Clock
+    - generic [ref=f59e48]:
+      - navigation [ref=f59e50]:
+        - generic [ref=f59e51]:
+          - generic [ref=f59e52]:
+            - text:   
+            - link " 18" [ref=f59e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e54]: 
+              - generic [ref=f59e55]: "18"
+            - link " 68" [ref=f59e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f59e58]: 
+              - generic [ref=f59e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f59e61]:
+          - list [ref=f59e62]:
+            - listitem [ref=f59e63]:
+              - button "New Order" [expanded] [ref=f59e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e67]: 
+                - text: New Order
+            - listitem [ref=f59e69]:
+              - button "Dispatch" [expanded] [ref=f59e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e73]: 
+                - text: Dispatch
+            - listitem [ref=f59e75]:
+              - button [expanded] [ref=f59e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e77]: 
+          - list [ref=f59e78]:
+            - listitem
+            - listitem [ref=f59e79]:
+              - generic [ref=f59e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f59e81]
+            - listitem [ref=f59e82]:
+              - link "" [ref=f59e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f59e85]:
+              - generic [ref=f59e87]:
+                - button "Notifications" [ref=f59e89] [cursor=pointer]:
+                  - generic [ref=f59e94]: "30"
+                - text:                                 
+            - listitem [ref=f59e95]:
+              - button [ref=f59e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e97]: 
+              - text:    
+            - listitem [ref=f59e98]:
+              - button [expanded] [ref=f59e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f59e100]: 
+            - listitem [ref=f59e101]:
+              - button [expanded] [ref=f59e102] [cursor=pointer]
+            - listitem [ref=f59e104]:
+              - button "" [ref=f59e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f59e107]:
+        - generic [ref=f59e113]:
+          - generic [ref=f59e114]:
+            - generic [ref=f59e117] [cursor=pointer]:
+              - generic [ref=f59e118]: 
+              - combobox [ref=f59e122]:
+                - option "All"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f59e128]:
+              - generic [ref=f59e129]: Date Selection
+              - textbox [ref=f59e131] [cursor=pointer]: 12/30/2026
+          - generic [ref=f59e132]:
+            - generic [ref=f59e134] [cursor=pointer]:
+              - generic [ref=f59e135]: Pending Pickups
+              - generic [ref=f59e137]: "18"
+            - generic [ref=f59e140] [cursor=pointer]:
+              - generic [ref=f59e141]: Pending Deliveries
+              - generic [ref=f59e143]: "13"
+            - generic [ref=f59e146] [cursor=pointer]:
+              - generic [ref=f59e147]: Pending Confirmations
+              - generic [ref=f59e149]: "2"
+            - generic [ref=f59e152] [cursor=pointer]:
+              - generic [ref=f59e153]: Non Deliveries
+              - generic [ref=f59e155]: "14"
+        - generic [ref=f59e158]:
+          - generic [ref=f59e160]:
+            - generic [ref=f59e161]:
+              - paragraph [ref=f59e162]:
+                - text: Sales Summary
+                - generic [ref=f59e163]: (based on order date)
+              - combobox [ref=f59e165]:
+                - option "List view"
+                - option "Hourly"
+                - option "Last 7 Days"
+                - option "Last Month"
+                - option "Last 2 Month" [selected]
+            - img [ref=f59e167] [cursor=pointer]:
+              - generic [ref=f59e168]:
+                - generic [ref=f59e169]: Avg. Daily Sales
+                - generic [ref=f59e171]: Dec 30
+                - generic [ref=f59e173]: "0"
+                - generic [ref=f59e175]: "25000"
+                - generic [ref=f59e177]: "50000"
+                - generic [ref=f59e179]: "75000"
+                - generic [ref=f59e181]: "100000"
+                - generic [ref=f59e183]: "125000"
+          - generic [ref=f59e188]:
+            - generic [ref=f59e189]:
+              - paragraph [ref=f59e190]:
+                - text: Customers
+                - generic [ref=f59e191]: (based on order date)
+              - combobox [ref=f59e193]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f59e195] [cursor=pointer]:
+              - generic [ref=f59e196]: 0%
+              - generic [ref=f59e197]: 25%
+              - generic [ref=f59e198]: 50%
+              - generic [ref=f59e199]: 75%
+              - generic [ref=f59e200]: 100%
+          - generic [ref=f59e204]:
+            - paragraph [ref=f59e206]:
+              - text: Item Sales
+              - generic [ref=f59e207]: (based on order date)
+            - table [ref=f59e209]:
+              - rowgroup [ref=f59e210]:
+                - row [ref=f59e211]:
+                  - columnheader "Title" [ref=f59e212]
+                  - columnheader "Count/Item" [ref=f59e213]
+              - rowgroup [ref=f59e214]:
+                - row [ref=f59e215]:
+                  - cell "Total Item Sold" [ref=f59e216]
+                  - cell "455" [ref=f59e217]
+                - row [ref=f59e218]:
+                  - cell "Total Item Sales" [ref=f59e219]
+                  - cell "$120,864.96" [ref=f59e220]
+                - row [ref=f59e221]:
+                  - cell "Top-Selling Category" [ref=f59e222]
+                  - cell "Mother's Day" [ref=f59e223]
+                - row [ref=f59e224]:
+                  - cell "Top-Selling Category Sales" [ref=f59e225]
+                  - cell "$113,375.00" [ref=f59e226]
+                - row [ref=f59e227]:
+                  - cell "Top-Selling Item" [ref=f59e228]
+                  - cell "Red Rose" [ref=f59e229]
+                - row [ref=f59e230]:
+                  - cell "Top-Selling Item Sales" [ref=f59e231]
+                  - cell "$109,295.00" [ref=f59e232]
+          - generic [ref=f59e234]:
+            - generic [ref=f59e235]:
+              - paragraph [ref=f59e236]:
+                - text: Employees
+                - generic [ref=f59e237]: (based on order date)
+              - combobox [ref=f59e239]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f59e241] [cursor=pointer]:
+              - generic [ref=f59e242]: "0"
+              - generic [ref=f59e243]: 50,000
+              - generic [ref=f59e244]: 100,000
+              - generic [ref=f59e245]: 150,000
+              - generic [ref=f59e246]: 200,000
+              - generic [ref=f59e247]: Stuart ...
+              - generic [ref=f59e248]: Automat...
+              - generic [ref=f59e249]: Abish D...
+              - generic [ref=f59e250]: Ofelia ...
+          - generic [ref=f59e256]:
+            - generic [ref=f59e257]:
+              - paragraph [ref=f59e258]:
+                - text: Total Deliveries
+                - generic [ref=f59e259]: (based on delivery date)
+              - combobox [ref=f59e261]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f59e263]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f59e267]:
+              - generic [ref=f59e319]:
+                - generic [ref=f59e320]: undefined
+                - generic [ref=f59e321]: "208474"
+                - generic [ref=f59e322]: "40246"
+                - generic [ref=f59e323]: "63084"
+                - generic [ref=f59e324]: "68398"
+                - generic [ref=f59e325]: "77201"
+                - generic [ref=f59e326]: "86407"
+                - generic [ref=f59e327]: "0"
+                - generic [ref=f59e328]: "50"
+                - generic [ref=f59e329]: "100"
+                - generic [ref=f59e330]: "150"
+                - generic [ref=f59e331]: Count
+          - generic [ref=f59e333]:
+            - generic [ref=f59e334]:
+              - paragraph [ref=f59e335]:
+                - text: Pending Deliveries
+                - generic [ref=f59e336]: (based on delivery date)
+              - combobox [ref=f59e338]:
+                - option "By City"
+                - option "By Zone"
+                - option "By Zip code" [selected]
+              - combobox [ref=f59e340]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f59e344]:
+              - generic [ref=f59e354]:
+                - generic [ref=f59e355]: "63069"
+                - generic [ref=f59e356]: "63084"
+                - generic [ref=f59e357]: "63089"
+                - generic [ref=f59e358]: "63090"
+                - generic [ref=f59e359]: "0"
+                - generic [ref=f59e360]: "2"
+                - generic [ref=f59e361]: "4"
+                - generic [ref=f59e362]: "6"
+                - generic [ref=f59e363]: Count
+          - generic [ref=f59e365]:
+            - generic [ref=f59e366]:
+              - paragraph [ref=f59e367]:
+                - text: Orders Summary
+                - generic [ref=f59e368]: (based on delivery date)
+              - combobox [ref=f59e370]:
+                - option "Chart View" [selected]
+                - option "List view"
+            - img [ref=f59e374]:
+              - generic [ref=f59e375]:
+                - generic [ref=f59e378]: Count
+                - generic [ref=f59e380]: Amount
+              - generic [ref=f59e398]:
+                - generic [ref=f59e399]: Event proposal
+                - generic [ref=f59e400]: Transferred Order
+                - generic [ref=f59e401]: "0"
+                - generic [ref=f59e402]: "50"
+                - generic [ref=f59e403]: "100"
+                - generic [ref=f59e404]: "150"
+                - generic [ref=f59e405]: "200"
+                - generic [ref=f59e406]: "0"
+                - generic [ref=f59e407]: 20K
+                - generic [ref=f59e408]: 40K
+                - generic [ref=f59e409]: 60K
+          - generic [ref=f59e412]:
+            - paragraph [ref=f59e413]:
+              - text: Pending Timed Deliveries
+              - generic [ref=f59e414]: (based on delivery date)
+            - table [ref=f59e417]:
+              - rowgroup [ref=f59e418]:
+                - row [ref=f59e419]:
+                  - columnheader "Invoice" [ref=f59e420]
+                  - columnheader "Recipient Name" [ref=f59e421]
+                  - columnheader "Time" [ref=f59e422]
+                  - columnheader "Location" [ref=f59e423]
+                  - columnheader "Address" [ref=f59e424]
+                  - columnheader "Total" [ref=f59e425]
+              - rowgroup [ref=f59e426]:
+                - row [ref=f59e427]:
+                  - cell "2061033576" [ref=f59e428] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e429]
+                  - cell "Exactly At 5:30 PM" [ref=f59e430]
+                  - cell "Church" [ref=f59e431]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e432]
+                  - cell "$269.10" [ref=f59e433]
+                - row [ref=f59e434]:
+                  - cell "2061033596" [ref=f59e435] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e436]
+                  - cell "Exactly At 5:30 PM" [ref=f59e437]
+                  - cell "Church" [ref=f59e438]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e439]
+                  - cell "$269.10" [ref=f59e440]
+                - row [ref=f59e441]:
+                  - cell "2061033636" [ref=f59e442] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e443]
+                  - cell "Exactly At 5:30 PM" [ref=f59e444]
+                  - cell "Church" [ref=f59e445]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e446]
+                  - cell "$269.10" [ref=f59e447]
+                - row [ref=f59e448]:
+                  - cell "2061033653" [ref=f59e449] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e450]
+                  - cell "Exactly At 5:30 PM" [ref=f59e451]
+                  - cell "Church" [ref=f59e452]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e453]
+                  - cell "$269.10" [ref=f59e454]
+                - row [ref=f59e455]:
+                  - cell "2061033757" [ref=f59e456] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e457]
+                  - cell "Exactly At 5:30 PM" [ref=f59e458]
+                  - cell "Church" [ref=f59e459]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e460]
+                  - cell "$269.10" [ref=f59e461]
+                - row [ref=f59e462]:
+                  - cell "2061033764" [ref=f59e463] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e464]
+                  - cell "Exactly At 5:30 PM" [ref=f59e465]
+                  - cell "Church" [ref=f59e466]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e467]
+                  - cell "$269.10" [ref=f59e468]
+                - row [ref=f59e469]:
+                  - cell "2061033809" [ref=f59e470] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e471]
+                  - cell "Exactly At 5:30 PM" [ref=f59e472]
+                  - cell "Church" [ref=f59e473]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e474]
+                  - cell "$269.10" [ref=f59e475]
+                - row [ref=f59e476]:
+                  - cell "2061033830" [ref=f59e477] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e478]
+                  - cell "Exactly At 5:30 PM" [ref=f59e479]
+                  - cell "Church" [ref=f59e480]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e481]
+                  - cell "$269.10" [ref=f59e482]
+                - row [ref=f59e483]:
+                  - cell "2061033864" [ref=f59e484] [cursor=pointer]
+                  - cell "Lillian Pierce" [ref=f59e485]
+                  - cell "Exactly At 5:30 PM" [ref=f59e486]
+                  - cell "Church" [ref=f59e487]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e488]
+                  - cell "$269.10" [ref=f59e489]
+                - row [ref=f59e490]:
+                  - cell "2061033284" [ref=f59e491] [cursor=pointer]
+                  - cell "Raleigh666115 Stamm" [ref=f59e492]
+                  - cell "Exactly At 5:30 PM" [ref=f59e493]
+                  - cell "Church" [ref=f59e494]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e495]
+                  - cell "$304.98" [ref=f59e496]
+                - row [ref=f59e497]:
+                  - cell "2061033285" [ref=f59e498] [cursor=pointer]
+                  - cell "Yadira667909 Harber" [ref=f59e499]
+                  - cell "Exactly At 5:30 PM" [ref=f59e500]
+                  - cell "Church" [ref=f59e501]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e502]
+                  - cell "$304.98" [ref=f59e503]
+                - row [ref=f59e504]:
+                  - cell "2061033286" [ref=f59e505] [cursor=pointer]
+                  - cell "Antonetta707707 Auer" [ref=f59e506]
+                  - cell "Exactly At 5:30 PM" [ref=f59e507]
+                  - cell "Church" [ref=f59e508]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e509]
+                  - cell "$304.98" [ref=f59e510]
+                - row [ref=f59e511]:
+                  - cell "2061033287" [ref=f59e512] [cursor=pointer]
+                  - cell "Terry925599 Jacobson" [ref=f59e513]
+                  - cell "Exactly At 5:30 PM" [ref=f59e514]
+                  - cell "Church" [ref=f59e515]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e516]
+                  - cell "$304.98" [ref=f59e517]
+                - row [ref=f59e518]:
+                  - cell "2061033578" [ref=f59e519] [cursor=pointer]
+                  - cell "Dane Pfeffer" [ref=f59e520]
+                  - cell "Exactly At 5:30 PM" [ref=f59e521]
+                  - cell "Church" [ref=f59e522]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e523]
+                  - cell "$299.00" [ref=f59e524]
+                - row [ref=f59e525]:
+                  - cell "2061033637" [ref=f59e526] [cursor=pointer]
+                  - cell "Charlie Stiedemann" [ref=f59e527]
+                  - cell "Exactly At 5:30 PM" [ref=f59e528]
+                  - cell "Church" [ref=f59e529]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e530]
+                  - cell "$299.00" [ref=f59e531]
+                - row [ref=f59e532]:
+                  - cell "2061033866" [ref=f59e533] [cursor=pointer]
+                  - cell "Garrett Gorczany" [ref=f59e534]
+                  - cell "Exactly At 5:30 PM" [ref=f59e535]
+                  - cell "Church" [ref=f59e536]
+                  - cell "114 N CHURCH ST PICK UP Union MO 63084" [ref=f59e537]
+                  - cell "$299.00" [ref=f59e538]
+                - row [ref=f59e539]:
+                  - cell "2061033870" [ref=f59e540] [cursor=pointer]
+                  - cell "Berry Lynch" [ref=f59e541]
+                  - cell "Exactly At 5:30 PM" [ref=f59e542]
+                  - cell "Church" [ref=f59e543]
+                  - cell "1217 W Main St 9568 Newton Forges Union MO 63084" [ref=f59e544]
+                  - cell "$289.10" [ref=f59e545]
+                - row [ref=f59e546]:
+                  - cell "2061033871" [ref=f59e547] [cursor=pointer]
+                  - cell "Cloyd Bosco" [ref=f59e548]
+                  - cell "Exactly At 5:30 PM" [ref=f59e549]
+                  - cell "Church" [ref=f59e550]
+                  - cell "1555 Denmark Rd 1330 First Street Union MO 63084" [ref=f59e551]
+                  - cell "$289.10" [ref=f59e552]
+                - row [ref=f59e553]:
+                  - cell "2061033872" [ref=f59e554] [cursor=pointer]
+                  - cell "Luigi Hand" [ref=f59e555]
+                  - cell "Exactly At 5:30 PM" [ref=f59e556]
+                  - cell "Church" [ref=f59e557]
+                  - cell "1650 Denmark Rd 2024 Nightingale Close Union MO 63084" [ref=f59e558]
+                  - cell "$289.10" [ref=f59e559]
+                - row [ref=f59e560]:
+                  - cell "2061033873" [ref=f59e561] [cursor=pointer]
+                  - cell "Bonnie Ryan" [ref=f59e562]
+                  - cell "Exactly At 5:30 PM" [ref=f59e563]
+                  - cell "Church" [ref=f59e564]
+                  - cell "201 S Oak St 695 Lelah Circles Union MO 63084" [ref=f59e565]
+                  - cell "$289.10" [ref=f59e566]
+                - row [ref=f59e567]:
+                  - cell "2061033874" [ref=f59e568] [cursor=pointer]
+                  - cell "Ludwig Green" [ref=f59e569]
+                  - cell "Exactly At 5:30 PM" [ref=f59e570]
+                  - cell "Church" [ref=f59e571]
+                  - cell "501 E Main St 778 Jaskolski Lakes Union MO 63084" [ref=f59e572]
+                  - cell "$289.10" [ref=f59e573]
+                - row [ref=f59e574]:
+                  - cell "2061033876" [ref=f59e575] [cursor=pointer]
+                  - cell "Haley Glover" [ref=f59e576]
+                  - cell "Exactly At 5:30 PM" [ref=f59e577]
+                  - cell "Church" [ref=f59e578]
+                  - cell "3333 MO-100 52168 Harley Motorway Villa Ridge MO 63089" [ref=f59e579]
+                  - cell "$289.10" [ref=f59e580]
+                - row [ref=f59e581]:
+                  - cell "2061033879" [ref=f59e582] [cursor=pointer]
+                  - cell "Jedidiah Rowe" [ref=f59e583]
+                  - cell "Exactly At 5:30 PM" [ref=f59e584]
+                  - cell "Church" [ref=f59e585]
+                  - cell "405 Jefferson St 1368 Roob Shoals Washington MO 63090" [ref=f59e586]
+                  - cell "$289.10" [ref=f59e587]
+                - row [ref=f59e588]:
+                  - cell "2061033893" [ref=f59e589] [cursor=pointer]
+                  - cell "Geovany Doyle" [ref=f59e590]
+                  - cell "Exactly At 5:30 PM" [ref=f59e591]
+                  - cell "Church" [ref=f59e592]
+                  - cell "600 Blue Jay Dr 8543 Tania Court Washington MO 63090" [ref=f59e593]
+                  - cell "$289.10" [ref=f59e594]
+                - row [ref=f59e595]:
+                  - cell "2061033904" [ref=f59e596] [cursor=pointer]
+                  - cell "Malika Torp" [ref=f59e597]
+                  - cell "Exactly At 5:30 PM" [ref=f59e598]
+                  - cell "Church" [ref=f59e599]
+                  - cell "600 Blue Jay Dr 164 S Maple Street Washington MO 63090" [ref=f59e600]
+                  - cell "$289.10" [ref=f59e601]
+                - row [ref=f59e602]:
+                  - cell "2061033903" [ref=f59e603] [cursor=pointer]
+                  - cell "Micah Lynch" [ref=f59e604]
+                  - cell "Exactly At 5:30 PM" [ref=f59e605]
+                  - cell "Church" [ref=f59e606]
+                  - cell "600 Blue Jay Dr 2293 Heron Close Washington MO 63090" [ref=f59e607]
+                  - cell "$289.10" [ref=f59e608]
+                - row [ref=f59e609]:
+                  - cell "2061033905" [ref=f59e610] [cursor=pointer]
+                  - cell "Jerrell Thiel" [ref=f59e611]
+                  - cell "Exactly At 5:30 PM" [ref=f59e612]
+                  - cell "Church" [ref=f59e613]
+                  - cell "600 Blue Jay Dr 831 Brandi Hollow Washington MO 63090" [ref=f59e614]
+                  - cell "$289.10" [ref=f59e615]
+                - row [ref=f59e616]:
+                  - cell "2061033877" [ref=f59e617] [cursor=pointer]
+                  - cell "Lonny Hayes" [ref=f59e618]
+                  - cell "Exactly At 5:30 PM" [ref=f59e619]
+                  - cell "Church" [ref=f59e620]
+                  - cell "3324 MO-100 48108 Satterfield Burg Villa Ridge MO 63089" [ref=f59e621]
+                  - cell "$289.10" [ref=f59e622]
+                - row [ref=f59e623]:
+                  - cell "2061033910" [ref=f59e624] [cursor=pointer]
+                  - cell "Keenan Orn" [ref=f59e625]
+                  - cell "Exactly At 5:30 PM" [ref=f59e626]
+                  - cell "Church" [ref=f59e627]
+                  - cell "600 Blue Jay Dr 398 Jayden Burg Washington MO 63090" [ref=f59e628]
+                  - cell "$289.10" [ref=f59e629]
+                - row [ref=f59e630]:
+                  - cell "2061033518" [ref=f59e631] [cursor=pointer]
+                  - cell "Denis Thiel" [ref=f59e632]
+                  - cell "06:30 PM" [ref=f59e633]
+                  - cell "Unknown" [ref=f59e634]
+                  - cell "PICK UP" [ref=f59e635]
+                  - cell "$530.39" [ref=f59e636]
+                - row [ref=f59e637]:
+                  - cell "2061033520" [ref=f59e638] [cursor=pointer]
+                  - cell "Heidi Wuckert" [ref=f59e639]
+                  - cell "06:30 PM" [ref=f59e640]
+                  - cell "Unknown" [ref=f59e641]
+                  - cell "PICK UP" [ref=f59e642]
+                  - cell "$530.39" [ref=f59e643]
+          - generic [ref=f59e646]:
+            - paragraph [ref=f59e647]:
+              - text: Sales by MOP
+              - generic [ref=f59e648]: (based on order date)
+            - img [ref=f59e652]:
+              - generic [ref=f59e659]: Sales
+              - generic [ref=f59e661]: Quantity
+              - generic [ref=f59e663]:
+                - generic [ref=f59e664]:
+                  - generic [ref=f59e665] [cursor=pointer]
+                  - generic [ref=f59e666] [cursor=pointer]
+                  - generic [ref=f59e667] [cursor=pointer]
+                  - generic [ref=f59e668] [cursor=pointer]
+                  - generic [ref=f59e669] [cursor=pointer]
+                  - generic [ref=f59e670] [cursor=pointer]
+                  - generic [ref=f59e671] [cursor=pointer]
+                  - generic [ref=f59e672] [cursor=pointer]
+                  - generic [ref=f59e673] [cursor=pointer]
+                  - generic [ref=f59e674] [cursor=pointer]
+                - generic [ref=f59e675]:
+                  - generic [ref=f59e676] [cursor=pointer]
+                  - generic [ref=f59e677] [cursor=pointer]
+                  - generic [ref=f59e678] [cursor=pointer]
+                  - generic [ref=f59e679] [cursor=pointer]
+                  - generic [ref=f59e680] [cursor=pointer]
+                  - generic [ref=f59e681] [cursor=pointer]
+                  - generic [ref=f59e682] [cursor=pointer]
+                  - generic [ref=f59e683] [cursor=pointer]
+                  - generic [ref=f59e684] [cursor=pointer]
+                  - generic [ref=f59e685] [cursor=pointer]
+              - generic [ref=f59e686]:
+                - generic "Invoice/House Account" [ref=f59e687] [cursor=pointer]: Invoice/Hou…
+                - generic [ref=f59e688] [cursor=pointer]: Cash
+                - generic [ref=f59e689] [cursor=pointer]: Check
+                - generic "Paid Outside Hana" [ref=f59e690] [cursor=pointer]: Paid Outside…
+                - generic [ref=f59e691] [cursor=pointer]: Donation
+                - generic [ref=f59e692] [cursor=pointer]: Split Payment
+                - generic [ref=f59e693] [cursor=pointer]: Gift Card
+                - generic [ref=f59e694] [cursor=pointer]: FSN
+                - generic "COD - Cash On Delivery" [ref=f59e695] [cursor=pointer]: COD - Cash…
+                - generic [ref=f59e696] [cursor=pointer]: XER
+              - generic [ref=f59e697]:
+                - generic [ref=f59e698]: $20,000.00
+                - generic [ref=f59e699]: $40,000.00
+                - generic [ref=f59e700]: $60,000.00
+              - generic [ref=f59e701]:
+                - generic [ref=f59e702]: "0"
+                - generic [ref=f59e703]: "80"
+                - generic [ref=f59e704]: "160"
+                - generic [ref=f59e705]: "240"
+          - generic [ref=f59e708]:
+            - paragraph [ref=f59e709]:
+              - text: Payments by MOP
+              - generic [ref=f59e710]: (based on payment date)
+            - img [ref=f59e714]:
+              - generic [ref=f59e721]: Payment
+              - generic [ref=f59e723]: Quantity
+              - generic [ref=f59e725]:
+                - generic [ref=f59e726]:
+                  - generic [ref=f59e727] [cursor=pointer]
+                  - generic [ref=f59e728] [cursor=pointer]
+                  - generic [ref=f59e729] [cursor=pointer]
+                  - generic [ref=f59e730] [cursor=pointer]
+                  - generic [ref=f59e731] [cursor=pointer]
+                  - generic [ref=f59e732] [cursor=pointer]
+                  - generic [ref=f59e733] [cursor=pointer]
+                  - generic [ref=f59e734] [cursor=pointer]
+                  - generic [ref=f59e735] [cursor=pointer]
+                  - generic [ref=f59e736] [cursor=pointer]
+                - generic [ref=f59e737]:
+                  - generic [ref=f59e738] [cursor=pointer]
+                  - generic [ref=f59e739] [cursor=pointer]
+                  - generic [ref=f59e740] [cursor=pointer]
+                  - generic [ref=f59e741] [cursor=pointer]
+                  - generic [ref=f59e742] [cursor=pointer]
+                  - generic [ref=f59e743] [cursor=pointer]
+                  - generic [ref=f59e744] [cursor=pointer]
+                  - generic [ref=f59e745] [cursor=pointer]
+                  - generic [ref=f59e746] [cursor=pointer]
+                  - generic [ref=f59e747] [cursor=pointer]
+              - generic [ref=f59e748]:
+                - generic [ref=f59e749] [cursor=pointer]: Gift Card
+                - generic [ref=f59e750] [cursor=pointer]: FSN
+                - generic [ref=f59e751] [cursor=pointer]: Cash
+                - generic [ref=f59e752] [cursor=pointer]: Check
+                - generic [ref=f59e753] [cursor=pointer]: Split Payment
+                - generic [ref=f59e754] [cursor=pointer]: Paid Outside Hana
+                - generic [ref=f59e755] [cursor=pointer]: Donation
+                - generic [ref=f59e756] [cursor=pointer]: XER
+                - generic [ref=f59e757] [cursor=pointer]: E-Bank Transfer
+                - generic [ref=f59e758] [cursor=pointer]: Credit On File
+              - generic [ref=f59e759]:
+                - generic [ref=f59e760]: $20,000.00
+                - generic [ref=f59e761]: $40,000.00
+              - generic [ref=f59e762]:
+                - generic [ref=f59e763]: "0"
+                - generic [ref=f59e764]: "80"
+                - generic [ref=f59e765]: "160"
+        - text:  
+  - generic [ref=f59e766]:
+    - generic [ref=f59e767]:
+      - strong [ref=f59e768]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f59e769]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f59e770]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f59e771]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default217915&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f59e773]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f75e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  84  |       console.log(
+  85  |         `📊 Pending Pickups (ALL shops): ${allShopsPendingPickups} (tile present: ${allScope.present})`
+  86  |       );
+  87  | 
+  88  |       await hanadashboardpage.selectShopOnHanaDashboard(testData.shopname);
+  89  |       await hanadashboardpage.verifySelectedShop(testData.shopname);
+  90  | 
+  91  |       const baseline =
+  92  |         await hanadashboardpage.capturePendingPickupCountIfPresentOrZero();
+  93  |       ppTilePresentAtBaseline = baseline.present;
+  94  |       ppBaseline = baseline.count;
+  95  |       console.log(
+  96  |         `📊 Pending Pickups baseline for ${testData.shopname}: ${ppBaseline} (tile present: ${ppTilePresentAtBaseline})`
+  97  |       );
+  98  | 
+  99  |       // The "All" aggregate includes this shop, so it must be >= the per-shop count.
+  100 |       expect(
+  101 |         allShopsPendingPickups,
+  102 |         `All-shops Pending Pickups (${allShopsPendingPickups}) should be >= the ${testData.shopname} Pending Pickups (${ppBaseline})`
+  103 |       ).toBeGreaterThanOrEqual(ppBaseline);
+  104 | 
+  105 |       // Cross-check the top toolbar "Pending Pickups" icon shows the same count.
+  106 |       if (
+  107 |         ppTilePresentAtBaseline &&
+  108 |         (await hanadashboardpage.isPendingPickupToolbarIconPresent())
+  109 |       ) {
+  110 |         await hanadashboardpage.verifyPendingPickupToolbarIconCount(ppBaseline);
+  111 |       }
+  112 |     });
+  113 | 
+  114 |     // Business Step 3: Open the phone order (Order Entry) page
+  115 |     await test.step("Mouse hover New Order button and open Order Entry (phone order) page", async () => {
+  116 |       await hanadashboardpage.mouseHover_NewOrderButton();
+  117 |       await hanadashboardpage.clickOnOrderEntryButton();
+  118 |       await phoneorderpage.verifyPhoneOrderPageDisplayed();
+  119 |     });
+  120 | 
+  121 |     // Business Step 4: Place a PICKUP phone order on the Automation Shop
+  122 |     await test.step("Place a Pickup phone order and capture the invoice number", async () => {
+  123 |       await phoneorderpage.selectShopNameDropdown(testData.shopname);
+  124 |       await phoneorderpage.verifySelectedShopname(testData.shopname);
+  125 |       await phoneorderpage.selectSalesPerson(testData.salesperson);
+  126 |       await phoneorderpage.verifySelectedSalesPerson(testData.salesperson);
+  127 | 
+  128 |       await phoneorderpage.clickOnPickupTab();
+  129 |       await phoneorderpage.searchAndSelectCustomer(testData.customername);
+  130 |       await phoneorderpage.clickOnPickupTab();
+  131 | 
+  132 |       await phoneorderpage.selectRecipientCountryDropdown(
+  133 |         testData.recipientcountry
+  134 |       );
+  135 |       await phoneorderpage.selectRecipientLocationDropdown(
+  136 |         testData.recipientlocation
+  137 |       );
+  138 |       await phoneorderpage.selectRecipientZoneDropdown(testData.recipientzone);
+  139 |       await phoneorderpage.selectDeliveryOnTimeDropdown(
+  140 |         testData.recipientdeliveryontime
+  141 |       );
+  142 |       await phoneorderpage.setDeliveryTimeOnRecipientSection(5, 30);
+  143 | 
+  144 |       await phoneorderpage.selectOccasionDropdown(testData.occasion);
+  145 |       await phoneorderpage.setCardMessage(testData.cardmessage);
+  146 | 
+  147 |       await phoneorderpage.searchItemCodeAndSelectItemDescriptionRow1(
+  148 |         testData.itemcode1,
+  149 |         testData.itemdescription1
+  150 |       );
+  151 |       await phoneorderpage.selectPaymentMethod(testData.paymentmethodIHA);
+  152 |       await phoneorderpage.verifySelectedPaymentMethod(
+  153 |         testData.paymentmethodIHA
+  154 |       );
+  155 | 
+  156 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  157 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  158 |       await phoneorderpage.clickOnOrderConfirmationPopupCancelButton();
+  159 |       await phoneorderpage.clicksOnPlaceOrderButton();
+  160 |       await phoneorderpage.verifyOrderConfirmationPopupDisplayed();
+  161 |       await phoneorderpage.clickOnOrderConfirmationPopupSubmitButton();
+  162 |       await orderconfirmationpage.verifyOrderConfirmationPageHeaderDisplayed();
+  163 |       invoicenumber = await orderconfirmationpage.getInvoiceNumber();
+  164 |       console.log(`🧾 Placed pickup order invoice number: ${invoicenumber}`);
+  165 |       expect(invoicenumber, "A pickup order invoice should be captured").toMatch(
+  166 |         /\d{6,}/
+  167 |       );
+  168 |     });
+  169 | 
+  170 |     // Business Step 5: On the dashboard, verify the Pending Pickups count increased
+  171 |     // after placing the pickup order.
+  172 |     await test.step("Verify the Dashboard Pending Pickups count increased after placing the pickup order", async () => {
+  173 |       await hanadashboardpage.navigateToDashboardHome();
+  174 |       await hanadashboardpage.selectShopOnHanaDashboard(testData.shopname);
+  175 |       await hanadashboardpage.verifySelectedShop(testData.shopname);
+  176 | 
+  177 |       ppAfterPlace = await hanadashboardpage.getPendingPickupCountOnDashboard();
+  178 |       console.log(
+  179 |         `📊 Pending Pickups after placing: ${ppAfterPlace} (before: ${ppBaseline}, exact-expected ${ppBaseline + 1})`
+  180 |       );
+  181 |       expect(
+  182 |         ppAfterPlace,
+  183 |         `Dashboard Pending Pickups should increase by at least 1 after placing our pickup order (before ${ppBaseline})`
+> 184 |       ).toBeGreaterThan(ppBaseline);
+      |         ^ Error: Dashboard Pending Pickups should increase by at least 1 after placing our pickup order (before 18)
+  185 | 
+  186 |       // The top toolbar "Pending Pickups" icon should report the same count.
+  187 |       await hanadashboardpage.verifyPendingPickupToolbarIconCount(ppAfterPlace);
+  188 |     });
+  189 | 
+  190 |     // Business Step 6: Click the dashboard "Pending Pickups" link — it navigates to
+  191 |     // the Recent Orders page filtered to pickup orders ALONE. Verify our order is
+  192 |     // listed, every listed order is Pick Up, the pager matches the tile count, and
+  193 |     // the current status.
+  194 |     await test.step("Click the Pending Pickups link and verify only pickup orders are listed (incl. our order) and its current status", async () => {
+  195 |       await hanadashboardpage.clickPendingPickupTileOnDashboard();
+  196 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  197 | 
+  198 |       // Our pickup order is in the pending-pickup list with delivery type "Pick Up".
+  199 |       await RecentOrdersPage.verifyTextSoft(
+  200 |         await RecentOrdersPage.get_DeliveryTypeLocatorOnRecentOrdersPage(invoicenumber),
+  201 |         testData.filter.deliveryTypePickUp,
+  202 |         "Delivery Type (Pending Pickups view)",
+  203 |       );
+  204 | 
+  205 |       // The view shows pickup orders ALONE, and the pager total matches the tile.
+  206 |       await RecentOrdersPage.verifyAllListedOrdersHaveDeliveryType(
+  207 |         testData.filter.deliveryTypePickUp
+  208 |       );
+  209 |       await RecentOrdersPage.verifyGridTotalCountEquals(ppAfterPlace);
+  210 | 
+  211 |       // Verify the current status of our pickup order (pending pickup).
+  212 |       statusBeforeConfirm =
+  213 |         await RecentOrdersPage.validateStatusOnAllOrdersPage(invoicenumber);
+  214 |       console.log(
+  215 |         `📋 Current status of pickup order ${invoicenumber}: "${statusBeforeConfirm}"`
+  216 |       );
+  217 |       expect(
+  218 |         statusBeforeConfirm,
+  219 |         `Pickup order ${invoicenumber} should be in a Pending (pickup) state before confirmation`
+  220 |       ).toMatch(/Pending/i);
+  221 |     });
+  222 | 
+  223 |     // Business Step 7: Confirm the pickup order from the Pending Pickup view.
+  224 |     await test.step("Confirm the pickup order and verify it moves out of the Pending Pickup view", async () => {
+  225 |       await RecentOrdersPage.verifyConfirmPickupButtonForInvoice(invoicenumber);
+  226 |       await RecentOrdersPage.confirmPickupForInvoice(invoicenumber);
+  227 |       await RecentOrdersPage.verifyConfirmPickupButtonGoneForInvoice(
+  228 |         invoicenumber
+  229 |       );
+  230 |     });
+  231 | 
+  232 |     // Business Step 8: On the dashboard, verify the Pending Pickups count reduced by
+  233 |     // at least 1 after confirming the pickup.
+  234 |     await test.step("Verify the Dashboard Pending Pickups count reduced after confirming the pickup", async () => {
+  235 |       await hanadashboardpage.navigateToDashboardHome();
+  236 |       await hanadashboardpage.selectShopOnHanaDashboard(testData.shopname);
+  237 |       await hanadashboardpage.verifySelectedShop(testData.shopname);
+  238 | 
+  239 |       ppAfterConfirm =
+  240 |         await hanadashboardpage.getPendingPickupCountOnDashboard();
+  241 |       console.log(
+  242 |         `📊 Pending Pickups after confirmation: ${ppAfterConfirm} (was ${ppAfterPlace}, exact-expected ${ppAfterPlace - 1})`
+  243 |       );
+  244 |       expect(
+  245 |         ppAfterConfirm,
+  246 |         `Dashboard Pending Pickups should reduce by at least 1 after confirming our pickup (was ${ppAfterPlace})`
+  247 |       ).toBeLessThanOrEqual(ppAfterPlace - 1);
+  248 | 
+  249 |       // The top toolbar "Pending Pickups" icon should report the same reduced count.
+  250 |       if (await hanadashboardpage.isPendingPickupToolbarIconPresent()) {
+  251 |         await hanadashboardpage.verifyPendingPickupToolbarIconCount(
+  252 |           ppAfterConfirm
+  253 |         );
+  254 |       }
+  255 |     });
+  256 | 
+  257 |     // Business Step 9: Re-open the Pending Pickups list — the confirmed order must no
+  258 |     // longer appear in the pickup-only grid.
+  259 |     await test.step("Re-open the Pending Pickups list and verify the confirmed order is no longer listed", async () => {
+  260 |       await hanadashboardpage.clickPendingPickupTileOnDashboard();
+  261 |       await RecentOrdersPage.verifyRecentOrdersTableGrid_IsDisplayed();
+  262 |       await RecentOrdersPage.verifyInvoiceAbsentInFilteredGrid(invoicenumber);
+  263 |       await RecentOrdersPage.verifyConfirmPickupButtonGoneForInvoice(
+  264 |         invoicenumber
+  265 |       );
+  266 |     });
+  267 | 
+  268 |     // Business Step 10: Summarize the captured counts into an Allure attachment.
+  269 |     await test.step("Summarize the captured Pending Pickups counts", async () => {
+  270 |       const summary =
+  271 |         `Invoice Number : ${invoicenumber}\n` +
+  272 |         "=".repeat(60) +
+  273 |         "\n" +
+  274 |         `Pending Pickups — ALL shops                          : ${allShopsPendingPickups}\n` +
+  275 |         "-".repeat(60) +
+  276 |         "\n" +
+  277 |         `Pending Pickups — baseline (tile ${ppTilePresentAtBaseline ? "present" : "absent→0"}) : ${ppBaseline}\n` +
+  278 |         `Pending Pickups — after place                        : ${ppAfterPlace}\n` +
+  279 |         `Pending Pickups — after pickup confirmation          : ${ppAfterConfirm}\n` +
+  280 |         `Pickup order status before confirmation              : ${statusBeforeConfirm}\n` +
+  281 |         "=".repeat(60);
+  282 |       console.log(`\n📨 Pending Pickups lifecycle summary\n${summary}\n`);
+  283 |       await allure.attachment(
+  284 |         "Pending Pickups lifecycle summary",
+```

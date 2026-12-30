@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3329_Recent_Orders_Filter_Order_Date_Range_Preset_Functionality.spec.ts >> Hana_T3329 | HANA-TC-3329 | Recent Orders -> Filter -> Order Date range preset - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3329_Recent_Orders_Filter_Order_Date_Range_Preset_Functionality.spec.ts:60:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Recent Orders
+**Field / Feature Name:** Filtered grid result count
+**Expected Behavior:** The filtered count (2592) should not exceed the unfiltered total (2591).
+**Actual Behavior:** Filtered count was 2592; unfiltered total was 2591.
+**Test Failure Description:** The filtered grid showed more orders than the unfiltered total, which should not happen.
+**Impact:** The filter may not be narrowing results correctly for the user.
+**Status:** Failed
+
+(Technical detail — Condition check failed — Field: Filtered grid result count; Expected: true; Actual: false; Filtered grid result count should be satisfied (true) · expect(received).toBeTruthy() · Received: false)
+```
+
+# Test source
+
+```ts
+  4198 |     expectedState: "enabled" | "disabled",
+  4199 |   ) {
+  4200 |     try {
+  4201 |       await this.highlight(locator);
+  4202 | 
+  4203 |       const isEnabled = await locator.isEnabled();
+  4204 | 
+  4205 |       if (expectedState === "enabled") {
+  4206 |         await expect(locator, `${fieldName} should be enabled`).toBeEnabled();
+  4207 |         console.log(`✅ ${fieldName} is enabled as expected`);
+  4208 |       } else {
+  4209 |         // Playwright doesn’t have toBeDisabled(), so we assert using isEnabled = false
+  4210 |         expect(isEnabled, `${fieldName} should be disabled`).toBeFalsy();
+  4211 |         console.log(`✅ ${fieldName} is disabled as expected`);
+  4212 |       }
+  4213 |     } catch (error: any) {
+  4214 |       let errorType = "Unknown Error";
+  4215 |       const rawDetails =
+  4216 |         error instanceof Error ? error.message : String(error ?? "");
+  4217 |       let details = humanizeError(error);
+  4218 | 
+  4219 |       if (rawDetails.includes("Timeout")) {
+  4220 |         errorType = "Timeout";
+  4221 |         details = `Timed out waiting for "${fieldName}" to be ${expectedState}. Locator: ${locator}`;
+  4222 |       } else if (
+  4223 |         rawDetails.includes("not enabled") ||
+  4224 |         rawDetails.includes("not disabled")
+  4225 |       ) {
+  4226 |         errorType = "State Assertion";
+  4227 |         details = `"${fieldName}" is not ${expectedState} on the page. Locator: ${locator}`;
+  4228 |       }
+  4229 | 
+  4230 |       // Save screenshot in a separate folder for failed screenshots
+  4231 |       const screenshotPath = `failedScreenshots/${fieldName}_state_error.png`;
+  4232 |       await this.page.screenshot({ path: screenshotPath });
+  4233 | 
+  4234 |       throw new Error(
+  4235 |         `State Check Failed for "${fieldName}"\nError Type: ${errorType}\nDetails: ${details}`,
+  4236 |       );
+  4237 |     }
+  4238 |   }
+  4239 | 
+  4240 |   async verifyHidden(locator: Locator, fieldName: string) {
+  4241 |     const startTime = Date.now();
+  4242 | 
+  4243 |     try {
+  4244 |       await expect(locator).toBeHidden({ timeout: 5000 });
+  4245 |       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+  4246 | 
+  4247 |       console.log(
+  4248 |         `✅ Hidden verification passed\n` +
+  4249 |           `Field Name : ${fieldName}\n` +
+  4250 |           `Time Taken : ${duration}s`,
+  4251 |       );
+  4252 |     } catch (error: any) {
+  4253 |       const duration = ((Date.now() - startTime) / 1000).toFixed(2);
+  4254 | 
+  4255 |       const isVisible = await locator.isVisible().catch(() => false);
+  4256 |       const isAttached = await locator.count().catch(() => 0);
+  4257 | 
+  4258 |       throw new Error(
+  4259 |         this.buildFailureReport({
+  4260 |           fieldName,
+  4261 |           expected: `The '${fieldName}' should no longer be shown on the page.`,
+  4262 |           actual: `The '${fieldName}' was still showing.`,
+  4263 |           description: `The '${fieldName}' was expected to be hidden but it remained visible.`,
+  4264 |           impact:
+  4265 |             "The user may still see content or an option that should have been removed.",
+  4266 |           technical: `Hidden verification failed — Field: ${fieldName}; Attached: ${
+  4267 |             isAttached > 0
+  4268 |           }; Visible: ${isVisible}; Waited: ${duration}s; ${humanizeError(
+  4269 |             error,
+  4270 |           )}`,
+  4271 |         }),
+  4272 |       );
+  4273 |     }
+  4274 |   }
+  4275 | 
+  4276 |   /**
+  4277 |    * Generic boolean assertion — asserts `condition` is true with a structured
+  4278 |    * error. Keeps raw `expect(...)` out of spec files: page objects call this
+  4279 |    * from their own intention-revealing verify methods.
+  4280 |    * @param condition - Boolean result to assert truthy.
+  4281 |    * @param fieldName - Logical description for logs/reports.
+  4282 |    */
+  4283 |   async verifyCondition(
+  4284 |     condition: boolean,
+  4285 |     fieldName: string,
+  4286 |     opts: {
+  4287 |       moduleName?: string;
+  4288 |       expectedText?: string;
+  4289 |       actualText?: string;
+  4290 |       description?: string;
+  4291 |       impact?: string;
+  4292 |     } = {},
+  4293 |   ): Promise<void> {
+  4294 |     try {
+  4295 |       expect(condition, `${fieldName} should be satisfied (true)`).toBeTruthy();
+  4296 |       console.log(`✅ Condition verified: ${fieldName}`);
+  4297 |     } catch (error: any) {
+> 4298 |       throw new Error(
+       |             ^ Error: ### Automation Test Failure Report
+  4299 |         this.buildFailureReport({
+  4300 |           moduleName: opts.moduleName,
+  4301 |           fieldName,
+  4302 |           expected:
+  4303 |             opts.expectedText ?? `The '${fieldName}' condition should be met.`,
+  4304 |           actual: opts.actualText ?? `The '${fieldName}' condition was not met.`,
+  4305 |           description:
+  4306 |             opts.description ?? `The expected '${fieldName}' was not satisfied.`,
+  4307 |           impact: opts.impact,
+  4308 |           technical: `Condition check failed — Field: ${fieldName}; Expected: true; Actual: ${condition}; ${humanizeError(
+  4309 |             error,
+  4310 |           )}`,
+  4311 |         }),
+  4312 |       );
+  4313 |     }
+  4314 |   }
+  4315 | 
+  4316 |   /**
+  4317 |    * Generic equality assertion (strict). Keeps raw `expect(...)` out of spec
+  4318 |    * files.
+  4319 |    * @param actual - Observed value.
+  4320 |    * @param expected - Expected value.
+  4321 |    * @param fieldName - Logical description for logs/reports.
+  4322 |    */
+  4323 |   async verifyEquals<T>(
+  4324 |     actual: T,
+  4325 |     expected: T,
+  4326 |     fieldName: string,
+  4327 |     opts: {
+  4328 |       moduleName?: string;
+  4329 |       expectedText?: string;
+  4330 |       actualText?: string;
+  4331 |       description?: string;
+  4332 |       impact?: string;
+  4333 |     } = {},
+  4334 |   ): Promise<void> {
+  4335 |     try {
+  4336 |       expect(actual, fieldName).toBe(expected);
+  4337 |       console.log(`✅ Equality verified: ${fieldName} = ${String(actual)}`);
+  4338 |     } catch (error: any) {
+  4339 |       throw new Error(
+  4340 |         this.buildFailureReport({
+  4341 |           moduleName: opts.moduleName,
+  4342 |           fieldName,
+  4343 |           expected:
+  4344 |             opts.expectedText ??
+  4345 |             `The '${fieldName}' should be ${String(expected)}.`,
+  4346 |           actual:
+  4347 |             opts.actualText ?? `The '${fieldName}' was ${String(actual)}.`,
+  4348 |           description:
+  4349 |             opts.description ??
+  4350 |             `The '${fieldName}' did not match the expected value.`,
+  4351 |           impact: opts.impact,
+  4352 |           technical: `Equality check failed — Field: ${fieldName}; Expected: ${String(
+  4353 |             expected,
+  4354 |           )}; Actual: ${String(actual)}; ${humanizeError(error)}`,
+  4355 |         }),
+  4356 |       );
+  4357 |     }
+  4358 |   }
+  4359 | 
+  4360 |   /**
+  4361 |    * Generic pattern assertion — asserts `actual` matches a regular expression.
+  4362 |    * Spec-facing sibling of {@link verifyEquals}; keeps raw `expect(...).toMatch`
+  4363 |    * out of spec files so a mismatch surfaces the standard 7-field report
+  4364 |    * instead of a raw Playwright "Expected pattern / Received string" message.
+  4365 |    * @param actual - Observed string value.
+  4366 |    * @param pattern - Expected regular expression.
+  4367 |    * @param fieldName - Logical description for logs/reports.
+  4368 |    */
+  4369 |   async verifyMatches(
+  4370 |     actual: string,
+  4371 |     pattern: RegExp,
+  4372 |     fieldName: string,
+  4373 |     opts: {
+  4374 |       moduleName?: string;
+  4375 |       expectedText?: string;
+  4376 |       actualText?: string;
+  4377 |       description?: string;
+  4378 |       impact?: string;
+  4379 |     } = {},
+  4380 |   ): Promise<void> {
+  4381 |     try {
+  4382 |       expect(actual, fieldName).toMatch(pattern);
+  4383 |       console.log(`✅ Pattern verified: ${fieldName} = "${String(actual)}"`);
+  4384 |     } catch (error: any) {
+  4385 |       throw new Error(
+  4386 |         this.buildFailureReport({
+  4387 |           moduleName: opts.moduleName,
+  4388 |           fieldName,
+  4389 |           expected:
+  4390 |             opts.expectedText ??
+  4391 |             `The '${fieldName}' should match the expected format.`,
+  4392 |           actual:
+  4393 |             opts.actualText ?? `The '${fieldName}' was "${String(actual)}".`,
+  4394 |           description:
+  4395 |             opts.description ??
+  4396 |             `The '${fieldName}' was not in the expected format.`,
+  4397 |           impact: opts.impact,
+  4398 |           technical: `Pattern check failed — Field: ${fieldName}; Expected pattern: ${String(
+```

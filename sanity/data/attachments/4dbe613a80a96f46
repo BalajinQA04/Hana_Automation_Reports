@@ -1,0 +1,442 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\checkOutSpecialMessageTestcases\Hana_T2305_WebAdmin_CheckoutSpecialMessage_EditCancelDiscardsChanges_Functionality_Test.spec.ts >> Web Admin - Website Options - Check-out Special Message - Edit and cancel >> Hana_T2305_CheckoutSpecialMessage_EditCancelDiscardsChanges - editing a row then closing the modal via X discards the changes (no save, originals persist)
+- Location: tests\webadmin\webadminSettingsTestcases\WebsiteOptionsTestcases\checkOutSpecialMessageTestcases\Hana_T2305_WebAdmin_CheckoutSpecialMessage_EditCancelDiscardsChanges_Functionality_Test.spec.ts:62:3
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Webadmin
+**Field / Feature Name:** Short Message "QA-TEST short ORIG" on the 01/05/2027 row
+**Expected Behavior:** The 'Short Message "QA-TEST short ORIG" on the 01/05/2027 row' should be visible on the page.
+**Actual Behavior:** The 'Short Message "QA-TEST short ORIG" on the 01/05/2027 row' was not visible (Locator Not Found / Incorrect Locator).
+**Test Failure Description:** expect(locator).toBeVisible() failed
+
+Locator: locator('#GridSplMsgs').locator('tbody tr:has(td:text-is("01/05/2027"))').locator('td:text-is("QA-TEST short ORIG")')
+Expected: visible
+Timeout: 4462ms
+Error: element(s) not found
+**Impact:** The user cannot see the 'Short Message "QA-TEST short ORIG" on the 01/05/2027 row', so the related information or action is unavailable.
+**Status:** Failed
+
+(Technical detail — Locator Not Found / Incorrect Locator | Attempts 3 (each 10s) | Max Wait 30s | URL https://hanafloralpos3.com/Admin/SpecialMsgs | ReadyState complete | Matches 0 | Visible false | expect(locator).toBeVisible() failed · Locator: locator('#GridSplMsgs').locator('tbody tr:has(td:text-is("01/05/2027"))').locator('td:text-is("QA-TEST short ORIG")') · Expected: visible · Timeout: 4462ms · Error: element(s) not found · Call log: ·   - Expect "toBeVisible" locator('#GridSplMsgs').locator('tbody tr:has(td:text-is("01/05/2027"))').locator('td:text-is("QA-TEST short ORIG")') with timeout 4462ms ·   - waiting for locator('#GridSplMsgs').locator('tbody tr:has(td:text-is("01/05/2027"))').locator('td:text-is("QA-TEST short ORIG")'))
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f55e1]:
+  - generic [ref=f55e2]:
+    - generic [ref=f55e3]:
+      - generic [ref=f55e4] [cursor=pointer]:
+        - generic [ref=f55e5]: 
+        - generic [ref=f55e6]: hana
+      - list [ref=f55e8]:
+        - listitem [ref=f55e9] [cursor=pointer]:
+          - link "Orders" [ref=f55e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f55e13] [cursor=pointer]:
+          - link "Customers" [ref=f55e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f55e17] [cursor=pointer]:
+          - link "Marketing" [ref=f55e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f55e21] [cursor=pointer]:
+          - link "Configuration" [ref=f55e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f55e25] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f55e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f55e28]: Proposals
+            - generic [ref=f55e29]: (9)
+        - listitem [ref=f55e30] [cursor=pointer]:
+          - link "Procurement" [ref=f55e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f55e34] [cursor=pointer]:
+          - generic [ref=f55e35]: Reports
+        - listitem [ref=f55e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f55e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f55e43]:
+        - listitem [ref=f55e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f55e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f55e46]: 
+            - generic [ref=f55e47]: Punch Clock
+    - generic [ref=f55e48]:
+      - navigation [ref=f55e50]:
+        - generic [ref=f55e51]:
+          - generic [ref=f55e52]:
+            - text:   
+            - link " 26" [ref=f55e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f55e54]: 
+              - generic [ref=f55e55]: "26"
+            - link " 70" [ref=f55e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f55e58]: 
+              - generic [ref=f55e59]: "70"
+            - text: 
+          - text: 
+        - generic [ref=f55e61]:
+          - list [ref=f55e62]:
+            - listitem [ref=f55e63]:
+              - button "New Order" [expanded] [ref=f55e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f55e67]: 
+                - text: New Order
+            - listitem [ref=f55e69]:
+              - button "Dispatch" [expanded] [ref=f55e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f55e73]: 
+                - text: Dispatch
+            - listitem [ref=f55e75]:
+              - button [expanded] [ref=f55e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f55e77]: 
+          - list [ref=f55e78]:
+            - listitem
+            - listitem [ref=f55e79]:
+              - generic [ref=f55e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f55e81]
+            - listitem [ref=f55e82]:
+              - link "" [ref=f55e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f55e85]:
+              - generic [ref=f55e87]:
+                - button "Notifications" [ref=f55e89] [cursor=pointer]:
+                  - generic [ref=f55e94]: "30"
+                - text:                                 
+            - listitem [ref=f55e95]:
+              - button [ref=f55e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f55e97]: 
+              - text:    
+            - listitem [ref=f55e98]:
+              - button [expanded] [ref=f55e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f55e100]: 
+            - listitem [ref=f55e101]:
+              - button [expanded] [ref=f55e102] [cursor=pointer]
+            - listitem [ref=f55e104]:
+              - button "" [ref=f55e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f55e107]:
+        - list [ref=f55e112]:
+          - listitem [ref=f55e113]:
+            - link " Website Admin Home" [ref=f55e114] [cursor=pointer]:
+              - /url: /Admin/OrderDashBoard
+              - generic [ref=f55e115]: 
+              - text: Website Admin Home
+            - text: ">"
+          - listitem [ref=f55e116]:
+            - link "Settings" [ref=f55e117] [cursor=pointer]:
+              - /url: /Admin/Settings
+            - text: ">"
+          - listitem [ref=f55e118]: Website Options>
+          - listitem [ref=f55e119]: Check-out Special Message
+        - generic [ref=f55e121]:
+          - button "Select Shop" [ref=f55e122] [cursor=pointer]
+          - button "Automation Shop" [ref=f55e123] [cursor=pointer]:
+            - combobox [ref=f55e124]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+        - generic [ref=f55e125]:
+          - button "Add New" [ref=f55e129] [cursor=pointer]
+          - generic [ref=f55e131]:
+            - generic [ref=f55e133]:
+              - heading "Special message based on delivery date." [level=4] [ref=f55e134]: Special message based on delivery date. 
+              - text: (Use this page to display an optional special message when your customer chooses a delivery date during check-out.)
+            - generic [ref=f55e135]:
+              - grid [ref=f55e136]:
+                - rowgroup [ref=f55e143]:
+                  - row [ref=f55e144]:
+                    - columnheader "Edit" [ref=f55e145]
+                    - columnheader "Delete" [ref=f55e146]
+                    - columnheader "Delivery Date" [ref=f55e147]:
+                      - link "Delivery Date" [ref=f55e148] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Short Message" [ref=f55e149]:
+                      - link "Short Message" [ref=f55e150] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Long Message" [ref=f55e151]:
+                      - link "Long Message" [ref=f55e152] [cursor=pointer]:
+                        - /url: "#"
+                  - row [ref=f55e153]:
+                    - columnheader [ref=f55e154]
+                    - columnheader [ref=f55e155]
+                    - columnheader "select" [ref=f55e156]:
+                      - generic [ref=f55e158]:
+                        - generic [ref=f55e160]:
+                          - combobox [ref=f55e161]
+                          - button "select" [ref=f55e162] [cursor=pointer]:
+                            - generic [ref=f55e163]: 
+                        - listbox [ref=f55e164] [cursor=pointer]:
+                          - generic [ref=f55e165]:
+                            - generic [ref=f55e166]: Equal to
+                            - generic "select" [ref=f55e167]: 
+                        - text: 
+                    - columnheader [ref=f55e169]:
+                      - generic [ref=f55e171]:
+                        - textbox [ref=f55e172]
+                        - text: 
+                    - columnheader [ref=f55e173]:
+                      - generic [ref=f55e175]:
+                        - textbox [ref=f55e176]
+                        - text: 
+                - rowgroup [ref=f55e177]
+              - generic [ref=f55e178]: No data available.
+              - generic [ref=f55e179]:
+                - link "Go to the first page" [ref=f55e180]:
+                  - /url: "#"
+                  - generic [ref=f55e181]: 
+                - link "Go to the previous page" [ref=f55e182]:
+                  - /url: "#"
+                  - generic [ref=f55e183]: 
+                - list [ref=f55e184]:
+                  - listitem [ref=f55e185]:
+                    - generic [ref=f55e186] [cursor=pointer]: "0"
+                - link "Go to the next page" [ref=f55e187]:
+                  - /url: "#"
+                  - generic [ref=f55e188]: 
+                - link "Go to the last page" [ref=f55e189]:
+                  - /url: "#"
+                  - generic [ref=f55e190]: 
+                - listbox [ref=f55e192] [cursor=pointer]:
+                  - generic [ref=f55e193]:
+                    - generic [ref=f55e194]: "100"
+                    - generic "select" [ref=f55e195]: 
+                - generic [ref=f55e197]: No items to display
+        - text:    
+  - generic [ref=f55e198]:
+    - generic [ref=f55e199]:
+      - strong [ref=f55e200]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f55e201]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f55e202]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f55e203]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default560601&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f55e205]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f71e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  2077 | 
+  2078 |   async verifyVisibility(
+  2079 |     locator: Locator,
+  2080 |     fieldName: string,
+  2081 |     retryAttempts: number = 2,
+  2082 |     timeout: number = 10000,
+  2083 |   ): Promise<void> {
+  2084 |     // Validate locator
+  2085 |     if (!locator || typeof locator.waitFor !== "function") {
+  2086 |       throw new Error(
+  2087 |         `❌ Invalid locator provided\n` +
+  2088 |           `Field Name : ${fieldName}\n` +
+  2089 |           `Locator    : ${locator}`,
+  2090 |       );
+  2091 |     }
+  2092 | 
+  2093 |     const maxAttempts = 3;
+  2094 |     const attempts = Math.max(1, Math.min(retryAttempts + 1, maxAttempts));
+  2095 |     const timeoutPerAttemptMs = Math.max(1000, Math.min(timeout, 10000));
+  2096 |     const totalTimeoutMs = attempts * timeoutPerAttemptMs;
+  2097 |     const deadline = Date.now() + totalTimeoutMs;
+  2098 | 
+  2099 |     let lastError: any;
+  2100 | 
+  2101 |     for (let attempt = 1; attempt <= attempts; attempt++) {
+  2102 |       try {
+  2103 |         const remainingMs = Math.max(0, deadline - Date.now());
+  2104 |         if (remainingMs <= 0) {
+  2105 |           throw new Error(
+  2106 |             `Overall visibility deadline exceeded (${totalTimeoutMs / 1000}s).`,
+  2107 |           );
+  2108 |         }
+  2109 | 
+  2110 |         const attemptTimeout = Math.min(timeoutPerAttemptMs, remainingMs);
+  2111 | 
+  2112 |         // Small stabilization wait (handles animation / DOM update)
+  2113 |         await this.page.waitForTimeout(200);
+  2114 | 
+  2115 |         await expect(locator).toBeVisible({ timeout: attemptTimeout });
+  2116 |         return; // SUCCESS
+  2117 |       } catch (error: any) {
+  2118 |         lastError = error;
+  2119 | 
+  2120 |         console.warn(
+  2121 |           `⚠️ Visibility retry ${attempt}/${attempts} failed\n` +
+  2122 |             `Field Name : ${fieldName}\n` +
+  2123 |             `Reason     : ${humanizeError(error)}`,
+  2124 |         );
+  2125 | 
+  2126 |         // Retry if attempts remaining
+  2127 |         if (attempt < attempts) {
+  2128 |           try {
+  2129 |             await locator.scrollIntoViewIfNeeded({
+  2130 |               timeout: Math.min(2000, Math.max(1, deadline - Date.now())),
+  2131 |             });
+  2132 |           } catch {
+  2133 |             // ignore scroll failures
+  2134 |           }
+  2135 | 
+  2136 |           await this.page.waitForTimeout(500);
+  2137 |         }
+  2138 |       }
+  2139 |     }
+  2140 | 
+  2141 |     // Final failure classification
+  2142 |     const errorMessage = lastError?.message || "Unknown error";
+  2143 | 
+  2144 |     let errorType = "Visibility Failure";
+  2145 | 
+  2146 |     if (/strict mode violation/i.test(errorMessage)) {
+  2147 |       errorType = "Locator Ambiguous (Multiple Matches)";
+  2148 |     } else if (/resolved to 0 elements|No node found|not found/i.test(errorMessage)) {
+  2149 |       errorType = "Locator Not Found / Incorrect Locator";
+  2150 |     } else if (errorMessage.includes("Timeout"))
+  2151 |       errorType = "Timeout - Element not visible";
+  2152 |     else if (errorMessage.includes("detached"))
+  2153 |       errorType = "DOM Detached / Stale Locator";
+  2154 |     else if (
+  2155 |       /intercepts pointer events|another element would receive|overlay|obscures|outside of the viewport/i.test(
+  2156 |         errorMessage,
+  2157 |       )
+  2158 |     )
+  2159 |       errorType = "Element Overlapped / Not Interactable";
+  2160 |     else if (errorMessage.includes("not visible"))
+  2161 |       errorType = "Element Not Visible";
+  2162 | 
+  2163 |     const [readyState, locatorCount, isVisible] = await Promise.all([
+  2164 |       this.page.evaluate(() => document.readyState).catch(() => "unknown") as Promise<string>,
+  2165 |       locator.count().catch(() => -1),
+  2166 |       locator.isVisible().catch(() => false),
+  2167 |     ]);
+  2168 | 
+  2169 |     // Highlight element before failing (optional but useful)
+  2170 |     try {
+  2171 |       await this.highlightElement(locator);
+  2172 |     } catch {
+  2173 |       // ignore highlight failures
+  2174 |     }
+  2175 | 
+  2176 |     // Structured final error (standard Automation Test Failure Report)
+> 2177 |     throw new Error(
+       |           ^ Error: ### Automation Test Failure Report
+  2178 |       this.buildFailureReport({
+  2179 |         fieldName,
+  2180 |         expected: `The '${fieldName}' should be visible on the page.`,
+  2181 |         actual: `The '${fieldName}' was not visible (${errorType}).`,
+  2182 |         description: humanizeError(lastError),
+  2183 |         impact:
+  2184 |           `The user cannot see the '${cleanReportFieldLabel(fieldName)}', so the related information or action is unavailable.`,
+  2185 |         technical:
+  2186 |           `${errorType} | Attempts ${attempts} (each ${timeoutPerAttemptMs / 1000}s) | ` +
+  2187 |           `Max Wait ${totalTimeoutMs / 1000}s | URL ${this.page.url()} | ReadyState ${readyState} | ` +
+  2188 |           `Matches ${locatorCount} | Visible ${isVisible} | ${errorMessage}`,
+  2189 |       }),
+  2190 |     );
+  2191 |   }
+  2192 | 
+  2193 |   /**
+  2194 |    * Captures a full-page screenshot immediately and attaches it to the Allure
+  2195 |    * report as its own step. Invoked automatically by every soft verification
+  2196 |    * helper so that a visual snapshot of the page state at the moment of the
+  2197 |    * (possibly failing) soft assertion is always preserved in the report —
+  2198 |    * soft assertions don't throw, so this is the only reliable point of capture.
+  2199 |    *
+  2200 |    * Never throws — screenshot/attach failures are swallowed and logged so they
+  2201 |    * can never mask the underlying soft-assertion result.
+  2202 |    *
+  2203 |    * @param fieldName Human label used to name the Allure step + attachment.
+  2204 |    */
+  2205 |   private async attachSoftAssertionScreenshot(
+  2206 |     fieldName: string,
+  2207 |     locator?: Locator,
+  2208 |   ): Promise<void> {
+  2209 |     try {
+  2210 |       await test.step(`📸 Failed-step evidence: ${fieldName}`, async () => {
+  2211 |         const url = this.page.url();
+  2212 |         // Manual-tester-style evidence: frame the exact element that failed in a
+  2213 |         // bold RED box so anyone reviewing the report instantly sees WHAT was
+  2214 |         // wrong and WHERE. The original inline styles are restored right after
+  2215 |         // the capture so the box never bleeds into later screenshots.
+  2216 |         let handle: any = null;
+  2217 |         if (locator) {
+  2218 |           handle = await locator.elementHandle().catch(() => null);
+  2219 |           if (handle) {
+  2220 |             await this.page
+  2221 |               .evaluate((el: any) => {
+  2222 |                 const e = el as HTMLElement;
+  2223 |                 e.dataset.prevOutline = e.style.outline;
+  2224 |                 e.dataset.prevOutlineOffset = e.style.outlineOffset;
+  2225 |                 e.dataset.prevBoxShadow = e.style.boxShadow;
+  2226 |                 e.style.outline = "4px solid #ff0000";
+  2227 |                 e.style.outlineOffset = "2px";
+  2228 |                 e.style.boxShadow = "0 0 0 4px #ff000055";
+  2229 |                 e.scrollIntoView({ block: "center", inline: "center" });
+  2230 |               }, handle)
+  2231 |               .catch(() => {});
+  2232 |           }
+  2233 |         }
+  2234 |         const screenshot = await this.page.screenshot({ fullPage: true });
+  2235 |         await allure.attachment(
+  2236 |           `${fieldName} - FAILED step screenshot (highlighted)`,
+  2237 |           screenshot,
+  2238 |           "image/png",
+  2239 |         );
+  2240 |         // Note the page address too, exactly the way a tester records the URL of
+  2241 |         // a failed step alongside the screenshot.
+  2242 |         await allure.attachment(
+  2243 |           `${fieldName} - page address (URL)`,
+  2244 |           `This screenshot was taken on page: ${url}`,
+  2245 |           "text/plain",
+  2246 |         );
+  2247 |         if (handle) {
+  2248 |           await this.page
+  2249 |             .evaluate((el: any) => {
+  2250 |               const e = el as HTMLElement;
+  2251 |               e.style.outline = e.dataset.prevOutline ?? "";
+  2252 |               e.style.outlineOffset = e.dataset.prevOutlineOffset ?? "";
+  2253 |               e.style.boxShadow = e.dataset.prevBoxShadow ?? "";
+  2254 |               delete e.dataset.prevOutline;
+  2255 |               delete e.dataset.prevOutlineOffset;
+  2256 |               delete e.dataset.prevBoxShadow;
+  2257 |             }, handle)
+  2258 |             .catch(() => {});
+  2259 |         }
+  2260 |       });
+  2261 |     } catch (error) {
+  2262 |       console.warn(
+  2263 |         `⚠️ Could not capture/attach failed-step screenshot for "${fieldName}": ${humanizeError(
+  2264 |           error,
+  2265 |         )}`,
+  2266 |       );
+  2267 |     }
+  2268 |   }
+  2269 | 
+  2270 |   /**
+  2271 |    * HARD-failure evidence: frame the exact element that failed in a bold RED box,
+  2272 |    * record the current page URL, and attach a full-page screenshot to the Allure
+  2273 |    * report — the same manual-tester evidence the soft verifiers produce, but for
+  2274 |    * a throwing (hard) failure. Call this from a base-class catch block JUST
+  2275 |    * BEFORE re-throwing, while the page/element are still alive (the spec's
+  2276 |    * afterEach closes the context afterwards).
+  2277 |    *
+```

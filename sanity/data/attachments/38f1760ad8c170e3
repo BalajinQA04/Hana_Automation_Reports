@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Pending_Pickup_Count_Lifecycle.spec.ts >> Hana_T_Dashboard - Pending Pickups count lifecycle across Place → Confirm Pickup
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Pending_Pickup_Count_Lifecycle.spec.ts:54:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Phone Order
+**Field / Feature Name:** Item code search
+**Expected Behavior:** Typing item code "rrd" should show the suggestion "Red Rose Deluxe".
+**Actual Behavior:** No matching item suggestion appeared after several attempts.
+**Test Failure Description:** The product could not be found by item code on the Phone Order page.
+**Impact:** The user may be unable to add the intended product to the order.
+**Status:** Failed
+
+(Technical detail — Item code autosuggestion 'Red Rose Deluxe' did not appear for 'rrd' after 3 attempts. Details: locator.waitFor: Timeout 10000ms exceeded. · Call log: ·   - waiting for locator('ul.ui-menu li div:has-text(\'Red Rose Deluxe\')').first() to be visible ·     - locator resolved to hidden <div id="ui-id-44" tabindex="-1" class="ui-menu-item-wrapper">rrd-Red Rose Deluxe-299</div>)
+```
+
+# Test source
+
+```ts
+  6402 |   /**
+  6403 |    * Verifies the Card Message suggestions popup (`#ViewCardMessageModal`)
+  6404 |    * close (X) button in the modal header is visible and reachable.
+  6405 |    */
+  6406 |   async verifyCardMessageSuggestionPopupCloseButtonDisplayed(): Promise<void> {
+  6407 |     await this.verifyVisibility(
+  6408 |       this.cardMessageSuggestionPopupCloseButton,
+  6409 |       "Card Message suggestions popup (X) close button",
+  6410 |     );
+  6411 |   }
+  6412 | 
+  6413 |   /**
+  6414 |    * Verifies the Card Message suggestions popup title `<h4 class="modal-title">`
+  6415 |    * renders the expected text exactly. Use to assert the AIO popup-title
+  6416 |    * contract independently of the locator (which embeds the title text in
+  6417 |    * its XPath for visibility-based gating).
+  6418 |    * @param expectedTitle - Expected popup title text.
+  6419 |    */
+  6420 |   async verifyCardMessageSuggestionPopupTitleText(
+  6421 |     expectedTitle: string,
+  6422 |   ): Promise<void> {
+  6423 |     const titleLocator = this.page
+  6424 |       .locator("#ViewCardMessageModal .modal-header .modal-title")
+  6425 |       .first();
+  6426 |     await titleLocator.waitFor({ state: "visible", timeout: 10000 });
+  6427 |     await this.verifyText(
+  6428 |       titleLocator,
+  6429 |       expectedTitle,
+  6430 |       "Card Message suggestions popup title",
+  6431 |     );
+  6432 |   }
+  6433 | 
+  6434 |   /**
+  6435 |    * Verifies the Card Message suggestions popup renders at least one card
+  6436 |    * message suggestion in the list. Callers must select an Occasion before
+  6437 |    * invoking — the suggestions list is populated server-side per occasion
+  6438 |    * and is empty when no occasion is selected (T628 AIO-9645).
+  6439 |    */
+  6440 |   async verifyCardMessageSuggestionListDisplayed(): Promise<void> {
+  6441 |     await this.cardMessageSuggestionList
+  6442 |       .first()
+  6443 |       .waitFor({ state: "visible", timeout: 10000 });
+  6444 |     const count = await this.cardMessageSuggestionList.count();
+  6445 |     if (count < 1) {
+  6446 |       throw new Error(
+  6447 |         this.buildFailureReport({
+  6448 |           moduleName: "Phone Order",
+  6449 |           fieldName: "Card Message suggestions",
+  6450 |           expected: "At least one card-message suggestion should appear in the popup list.",
+  6451 |           actual: `${count} suggestions were found.`,
+  6452 |           description: "No card-message suggestions appeared in the popup list on the Phone Order page.",
+  6453 |           impact: "The user cannot pick a suggested card message.",
+  6454 |           technical: `Expected at least 1 Card Message suggestion in the popup list, found ${count}.`,
+  6455 |         }),
+  6456 |       );
+  6457 |     }
+  6458 |   }
+  6459 | 
+  6460 |   /**
+  6461 |    * Searches Item Code And Select Item Description Row1 on the page.
+  6462 |    * @param itemcode1 - Input value used by this operation.
+  6463 |    * @param itemdescription1 - Input value used by this operation.
+  6464 |    */
+  6465 |   async searchItemCodeAndSelectItemDescriptionRow1(
+  6466 |     itemcode1: string,
+  6467 |     itemdescription1: string,
+  6468 |   ) {
+  6469 |     const itemcodeautosuggestion = this.page.locator(
+  6470 |       `ul.ui-menu li div:has-text('${itemdescription1}')`,
+  6471 |     );
+  6472 |     // The product autocomplete is an AJAX lookup against the shared live tenant and
+  6473 |     // the first keystroke-triggered query can return late (or not at all). Retry the
+  6474 |     // type → wait → select cycle a few times before failing, clearing the field each
+  6475 |     // time so the query re-fires.
+  6476 |     const maxAttempts = 3;
+  6477 |     let lastError: unknown;
+  6478 |     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+  6479 |       try {
+  6480 |         await this.typeSequentially(
+  6481 |           this.itemcoderow1,
+  6482 |           itemcode1,
+  6483 |           "Item code row 1 textbox field",
+  6484 |         );
+  6485 |         await itemcodeautosuggestion
+  6486 |           .first()
+  6487 |           .waitFor({ state: "visible", timeout: 10000 });
+  6488 |         await this.clickElement(
+  6489 |           this.page,
+  6490 |           itemcodeautosuggestion.first(),
+  6491 |           "Searched item code autosuggestion text on product details section",
+  6492 |         );
+  6493 |         return;
+  6494 |       } catch (error) {
+  6495 |         lastError = error;
+  6496 |         if (attempt < maxAttempts) {
+  6497 |           await this.itemcoderow1.fill("").catch(() => {});
+  6498 |           await this.page.waitForTimeout(1500);
+  6499 |         }
+  6500 |       }
+  6501 |     }
+> 6502 |     throw new Error(
+       |           ^ Error: ### Automation Test Failure Report
+  6503 |       this.buildFailureReport({
+  6504 |         moduleName: "Phone Order",
+  6505 |         fieldName: "Item code search",
+  6506 |         expected: `Typing item code "${itemcode1}" should show the suggestion "${itemdescription1}".`,
+  6507 |         actual: "No matching item suggestion appeared after several attempts.",
+  6508 |         description: "The product could not be found by item code on the Phone Order page.",
+  6509 |         impact: "The user may be unable to add the intended product to the order.",
+  6510 |         technical: `Item code autosuggestion '${itemdescription1}' did not appear for '${itemcode1}' after ${maxAttempts} attempts. Details: ${
+  6511 |           lastError instanceof Error ? lastError.message : String(lastError)
+  6512 |         }`,
+  6513 |       }),
+  6514 |     );
+  6515 |   }
+  6516 | 
+  6517 |   /**
+  6518 |    * Types the given text into the Item Code textbox on a product row and
+  6519 |    * verifies that the autosuggestion list is displayed. Does NOT select a
+  6520 |    * suggestion — pair with {@link clickItemCodeAutosuggestionByText} when
+  6521 |    * you need to complete the selection.
+  6522 |    * @param rowIndex - Product-grid row index (1-based).
+  6523 |    * @param searchText - Text to type into the Item Code textbox.
+  6524 |    */
+  6525 |   async searchItemCodeAndVerifyAutosuggestionsDisplayed(
+  6526 |     rowIndex: number,
+  6527 |     searchText: string,
+  6528 |   ): Promise<void> {
+  6529 |     const itemCodeInput = this.page.locator(`#orderItem${rowIndex}`);
+  6530 |     await this.typeSequentially(
+  6531 |       itemCodeInput,
+  6532 |       searchText,
+  6533 |       `Item code row ${rowIndex} textbox field`,
+  6534 |     );
+  6535 |     const suggestions = this.page
+  6536 |       .locator("ul.ui-menu:visible")
+  6537 |       .first();
+  6538 |     await this.verifyVisibility(
+  6539 |       suggestions,
+  6540 |       `Item code autosuggestion list for row ${rowIndex}`,
+  6541 |     );
+  6542 |   }
+  6543 | 
+  6544 |   /**
+  6545 |    * Clicks a specific Item Code autosuggestion entry by its description text.
+  6546 |    * @param descriptionText - Substring of the suggestion entry to click.
+  6547 |    */
+  6548 |   async clickItemCodeAutosuggestionByText(
+  6549 |     descriptionText: string,
+  6550 |   ): Promise<void> {
+  6551 |     const suggestion = this.page
+  6552 |       .locator(`ul.ui-menu:visible li div:has-text('${descriptionText}')`)
+  6553 |       .first();
+  6554 |     await suggestion.waitFor({ state: "visible", timeout: 10000 });
+  6555 |     await this.clickElement(
+  6556 |       this.page,
+  6557 |       suggestion,
+  6558 |       `Item code autosuggestion '${descriptionText}'`,
+  6559 |     );
+  6560 |   }
+  6561 | 
+  6562 |   /**
+  6563 |    * Types the given text into the Description textarea on a product row and
+  6564 |    * verifies the description autosuggestion list is displayed. The jQuery-UI
+  6565 |    * autocomplete attached to the description field only fires its
+  6566 |    * `productitemkeydown` handler on real per-key keydown events, so this
+  6567 |    * method focuses the field and emits individual key presses rather than
+  6568 |    * filling the value in one shot.
+  6569 |    * @param rowIndex - Product-grid row index (1-based).
+  6570 |    * @param searchText - Text to type into the Description textarea.
+  6571 |    */
+  6572 |   async searchItemDescriptionAndVerifyAutosuggestionsDisplayed(
+  6573 |     rowIndex: number,
+  6574 |     searchText: string,
+  6575 |   ): Promise<void> {
+  6576 |     const descInput = this.page.locator(`textarea#orderItemDesc${rowIndex}`);
+  6577 |     await descInput.scrollIntoViewIfNeeded();
+  6578 |     await descInput.click();
+  6579 |     await descInput.fill("");
+  6580 |     for (const ch of searchText) {
+  6581 |       await this.page.keyboard.press(ch);
+  6582 |     }
+  6583 |     const suggestions = this.page.locator("ul.ui-menu:visible").first();
+  6584 |     await this.verifyVisibility(
+  6585 |       suggestions,
+  6586 |       `Item description autosuggestion list for row ${rowIndex}`,
+  6587 |     );
+  6588 |   }
+  6589 | 
+  6590 |   /**
+  6591 |    * Searches the Order Entry product Description field on `rowIndex` for
+  6592 |    * `searchText` and asserts an autosuggestion entry containing
+  6593 |    * `expectedProductName` is displayed — WITHOUT selecting it (proves the
+  6594 |    * product is available in POS Order Entry product search). Used by the
+  6595 |    * WebAdmin→POS integration cases (HANA-TC-2005/2006).
+  6596 |    */
+  6597 |   async verifyProductAvailableInOrderEntrySearch(
+  6598 |     rowIndex: number,
+  6599 |     searchText: string,
+  6600 |     expectedProductName: string,
+  6601 |   ): Promise<void> {
+  6602 |     await this.searchItemDescriptionAndVerifyAutosuggestionsDisplayed(
+```

@@ -1,0 +1,523 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: customerModuleTestcases\Hana_T1633_customers_email_invoice_functionality_test.spec.ts >> Hana_T1633 | OLD-TC-1633 | Customers - Email Invoice - Functionality
+- Location: tests\customerModuleTestcases\Hana_T1633_customers_email_invoice_functionality_test.spec.ts:64:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Customer
+**Field / Feature Name:** Toast message text
+**Expected Behavior:** The 'Toast message text' should show "Total 1 emails sent successfully".
+**Actual Behavior:** The 'Toast message text' showed "nothing" instead of "Total 1 emails sent successfully".
+**Test Failure Description:** On the page, the "Toast message text" read "nothing" but should have read "Total 1 emails sent successfully".
+**Impact:** The user may see the wrong information, or the page may not have finished switching to the expected view/state.
+**Status:** Failed
+
+(Technical detail — text match (playwright-normalized | exact) | expect(locator).toHaveText(expected) failed · Locator: locator('div.toast-message') · Expected: "Total 1 emails sent successfully" · Timeout: 10000ms · Error: element(s) not found)
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f81e1]:
+  - generic [ref=f81e2]:
+    - generic [ref=f81e3]:
+      - generic [ref=f81e4] [cursor=pointer]:
+        - generic [ref=f81e5]: 
+        - generic [ref=f81e6]: hana
+      - list [ref=f81e8]:
+        - listitem [ref=f81e9] [cursor=pointer]:
+          - link "Orders" [ref=f81e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f81e13] [cursor=pointer]:
+          - link "Customers" [ref=f81e14]:
+            - /url: ""
+        - listitem [ref=f81e17] [cursor=pointer]:
+          - link "Marketing" [ref=f81e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f81e21] [cursor=pointer]:
+          - link "Configuration" [ref=f81e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f81e25] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f81e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f81e28]: Proposals
+            - generic [ref=f81e29]: (9)
+        - listitem [ref=f81e30] [cursor=pointer]:
+          - link "Procurement" [ref=f81e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f81e34] [cursor=pointer]:
+          - generic [ref=f81e35]: Reports
+        - listitem [ref=f81e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f81e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f81e43]:
+        - listitem [ref=f81e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f81e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f81e46]: 
+            - generic [ref=f81e47]: Punch Clock
+    - generic [ref=f81e48]:
+      - navigation [ref=f81e50]:
+        - generic [ref=f81e51]:
+          - generic [ref=f81e52]:
+            - text:   
+            - link " 18" [ref=f81e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f81e54]: 
+              - generic [ref=f81e55]: "18"
+            - link " 68" [ref=f81e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f81e58]: 
+              - generic [ref=f81e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f81e61]:
+          - list [ref=f81e62]:
+            - listitem [ref=f81e63]:
+              - button "New Order" [expanded] [ref=f81e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f81e67]: 
+                - text: New Order
+            - listitem [ref=f81e69]:
+              - button "Dispatch" [expanded] [ref=f81e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f81e73]: 
+                - text: Dispatch
+            - listitem [ref=f81e75]:
+              - button [expanded] [ref=f81e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f81e77]: 
+          - list [ref=f81e78]:
+            - listitem
+            - listitem [ref=f81e79]:
+              - generic [ref=f81e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f81e81]
+            - listitem [ref=f81e82]:
+              - link "" [ref=f81e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f81e85]:
+              - generic [ref=f81e87]:
+                - button "Notifications" [ref=f81e89] [cursor=pointer]:
+                  - generic [ref=f81e94]: "30"
+                - text:                                 
+            - listitem [ref=f81e95]:
+              - button [ref=f81e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f81e97]: 
+              - text:    
+            - listitem [ref=f81e98]:
+              - button [expanded] [ref=f81e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f81e100]: 
+            - listitem [ref=f81e101]:
+              - button [expanded] [ref=f81e102] [cursor=pointer]
+            - listitem [ref=f81e104]:
+              - button "" [ref=f81e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f81e107]:
+        - generic [ref=f81e109]:
+          - heading "Customer" [level=2] [ref=f81e112]
+          - generic [ref=f81e115]:
+            - generic [ref=f81e116]: Shop
+            - combobox [ref=f81e117]:
+              - option "All"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+          - generic [ref=f81e120]:
+            - generic [ref=f81e121]:
+              - generic [ref=f81e122]:
+                - button "New Customer" [ref=f81e123] [cursor=pointer]
+                - button "Merge Customer" [disabled] [ref=f81e124]
+                - button "Email Invoices" [active] [ref=f81e125] [cursor=pointer]
+                - button "Print Invoices" [ref=f81e126] [cursor=pointer]
+                - button "Generate Statements" [ref=f81e127] [cursor=pointer]
+              - generic [ref=f81e128]:
+                - text: 
+                - generic [ref=f81e129]:
+                  - text: Only With Balance
+                  - generic [ref=f81e130]: 
+                - generic [ref=f81e131] [cursor=pointer]: "OFF"
+            - generic [ref=f81e134]:
+              - grid [ref=f81e137]:
+                - rowgroup [ref=f81e154]:
+                  - row [ref=f81e155]:
+                    - columnheader [ref=f81e156]:
+                      - checkbox [ref=f81e157] [cursor=pointer]
+                    - columnheader "Action" [ref=f81e158]
+                    - columnheader "Customer Id" [ref=f81e159]:
+                      - link "Customer Id" [ref=f81e160] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Customer Name" [ref=f81e161]:
+                      - link "Customer Name" [ref=f81e162] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Company Name" [ref=f81e163]:
+                      - link "Company Name" [ref=f81e164] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Phone Number" [ref=f81e165]:
+                      - link "Phone Number" [ref=f81e166] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Alt Phone Number" [ref=f81e167]:
+                      - link "Alt Phone Number" [ref=f81e168] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Address" [ref=f81e169]:
+                      - link "Address" [ref=f81e170] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "City State Zip / Postal Code" [ref=f81e171]:
+                      - link "City State Zip / Postal Code" [ref=f81e172] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Account Balance" [ref=f81e173]:
+                      - link "Account Balance" [ref=f81e174] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "Store Credit" [ref=f81e175]:
+                      - link "Store Credit" [ref=f81e176] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "0-30" [ref=f81e177]:
+                      - link "0-30" [ref=f81e178] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "31-60" [ref=f81e179]:
+                      - link "31-60" [ref=f81e180] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "61-90" [ref=f81e181]:
+                      - link "61-90" [ref=f81e182] [cursor=pointer]:
+                        - /url: "#"
+                    - columnheader "90+" [ref=f81e183]:
+                      - link "90+" [ref=f81e184] [cursor=pointer]:
+                        - /url: "#"
+                  - row [ref=f81e185]:
+                    - columnheader [ref=f81e186]
+                    - columnheader [ref=f81e187]
+                    - text:   
+                    - columnheader [ref=f81e188]:
+                      - generic [ref=f81e190]:
+                        - generic [ref=f81e191]:
+                          - textbox [ref=f81e192]
+                          - text: 
+                        - text: 
+                    - columnheader "Alfredo564515 " [ref=f81e193]:
+                      - generic [ref=f81e195]:
+                        - generic [ref=f81e196]:
+                          - textbox [ref=f81e197]: Alfredo564515
+                          - text: 
+                        - button "" [ref=f81e198] [cursor=pointer]
+                    - columnheader [ref=f81e200]:
+                      - generic [ref=f81e202]:
+                        - generic [ref=f81e203]:
+                          - textbox [ref=f81e204]
+                          - text: 
+                        - text: 
+                    - columnheader [ref=f81e205]:
+                      - generic [ref=f81e207]:
+                        - generic [ref=f81e208]:
+                          - textbox [ref=f81e209]
+                          - text: 
+                        - text: 
+                    - columnheader [ref=f81e210]:
+                      - generic [ref=f81e212]:
+                        - generic [ref=f81e213]:
+                          - textbox [ref=f81e214]
+                          - text: 
+                        - text: 
+                    - columnheader [ref=f81e215]:
+                      - generic [ref=f81e217]:
+                        - generic [ref=f81e218]:
+                          - textbox [ref=f81e219]
+                          - text: 
+                        - text: 
+                    - columnheader [ref=f81e220]:
+                      - generic [ref=f81e222]:
+                        - generic [ref=f81e223]:
+                          - textbox [ref=f81e224]
+                          - text: 
+                        - text: 
+                    - columnheader [ref=f81e225]
+                    - columnheader [ref=f81e226]
+                    - columnheader [ref=f81e227]
+                    - columnheader [ref=f81e228]
+                    - columnheader [ref=f81e229]
+                    - columnheader [ref=f81e230]
+                    - text:  
+              - grid [ref=f81e232]:
+                - rowgroup [ref=f81e249]:
+                  - row [ref=f81e250]:
+                    - gridcell [ref=f81e251]:
+                      - checkbox [checked] [ref=f81e252] [cursor=pointer]: 
+                    - gridcell [ref=f81e253]:
+                      - generic [ref=f81e254]:
+                        - generic [ref=f81e257]:
+                          - link "" [ref=f81e258] [cursor=pointer]:
+                            - /url: ""
+                          - text:       
+                        - link "" [ref=f81e262] [cursor=pointer]:
+                          - /url: javascript:void(0);
+                    - gridcell "18690099" [ref=f81e264]
+                    - gridcell "Alfredo564515 Kessler" [ref=f81e265]
+                    - gridcell [ref=f81e266]
+                    - gridcell [ref=f81e267]:
+                      - link "982-450-9500" [ref=f81e270] [cursor=pointer]:
+                        - /url: tel:9824509500
+                    - gridcell [ref=f81e271]
+                    - gridcell [ref=f81e272]
+                    - gridcell [ref=f81e273]
+                    - gridcell "$304.98" [ref=f81e274]
+                    - gridcell "$0.00" [ref=f81e275]
+                    - gridcell "$304.98" [ref=f81e276]
+                    - gridcell "$0.00" [ref=f81e277]
+                    - gridcell "$0.00" [ref=f81e278]
+                    - gridcell "$0.00" [ref=f81e279]
+              - generic [ref=f81e280]:
+                - link "Go to the first page" [ref=f81e281]:
+                  - /url: "#"
+                  - generic [ref=f81e282]: 
+                - link "Go to the previous page" [ref=f81e283]:
+                  - /url: "#"
+                  - generic [ref=f81e284]: 
+                - list [ref=f81e285]:
+                  - listitem [ref=f81e286]:
+                    - generic [ref=f81e287] [cursor=pointer]: "1"
+                - link "Go to the next page" [ref=f81e288]:
+                  - /url: "#"
+                  - generic [ref=f81e289]: 
+                - link "Go to the last page" [ref=f81e290]:
+                  - /url: "#"
+                  - generic [ref=f81e291]: 
+                - listbox [ref=f81e293] [cursor=pointer]:
+                  - generic [ref=f81e294]:
+                    - generic [ref=f81e295]: "25"
+                    - generic "select" [ref=f81e296]: 
+                - link "" [ref=f81e298] [cursor=pointer]:
+                  - /url: "#"
+                - generic [ref=f81e300]: 1 - 1 of 1 items
+        - text:  OFF  OFF  OFF  ON  OFF OFF  OFF  OFF    
+  - generic [ref=f81e301]:
+    - generic [ref=f81e302]:
+      - strong [ref=f81e303]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f81e304]:
+      - list
+    - text: 
+  - text:       ; ; ;
+  - status [ref=f81e305]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF       
+  - iframe [aria-hidden] [ref=f81e306]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default764439&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f81e308]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f102e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  2796 |         this.buildFailureReport({
+  2797 |           moduleName: opts.moduleName,
+  2798 |           fieldName,
+  2799 |           expected: opts.expectedText ?? `The '${fieldName}' should contain ${String(needle)}.`,
+  2800 |           actual: opts.actualText ?? `The '${fieldName}' was ${shown}.`,
+  2801 |           description: opts.description ?? `The '${fieldName}' did not contain the expected value.`,
+  2802 |           impact: opts.impact ?? "The user may see incorrect or missing information on this screen.",
+  2803 |           technical: `soft contains — expected to contain ${String(needle)}, actual ${shown}`,
+  2804 |         }),
+  2805 |       )
+  2806 |       .toContain(needle);
+  2807 |     if (this.currentSoftErrorCount() > errorsBefore) {
+  2808 |       await this.attachSoftAssertionScreenshot(fieldName);
+  2809 |     }
+  2810 |   }
+  2811 | 
+  2812 |   async verifyText(
+  2813 |     locator: Locator,
+  2814 |     expected: string,
+  2815 |     fieldName: string,
+  2816 |     options: {
+  2817 |       exact?: boolean;
+  2818 |       timeout?: number;
+  2819 |       normalize?: boolean;
+  2820 |       raw?: boolean;
+  2821 |       ignoreWhitespace?: boolean;
+  2822 |     } = {},
+  2823 |   ) {
+  2824 |     const {
+  2825 |       exact = true,
+  2826 |       timeout = 10000,
+  2827 |       normalize = true,
+  2828 |       raw = false,
+  2829 |       ignoreWhitespace = false,
+  2830 |     } = options;
+  2831 | 
+  2832 |     const normalizeText = (text: string) => text.trim().replace(/\s+/g, " ");
+  2833 |     const stripWhitespace = (text: string) => text.replace(/\s+/g, "");
+  2834 |     const expectedValue = normalize ? normalizeText(expected) : expected;
+  2835 | 
+  2836 |     if (!fieldName?.trim()) {
+  2837 |       throw new Error(`❌ verifyText: fieldName is required`);
+  2838 |     }
+  2839 | 
+  2840 |     try {
+  2841 |       if (ignoreWhitespace) {
+  2842 |         await expect(locator).toBeVisible({ timeout });
+  2843 |         const actualForCompare = (await locator.innerText()) ?? "";
+  2844 |         const expectedCompare = stripWhitespace(expectedValue);
+  2845 |         const actualCompare = stripWhitespace(actualForCompare);
+  2846 | 
+  2847 |         if (exact) {
+  2848 |           expect(actualCompare).toBe(expectedCompare);
+  2849 |         } else {
+  2850 |           expect(actualCompare).toContain(expectedCompare);
+  2851 |         }
+  2852 | 
+  2853 |         return;
+  2854 |       }
+  2855 | 
+  2856 |       if (raw) {
+  2857 |         const actualRaw = (await locator.textContent()) ?? "";
+  2858 | 
+  2859 |         if (exact) {
+  2860 |           expect(actualRaw).toBe(expectedValue);
+  2861 |         } else {
+  2862 |           expect(actualRaw).toContain(expectedValue);
+  2863 |         }
+  2864 | 
+  2865 |         return;
+  2866 |       }
+  2867 | 
+  2868 |       if (exact) {
+  2869 |         await expect(locator).toHaveText(expectedValue, {
+  2870 |           timeout,
+  2871 |         });
+  2872 |       } else {
+  2873 |         await expect(locator).toContainText(expectedValue, {
+  2874 |           timeout,
+  2875 |         });
+  2876 |       }
+  2877 | 
+  2878 |     } catch (error: any) {
+  2879 |       const errText = error?.message ?? String(error);
+  2880 |       // Prefer the value Playwright ACTUALLY saw during the wait ("Received: …") —
+  2881 |       // that is the truthful on-screen value while the assertion was retrying. A
+  2882 |       // post-timeout innerText re-read can pick up a value that only appeared AFTER
+  2883 |       // the wait window closed (e.g. a slow saved-view that finally loaded), which
+  2884 |       // would misleadingly equal the expected value and read as "expected X, got X".
+  2885 |       const received = errText.match(/Received:\s*"([\s\S]*?)"\s*(?:\n|$)/i);
+  2886 |       const postActual = raw
+  2887 |         ? ((await locator.textContent().catch(() => "")) || "")
+  2888 |         : ((await locator.innerText().catch(() => "")) || "");
+  2889 |       const actual = (received ? received[1] : postActual).trim() || "nothing";
+  2890 |       const timedOut = /Timeout\s+\d+\s*ms\s+exceeded|\bexceeded\b/i.test(errText);
+  2891 |       const seconds = Math.round(timeout / 1000);
+  2892 | 
+  2893 |       const mode = `${
+  2894 |         ignoreWhitespace ? "ignore-whitespace" : raw ? "raw" : "playwright-normalized"
+  2895 |       } | ${exact ? "exact" : "contains"}`;
+> 2896 |       throw new Error(
+       |             ^ Error: ### Automation Test Failure Report
+  2897 |         this.buildFailureReport({
+  2898 |           fieldName,
+  2899 |           expected: `The '${fieldName}' should ${exact ? "show" : "contain"} "${expected}".`,
+  2900 |           actual: timedOut
+  2901 |             ? `The '${fieldName}' still showed "${actual}" after waiting ${seconds} seconds — it never updated to "${expected}".`
+  2902 |             : `The '${fieldName}' showed "${actual}" instead of "${expected}".`,
+  2903 |           description: timedOut
+  2904 |             ? `On the page, the "${fieldName}" did not change to "${expected}" within the ${seconds} seconds allowed — it stayed on "${actual}". This usually means that part of the page was slow to load, so re-running may pass; if it keeps happening, the value on screen is genuinely wrong.`
+  2905 |             : `On the page, the "${fieldName}" read "${actual}" but should have read "${expected}".`,
+  2906 |           impact:
+  2907 |             "The user may see the wrong information, or the page may not have finished switching to the expected view/state.",
+  2908 |           technical: `text match (${mode}) | ${humanizeError(error)}`,
+  2909 |         }),
+  2910 |       );
+  2911 |     }
+  2912 |   }
+  2913 | 
+  2914 |   /**
+  2915 |    * Verifies text content of an element using a case-insensitive comparison.
+  2916 |    * Prefer this when the rendered value may be auto-transformed (e.g. Title
+  2917 |    * Case on an Order Details popup) but the business intent is case-agnostic.
+  2918 |    * @param locator - Playwright Locator of the element to read text from.
+  2919 |    * @param expected - Expected text value (compared after .toLowerCase/trim).
+  2920 |    * @param fieldName - Business-friendly field name for logs and error output.
+  2921 |    * @param timeoutMs - Optional timeout in milliseconds (default 10000).
+  2922 |    */
+  2923 |   async verifyTextIgnoreCase(
+  2924 |     locator: Locator,
+  2925 |     expected: string,
+  2926 |     fieldName: string,
+  2927 |     timeoutMs: number = 10000,
+  2928 |   ): Promise<void> {
+  2929 |     try {
+  2930 |       await expect
+  2931 |         .poll(async () => ((await locator.innerText()) || "").trim().toLowerCase(), {
+  2932 |           timeout: timeoutMs,
+  2933 |           message: `Expected text for '${fieldName}' to equal (ignore-case) '${expected}'`,
+  2934 |         })
+  2935 |         .toBe(expected.trim().toLowerCase());
+  2936 | 
+  2937 |       console.log(
+  2938 |         `✅ Verified '${fieldName}' matches (ignore-case) '${expected}'`,
+  2939 |       );
+  2940 |     } catch (error) {
+  2941 |       const actual =
+  2942 |         (await locator.innerText().catch(() => "")).trim() || "EMPTY";
+  2943 |       throw new Error(
+  2944 |         this.buildFailureReport({
+  2945 |           fieldName,
+  2946 |           expected: `The '${fieldName}' should read "${expected}" (case-insensitive).`,
+  2947 |           actual: `The '${fieldName}' showed "${actual}".`,
+  2948 |           description: `The '${fieldName}' did not match the expected text.`,
+  2949 |           impact: "The user may see incorrect information on the page.",
+  2950 |           technical: `Text verification failed (ignore-case) — Field: ${fieldName}; Expected: "${expected}"; Actual: "${actual}"; ${humanizeError(
+  2951 |             error,
+  2952 |           )}`,
+  2953 |         }),
+  2954 |       );
+  2955 |     }
+  2956 |   }
+  2957 | 
+  2958 |   async verifyLabelText(
+  2959 |     locator: Locator,
+  2960 |     expected: string,
+  2961 |     fieldName: string,
+  2962 |     options: {
+  2963 |       exact?: boolean;
+  2964 |       timeout?: number;
+  2965 |       normalize?: boolean;
+  2966 |     } = {},
+  2967 |   ) {
+  2968 |     const { exact = true, timeout = 10000, normalize = false } = options;
+  2969 | 
+  2970 |     try {
+  2971 |       await locator.waitFor({ state: "visible", timeout });
+  2972 | 
+  2973 |       let actual = (await locator.innerText()) || "";
+  2974 | 
+  2975 |       if (exact) {
+  2976 |         expect(actual.trim()).toBe(expected.trim());
+  2977 |       } else {
+  2978 |         expect(actual).toContain(expected);
+  2979 |       }
+  2980 |     } catch (error: any) {
+  2981 |       const actual = (await locator.innerText().catch(() => "")) || "";
+  2982 | 
+  2983 |       throw new Error(
+  2984 |         `❌ TEXT VERIFICATION FAILED\n` +
+  2985 |           `Field Name : ${fieldName}\n` +
+  2986 |           `Expected   : "${expected}"\n` +
+  2987 |           `Actual     : "${actual.trim() || "EMPTY"}"\n` +
+  2988 |           `Reason     : ${humanizeError(error)}`,
+  2989 |       );
+  2990 |     }
+  2991 |   }
+  2992 | 
+  2993 |   /**
+  2994 |    * Verifies that the expected text appears in ANY of the inner texts of the
+  2995 |    * elements matching the given locator. Use this when the same selector can
+  2996 |    * match more than one paragraph/cell on the page (e.g. multi-record
+```

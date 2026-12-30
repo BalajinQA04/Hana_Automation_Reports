@@ -1,0 +1,585 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3163_WebAdmin_Products_Storefront_PDP_VariantSelectorPriceChange_Functionality_Test.spec.ts >> Web Admin - Products - Storefront - PDP Variant Selector Price Change - Functionality >> Hana_T3163 | HANA-TC-3163 | Selecting a different variant on the storefront PDP updates the displayed price to that variant's price
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3163_WebAdmin_Products_Storefront_PDP_VariantSelectorPriceChange_Functionality_Test.spec.ts:39:3
+
+# Error details
+
+```
+Error: ❌ Product Price Validation Failed on Product Details Page
+
+Locator:
+  locator('div.pprice')
+
+Expected Behaviour:
+  The product price should be displayed as: "$95.00"
+
+Actual Behaviour:
+  ### Automation Test Failure Report
+
+**Module Name:** Webadmin
+**Field / Feature Name:** Product Price on Product Details Page
+**Expected Behavior:** The 'Product Price on Product Details Page' should show "$95.00".
+**Actual Behavior:** The 'Product Price on Product Details Page' showed "$105.00" instead of "$95.00".
+**Test Failure Description:** On the page, the "Product Price on Product Details Page" read "$105.00" but should have read "$95.00".
+**Impact:** The user may see the wrong information, or the page may not have finished switching to the expected view/state.
+**Status:** Failed
+
+(Technical detail — text match (playwright-normalized | exact) | expect(locator).toHaveText(expected) failed · Locator:  locator('div.pprice') · Expected: "$95.00" · Received: "$105.00" · Timeout:  10000ms)
+
+Solution:
+  Please check the product pricing configuration. The expected price "$95.00"
+  is not correctly displayed on the Product Details Page.
+      
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f56e1]:
+  - generic [ref=f56e2]:
+    - paragraph [ref=f56e4]:
+      - generic [ref=f56e5]: Use coupon FLORA-ORCHIDVASE-5365 for 15.00% discount on all orders over $30.00. Offers ends on Jan 04, 2027
+    - banner [ref=f56e6]:
+      - generic [ref=f56e7]:
+        - generic [ref=f56e9]:
+          - paragraph [ref=f56e11]:
+            - text: "Automation Shop, Phone :"
+            - link "713-555-0000" [ref=f56e12] [cursor=pointer]:
+              - /url: tel:713-555-0000
+            - text: "| Email :"
+            - link "balaji.nagamanickam@hanasoftware.com" [ref=f56e13] [cursor=pointer]:
+              - /url: mailto:balaji.nagamanickam@hanasoftware.com
+          - generic [ref=f56e18]:
+            - textbox "Text input with multiple buttons" [ref=f56e19]:
+              - /placeholder: Type text to get suggestions...
+            - button [ref=f56e21] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f56e22]: 
+          - generic [ref=f56e25] [cursor=pointer]:
+            - generic [ref=f56e26]: 
+            - generic [ref=f56e27]: View Cart (0)
+        - generic [ref=f56e30]:
+          - link [ref=f56e33] [cursor=pointer]:
+            - /url: https://
+            - img "Automation Shop" [ref=f56e34]
+          - navigation [ref=f56e39]:
+            - list [ref=f56e40]:
+              - listitem [ref=f56e41]:
+                - link "Home" [ref=f56e42] [cursor=pointer]:
+                  - /url: /
+              - generic [ref=f56e43]:
+                - link "Occasions ":
+                  - /url: /
+                  - text: Occasions
+                  - generic: 
+              - listitem [ref=f56e44]:
+                - link "Terms and Conditions" [ref=f56e45] [cursor=pointer]:
+                  - /url: /content/terms-conditions
+              - listitem [ref=f56e46]:
+                - link "Contact Us" [ref=f56e47] [cursor=pointer]:
+                  - /url: /contact
+              - generic [ref=f56e48]:
+                - link "Wedding Planner ":
+                  - /url: https://automationshop.hanawebsites.com/wedding-planner-form/index
+                  - text: Wedding Planner
+                  - generic: 
+              - generic [ref=f56e49]:
+                - link "Gallery ":
+                  - /url: /gallery/wedding_us
+                  - text: Gallery
+                  - generic: 
+              - listitem [ref=f56e50]:
+                - link "Congratulations Flowers_Dec 30_9_07_AM" [ref=f56e51] [cursor=pointer]:
+                  - /url: /
+              - generic [ref=f56e52]:
+                - link "Our Shop ":
+                  - /url: https://www.hanawebsites.com//blogs
+                  - text: Our Shop
+                  - generic: 
+    - generic [ref=f56e53]:
+      - generic [ref=f56e54]:
+        - link "Home" [ref=f56e55] [cursor=pointer]:
+          - /url: /
+        - text: "> Test Automation"
+      - generic [ref=f56e58]:
+        - generic [ref=f56e59]:
+          - generic:
+            - generic [ref=f56e60]:
+              - img "Test Automation" [ref=f56e62]
+              - generic [ref=f56e66]:
+                - img "Test Automation Flower Bouquet" [ref=f56e68] [cursor=pointer]
+                - img "Test Automation Flower Bouquet" [ref=f56e70] [cursor=pointer]
+                - img "Test Automation Flower Bouquet" [ref=f56e72] [cursor=pointer]
+              - generic [ref=f56e74]:
+                - generic [ref=f56e75]: Flower Delivery from a Local Florist
+                - generic [ref=f56e78]: Expertly Designed & Ready to Impress
+                - generic [ref=f56e81]: Hand-delivered
+            - generic [ref=f56e84]:
+              - generic [ref=f56e85]:
+                - heading "Test Automation" [level=1] [ref=f56e86]
+                - generic [ref=f56e87]:
+                  - generic [ref=f56e88]: $105.00
+                  - generic [ref=f56e89]:
+                    - generic [ref=f56e90]:
+                      - radio "Item Deluxe" [checked]
+                      - generic [ref=f56e91] [cursor=pointer]: Item Deluxe
+                    - generic [ref=f56e94]:
+                      - radio "Elegant"
+                      - generic [ref=f56e95] [cursor=pointer]: Elegant
+                    - generic [ref=f56e98]:
+                      - radio "Wonderfull"
+                      - generic [ref=f56e99] [cursor=pointer]: Wonderfull
+                  - generic [ref=f56e102]:
+                    - separator [ref=f56e103]
+                    - generic [ref=f56e104]: Choose a color palette for your arrangement
+                    - separator [ref=f56e105]
+                    - generic [ref=f56e106]: we will try our best to match the color palette you choose below.
+                    - generic [ref=f56e107]:
+                      - generic "As Shown" [ref=f56e109] [cursor=pointer]
+                      - generic "Blue" [ref=f56e110] [cursor=pointer]
+                      - generic "Red" [ref=f56e111] [cursor=pointer]
+                  - separator [ref=f56e112]
+                  - generic [ref=f56e113]:
+                    - generic [ref=f56e114]:
+                      - list [ref=f56e116]:
+                        - listitem [ref=f56e117]:
+                          - link "Delivery" [ref=f56e118]:
+                            - /url: "#tab1"
+                        - listitem [ref=f56e119]:
+                          - link "Pickup" [ref=f56e120] [cursor=pointer]:
+                            - /url: "#tab2"
+                      - generic [ref=f56e121]: ~ CHOOSE A DELIVERY DATE ~
+                      - generic [ref=f56e123]:
+                        - button "Thursday Dec 31" [ref=f56e125] [cursor=pointer]:
+                          - generic [ref=f56e126]: Thursday
+                          - generic [ref=f56e127]: Dec 31
+                        - button "Friday Jan 1" [ref=f56e129] [cursor=pointer]:
+                          - generic [ref=f56e130]: Friday
+                          - generic [ref=f56e131]: Jan 1
+                        - button "Saturday Jan 2" [ref=f56e133] [cursor=pointer]:
+                          - generic [ref=f56e134]: Saturday
+                          - generic [ref=f56e135]: Jan 2
+                        - generic [ref=f56e136] [cursor=pointer]:
+                          - textbox [ref=f56e137]
+                          - generic [ref=f56e138]: OPEN
+                          - generic [ref=f56e139]: CALENDAR
+                    - separator [ref=f56e140]
+                    - generic [ref=f56e141]:
+                      - generic [ref=f56e142]:
+                        - textbox "Submit zip code to get availability and delivery cost" [ref=f56e143]:
+                          - /placeholder: Enter Zip or Postal code
+                        - button "Submit zip code to get delivery info" [ref=f56e144] [cursor=pointer]: Check
+                      - generic [ref=f56e146]:
+                        - generic [ref=f56e147]: 
+                        - generic [ref=f56e149]: Enter delivery zip code above to proceed.
+                    - separator [ref=f56e150]
+                  - separator
+                  - generic [ref=f56e151]: Please choose zip code and date to proceed.
+                  - generic [ref=f56e152]: Order
+                  - generic [ref=f56e153]: Guaranteed Safe Checkout
+              - generic [ref=f56e159]:
+                - generic [ref=f56e160]: "SHARE:"
+                - list [ref=f56e161]:
+                  - listitem [ref=f56e162]:
+                    - link [ref=f56e163] [cursor=pointer]:
+                      - /url: http://www.facebook.com/sharer.php?u=https://www.hanawebsites.com/flower/test-automation/4046632
+                      - emphasis [ref=f56e164]: 
+                  - listitem [ref=f56e165]:
+                    - link [ref=f56e166] [cursor=pointer]:
+                      - /url: http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.hanawebsites.com/flower/test-automation/4046632
+                      - emphasis [ref=f56e167]: 
+                  - listitem [ref=f56e168]:
+                    - link [ref=f56e169] [cursor=pointer]:
+                      - /url: https://twitter.com/share?url=https://www.hanawebsites.com/flower/test-automation/4046632
+                      - emphasis [ref=f56e170]: 
+                  - listitem [ref=f56e171]:
+                    - link [ref=f56e172] [cursor=pointer]:
+                      - /url: http://reddit.com/submit?url=https://www.hanawebsites.com/flower/test-automation/4046632
+                      - emphasis [ref=f56e173]: 
+                  - listitem [ref=f56e174]:
+                    - link [ref=f56e175] [cursor=pointer]:
+                      - /url: http://www.tumblr.com/share/link?url=https://www.hanawebsites.com/flower/test-automation/4046632
+                      - emphasis [ref=f56e176]: 
+              - generic [ref=f56e177]:
+                - alert [ref=f56e179]:
+                  - heading "Substitution Policy" [level=4] [ref=f56e180]
+                  - generic [ref=f56e181]: 
+                  - text: "Floral Substitutions: In certain situations, the exact flowers, colors, or containers shown in product images may not be available. When substitutions are required: We will always maintain the overall style, theme, color palette, and value of the arrangement. Substituted flowers will be of equal or greater value. Our floral designers carefully select the freshest available blooms to create a similar look and feel. Single-variety arrangements may require more noticeable substitutions if a specific flower is unavailable."
+                - generic [ref=f56e185]:
+                  - heading "Customer Reviews" [level=4] [ref=f56e186]
+                  - generic [ref=f56e189]:
+                    - table [ref=f56e191]:
+                      - rowgroup [ref=f56e192]:
+                        - row [ref=f56e193]:
+                          - cell "S" [ref=f56e194]
+                          - cell "Sakrateesh H. Dec 4,2026 Verified Delivery Feedback email positive review check" [ref=f56e195]:
+                            - paragraph [ref=f56e196]: Sakrateesh H.
+                            - paragraph [ref=f56e197]:
+                              - generic [ref=f56e203]: Dec 4,2026
+                            - paragraph [ref=f56e204]: Verified Delivery
+                            - paragraph [ref=f56e205]: Feedback email positive review check
+                    - table [ref=f56e207]:
+                      - rowgroup [ref=f56e208]:
+                        - row [ref=f56e209]:
+                          - cell "J" [ref=f56e210]
+                          - cell "José L. García R. Jun 27,2026 Verified Delivery Automated test review" [ref=f56e211]:
+                            - paragraph [ref=f56e212]: José L. García R.
+                            - paragraph [ref=f56e213]:
+                              - generic [ref=f56e219]: Jun 27,2026
+                            - paragraph [ref=f56e220]: Verified Delivery
+                            - paragraph [ref=f56e221]: Automated test review
+                    - table [ref=f56e223]:
+                      - rowgroup [ref=f56e224]:
+                        - row [ref=f56e225]:
+                          - cell "J" [ref=f56e226]
+                          - cell "José L. García R. Jun 27,2026 Verified Delivery June 27 2026 | Release - \"WAF POLICY POS\"" [ref=f56e227]:
+                            - paragraph [ref=f56e228]: José L. García R.
+                            - paragraph [ref=f56e229]:
+                              - generic [ref=f56e235]: Jun 27,2026
+                            - paragraph [ref=f56e236]: Verified Delivery
+                            - paragraph [ref=f56e237]: June 27 2026 | Release - "WAF POLICY POS"
+                    - table [ref=f56e239]:
+                      - rowgroup [ref=f56e240]:
+                        - row [ref=f56e241]:
+                          - cell "A" [ref=f56e242]
+                          - cell "Abish D. Apr 11,2025 Verified Delivery Test Feedback Kindly Please Ignore" [ref=f56e243]:
+                            - paragraph [ref=f56e244]: Abish D.
+                            - paragraph [ref=f56e245]:
+                              - generic [ref=f56e251]: Apr 11,2025
+                            - paragraph [ref=f56e252]: Verified Delivery
+                            - paragraph [ref=f56e253]: Test Feedback Kindly Please Ignore
+        - generic: 
+        - separator [ref=f56e254]
+  - generic [ref=f56e255]:
+    - paragraph
+  - contentinfo [ref=f56e256]:
+    - generic [ref=f56e258]:
+      - generic [ref=f56e259]:
+        - generic [ref=f56e261]:
+          - heading "Store & Pick-Up Address" [level=4] [ref=f56e262]
+          - table [ref=f56e264]:
+            - rowgroup [ref=f56e265]:
+              - row [ref=f56e266]:
+                - cell "" [ref=f56e267]
+                - cell "21 S Washington Ave Union Missouri 63084" [ref=f56e269]
+              - row [ref=f56e270]:
+                - cell "" [ref=f56e271]
+                - cell [ref=f56e273]:
+                  - link "713-555-0000" [ref=f56e274] [cursor=pointer]:
+                    - /url: tel:713-555-0000
+              - row [ref=f56e275]:
+                - cell "" [ref=f56e276]
+                - cell [ref=f56e278]:
+                  - link "balaji.nagamanickam@hanasoftware.com" [ref=f56e279] [cursor=pointer]:
+                    - /url: mailto:balaji.nagamanickam@hanasoftware.com
+              - row [ref=f56e280]:
+                - cell "" [ref=f56e281]
+                - cell "https://" [ref=f56e283]
+        - generic [ref=f56e285]:
+          - heading "Connect With Us" [level=4] [ref=f56e286]
+          - list [ref=f56e287]:
+            - list [ref=f56e289]:
+              - listitem [ref=f56e290]:
+                - link "Home" [ref=f56e291] [cursor=pointer]:
+                  - /url: /Home
+              - listitem [ref=f56e292]:
+                - link "About Us" [ref=f56e293] [cursor=pointer]:
+                  - /url: /content/about-us
+              - listitem [ref=f56e294]:
+                - link "Terms and Conditions" [ref=f56e295] [cursor=pointer]:
+                  - /url: /content/terms-conditions
+              - listitem [ref=f56e296]:
+                - link "Contact Us" [ref=f56e297] [cursor=pointer]:
+                  - /url: /contact
+        - generic [ref=f56e299]:
+          - heading "Working Hours" [level=4] [ref=f56e300]
+          - table [ref=f56e303]:
+            - rowgroup [ref=f56e304]:
+              - row [ref=f56e305]:
+                - cell "Monday" [ref=f56e306]
+                - cell ":" [ref=f56e307]
+                - cell "06:00 AM - 10:00 PM" [ref=f56e308]
+              - row [ref=f56e309]:
+                - cell "Tuesday" [ref=f56e310]
+                - cell ":" [ref=f56e311]
+                - cell "09:00 AM - 11:00 PM" [ref=f56e312]
+              - row [ref=f56e313]:
+                - cell "Wednesday" [ref=f56e314]
+                - cell ":" [ref=f56e315]
+                - cell "06:00 AM - 11:00 PM" [ref=f56e316]
+              - row [ref=f56e317]:
+                - cell "Thursday" [ref=f56e318]
+                - cell ":" [ref=f56e319]
+                - cell "06:00 AM - 11:30 PM" [ref=f56e320]
+              - row [ref=f56e321]:
+                - cell "Friday" [ref=f56e322]
+                - cell ":" [ref=f56e323]
+                - cell "09:00 AM - 11:30 PM" [ref=f56e324]
+              - row [ref=f56e325]:
+                - cell "Saturday" [ref=f56e326]
+                - cell ":" [ref=f56e327]
+                - cell "07:00 AM - 10:00 PM" [ref=f56e328]
+              - row [ref=f56e329]:
+                - cell "Sunday" [ref=f56e330]
+                - cell ":" [ref=f56e331]
+                - cell "06:00 AM - 09:30 PM" [ref=f56e332]
+      - list [ref=f56e336]:
+        - generic [ref=f56e338]:
+          - link [ref=f56e339] [cursor=pointer]:
+            - /url: http://facebook.com/
+            - generic [aria-hidden] [ref=f56e340]: 
+          - link [ref=f56e341] [cursor=pointer]:
+            - /url: http://twitter.com/
+            - generic [aria-hidden] [ref=f56e342]: 
+          - link [ref=f56e343] [cursor=pointer]:
+            - /url: http://googleplus.com/
+            - generic [aria-hidden] [ref=f56e344]: 
+          - link [ref=f56e345] [cursor=pointer]:
+            - /url: http://instagram.in/
+            - generic [aria-hidden] [ref=f56e346]: 
+          - link [ref=f56e347] [cursor=pointer]:
+            - /url: http://pinterest.in/
+            - generic [aria-hidden] [ref=f56e348]: 
+          - link [ref=f56e349] [cursor=pointer]:
+            - /url: http://yelp.in/
+            - generic [aria-hidden] [ref=f56e350]: 
+          - link [ref=f56e351] [cursor=pointer]:
+            - /url: http://reddit.com/
+            - generic [aria-hidden] [ref=f56e352]: 
+          - link [ref=f56e353] [cursor=pointer]:
+            - /url: http://tumblr.com/
+            - generic [aria-hidden] [ref=f56e354]: 
+          - link [ref=f56e355] [cursor=pointer]:
+            - /url: /
+            - generic [aria-hidden] [ref=f56e356]: 
+          - link [ref=f56e357] [cursor=pointer]:
+            - /url: https://www.youtube.com/
+            - generic [aria-hidden] [ref=f56e358]: 
+          - link [ref=f56e359] [cursor=pointer]:
+            - /url: /
+            - generic [aria-hidden] [ref=f56e360]: 
+    - generic [ref=f56e361]: Copyright © 2010-2026 Automation Shop All rights reserved.
+  - link "" [ref=f56e366] [cursor=pointer]:
+    - /url: "#"
+  - generic [ref=f56e368]:
+    - img "Hana Florist POS" [ref=f56e369]
+    - paragraph [ref=f56e370]: Powered by Hana Florist POS
+  - generic [ref=f56e373]:
+    - heading "Neighborhood Flower Delivery areas :" [level=4] [ref=f56e374]
+    - link "Austin, Washinton" [ref=f56e375] [cursor=pointer]:
+      - /url: /nearbyflorist/Austin/921
+  - status [ref=f56e376]
+```
+
+# Test source
+
+```ts
+  1333 |   //     throw new Error(
+  1334 |   //       `Failed to click the first available delivery date button. ${visibilityNote} Details: ${message}`
+  1335 |   //     );
+  1336 |   //   }
+  1337 |   // }
+  1338 | 
+  1339 |   // ---------------------------------------------------------------------------
+  1340 |   // Check-out Special Message — storefront delivery-date calendar XSS probe
+  1341 |   // Mechanics MCP-verified live on www.hanawebsites.com 2026-10-22:
+  1342 |   //   - Zip input #txtZipCode (enter a valid in-area zip to unlock dates).
+  1343 |   //   - "FULL CALENDAR" field #FullCalander opens a jQuery UI datepicker
+  1344 |   //     (#ui-datepicker-div). A date carrying a WebAdmin Special Message gets the
+  1345 |   //     class `SplMsgCls` on its <td>; the SHORT message is injected into the
+  1346 |   //     calendar via .html() (the CSM-BUG-05 sink), so a `<img onerror>` payload
+  1347 |   //     EXECUTES when the calendar renders — a stored XSS confirmed live.
+  1348 |   // ---------------------------------------------------------------------------
+  1349 | 
+  1350 |   /** Enters a delivery zip code on the PDP and commits it. */
+  1351 |   async enterDeliveryZipCode(zip: string): Promise<void> {
+  1352 |     await this.jsClearAndType(this.zipcodetextbox, zip, "Delivery zip code");
+  1353 |     await this.page.evaluate(() => {
+  1354 |       const el = document.querySelector("#txtZipCode") as HTMLInputElement | null;
+  1355 |       el?.dispatchEvent(new Event("change", { bubbles: true }));
+  1356 |     });
+  1357 |     await this.waitForPageToBeStable();
+  1358 |   }
+  1359 | 
+  1360 |   // `openFullDeliveryCalendar()` is defined once, canonically, in the
+  1361 |   // "Full delivery-date calendar" section below (it retries until the picker is
+  1362 |   // genuinely bound to real availability). The XSS/Special-Message helpers reuse
+  1363 |   // that same method.
+  1364 | 
+  1365 |   /**
+  1366 |    * Security assertion for the Check-out Special Message storefront sink. After
+  1367 |    * the delivery calendar has rendered (a date carries a Special Message), this
+  1368 |    * asserts the page title did NOT become the XSS marker (no script execution)
+  1369 |    * and that the Special Message cell contains NO injected HTML element — i.e.
+  1370 |    * the message was rendered as escaped text.
+  1371 |    *
+  1372 |    * On the current LIVE build this FAILS (CSM-BUG-05 stored XSS reproduces):
+  1373 |    * opening the full calendar fires `<img onerror>` and document.title becomes
+  1374 |    * the marker. Specs using this are guarded with `test.fixme` until the sink is
+  1375 |    * patched (then un-skip to validate the fix).
+  1376 |    *
+  1377 |    * @param marker - The unique string the probe payload sets document.title to.
+  1378 |    */
+  1379 |   async verifyNoStoredXssOnDeliveryCalendar(marker: string): Promise<void> {
+  1380 |     const title = await this.page.title();
+  1381 |     expect(
+  1382 |       title,
+  1383 |       `Stored-XSS check: document.title must NOT become "${marker}" (script must not execute from the Special Message)`,
+  1384 |     ).not.toBe(marker);
+  1385 |     const injectedImgs = await this.page.evaluate(() => {
+  1386 |       const dp = document.querySelector("#ui-datepicker-div");
+  1387 |       return dp ? dp.querySelectorAll("img[onerror]").length : -1;
+  1388 |     });
+  1389 |     expect(
+  1390 |       injectedImgs,
+  1391 |       "Stored-XSS check: the delivery calendar must contain NO injected <img onerror> element (Special Message must be escaped)",
+  1392 |     ).toBe(0);
+  1393 |   }
+  1394 | 
+  1395 |   /**
+  1396 |    * Checks whether Product Price Displayed is available or valid on the page.
+  1397 |    * @returns Returns true when the target condition is satisfied; otherwise false.
+  1398 |    */
+  1399 |   async isProductPriceDisplayed(): Promise<boolean> {
+  1400 |     try {
+  1401 |       const isVisible = await this.productprice.isVisible({ timeout: 5000 });
+  1402 | 
+  1403 |       if (!isVisible) {
+  1404 |         console.warn(
+  1405 |           "⚠️ Product price is not displayed. Skipping price validation.",
+  1406 |         );
+  1407 |         return false;
+  1408 |       }
+  1409 | 
+  1410 |       console.log("✅ Product price is displayed.");
+  1411 |       return true;
+  1412 |     } catch (error) {
+  1413 |       // If something unexpected occurs, treat it as not visible
+  1414 |       console.warn("⚠️ Error while checking product price. Returning false.");
+  1415 |       return false;
+  1416 |     }
+  1417 |   }
+  1418 | 
+  1419 |   /**
+  1420 |    * Verifies Product Price on the page.
+  1421 |    * @param price - Input value used by this operation.
+  1422 |    */
+  1423 |   async verifyProductPrice(price: string): Promise<void> {
+  1424 |     try {
+  1425 |       await this.verifyText(
+  1426 |         this.productprice,
+  1427 |         price,
+  1428 |         "Product Price on Product Details Page",
+  1429 |       );
+  1430 |     } catch (error) {
+  1431 |       const message = error instanceof Error ? error.message : "Unknown error";
+  1432 | 
+> 1433 |       const enhancedError = new Error(
+       |                             ^ Error: ❌ Product Price Validation Failed on Product Details Page
+  1434 |         `❌ Product Price Validation Failed on Product Details Page
+  1435 | 
+  1436 | Locator:
+  1437 |   ${this.productprice}
+  1438 | 
+  1439 | Expected Behaviour:
+  1440 |   The product price should be displayed as: "${price}"
+  1441 | 
+  1442 | Actual Behaviour:
+  1443 |   ${message}
+  1444 | 
+  1445 | Solution:
+  1446 |   Please check the product pricing configuration. The expected price "${price}"
+  1447 |   is not correctly displayed on the Product Details Page.
+  1448 |       `,
+  1449 |       );
+  1450 | 
+  1451 |       console.error(enhancedError.message);
+  1452 |       throw enhancedError; // fail the test immediately
+  1453 |     }
+  1454 |   }
+  1455 | 
+  1456 |   /**
+  1457 |    * Returns the first visible PDP price label text (the `.pprice` element, e.g.
+  1458 |    * "$199.00"). Tag-agnostic (the storefront renders it as span.pprice on some
+  1459 |    * PDPs, div.pprice on others). Used by HANA-TC-2889 to read the shop-baseline
+  1460 |    * price shown on the public product page.
+  1461 |    */
+  1462 |   async getProductPdpPriceText(): Promise<string> {
+  1463 |     const price = this.page
+  1464 |       .locator(".pprice")
+  1465 |       .filter({ hasText: /\$\s?\d/ })
+  1466 |       .first();
+  1467 |     await price.waitFor({ state: "visible", timeout: 30000 });
+  1468 |     return (await price.innerText()).replace(/\s+/g, " ").trim();
+  1469 |   }
+  1470 | 
+  1471 |   /**
+  1472 |    * Asserts the storefront PDP rendered for the expected product by checking the
+  1473 |    * document title contains `nameFragment` (e.g. "Red Rose"). The Hana PDP title
+  1474 |    * is "<Product> Flower Delivery <City> - <Shop>".
+  1475 |    */
+  1476 |   async verifyProductPdpRendered(nameFragment: string): Promise<void> {
+  1477 |     const title = await this.page.title();
+  1478 |     if (!new RegExp(this.escapeRegExpForPdp(nameFragment), "i").test(title)) {
+  1479 |       throw new Error(
+  1480 |         `❌ Storefront PDP title "${title}" does not contain the expected product "${nameFragment}".`,
+  1481 |       );
+  1482 |     }
+  1483 |   }
+  1484 | 
+  1485 |   private escapeRegExpForPdp(s: string): string {
+  1486 |     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  1487 |   }
+  1488 | 
+  1489 |   /**
+  1490 |    * Verifies the main product image is displayed and actually rendered on the
+  1491 |    * Product Details page (HANA-TC-2002/2004). Asserts the image is visible AND
+  1492 |    * has a non-zero natural size (i.e. the src resolved to a real image, not a
+  1493 |    * broken/placeholder). When `expectedAltContains` is given, also asserts the
+  1494 |    * image alt text contains it (confirms it is the RIGHT product's image).
+  1495 |    * NB: byte-for-byte match with the Web Admin upload is a visual check the CDN
+  1496 |    * resizes, so that exact-match nuance is left manual-only; this asserts the
+  1497 |    * product image renders correctly.
+  1498 |    */
+  1499 |   async verifyProductImageIsDisplayed(
+  1500 |     expectedAltContains?: string,
+  1501 |   ): Promise<void> {
+  1502 |     const img = this.productMainImage.first();
+  1503 |     await this.verifyVisibility(img, "Main product image on Product Details Page");
+  1504 |     const dims = await img.evaluate((el) => ({
+  1505 |       w: (el as HTMLImageElement).naturalWidth,
+  1506 |       h: (el as HTMLImageElement).naturalHeight,
+  1507 |       alt: (el as HTMLImageElement).alt || "",
+  1508 |     }));
+  1509 |     if (!dims.w || !dims.h) {
+  1510 |       throw new Error(
+  1511 |         `❌ Main product image on the PDP is visible but did not render (naturalWidth=${dims.w}, naturalHeight=${dims.h}) — broken/placeholder image.`,
+  1512 |       );
+  1513 |     }
+  1514 |     if (
+  1515 |       expectedAltContains &&
+  1516 |       !dims.alt.toLowerCase().includes(expectedAltContains.toLowerCase())
+  1517 |     ) {
+  1518 |       throw new Error(
+  1519 |         `❌ PDP product image alt "${dims.alt}" does not contain the expected product name "${expectedAltContains}".`,
+  1520 |       );
+  1521 |     }
+  1522 |     console.log(
+  1523 |       `✔ PDP product image displayed and rendered (${dims.w}x${dims.h}${expectedAltContains ? `, alt~"${dims.alt}"` : ""}).`,
+  1524 |     );
+  1525 |   }
+  1526 | 
+  1527 |   // async verifyProductPrice(price: string): Promise<void> {
+  1528 |   //   await this.verifyText(
+  1529 |   //     this.productprice,
+  1530 |   //     price,
+  1531 |   //     "Product Price on Product Details Page"
+  1532 |   //   );
+  1533 |   // }
+```

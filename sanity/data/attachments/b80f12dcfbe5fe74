@@ -1,0 +1,556 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: recentOrdersTestcases\Hana_T3391_Recent_Orders_Make_Payment_Gift_Card_Payment_Functionality.spec.ts >> Hana_T3391 | HANA-TC-3391 | Recent Orders -> Make Payment -> Gift Card payment - Functionality
+- Location: tests\recentOrdersTestcases\Hana_T3391_Recent_Orders_Make_Payment_Gift_Card_Payment_Functionality.spec.ts:71:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Recent Orders
+**Field / Feature Name:** Recent Orders grid
+**Expected Behavior:** The Recent Orders page should finish loading within 120 seconds.
+**Actual Behavior:** The page did not finish loading within 120 seconds even though the internet connection is working fine — the Hana server answered the connection check in about 3676 ms.
+**Test Failure Description:** The internet connection is working (the Hana server replied quickly), but the HANA APPLICATION was too slow to load the orders within 120 seconds. This is slowness in the application/server, NOT the internet.
+**Impact:** The user is kept waiting and cannot work with their orders because the application is responding too slowly.
+**Status:** Failed
+
+(Technical detail — Grid not interactable within the hard 120s cap while the server WAS reachable (answered in ~3676 ms) from https://hanafloralpos3.com/ → APPLICATION SLOWNESS (not the network). Probe log — #1: server answered (HTTP 200 in 3676 ms). Grid state — Loading mask visible: false; search loader visible: false; blocking overlay visible: false; order rows painted: 0; pager: "(empty)".)
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f40e1]:
+  - generic [ref=f40e2]:
+    - generic [ref=f40e3]:
+      - generic [ref=f40e4] [cursor=pointer]:
+        - generic [ref=f40e5]: 
+        - generic [ref=f40e6]: hana
+      - list [ref=f40e8]:
+        - listitem [ref=f40e9] [cursor=pointer]:
+          - link "Orders" [active] [ref=f40e10]:
+            - /url: javascript:void(0)
+          - list [ref=f40e13]:
+            - listitem [ref=f40e14]:
+              - generic [ref=f40e15]: Recent Orders
+            - listitem [ref=f40e16]:
+              - link "Assign Designers" [ref=f40e17]:
+                - /url: javascript:void(0)
+            - listitem [ref=f40e18]:
+              - generic [ref=f40e19]: Cash on Delivery
+            - listitem [ref=f40e20]:
+              - generic [ref=f40e21]: Confirmations (12)
+            - listitem [ref=f40e22]:
+              - link "Designer's Review" [ref=f40e23]:
+                - /url: /order/DesignReview
+            - listitem [ref=f40e24]:
+              - link [ref=f40e25]:
+                - /url: /order/DesignReviewNewPage
+                - text: Designer's Review 2.0
+                - superscript [ref=f40e26]: (Beta)
+            - listitem [ref=f40e27]:
+              - generic [ref=f40e28]: Pending Deliveries (144)
+            - listitem [ref=f40e29]:
+              - link "Standing / Recurring Orders" [ref=f40e30]:
+                - /url: /OrdersManagement/Recurring
+            - listitem [ref=f40e31]:
+              - separator [ref=f40e32]
+            - listitem [ref=f40e33]:
+              - link "CC Review" [ref=f40e34]:
+                - /url: /order/ccreview
+            - listitem [ref=f40e35]:
+              - link "Payments Review" [ref=f40e36]:
+                - /url: /order/PaymentReview
+        - listitem [ref=f40e37] [cursor=pointer]:
+          - link "Customers" [ref=f40e38]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f40e41] [cursor=pointer]:
+          - link "Marketing" [ref=f40e42]:
+            - /url: javascript:void(0);
+        - listitem [ref=f40e45] [cursor=pointer]:
+          - link "Configuration" [ref=f40e46]:
+            - /url: javascript:void(0);
+        - listitem [ref=f40e49] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f40e50]:
+            - /url: /Proposal/Index
+            - generic [ref=f40e52]: Proposals
+            - generic [ref=f40e53]: (9)
+        - listitem [ref=f40e54] [cursor=pointer]:
+          - link "Procurement" [ref=f40e55]:
+            - /url: javascript:void(0);
+        - listitem [ref=f40e58] [cursor=pointer]:
+          - generic [ref=f40e59]: Reports
+        - listitem [ref=f40e62] [cursor=pointer]:
+          - link "Hana Users" [ref=f40e63]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f40e67]:
+        - listitem [ref=f40e68] [cursor=pointer]:
+          - link " Punch Clock" [ref=f40e69]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f40e70]: 
+            - generic [ref=f40e71]: Punch Clock
+    - generic [ref=f40e72]:
+      - navigation [ref=f40e74]:
+        - generic [ref=f40e75]:
+          - generic [ref=f40e76]:
+            - text:   
+            - link " 26" [ref=f40e77] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f40e78]: 
+              - generic [ref=f40e79]: "26"
+            - link " 70" [ref=f40e81] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f40e82]: 
+              - generic [ref=f40e83]: "70"
+            - text: 
+          - text: 
+        - generic [ref=f40e85]:
+          - list [ref=f40e86]:
+            - listitem [ref=f40e87]:
+              - button "New Order" [expanded] [ref=f40e90] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f40e91]: 
+                - text: New Order
+            - listitem [ref=f40e93]:
+              - button "Dispatch" [expanded] [ref=f40e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f40e97]: 
+                - text: Dispatch
+            - listitem [ref=f40e99]:
+              - button [expanded] [ref=f40e100] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f40e101]: 
+          - list [ref=f40e102]:
+            - listitem
+            - listitem [ref=f40e103]:
+              - generic [ref=f40e104]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f40e105]
+            - listitem [ref=f40e106]:
+              - link "" [ref=f40e107] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f40e109]:
+              - generic [ref=f40e111]:
+                - button "Notifications" [ref=f40e113] [cursor=pointer]:
+                  - generic [ref=f40e118]: "30"
+                - text:                                 
+            - listitem [ref=f40e119]:
+              - button [ref=f40e120] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f40e121]: 
+              - text:    
+            - listitem [ref=f40e122]:
+              - button [expanded] [ref=f40e123] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f40e124]: 
+            - listitem [ref=f40e125]:
+              - button [expanded] [ref=f40e126] [cursor=pointer]
+            - listitem [ref=f40e128]:
+              - button "" [ref=f40e129] [cursor=pointer]
+              - text:      
+      - generic [ref=f40e131]:
+        - generic [ref=f40e133]:
+          - heading "Order Created Successfully" [level=1] [ref=f40e135]
+          - generic [ref=f40e137]:
+            - generic [ref=f40e138]:
+              - combobox [ref=f40e140]:
+                - option "--Select Cash Registry--" [selected]
+                - option "Automation Clerk Desc"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit - Saved"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation Edit Register - Original"
+                - option "Automation_Don't Delete"
+                - option "Cash Register unchecked FT"
+                - option "Cash Register1"
+                - option "Cash Register2"
+                - option "Test Automation Clerk description"
+                - option "Test Automation Clerk description"
+                - option "Test Automation Clerk description"
+              - button "Open CashDraw" [ref=f40e142] [cursor=pointer]
+            - generic [ref=f40e144]:
+              - button "Conversations" [ref=f40e145] [cursor=pointer]
+              - button "Print Full Receipt" [ref=f40e146] [cursor=pointer]
+              - button "Print Receipt" [ref=f40e147] [cursor=pointer]
+              - button "Manual Print" [ref=f40e148] [cursor=pointer]
+            - generic [ref=f40e149]:
+              - button "Continue Multi Order" [ref=f40e150] [cursor=pointer]
+              - button "Complete Multi Order " [ref=f40e151] [cursor=pointer]
+          - generic [ref=f40e152]:
+            - generic [ref=f40e153]:
+              - 'heading "Your Order Reference Number Is : 2061034119" [level=4] [ref=f40e155]':
+                - text: "Your Order Reference Number Is :"
+                - generic [ref=f40e156] [cursor=pointer]: "2061034119"
+              - 'heading "Invoice No: 2061034119" [level=2] [ref=f40e158]'
+              - paragraph [ref=f40e160]:
+                - generic [ref=f40e161]: "Order Date:"
+                - text: 12/30/2026
+                - generic [ref=f40e162]: "Delivery Date:"
+                - text: 12/31/2026
+              - generic [ref=f40e163]:
+                - paragraph
+              - generic [ref=f40e164]:
+                - text: Super Ticket for this order is automatically sent to printer if you selected Auto Print in Shop Settings. If not, your order is waiting for you to accept in Wait Queue. Please review Hana Print Options
+                - link "here" [ref=f40e165] [cursor=pointer]:
+                  - /url: /ShopDetailsPage/index/42
+                - text: if you have any questions.
+            - generic [ref=f40e166]:
+              - generic [ref=f40e168]:
+                - heading "Customer Details" [level=5] [ref=f40e170]
+                - table [ref=f40e172]:
+                  - rowgroup [ref=f40e173]:
+                    - row [ref=f40e174]:
+                      - cell "Customer Name" [ref=f40e175]
+                      - cell "Abish David" [ref=f40e177]
+                    - row [ref=f40e178]:
+                      - cell "Phone Number" [ref=f40e179]
+                      - cell [ref=f40e181]:
+                        - link "956-655-0756" [ref=f40e183] [cursor=pointer]:
+                          - /url: tel:956-655-0756
+                        - generic [ref=f40e184]:
+                          - text: /
+                          - link "956-655-0756" [ref=f40e185] [cursor=pointer]:
+                            - /url: tel:956-655-0756
+                    - row [ref=f40e186]:
+                      - cell "Address" [ref=f40e187]
+                      - cell "3402 Park Blvd" [ref=f40e189]
+                    - row [ref=f40e190]:
+                      - cell "City State Zipcode" [ref=f40e191]
+                      - cell "San Diego CA 92103" [ref=f40e193]
+              - generic [ref=f40e195]:
+                - heading "Recipient Details" [level=5] [ref=f40e197]
+                - table [ref=f40e199]:
+                  - rowgroup [ref=f40e200]:
+                    - row [ref=f40e201]:
+                      - cell "Recipient Name" [ref=f40e202]
+                      - cell "Ole Hand" [ref=f40e204]
+                    - row [ref=f40e205]:
+                      - cell "Phone Number" [ref=f40e206]
+                      - cell [ref=f40e208]:
+                        - link "913-198-2074" [ref=f40e210] [cursor=pointer]:
+                          - /url: tel:913-198-2074
+                        - generic [ref=f40e211]:
+                          - text: /
+                          - link "981-954-4928" [ref=f40e212] [cursor=pointer]:
+                            - /url: tel:981-954-4928
+                    - row [ref=f40e213]:
+                      - cell "Address" [ref=f40e214]
+                      - cell "600 Blue Jay Dr 639 Kings Highway" [ref=f40e216]
+                    - row [ref=f40e217]:
+                      - cell "City State Zipcode" [ref=f40e218]
+                      - cell "Washington MO 63090" [ref=f40e220]
+              - generic [ref=f40e222]:
+                - heading "Card Message" [level=5] [ref=f40e224]
+                - generic [ref=f40e225]: Happy Birthday! Hope You Have An Amazing Day!
+              - generic [ref=f40e227]:
+                - heading "Special Instructions" [level=5] [ref=f40e229]
+                - generic [ref=f40e230]: Automation Test Special Instruction
+              - generic [ref=f40e231]:
+                - table [ref=f40e233]:
+                  - rowgroup [ref=f40e234]:
+                    - row [ref=f40e235]:
+                      - columnheader "Item Details" [ref=f40e236]
+                      - columnheader "Quantity" [ref=f40e237]
+                      - columnheader "Unit Price" [ref=f40e238]
+                      - columnheader "Taxable" [ref=f40e239]
+                      - columnheader "Ext Price" [ref=f40e240]
+                  - rowgroup [ref=f40e241]:
+                    - row [ref=f40e242]:
+                      - cell [ref=f40e243]:
+                        - strong [ref=f40e245]: GIFTC
+                        - text: Gift Card-5409997752419934279-Abish David
+                      - cell "1" [ref=f40e246]
+                      - cell "$500.00" [ref=f40e247]
+                      - cell "No" [ref=f40e248]
+                      - cell "$500.00" [ref=f40e249]
+                    - row [ref=f40e250]:
+                      - cell [ref=f40e251]:
+                        - strong [ref=f40e253]: GIFTCP
+                        - text: Gift Card Processing Fee-5409997752419934279-Abish David
+                      - cell "1" [ref=f40e254]
+                      - cell "$5.00" [ref=f40e255]
+                      - cell "No" [ref=f40e256]
+                      - cell "$5.00" [ref=f40e257]
+                - table [ref=f40e258]:
+                  - rowgroup [ref=f40e259]:
+                    - row [ref=f40e260]:
+                      - cell [ref=f40e261]:
+                        - strong [ref=f40e262]: "Sub Total :"
+                      - cell "$ 505.00" [ref=f40e263]
+                    - row [ref=f40e264]:
+                      - cell [ref=f40e265]:
+                        - strong [ref=f40e266]: "TAX :"
+                      - cell "$0.00" [ref=f40e267]
+                    - row [ref=f40e268]:
+                      - cell [ref=f40e269]:
+                        - strong [ref=f40e270]: "Delivery Fee :"
+                      - cell "$20" [ref=f40e271]
+                    - row [ref=f40e272]:
+                      - cell [ref=f40e273]:
+                        - strong [ref=f40e274]: "Relay / Other Fees: :"
+                      - cell "$0.00" [ref=f40e275]
+                    - row [ref=f40e276]:
+                      - cell [ref=f40e277]:
+                        - strong [ref=f40e278]: "Discount :"
+                      - cell "-$ 50.50" [ref=f40e279]
+                    - row [ref=f40e280]:
+                      - cell [ref=f40e281]:
+                        - strong [ref=f40e282]: "TOTAL :"
+                      - cell "$474.50" [ref=f40e283]
+                    - row [ref=f40e284]:
+                      - cell [ref=f40e285]:
+                        - strong [ref=f40e286]: "Paid Amount :"
+                      - cell "$0.00" [ref=f40e287]
+                    - row [ref=f40e288]:
+                      - cell [ref=f40e289]:
+                        - strong [ref=f40e290]: "Balance Amount :"
+                      - cell "$474.50" [ref=f40e291]
+                    - row [ref=f40e292]:
+                      - cell [ref=f40e293]:
+                        - strong [ref=f40e294]: "Payment Type :"
+                      - cell "Invoice/House Account" [ref=f40e295]
+          - text: 
+        - text:    OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF     
+  - generic [ref=f40e296]:
+    - generic [ref=f40e297]:
+      - strong [ref=f40e298]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f40e299]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f40e300]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:        OFF  OFF  OFF  OFF  OFF  OFF  OFF  OFF                 
+  - iframe [aria-hidden] [ref=f40e301]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3.com&stripe_xdm_c=default576403&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f40e303]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f60e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  2050 |       );
+  2051 |     } catch {
+  2052 |       // A screenshot can itself fail on a wedged page — evidence is best-effort.
+  2053 |     }
+  2054 |     const snapshot = await this.captureGridStateSnapshot().catch(() => "");
+  2055 |     if (snapshot) {
+  2056 |       await allure
+  2057 |         .attachment(
+  2058 |           `Recent Orders grid state at stall — ${fieldName}`,
+  2059 |           snapshot,
+  2060 |           "text/plain"
+  2061 |         )
+  2062 |         .catch(() => {});
+  2063 |     }
+  2064 |   }
+  2065 | 
+  2066 |   /**
+  2067 |    * The page/grid did not become usable within the HARD 120s cap. We STOP waiting
+  2068 |    * for the page now (no further grace polling — the 120s ceiling is absolute) and
+  2069 |    * run a short, bounded connectivity check whose ONLY job is to explain WHY, then
+  2070 |    * throw a plain-language report a non-technical reader can act on.
+  2071 |    *
+  2072 |    * Robust classification (majority of quick probes, early-exit on first answer):
+  2073 |    *  • INTERNET / CONNECTION slowness — the Hana server could not be reached (every
+  2074 |    *    quick probe timed out or the socket was refused/reset/unresolved). The fix is
+  2075 |    *    on the network side; it is NOT an application problem.
+  2076 |    *  • APPLICATION slowness — the server DID answer (even slowly, even with a 5xx),
+  2077 |    *    so the internet is fine; the Hana application itself was too slow to render
+  2078 |    *    the orders inside 120s.
+  2079 |    *
+  2080 |    * Probing a dead connection fails fast (refused/DNS), so the usual cost of this
+  2081 |    * diagnosis is a few seconds; the worst case (pure timeouts on an unstable link)
+  2082 |    * is bounded to 3 × 10s = 30s and only happens when we are confirming a network
+  2083 |    * fault — exactly the case where being sure matters.
+  2084 |    * @param fieldName Logical grid/step name for the report.
+  2085 |    */
+  2086 |   private async classifyGridStallAndThrow(fieldName: string): Promise<void> {
+  2087 |     const capSeconds = Math.round(this.gridReadyCapMs() / 1000); // 120
+  2088 |     const probeUrl = this.lastOrdersGridApiUrl
+  2089 |       ? this.reducePageSize(this.lastOrdersGridApiUrl, 1)
+  2090 |       : `${new URL(this.page.url()).origin}/`;
+  2091 | 
+  2092 |     // Short burst of quick connectivity probes. Each probe fails fast (10s) so a
+  2093 |     // genuinely-slow-but-ALIVE server still answers within the window (→ correctly
+  2094 |     // classified as application slowness), while a truly dropped connection is
+  2095 |     // confirmed over a majority of attempts (robust against a single transient blip).
+  2096 |     const PROBE_TIMEOUT_MS = 10_000;
+  2097 |     const MAX_PROBES = 3;
+  2098 |     const probes: Array<{ status: number; ms: number; error?: string }> = [];
+  2099 |     let serverReachable = false;
+  2100 |     for (let i = 0; i < MAX_PROBES; i++) {
+  2101 |       const p = await this.probeServerReachable(probeUrl, PROBE_TIMEOUT_MS);
+  2102 |       probes.push({ status: p.status, ms: p.ms, error: p.error });
+  2103 |       if (p.status > 0) {
+  2104 |         // Server sent an HTTP response (2xx/3xx/4xx/5xx) → the connection is fine.
+  2105 |         serverReachable = true;
+  2106 |         break; // no need to keep probing — we already know it is application-side
+  2107 |       }
+  2108 |     }
+  2109 | 
+  2110 |     const answered = probes.filter((p) => p.status > 0);
+  2111 |     const avgMs = answered.length
+  2112 |       ? Math.round(answered.reduce((s, p) => s + p.ms, 0) / answered.length)
+  2113 |       : 0;
+  2114 |     const probeLog = probes
+  2115 |       .map(
+  2116 |         (p, i) =>
+  2117 |           `#${i + 1}: ${
+  2118 |             p.status > 0
+  2119 |               ? `server answered (HTTP ${p.status} in ${p.ms} ms)`
+  2120 |               : `no reply (${p.error ?? "timed out"})`
+  2121 |           }`
+  2122 |       )
+  2123 |       .join(" · ");
+  2124 | 
+  2125 |     await this.attachGridStallEvidence(
+  2126 |       fieldName,
+  2127 |       serverReachable ? "application" : "network"
+  2128 |     );
+  2129 |     const snapshot = await this.captureGridStateSnapshot().catch(() => "");
+  2130 | 
+  2131 |     if (!serverReachable) {
+  2132 |       // --- INTERNET / CONNECTION slowness: the server could not be reached -------
+  2133 |       throw new Error(
+  2134 |         this.buildFailureReport({
+  2135 |           moduleName: "Recent Orders",
+  2136 |           fieldName,
+  2137 |           expected:
+  2138 |             "The Recent Orders page should finish loading within 120 seconds.",
+  2139 |           actual: `The page did not finish loading within ${capSeconds} seconds, and when we then checked the connection the Hana server could not be reached (${probes.length} of ${probes.length} connection checks got no reply).`,
+  2140 |           description:
+  2141 |             "The page could not load because of a SLOW OR UNSTABLE INTERNET CONNECTION — this computer could not reach the Hana server at all. This is a network/internet problem, NOT a problem with the Hana application.",
+  2142 |           impact:
+  2143 |             "Orders cannot load until the internet connection is stable again. Please check the Wi-Fi / internet connection and try again.",
+  2144 |           technical: `Grid not interactable within the hard ${capSeconds}s cap; every quick connectivity probe to ${probeUrl} failed → INTERNET / NETWORK SLOWNESS (not the application). Probe log — ${probeLog}. Grid state — ${snapshot}`,
+  2145 |         })
+  2146 |       );
+  2147 |     }
+  2148 | 
+  2149 |     // --- APPLICATION slowness: internet is fine, the app was too slow to render --
+> 2150 |     throw new Error(
+       |           ^ Error: ### Automation Test Failure Report
+  2151 |       this.buildFailureReport({
+  2152 |         moduleName: "Recent Orders",
+  2153 |         fieldName,
+  2154 |         expected:
+  2155 |           "The Recent Orders page should finish loading within 120 seconds.",
+  2156 |         actual: `The page did not finish loading within ${capSeconds} seconds even though the internet connection is working fine — the Hana server answered the connection check in about ${avgMs} ms.`,
+  2157 |         description:
+  2158 |           "The internet connection is working (the Hana server replied quickly), but the HANA APPLICATION was too slow to load the orders within 120 seconds. This is slowness in the application/server, NOT the internet.",
+  2159 |         impact:
+  2160 |           "The user is kept waiting and cannot work with their orders because the application is responding too slowly.",
+  2161 |         technical: `Grid not interactable within the hard ${capSeconds}s cap while the server WAS reachable (answered in ~${avgMs} ms) from ${probeUrl} → APPLICATION SLOWNESS (not the network). Probe log — ${probeLog}. Grid state — ${snapshot}`,
+  2162 |       })
+  2163 |     );
+  2164 |   }
+  2165 | 
+  2166 |   /** The newest order's invoice, read straight from the API feed (grid-independent). */
+  2167 |   async getNewestInvoiceViaApi(): Promise<string> {
+  2168 |     const records = await this.fetchOrdersGridRecordsViaApi(
+  2169 |       this.verificationApiUrl()
+  2170 |     );
+  2171 |     if (!records.length) {
+  2172 |       throw new Error(
+  2173 |         this.buildFailureReport({
+  2174 |           moduleName: "Recent Orders",
+  2175 |           fieldName: "Invoice Number",
+  2176 |           expected:
+  2177 |             "At least one order should be available so a known invoice number can be captured.",
+  2178 |           actual: "No orders were available.",
+  2179 |           description:
+  2180 |             "No orders were returned, so a known invoice number could not be captured for the test.",
+  2181 |           impact: "The user may be unable to identify or reference an order.",
+  2182 |           technical:
+  2183 |             "No orders were returned by the orders API, so a known invoice could not be captured.",
+  2184 |         })
+  2185 |       );
+  2186 |     }
+  2187 |     return String(records[0].INVOICE ?? "").trim();
+  2188 |   }
+  2189 | 
+  2190 |   /**
+  2191 |    * Non-throwing pager read: returns the grid's "of N items" count, or null if the
+  2192 |    * pager never settles within the time limit (so the caller can fall back).
+  2193 |    */
+  2194 |   private async readGridPagerCount(timeoutMs: number): Promise<number | null> {
+  2195 |     try {
+  2196 |       await expect
+  2197 |         .poll(
+  2198 |           async () => ((await this.gridpagerinfo.textContent()) ?? "").trim(),
+  2199 |           { timeout: timeoutMs, intervals: [500, 1000, 2000] }
+  2200 |         )
+  2201 |         .toMatch(/of\s+[\d,]+\s+items/i);
+  2202 |     } catch {
+  2203 |       return null;
+  2204 |     }
+  2205 |     const text = await this.extractLabelText(
+  2206 |       this.gridpagerinfo,
+  2207 |       "Grid pager info (.k-pager-info)"
+  2208 |     );
+  2209 |     const match = text.match(/of\s+([\d,]+)\s+items/i);
+  2210 |     return match ? parseInt(match[1].replace(/,/g, ""), 10) : null;
+  2211 |   }
+  2212 | 
+  2213 |   /**
+  2214 |    * Returns the grid's total item count — on-screen pager first, and if the grid
+  2215 |    * is still loading past the time limit, falls back to counting the grid's own
+  2216 |    * API feed (and notes that it was page-loading slowness, not a data problem).
+  2217 |    * @param uiTimeoutMs - How long to wait for the pager before falling back (scaled).
+  2218 |    */
+  2219 |   async getGridTotalItemsCountApiFirst(uiTimeoutMs = 10000): Promise<number> {
+  2220 |     const uiCount = await this.readGridPagerCount(
+  2221 |       this.scaleLoadTimeout(uiTimeoutMs)
+  2222 |     );
+  2223 |     if (uiCount !== null) return uiCount;
+  2224 |     // Grid still loading — read the TRUE total from the API's `Total` field so we
+  2225 |     // never block on the pager and the count stays accurate (not capped).
+  2226 |     const total = await this.getOrdersTotalCountViaApi();
+  2227 |     await allure.attachment(
+  2228 |       "Order count read from API (grid was slow)",
+  2229 |       `The grid on screen did not finish loading in time, so the true order count ` +
+  2230 |         `(${total}) was read from the orders API instead. This is page-loading ` +
+  2231 |         `slowness, not a data problem.`,
+  2232 |       "text/plain"
+  2233 |     );
+  2234 |     return total;
+  2235 |   }
+  2236 | 
+  2237 |   /** Clicks Apply on the Filter sidebar and captures the resulting grid data call. */
+  2238 |   async clickApplyFilterAndLoadViaApi(): Promise<void> {
+  2239 |     await this.captureGridApiUrlDuringAction(() =>
+  2240 |       this.clickApplyFilterButtonOnAllOrdersPage()
+  2241 |     );
+  2242 |   }
+  2243 | 
+  2244 |   /** Clicks the grid-toolbar clear-filters (X) and captures the resulting grid data call. */
+  2245 |   async clickClearAllFiltersAndLoadViaApi(): Promise<void> {
+  2246 |     await this.captureGridApiUrlDuringAction(() =>
+  2247 |       this.clickClearAllFiltersOnGridToolbar()
+  2248 |     );
+  2249 |   }
+  2250 | 
+```
