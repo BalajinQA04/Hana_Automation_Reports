@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T446_existing_Customer_PhoneOrder_Delivery_apiTest_API.spec.ts >> Phone Order Module - Delivery Type (API) >> Hana_T446 - Phone Order Delivery Type with Existing Customer (API)
+- Location: tests\phoneOrderTestcases\delivery_PhoneOrderTestcases\Hana_T446_existing_Customer_PhoneOrder_Delivery_apiTest_API.spec.ts:62:3
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Phone Order
+**Field / Feature Name:** Existing customer profile
+**Expected Behavior:** The customer profile returned should match the expected customer details.
+**Actual Behavior:** 10 field(s) did not match.
+**Test Failure Description:** The existing customer's details returned by the system did not match what was expected.
+**Impact:** The order may be linked to incorrect customer details.
+**Status:** Failed
+
+(Technical detail — The existing customer profile returned by the API did not match the expected details — 10 field(s) failed: Customer first name: expected "Dahlia", got "DAHLIA"; Customer last name: expected "Pemberton", got "CRONIN"; Customer company: expected "Pemberton Petals Floral (QA)", got "MCCLURE, VONRUEDEN AND BOYLE"; Customer email: expected "hanaposqateam@gmail.com", got "qa_084975@example.com"; Customer address1: expected "742 Magnolia Ave", got "8811 McCullough Shoals"; Customer zip: expected "63110", got "72023"; Customer city: expected "Saint Louis", got "East Clara"; Customer state: expected "MO", got "SOUT"; Customer phone: expected "636-555-0174", got "787-284-0767"; Customer alt phone: expected "636-555-0175", got "")
+```
+
+# Test source
+
+```ts
+  21344 |       paymentCheckCashRegister: cfg.checkCashRegisterId ?? "--select--",
+  21345 |       paymentCheckDate: cfg.checkDate ?? "",
+  21346 |       paymentAccNumber: "", paymentRoutingNumber: "", paymentEINNumber: "",
+  21347 |       // Gift Card tender (paymentOptions "GC"): card number + owner + redeemed
+  21348 |       // amount (grand total). Empty for every other wire-out tender.
+  21349 |       paymentGiftCardNumber: cfg.giftCardNumber ?? "",
+  21350 |       paymentGiftCustName: cfg.giftCustName ?? "",
+  21351 |       paymentGiftAmt: cfg.giftCardNumber ? woPaidAmt : "",
+  21352 |       paymentGiftCardCurrentBalance: cfg.giftCardCurrentBalance ?? "",
+  21353 |       wireoutMethods: cfg.wireoutMethodCode, // "F" (UI label "FSN")
+  21354 |       wireoutFlorist: cfg.wireoutFloristCode, // "FSNHQ"
+  21355 |       wireoutAmount: money.wireoutAmount,
+  21356 |       productSpInstructionsChkBox: "on",
+  21357 |       productAutoForwardChkBox: "on",
+  21358 |       paymentRemainingFileBal: "0.00",
+  21359 |       paymentSubTotalTxt: fmt(money.subtotal),
+  21360 |       paymentCouponCodeTxt: "",
+  21361 |       paymentDiscPercTxt: String(money.discPerc),
+  21362 |       paymentDiscAmtTxt: fmt(money.discAmt),
+  21363 |       paymentDelFeeTxt: fmt(money.delFee),
+  21364 |       paymentOnlyRelayTxt: fmt(money.relayFee),
+  21365 |       paymentRelayFeeTxt: fmt(money.relayFee),
+  21366 |       CC_Fee: "0",
+  21367 |       paymentTaxGSTAmtTxt: "0.00", paymentTaxPSTAmtTxt: "0.00",
+  21368 |       paymentTaxHSTAmtTxt: "0.00", paymentTaxQSTAmtTxt: "0.00",
+  21369 |       hfRelayFeeTaxAmt: "0.00",
+  21370 |       paymentTaxAmtTxt: "0.00",
+  21371 |       paymentGrandTotalTxt: money.grandTotal,
+  21372 |       paymentDeducatedFileBal: "0.00",
+  21373 |       paymentPayableBal: money.grandTotal,
+  21374 |       productRecurringId: "",
+  21375 |       recurMethodDrp: "--select--", frequencyDays: "", recurDate: "",
+  21376 |       recurWeekDrp: "", recurDayDrp: "", nextRecurDate: "",
+  21377 |       recurEndDate: deliveryDate,
+  21378 |       Confidential: false, FrequentAddr: false, SaveFuneral: false,
+  21379 |       reciTimeTypeText: cfg.reciTimeTypeText ?? "Exactly At",
+  21380 |       productRecurringChkBox: false,
+  21381 |       recurMethodVal: "-- Select Recurring Frequency--",
+  21382 |       orderOccasionText: cfg.occasionText,
+  21383 |       chkCardProcess: false,
+  21384 |       paymentChangeGivenBack: "0.00",
+  21385 |       paymentDeductFromFile: false,
+  21386 |       OnlyRelayFee: fmt(money.relayFee),
+  21387 |       IsPriority: false,
+  21388 |       cbDontSaveCC: false,
+  21389 |       OpenEdgeTempToken: "", EVMResponseText: "", EVMRequestText: "", EVMInvoice: "",
+  21390 |       wireoutphone: cfg.wireoutFloristCode, // the app sends the florist code here too
+  21391 |       SalesTaxPer: "0.0000",
+  21392 |       AddlTax: 0, ActualSalesTax: 0,
+  21393 |       chkEnabledSMS: false,
+  21394 |       orderPriorityFlagChkBox: false,
+  21395 |       IsChangeDel_Fee: isNewCustomer ? "N" : "Y",
+  21396 |       ExpeditedDlvFee: "",
+  21397 |     };
+  21398 |   }
+  21399 | 
+  21400 |   /**
+  21401 |    * API-level equivalent of Hana_T446 UI step 7 (customer section): asserts the
+  21402 |    * EXISTING customer resolved via `apiFindExistingCustomer` carries the expected
+  21403 |    * profile (first/last/company/email/address1/address2/zip/city/state/phone/alt
+  21404 |    * phone). Soft-aggregates so one run reports every mismatch. Phones are compared
+  21405 |    * digits-only (the UI textbox shows formatted, the API returns either form).
+  21406 |    */
+  21407 |   verifyResolvedCustomerProfile(
+  21408 |     customer: any,
+  21409 |     expected: {
+  21410 |       firstName: string;
+  21411 |       lastName: string;
+  21412 |       companyName: string;
+  21413 |       email: string;
+  21414 |       address1: string;
+  21415 |       address2: string;
+  21416 |       zip: string;
+  21417 |       city: string;
+  21418 |       state: string;
+  21419 |       phone1: string;
+  21420 |       phone2: string;
+  21421 |     },
+  21422 |   ): void {
+  21423 |     const norm = (s: unknown) => String(s ?? "").replace(/\s+/g, " ").trim();
+  21424 |     const digits = (s: unknown) => String(s ?? "").replace(/\D/g, "");
+  21425 |     const failures: string[] = [];
+  21426 |     const eq = (field: string, actual: unknown, want: string) => {
+  21427 |       if (norm(actual) !== norm(want)) failures.push(`${field}: expected "${want}", got "${norm(actual)}"`);
+  21428 |     };
+  21429 |     const phone = (field: string, actual: unknown, want: string) => {
+  21430 |       if (digits(actual) !== digits(want)) failures.push(`${field}: expected "${want}", got "${norm(actual)}"`);
+  21431 |     };
+  21432 |     eq("Customer first name", customer.Cust_FirstName, expected.firstName);
+  21433 |     eq("Customer last name", customer.cust_LastName, expected.lastName);
+  21434 |     eq("Customer company", customer.CompanyName, expected.companyName);
+  21435 |     eq("Customer email", customer.cust_email, expected.email);
+  21436 |     eq("Customer address1", customer.cust_address1, expected.address1);
+  21437 |     eq("Customer address2", customer.cust_address2, expected.address2);
+  21438 |     eq("Customer zip", customer.cust_zip, expected.zip);
+  21439 |     eq("Customer city", customer.cust_city, expected.city);
+  21440 |     eq("Customer state", customer.cust_state, expected.state);
+  21441 |     phone("Customer phone", customer.Cust_phone, expected.phone1);
+  21442 |     phone("Customer alt phone", customer.cust_altPhone, expected.phone2);
+  21443 |     if (failures.length) {
+> 21444 |       throw new Error(
+        |             ^ Error: ### Automation Test Failure Report
+  21445 |         this.buildFailureReport({
+  21446 |           moduleName: "Phone Order",
+  21447 |           fieldName: "Existing customer profile",
+  21448 |           expected: "The customer profile returned should match the expected customer details.",
+  21449 |           actual: `${failures.length} field(s) did not match.`,
+  21450 |           description: "The existing customer's details returned by the system did not match what was expected.",
+  21451 |           impact: "The order may be linked to incorrect customer details.",
+  21452 |           technical: `The existing customer profile returned by the API did not match the expected details — ${failures.length} field(s) failed: ${failures.join("; ")}`,
+  21453 |         }),
+  21454 |       );
+  21455 |     }
+  21456 |     console.log(
+  21457 |       `✅ Existing customer profile verified via API (first/last/company/email/address1/` +
+  21458 |         `address2/zip/city/state/phone/alt-phone all matched).`,
+  21459 |     );
+  21460 |   }
+  21461 | 
+  21462 |   /**
+  21463 |    * API-level equivalent of Hana_T446 UI step 10 (product section): asserts the
+  21464 |    * resolved product variant + the order line being placed carry the expected
+  21465 |    * code / description / price / quantity / extended price / discount / discount %.
+  21466 |    */
+  21467 |   verifyResolvedItemLine(
+  21468 |     item: any,
+  21469 |     placedQty: number,
+  21470 |     expected: {
+  21471 |       itemCode: string;
+  21472 |       itemDescription: string;
+  21473 |       price: string;
+  21474 |       quantity: string;
+  21475 |       extendedPrice: string;
+  21476 |       discount: string;
+  21477 |       discountPercentage: string;
+  21478 |     },
+  21479 |   ): void {
+  21480 |     const money = (s: unknown) => {
+  21481 |       const n = Number(String(s ?? "").replace(/[^0-9.-]/g, ""));
+  21482 |       return Number.isNaN(n) ? String(s ?? "") : n.toFixed(2);
+  21483 |     };
+  21484 |     const failures: string[] = [];
+  21485 |     const eq = (field: string, actual: string, want: string) => {
+  21486 |       if (actual !== want) failures.push(`${field}: expected "${want}", got "${actual}"`);
+  21487 |     };
+  21488 |     eq("Item code", String(item.ITEM_CODE).trim(), expected.itemCode);
+  21489 |     eq("Item description", String(item.ITEM_DESC).trim(), expected.itemDescription);
+  21490 |     eq("Item price", money(item.PRICE), money(expected.price));
+  21491 |     eq("Item quantity", String(placedQty), String(Number(expected.quantity)));
+  21492 |     eq("Item extended price", money(Number(item.PRICE) * placedQty), money(expected.extendedPrice));
+  21493 |     eq("Item discount", money(0), money(expected.discount));
+  21494 |     eq("Item discount %", money(0), money(expected.discountPercentage));
+  21495 |     if (failures.length) {
+  21496 |       throw new Error(
+  21497 |         this.buildFailureReport({
+  21498 |           moduleName: "Phone Order",
+  21499 |           fieldName: "Product line",
+  21500 |           expected: "The resolved product line should match the expected product details.",
+  21501 |           actual: `${failures.length} field(s) did not match.`,
+  21502 |           description: "The product line details did not match what was expected on the order.",
+  21503 |           impact: "The order may contain incorrect product details or pricing.",
+  21504 |           technical: `The resolved product line did not match the expected details — ${failures.length} field(s) failed: ${failures.join("; ")}`,
+  21505 |         }),
+  21506 |       );
+  21507 |     }
+  21508 |     console.log(
+  21509 |       `✅ Product line verified via API (code/description/price/quantity/extended price/` +
+  21510 |         `discount/discount% all matched).`,
+  21511 |     );
+  21512 |   }
+  21513 | 
+  21514 |   /**
+  21515 |    * API-level equivalent of Hana_T447 UI step 21 (new customer shown in the
+  21516 |    * Customer grid): searches the customer records for the just-created customer
+  21517 |    * and asserts a record exists with the expected first/last/company/email —
+  21518 |    * proving the order placement CREATED the customer. Returns the matched record.
+  21519 |    */
+  21520 |   async verifyNewCustomerCreatedViaApi(
+  21521 |     apiRequest: APIRequestContext,
+  21522 |     appUrl: string,
+  21523 |     shopId: string,
+  21524 |     expected: { firstName: string; lastName: string; companyName: string; email: string },
+  21525 |   ): Promise<any> {
+  21526 |     const origin = new URL(appUrl).origin;
+  21527 |     const resp = await apiRequest.post(
+  21528 |       `${origin}/Order/getCustomerBasedOnSearchCriteria`,
+  21529 |       {
+  21530 |         headers: {
+  21531 |           "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+  21532 |           "X-Requested-With": "XMLHttpRequest",
+  21533 |         },
+  21534 |         form: { keyword: Buffer.from(expected.firstName).toString("base64"), shopId, Type: "" },
+  21535 |       },
+  21536 |     );
+  21537 |     const norm = (s: unknown) => String(s ?? "").replace(/\s+/g, " ").trim();
+  21538 |     const customers = this.parseHanaJson(await resp.text());
+  21539 |     const match = (Array.isArray(customers) ? customers : []).find(
+  21540 |       (c: any) =>
+  21541 |         norm(c.Cust_FirstName) === norm(expected.firstName) &&
+  21542 |         norm(c.cust_LastName) === norm(expected.lastName),
+  21543 |     );
+  21544 |     if (!match) {
+```
