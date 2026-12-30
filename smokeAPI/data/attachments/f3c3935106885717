@@ -1,0 +1,223 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T_Cash_and_Carry_Page_Payments_Payment_Section_Add_New_Customer_apiTest_API.spec.ts >> Cash & Carry Orders - Payment Section Add New Customer (API) >> Hana_T_Cash_and_Carry_Payment_Section_Add_New_Customer_apiTest - Default - Cash & Carry Add New Customer + Cash Payment (API)
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T_Cash_and_Carry_Page_Payments_Payment_Section_Add_New_Customer_apiTest_API.spec.ts:61:5
+
+# Error details
+
+```
+Error: API login could not establish a session after 8 attempts — the shared account "automationshop" stayed throttled under parallel execution (the server kept re-showing the login form instead of signing in). (Technical detail — POST https://hanafloralpos3.com/; the dashboard GET kept bouncing to the login page.)
+```
+
+# Test source
+
+```ts
+  1312 |     const { loginPostUrl } = this.getLoginEndpoints(appUrl);
+  1313 |     const antiforgery = token ?? (await this.fetchAntiforgeryToken(apiRequest, appUrl));
+  1314 |     return apiRequest.post(loginPostUrl, {
+  1315 |       headers: { "content-type": "application/x-www-form-urlencoded" },
+  1316 |       form: {
+  1317 |         [LoginPage.ANTIFORGERY_FIELD]: antiforgery,
+  1318 |         Username: username,
+  1319 |         Password: this.encodePasswordForApi(password),
+  1320 |         country: "",
+  1321 |         DeviceName: "Hana QA API Client OS: Win32",
+  1322 |       },
+  1323 |     });
+  1324 |   }
+  1325 | 
+  1326 |   /** Promise-based delay for the API-login throttle backoff (no page needed). */
+  1327 |   private sleep(ms: number): Promise<void> {
+  1328 |     return new Promise((resolve) => setTimeout(resolve, ms));
+  1329 |   }
+  1330 | 
+  1331 |   /**
+  1332 |    * Logs in to Hana POS purely via the HTTP API (fetch token → submit login).
+  1333 |    * The session cookies are left on `apiRequest` for authenticated follow-up
+  1334 |    * calls such as {@link verifyDashboardReachableViaApi}. This is the common
+  1335 |    * happy-path entry point most API specs should call.
+  1336 |    *
+  1337 |    * PARALLEL EXECUTION / shared-account throttle (permanent fix): when several
+  1338 |    * workers submit Login within the same short window the shared account is
+  1339 |    * throttled — the server re-renders the login form ("Please wait a few seconds
+  1340 |    * before trying again.") instead of establishing a session. The login POST
+  1341 |    * still returns HTTP 200, but a follow-up dashboard GET bounces back to the
+  1342 |    * login page, which is what made parallel API runs flaky
+  1343 |    * ("API login did not reach the Hana Dashboard").
+  1344 |    *
+  1345 |    * There is NO cross-worker lock. Instead we REACT to the throttle exactly like
+  1346 |    * the UI {@link loginToHanaDashboard} recovery loop:
+  1347 |    *   1. a small randomised pre-stagger de-syncs workers that start together;
+  1348 |    *   2. after each POST we CONFIRM the session actually reached the dashboard;
+  1349 |    *   3. on a throttled attempt we re-fetch a fresh antiforgery token and retry
+  1350 |    *      with a jittered, mildly increasing backoff (the banner asks to wait a
+  1351 |    *      few seconds) until the session is established.
+  1352 |    * So by the time the spec calls {@link verifyDashboardReachableViaApi}, the
+  1353 |    * session is already live — no spec changes needed, and runs stay green at
+  1354 |    * 5+ workers.
+  1355 |    *
+  1356 |    * @param apiRequest The Playwright `request` fixture (its own cookie jar).
+  1357 |    * @param username   Shop username (plaintext), e.g. `config.username`.
+  1358 |    * @param password   Shop password (plaintext); Base64-encoded before POST.
+  1359 |    * @param appUrl     The login URL (e.g. `config.appUrl`); only origin is used.
+  1360 |    */
+  1361 |   async loginViaApi(
+  1362 |     apiRequest: APIRequestContext,
+  1363 |     username: string,
+  1364 |     password: string,
+  1365 |     appUrl: string,
+  1366 |   ): Promise<void> {
+  1367 |     const { loginPostUrl, dashboardUrl } = this.getLoginEndpoints(appUrl);
+  1368 |     const maxAttempts = 8;
+  1369 | 
+  1370 |     // Randomised pre-stagger (0–1500 ms) so N parallel workers don't all POST
+  1371 |     // Login in lockstep and trip the shared-account throttle together.
+  1372 |     await this.sleep(Math.floor(Math.random() * 1500));
+  1373 | 
+  1374 |     let lastStatus = 0;
+  1375 |     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+  1376 |       const loginResp = await this.submitApiLogin(apiRequest, appUrl, username, password);
+  1377 |       lastStatus = loginResp.status();
+  1378 | 
+  1379 |       // A throttled login still returns HTTP 200 but re-shows the login form, so
+  1380 |       // success is only confirmed by the dashboard actually being reachable.
+  1381 |       if (loginResp.ok() && (await this.isDashboardReachableViaApi(apiRequest, dashboardUrl))) {
+  1382 |         if (attempt > 1) {
+  1383 |           console.log(
+  1384 |             `✅ API login established after ${attempt} attempt(s) — shared-account throttle cleared.`,
+  1385 |           );
+  1386 |         }
+  1387 |         return;
+  1388 |       }
+  1389 | 
+  1390 |       // Not authenticated yet — treat as the shared-account throttle and retry
+  1391 |       // with a jittered, mildly increasing backoff to let the window clear and
+  1392 |       // keep workers out of lockstep.
+  1393 |       if (attempt < maxAttempts) {
+  1394 |         const backoff = 1200 + attempt * 400 + Math.floor(Math.random() * 1200);
+  1395 |         console.log(
+  1396 |           `↻ API login not established yet (attempt ${attempt}/${maxAttempts}, last POST HTTP ` +
+  1397 |             `${lastStatus}) — shared-account login throttle; retrying in ${backoff} ms.`,
+  1398 |         );
+  1399 |         await this.sleep(backoff);
+  1400 |       }
+  1401 |     }
+  1402 | 
+  1403 |     // Exhausted retries. A non-200 POST is a genuine credential/server error;
+  1404 |     // otherwise the server kept re-showing the login form (the throttle).
+  1405 |     if (lastStatus && lastStatus !== 200) {
+  1406 |       throw new Error(
+  1407 |         `API login was rejected by the server. Expected HTTP 200 for the login ` +
+  1408 |           `POST but got ${lastStatus}. Please verify the username and password. ` +
+  1409 |           `(Technical detail — POST ${loginPostUrl} as user "${username}")`,
+  1410 |       );
+  1411 |     }
+> 1412 |     throw new Error(
+       |           ^ Error: API login could not establish a session after 8 attempts — the shared account "automationshop" stayed throttled under parallel execution (the server kept re-showing the login form instead of signing in). (Technical detail — POST https://hanafloralpos3.com/; the dashboard GET kept bouncing to the login page.)
+  1413 |       `API login could not establish a session after ${maxAttempts} attempts — ` +
+  1414 |         `the shared account "${username}" stayed throttled under parallel execution ` +
+  1415 |         `(the server kept re-showing the login form instead of signing in). ` +
+  1416 |         `(Technical detail — POST ${loginPostUrl}; the dashboard GET kept bouncing to the login page.)`,
+  1417 |     );
+  1418 |   }
+  1419 | 
+  1420 |   /**
+  1421 |    * Soft check: returns true when the Hana Dashboard is reachable with the
+  1422 |    * session held on `apiRequest` (HTTP 200 and the login form is NOT re-shown).
+  1423 |    * Does NOT throw — use it to branch; use {@link verifyDashboardReachableViaApi}
+  1424 |    * to assert.
+  1425 |    *
+  1426 |    * @param apiRequest   The same `request` fixture used for the login.
+  1427 |    * @param dashboardUrl The dashboard URL (e.g. `config.dashboardUrl`).
+  1428 |    */
+  1429 |   async isDashboardReachableViaApi(
+  1430 |     apiRequest: APIRequestContext,
+  1431 |     dashboardUrl: string,
+  1432 |   ): Promise<boolean> {
+  1433 |     try {
+  1434 |       const resp = await apiRequest.get(dashboardUrl);
+  1435 |       if (resp.status() !== 200) return false;
+  1436 |       const body = await resp.text();
+  1437 |       // The login page re-exposes the Username field; the dashboard does not.
+  1438 |       return !/name="Username"/i.test(body);
+  1439 |     } catch {
+  1440 |       return false;
+  1441 |     }
+  1442 |   }
+  1443 | 
+  1444 |   /**
+  1445 |    * Asserts the Hana Dashboard is reachable with the session held on
+  1446 |    * `apiRequest` (i.e. the API login established an authenticated session).
+  1447 |    * Fails clearly if the server bounces the request back to the login page.
+  1448 |    *
+  1449 |    * @param apiRequest   The same `request` fixture used for {@link loginViaApi}.
+  1450 |    * @param dashboardUrl The dashboard URL, e.g. `config.dashboardUrl`.
+  1451 |    */
+  1452 |   async verifyDashboardReachableViaApi(
+  1453 |     apiRequest: APIRequestContext,
+  1454 |     dashboardUrl: string,
+  1455 |   ): Promise<void> {
+  1456 |     const resp = await apiRequest.get(dashboardUrl);
+  1457 |     const body = await resp.text();
+  1458 |     // The login page re-exposes the Username field; the dashboard does not.
+  1459 |     const loginFormReShown = /name="Username"/i.test(body);
+  1460 |     if (resp.status() !== 200 || loginFormReShown) {
+  1461 |       throw new Error(
+  1462 |         `API login did not reach the Hana Dashboard — the session was not ` +
+  1463 |           `established. Expected HTTP 200 on the dashboard with no login form, ` +
+  1464 |           `but got HTTP ${resp.status()}${loginFormReShown ? " and the login form was shown again" : ""}. ` +
+  1465 |           `(Technical detail — GET ${dashboardUrl}, final URL ${resp.url()})`,
+  1466 |       );
+  1467 |     }
+  1468 |     console.log(`✅ API login reached the Hana Dashboard (${resp.url()}).`);
+  1469 |   }
+  1470 | 
+  1471 |   /**
+  1472 |    * Negative-test assertion: confirms the session on `apiRequest` is NOT
+  1473 |    * authenticated — the Hana Dashboard is NOT reachable (e.g. after an
+  1474 |    * invalid-credentials {@link submitApiLogin}). Throws if the dashboard IS
+  1475 |    * reachable (which would be a real security concern).
+  1476 |    *
+  1477 |    * @param apiRequest   The `request` fixture used for the (failed) login.
+  1478 |    * @param dashboardUrl The dashboard URL (e.g. `config.dashboardUrl`).
+  1479 |    */
+  1480 |   async verifyApiLoginFailed(
+  1481 |     apiRequest: APIRequestContext,
+  1482 |     dashboardUrl: string,
+  1483 |   ): Promise<void> {
+  1484 |     if (await this.isDashboardReachableViaApi(apiRequest, dashboardUrl)) {
+  1485 |       throw new Error(
+  1486 |         `Expected the API login to FAIL (no dashboard access), but the Hana ` +
+  1487 |           `Dashboard was reachable — an unauthenticated session should never ` +
+  1488 |           `reach the dashboard. (Technical detail — GET ${dashboardUrl})`,
+  1489 |       );
+  1490 |     }
+  1491 |     console.log("✅ API login correctly denied access to the Hana Dashboard.");
+  1492 |   }
+  1493 | 
+  1494 |   /**
+  1495 |    * Returns the names of the cookies the current session holds on `apiRequest`
+  1496 |    * for the app origin (e.g. after {@link loginViaApi} this includes
+  1497 |    * `ASP.NET_SessionId`, `store_id`, …). Reusable for session-cookie assertions.
+  1498 |    *
+  1499 |    * @param apiRequest The `request` fixture.
+  1500 |    * @param appUrl     The app URL (e.g. `config.appUrl`); only origin is matched.
+  1501 |    */
+  1502 |   async getSessionCookieNames(
+  1503 |     apiRequest: APIRequestContext,
+  1504 |     appUrl: string,
+  1505 |   ): Promise<string[]> {
+  1506 |     const { origin } = this.getLoginEndpoints(appUrl);
+  1507 |     const host = new URL(origin).host;
+  1508 |     const state = await apiRequest.storageState();
+  1509 |     return state.cookies
+  1510 |       .filter((c) => host.endsWith(c.domain.replace(/^\./, "")))
+  1511 |       .map((c) => c.name);
+  1512 |   }
+```

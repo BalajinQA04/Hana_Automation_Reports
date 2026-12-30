@@ -1,0 +1,233 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T112_Purchase_Product_With_Coupon_apiTest_API.spec.ts >> Cash & Carry Orders - Coupon Purchase (API) >> Hana_T112_Purchase_Product_With_Coupon_apiTest - Default - Cash & Carry Coupon Purchase (API)
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T112_Purchase_Product_With_Coupon_apiTest_API.spec.ts:56:5
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Recent Orders
+**Field / Feature Name:** Cash & Carry order
+**Expected Behavior:** The placed Cash & Carry order (invoice "2061033547") should appear in the Recent Orders list.
+**Actual Behavior:** The order was not found in the Recent Orders list.
+**Test Failure Description:** The placed Cash & Carry order could not be found in the Recent Orders data for shop 2061.
+**Impact:** The user may not see the walk-in sale they just placed.
+**Status:** Failed
+
+(Technical detail — The placed Cash & Carry order was NOT found in the Recent Orders feed — invoice "2061033547" did not appear in the newest 100 orders for shop 2061.)
+```
+
+# Test source
+
+```ts
+  19472 |   ): Promise<any> {
+  19473 |     const record = await this.fetchOrderRecordByInvoiceViaApi(
+  19474 |       apiRequest,
+  19475 |       appUrl,
+  19476 |       shopId,
+  19477 |       expected.invoice,
+  19478 |     );
+  19479 |     if (!record) {
+  19480 |       throw new Error(
+  19481 |         this.buildFailureReport({
+  19482 |           moduleName: "Recent Orders",
+  19483 |           fieldName: "Order in Wait Queue",
+  19484 |           expected: `The order (invoice ${expected.invoice}) should appear in the Recent Orders list so its Wait Queue membership can be checked.`,
+  19485 |           actual: "The order was not found in the Recent Orders list.",
+  19486 |           description: `The order could not be found in the Recent Orders data for shop ${shopId}, so its Wait Queue membership could not be verified.`,
+  19487 |           impact: "The user may not see the order in the Wait Queue view.",
+  19488 |           technical: `INVOICE-filtered GetOrdersNew_V3 returned no record for invoice ${expected.invoice} (shop ${shopId}).`,
+  19489 |         }),
+  19490 |       );
+  19491 |     }
+  19492 |     const wantReject = expected.rejectFlag ?? "N";
+  19493 |     const failures: string[] = [];
+  19494 |     if (this.normText(record.WaitFlg).toUpperCase() !== this.normText(expected.waitFlag).toUpperCase())
+  19495 |       failures.push(`Wait flag (WaitFlg): expected "${expected.waitFlag}", got "${this.normText(record.WaitFlg)}"`);
+  19496 |     if (this.normText(record.Rejectflg).toUpperCase() !== this.normText(wantReject).toUpperCase())
+  19497 |       failures.push(`Reject flag (Rejectflg): expected "${wantReject}", got "${this.normText(record.Rejectflg)}"`);
+  19498 |     if (failures.length) {
+  19499 |       throw new Error(
+  19500 |         this.buildFailureReport({
+  19501 |           moduleName: "Recent Orders",
+  19502 |           fieldName: "Wait Queue status",
+  19503 |           expected: `The order (invoice ${expected.invoice}) should be waiting in the Wait Queue (Wait flag "${expected.waitFlag}", Reject flag "${wantReject}").`,
+  19504 |           actual: `${failures.length} flag(s) did not match: ${failures.join("; ")}.`,
+  19505 |           description: "The order was found, but its Wait Queue flags did not match what was expected, so it would not appear correctly in the Wait Queue view.",
+  19506 |           impact: "The order may not surface (or may surface wrongly) in the Wait Queue view.",
+  19507 |           technical: `Wait Queue flag mismatch for invoice ${expected.invoice} (shop ${shopId}): ${failures.join("; ")}`,
+  19508 |         }),
+  19509 |       );
+  19510 |     }
+  19511 |     console.log(
+  19512 |       `✅ Wait Queue verified over the API — invoice ${expected.invoice}: ` +
+  19513 |         `WaitFlg="${this.normText(record.WaitFlg)}", Rejectflg="${this.normText(record.Rejectflg)}".`,
+  19514 |     );
+  19515 |     return record;
+  19516 |   }
+  19517 | 
+  19518 |   /**
+  19519 |    * API-level, full-field verification of a placed CASH & CARRY (walk-in) order
+  19520 |    * in the Recent Orders feed (`GET /Order/GetOrdersNew_V3`). This is the
+  19521 |    * walk-in counterpart of `verifyPlacedOrderAllFieldsViaApiFeed` and mirrors
+  19522 |    * EXACTLY the field validations the Cash & Carry UI smoke specs perform on the
+  19523 |    * Recent Orders grid + Order Details, plus the money read-back:
+  19524 |    *   - exact Invoice is displayed in the grid feed
+  19525 |    *   - Status / Order type / Delivery type / MOP (per tender)
+  19526 |    *   - Customer company+name; Recipient BLANK (walk-in has no recipient)
+  19527 |    *   - Sold By / Employee name (salesperson)
+  19528 |    *   - Order Value (grand total) + Order/Delivery date
+  19529 |    *   - Occasion, Tax type, item description
+  19530 |    *   - Product total / discount / sales tax / grand total / paid / balance
+  19531 |    *   - Customer address / city-state-zip / phones / email (Order Details parity)
+  19532 |    * Soft-aggregated so one run reports every mismatch. Nothing hardcoded — every
+  19533 |    * expected value is passed in (resolved customer/item, computed totals, or the
+  19534 |    * same smoke test-data the UI spec uses).
+  19535 |    */
+  19536 |   async verifyPlacedCashCarryOrderAllFieldsViaApiFeed(
+  19537 |     apiRequest: APIRequestContext,
+  19538 |     appUrl: string,
+  19539 |     shopId: string,
+  19540 |     expected: {
+  19541 |       invoice: string;
+  19542 |       status: string; // "Delivered"
+  19543 |       orderType: string; // "Walkin Sales"
+  19544 |       deliveryType: string; // "Pick Up"
+  19545 |       mop: string; // per tender
+  19546 |       customerName: string; // "Company | First Last"
+  19547 |       customerAddress1: string;
+  19548 |       customerCityStateZip: string;
+  19549 |       customerPhone: string;
+  19550 |       customerAltPhone: string;
+  19551 |       customerEmail: string;
+  19552 |       soldBy: string; // salesperson
+  19553 |       occasion: string; // "Birthday"
+  19554 |       taxType: string; // "E"
+  19555 |       itemDescription: string;
+  19556 |       orderDate: string; // MM/DD/YYYY (shop tz)
+  19557 |       productTotal: string;
+  19558 |       discount: string;
+  19559 |       salesTax: string;
+  19560 |       grandTotal: string;
+  19561 |       paid: string;
+  19562 |       balance: string;
+  19563 |     },
+  19564 |   ): Promise<any> {
+  19565 |     const records = await this.fetchOrdersFeedViaApi(apiRequest, appUrl, shopId, 100);
+  19566 |     const failures: string[] = [];
+  19567 | 
+  19568 |     const record = records.find(
+  19569 |       (r) => String(r.INVOICE).trim() === String(expected.invoice).trim(),
+  19570 |     );
+  19571 |     if (!record) {
+> 19572 |       throw new Error(
+        |             ^ Error: ### Automation Test Failure Report
+  19573 |         this.buildFailureReport({
+  19574 |           moduleName: "Recent Orders",
+  19575 |           fieldName: "Cash & Carry order",
+  19576 |           expected: `The placed Cash & Carry order (invoice "${expected.invoice}") should appear in the Recent Orders list.`,
+  19577 |           actual: "The order was not found in the Recent Orders list.",
+  19578 |           description: `The placed Cash & Carry order could not be found in the Recent Orders data for shop ${shopId}.`,
+  19579 |           impact: "The user may not see the walk-in sale they just placed.",
+  19580 |           technical: `The placed Cash & Carry order was NOT found in the Recent Orders feed — invoice "${expected.invoice}" did not appear in the newest ${records.length} orders for shop ${shopId}.`,
+  19581 |         }),
+  19582 |       );
+  19583 |     }
+  19584 | 
+  19585 |     let checks = 1; // exact-invoice match above
+  19586 |     const eq = (field: string, actual: unknown, want: string) => {
+  19587 |       checks++;
+  19588 |       if (this.normText(actual) !== this.normText(want))
+  19589 |         failures.push(`${field}: expected "${want}", got "${this.normText(actual)}"`);
+  19590 |     };
+  19591 |     const contains = (field: string, actual: unknown, want: string) => {
+  19592 |       checks++;
+  19593 |       if (!this.normText(actual).toLowerCase().includes(this.normText(want).toLowerCase()))
+  19594 |         failures.push(`${field}: expected to contain "${want}", got "${this.normText(actual)}"`);
+  19595 |     };
+  19596 |     const phone = (field: string, actual: unknown, want: string) => {
+  19597 |       checks++;
+  19598 |       if (this.digitsOnly(actual) !== this.digitsOnly(want))
+  19599 |         failures.push(`${field}: expected "${want}", got "${this.normText(actual)}"`);
+  19600 |     };
+  19601 |     const moneyEq = (field: string, actual: unknown, want: string) => {
+  19602 |       checks++;
+  19603 |       if (this.moneyKey(actual) !== this.moneyKey(want))
+  19604 |         failures.push(`${field}: expected "${this.moneyKey(want)}", got "${this.moneyKey(actual)}"`);
+  19605 |     };
+  19606 |     const dateEq = (field: string, actual: unknown, want: string) => {
+  19607 |       checks++;
+  19608 |       if (this.dateKey(actual) !== this.dateKey(want))
+  19609 |         failures.push(`${field}: expected "${this.dateKey(want)}", got "${this.dateKey(actual)}"`);
+  19610 |     };
+  19611 |     const blank = (field: string, actual: unknown) => {
+  19612 |       checks++;
+  19613 |       if (this.normText(actual) !== "")
+  19614 |         failures.push(`${field}: expected BLANK (walk-in has no recipient), got "${this.normText(actual)}"`);
+  19615 |     };
+  19616 | 
+  19617 |     // --- Grid cells (UI "search order" + order type/delivery type/MOP steps) ---
+  19618 |     eq("Status (STATUS_DESC)", record.STATUS_DESC, expected.status);
+  19619 |     eq("Order type (ORDERTYPEDESC)", record.ORDERTYPEDESC, expected.orderType);
+  19620 |     eq("Delivery type (ORDERTYPE)", record.ORDERTYPE, expected.deliveryType);
+  19621 |     eq("MOP", record.MOP, expected.mop);
+  19622 |     // --- Customer section (UI customer verify + Order Details popup) ---
+  19623 |     eq("Customer company+name (CUSTOMERNAME)", record.CUSTOMERNAME, expected.customerName);
+  19624 |     contains("Customer address (CUSTOMERADDRESS)", record.CUSTOMERADDRESS, expected.customerAddress1);
+  19625 |     eq("Customer city/state/zip (CUSTOMERCITYSTATEZIP)", record.CUSTOMERCITYSTATEZIP, expected.customerCityStateZip);
+  19626 |     phone("Customer phone (customerphone)", record.customerphone, expected.customerPhone);
+  19627 |     phone("Customer alt phone (CUST_ALTPHONE)", record.CUST_ALTPHONE, expected.customerAltPhone);
+  19628 |     eq("Customer email (cust_email)", record.cust_email, expected.customerEmail);
+  19629 |     // --- Recipient is BLANK for a walk-in cash & carry order ---
+  19630 |     blank("Recipient name (RECIPIENTNAME)", record.RECIPIENTNAME);
+  19631 |     // --- Order details (sold-by, occasion, tax type, item, dates) ---
+  19632 |     eq("Sold by (SoldBy)", record.SoldBy, expected.soldBy);
+  19633 |     eq("Employee name (EMPNAME)", record.EMPNAME, expected.soldBy);
+  19634 |     eq("Occasion (OCCASION)", record.OCCASION, expected.occasion);
+  19635 |     eq("Tax type (TaxType)", record.TaxType, expected.taxType);
+  19636 |     eq("Item description (DESCRIPTION1)", record.DESCRIPTION1, expected.itemDescription);
+  19637 |     dateEq("Order date (Orderdatestring)", record.Orderdatestring, expected.orderDate);
+  19638 |     dateEq("Delivery date (DELIVERYDATE)", record.DELIVERYDATE, expected.orderDate);
+  19639 |     // --- Money (order confirmation + Value grid cell) ---
+  19640 |     moneyEq("Product total (PRODUCTTOTAL)", record.PRODUCTTOTAL, expected.productTotal);
+  19641 |     moneyEq("Discount (DiscAmt)", record.DiscAmt, expected.discount);
+  19642 |     moneyEq("Sales tax (SALESTAX)", record.SALESTAX, expected.salesTax);
+  19643 |     moneyEq("Grand total / Order value (TOTALAMOUNT)", record.TOTALAMOUNT, expected.grandTotal);
+  19644 |     moneyEq("Paid amount (paid_amt)", record.paid_amt, expected.paid);
+  19645 |     moneyEq("Balance amount (balance_amt)", record.balance_amt, expected.balance);
+  19646 | 
+  19647 |     if (failures.length) {
+  19648 |       throw new Error(
+  19649 |         this.buildFailureReport({
+  19650 |           moduleName: "Recent Orders",
+  19651 |           fieldName: "Cash & Carry order details",
+  19652 |           expected: `The placed Cash & Carry order (invoice ${expected.invoice}) details should match the expected values.`,
+  19653 |           actual: `${failures.length} detail(s) did not match.`,
+  19654 |           description: "The Cash & Carry order was found, but some of its details did not match what was expected.",
+  19655 |           impact: "The walk-in sale may have been saved with incorrect details.",
+  19656 |           technical: `The placed Cash & Carry order (invoice ${expected.invoice}) did not fully match the expected details in the Recent Orders feed — ${failures.length} field(s) failed: ${failures.join(
+  19657 |             "; "
+  19658 |           )}`,
+  19659 |         }),
+  19660 |       );
+  19661 |     }
+  19662 |     console.log(
+  19663 |       `✅ Cash & Carry order FULLY verified in the Recent Orders feed — invoice ${expected.invoice}: ` +
+  19664 |         `all ${checks} fields matched (exact invoice + status/order type/delivery type/MOP + ` +
+  19665 |         `customer company/name/address/city-zip/phones/email, blank recipient, sold-by, occasion, ` +
+  19666 |         `tax type, item, order & delivery date, product total/discount/tax/grand total/paid/balance).`,
+  19667 |     );
+  19668 |     return record;
+  19669 |   }
+  19670 | 
+  19671 |   /**
+  19672 |    * Lean API-level tax check: locates a placed order by invoice in the Recent
+```

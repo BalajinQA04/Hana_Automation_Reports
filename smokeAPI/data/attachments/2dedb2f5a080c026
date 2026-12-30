@@ -1,0 +1,333 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: cash_And_Carry_Page_Testcases\Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_apiTest_API.spec.ts >> Cash & Carry - View Payouts Shop Name filter (API) >> Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_apiTest | HANA-TC-1758 (API) | View Payouts Shop Name filter — /Order/GetPayoutsData
+- Location: tests\cash_And_Carry_Page_Testcases\Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_apiTest_API.spec.ts:61:3
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Cash & Carry
+**Field / Feature Name:** View Payouts column-filter request (API)
+**Expected Behavior:** POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.
+**Actual Behavior:** The "Is equal to Automation Shop" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.
+**Test Failure Description:** The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter.
+**Impact:** Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.
+**Status:** Failed
+
+(Technical detail — /Order/GetPayoutsData responded with HTTP 403 to the "Is equal to Automation Shop" column-filter request (expected 200).)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 403
+```
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Cash & Carry
+**Field / Feature Name:** View Payouts column-filter request (API)
+**Expected Behavior:** POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.
+**Actual Behavior:** The "Is not equal to Automation Shop" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.
+**Test Failure Description:** The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter.
+**Impact:** Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.
+**Status:** Failed
+
+(Technical detail — /Order/GetPayoutsData responded with HTTP 403 to the "Is not equal to Automation Shop" column-filter request (expected 200).)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 403
+```
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Cash & Carry
+**Field / Feature Name:** View Payouts column-filter request (API)
+**Expected Behavior:** POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.
+**Actual Behavior:** The "Starts with Automation Shop" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.
+**Test Failure Description:** The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter.
+**Impact:** Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.
+**Status:** Failed
+
+(Technical detail — /Order/GetPayoutsData responded with HTTP 403 to the "Starts with Automation Shop" column-filter request (expected 200).)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 403
+```
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Cash & Carry
+**Field / Feature Name:** View Payouts column-filter request (API)
+**Expected Behavior:** POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.
+**Actual Behavior:** The "Ends with Automation Shop" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.
+**Test Failure Description:** The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter.
+**Impact:** Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.
+**Status:** Failed
+
+(Technical detail — /Order/GetPayoutsData responded with HTTP 403 to the "Ends with Automation Shop" column-filter request (expected 200).)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 403
+```
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Cash & Carry
+**Field / Feature Name:** View Payouts column-filter request (API)
+**Expected Behavior:** POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.
+**Actual Behavior:** The "Contains Automation Shop" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.
+**Test Failure Description:** The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter.
+**Impact:** Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.
+**Status:** Failed
+
+(Technical detail — /Order/GetPayoutsData responded with HTTP 403 to the "Contains Automation Shop" column-filter request (expected 200).)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 403
+```
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Cash & Carry
+**Field / Feature Name:** View Payouts column-filter request (API)
+**Expected Behavior:** POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.
+**Actual Behavior:** The "Does not contain Automation Shop" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.
+**Test Failure Description:** The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter.
+**Impact:** Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.
+**Status:** Failed
+
+(Technical detail — /Order/GetPayoutsData responded with HTTP 403 to the "Does not contain Automation Shop" column-filter request (expected 200).)
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: 200
+Received: 403
+```
+
+# Test source
+
+```ts
+  12014 |     });
+  12015 |     expect.soft(status, report).toBe(200);
+  12016 |   }
+  12017 | 
+  12018 |   // ── API counterpart of the View Payouts column-filter check (HANA-TC-1758) ──
+  12019 |   // Gives the API suite bug-report PARITY with the UI spec: the View Payouts
+  12020 |   // filter defect is a server/edge concern (the Azure Front Door WAF blocks the
+  12021 |   // Kendo Filters payload), so it is naturally reproducible at the HTTP layer.
+  12022 | 
+  12023 |   /**
+  12024 |    * Posts `POST /Order/GetPayoutsData` with the given Kendo `Filters` JSON and
+  12025 |    * returns the raw HTTP status + a WAF-block flag + the row count. An EMPTY
+  12026 |    * `Filters=[]` returns 200 with the payout list; ANY non-empty
+  12027 |    * `Filters=[{...}]` JSON is flagged by the Azure Front Door WAF as an attack
+  12028 |    * signature and returns HTTP 403 "The request is blocked" before it reaches
+  12029 |    * the server (confirmed 2026-12-25). Used by the View-Payouts filter API spec.
+  12030 |    */
+  12031 |   async apiGetPayoutsData(
+  12032 |     apiRequest: APIRequestContext,
+  12033 |     appUrl: string,
+  12034 |     params: {
+  12035 |       shopId: string;
+  12036 |       filtersJson: string;
+  12037 |       clerkId?: string;
+  12038 |       employeeName?: string;
+  12039 |       fromDate?: string;
+  12040 |       toDate?: string;
+  12041 |       pageSize?: number;
+  12042 |     },
+  12043 |   ): Promise<{
+  12044 |     status: number;
+  12045 |     blockedByWaf: boolean;
+  12046 |     total: number | null;
+  12047 |     body: string;
+  12048 |   }> {
+  12049 |     const origin = new URL(appUrl).origin;
+  12050 |     const resp = await apiRequest.post(`${origin}/Order/GetPayoutsData`, {
+  12051 |       headers: {
+  12052 |         "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+  12053 |         "X-Requested-With": "XMLHttpRequest",
+  12054 |       },
+  12055 |       form: {
+  12056 |         Filters: params.filtersJson,
+  12057 |         PageSize: String(params.pageSize ?? 25),
+  12058 |         ShopID: params.shopId,
+  12059 |         Page: "1",
+  12060 |         SortOn: "",
+  12061 |         SortType: "",
+  12062 |         clerkId: params.clerkId ?? "",
+  12063 |         employeeName: params.employeeName ?? "",
+  12064 |         fromDate: params.fromDate ?? "",
+  12065 |         toDate: params.toDate ?? "",
+  12066 |       },
+  12067 |       failOnStatusCode: false,
+  12068 |     });
+  12069 |     const body = await resp.text();
+  12070 |     let total: number | null = null;
+  12071 |     try {
+  12072 |       const j = JSON.parse(body);
+  12073 |       total = Array.isArray(j.lstPayouts)
+  12074 |         ? j.lstPayouts.length
+  12075 |         : (j.Total ?? null);
+  12076 |     } catch {
+  12077 |       /* non-JSON body — e.g. the WAF HTML "request is blocked" page */
+  12078 |     }
+  12079 |     return {
+  12080 |       status: resp.status(),
+  12081 |       blockedByWaf: /request is blocked/i.test(body),
+  12082 |       total,
+  12083 |       body,
+  12084 |     };
+  12085 |   }
+  12086 | 
+  12087 |   /**
+  12088 |    * API-level mirror of {@link verifyPayoutFilterRequestReachedServer}: soft-asserts
+  12089 |    * the GetPayoutsData filter request returned HTTP 200 and, when it is 403, emits
+  12090 |    * a report naming the Azure Front Door WAF as the exact cause — so the API bug
+  12091 |    * report equals the UI one (BUG_004).
+  12092 |    */
+  12093 |   async verifyPayoutsFilterReachedServerViaApi(
+  12094 |     result: { status: number; blockedByWaf: boolean },
+  12095 |     operatorLabel: string,
+  12096 |     value: string,
+  12097 |   ): Promise<void> {
+  12098 |     const blocked = result.status === 403 || result.blockedByWaf;
+  12099 |     const report = this.buildFailureReport({
+  12100 |       moduleName: "Cash & Carry",
+  12101 |       fieldName: "View Payouts column-filter request (API)",
+  12102 |       expected:
+  12103 |         "POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.",
+  12104 |       actual: blocked
+  12105 |         ? `The "${operatorLabel} ${value}" filter request was blocked with HTTP 403 ("The request is blocked" — Azure Front Door WAF) before it reached the application.`
+  12106 |         : `The "${operatorLabel} ${value}" filter request returned HTTP ${result.status}.`,
+  12107 |       description: blocked
+  12108 |         ? "The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter."
+  12109 |         : "The View Payouts column-filter request did not return the expected HTTP 200 filtered response.",
+  12110 |       impact:
+  12111 |         "Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.",
+  12112 |       technical: `/Order/GetPayoutsData responded with HTTP ${result.status} to the "${operatorLabel} ${value}" column-filter request (expected 200).`,
+  12113 |     });
+> 12114 |     expect.soft(result.status, report).toBe(200);
+        |                                        ^ Error: ### Automation Test Failure Report
+  12115 |   }
+  12116 | 
+  12117 |   /**
+  12118 |    * Verifies the View Payouts screen ACCEPTED the column filter — i.e. the
+  12119 |    * client applied it to the grid. On this Kendo build (2017.1.223) the header
+  12120 |    * filter icon is NOT stamped with `k-state-active` (or `k-active`) after a
+  12121 |    * filter is applied, so a CSS-class check can never match; the authoritative
+  12122 |    * "filter accepted by the UI" signal is the grid dataSource's own filter
+  12123 |    * descriptor. This proves the client side works and is INDEPENDENT of the
+  12124 |    * server-side defect that ignores the filter (documented by
+  12125 |    * {@link verifyPayoutColumnFilterResult}).
+  12126 |    * @param field Kendo `data-field` value.
+  12127 |    */
+  12128 |   async verifyPayoutColumnFilterActive(field: string): Promise<void> {
+  12129 |     await expect
+  12130 |       .poll(
+  12131 |         () =>
+  12132 |           this.page.evaluate((f) => {
+  12133 |             const jq = (window as any).jQuery;
+  12134 |             const grid = jq && jq("#payoutsGrid").data("kendoGrid");
+  12135 |             const applied = grid && grid.dataSource && grid.dataSource.filter();
+  12136 |             const flatten = (node: any): any[] =>
+  12137 |               !node ? [] : node.filters ? node.filters.flatMap(flatten) : [node];
+  12138 |             return flatten(applied).some((d: any) => d && d.field === f);
+  12139 |           }, field),
+  12140 |         {
+  12141 |           timeout: 15000,
+  12142 |           message:
+  12143 |             `Florist - The "${field}" filter was not applied on the View Payouts screen after clicking Filter. ` +
+  12144 |             `The screen did not register the filter you selected.`,
+  12145 |         },
+  12146 |       )
+  12147 |       .toBe(true);
+  12148 |   }
+  12149 | 
+  12150 |   /**
+  12151 |    * Asserts (soft) that EVERY visible payout row's cell in column
+  12152 |    * `columnIndex` satisfies the (operator, value) predicate — i.e. the
+  12153 |    * column filter actually filtered. Violating rows are collected and
+  12154 |    * reported. Soft so the spec runs every operator and is marked FAILED
+  12155 |    * at the end, documenting the confirmed backend defect where
+  12156 |    * /Order/GetPayoutsData ignores the Filters parameter.
+  12157 |    * @param columnIndex 1-based <td> position.
+  12158 |    * @param operatorLabel e.g. "Is not equal to".
+  12159 |    * @param value filter value.
+  12160 |    * @param columnLabel human-readable column name for messages.
+  12161 |    */
+  12162 |   async verifyPayoutColumnFilterResult(
+  12163 |     columnIndex: number,
+  12164 |     operatorLabel: string,
+  12165 |     value: string,
+  12166 |     columnLabel: string,
+  12167 |     requireNonEmpty = false,
+  12168 |     innerSelector = "",
+  12169 |   ): Promise<void> {
+  12170 |     await this.waitForPayoutsGridToSettle();
+  12171 |     const noRecords = await this.payoutsGridNoRecords.isVisible();
+  12172 |     // `innerSelector` scopes to a sub-element of the cell (e.g. the Status
+  12173 |     // badge span) so the status text is read without the trailing "Cancel"
+  12174 |     // action link in the same <td>.
+  12175 |     const cellSelector = `#payoutsGrid .k-grid-content table > tbody > tr td:nth-child(${columnIndex})${innerSelector ? " " + innerSelector : ""}`;
+  12176 |     const cellTexts = noRecords
+  12177 |       ? []
+  12178 |       : (await this.page.locator(cellSelector).allInnerTexts()).map((t) =>
+  12179 |           t.trim(),
+  12180 |         );
+  12181 |     const needle = value.trim().toLowerCase();
+  12182 |     const satisfies = (cell: string): boolean => {
+  12183 |       const c = cell.toLowerCase();
+  12184 |       switch (operatorLabel) {
+  12185 |         // "Is" / "Is not" are the Status enum-filter operators (HANA-TC-1778).
+  12186 |         case "Is equal to":
+  12187 |         case "Is":
+  12188 |           return c === needle;
+  12189 |         case "Is not equal to":
+  12190 |         case "Is not":
+  12191 |           return c !== needle;
+  12192 |         case "Starts with":
+  12193 |           return c.startsWith(needle);
+  12194 |         case "Ends with":
+  12195 |           return c.endsWith(needle);
+  12196 |         case "Contains":
+  12197 |           return c.includes(needle);
+  12198 |         case "Does not contain":
+  12199 |           return !c.includes(needle);
+  12200 |         default:
+  12201 |           throw new Error(
+  12202 |             this.buildFailureReport({
+  12203 |               moduleName: "Cash & Carry",
+  12204 |               fieldName: "View Payouts grid filter",
+  12205 |               expected: `The filter operator "${operatorLabel}" should be one of the supported grid filter operators.`,
+  12206 |               actual: `The filter operator "${operatorLabel}" is not recognised.`,
+  12207 |               description:
+  12208 |                 "The payout grid filter check could not run because the requested filter operator is not one the test knows how to apply.",
+  12209 |               impact:
+  12210 |                 "This filter check cannot run until a supported operator is used.",
+  12211 |               technical: `Unknown filter operator "${operatorLabel}"`,
+  12212 |             }),
+  12213 |           );
+  12214 |       }
+```

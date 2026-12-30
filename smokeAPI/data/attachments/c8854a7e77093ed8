@@ -1,0 +1,223 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Florist_Morning_View_AllShops_vs_PerShop_Counts_apiTest_API.spec.ts >> Hana Dashboard - Florist morning view: ALL charts, all-shops vs per-shop (API) >> Hana_T_Dashboard - EVERY dashboard chart count is displayed properly and reconciles for all-shops vs each particular shop (API)
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Florist_Morning_View_AllShops_vs_PerShop_Counts_apiTest_API.spec.ts:127:3
+
+# Error details
+
+```
+SyntaxError: Unexpected token 'E', "Error: No Data found" is not valid JSON
+```
+
+# Test source
+
+```ts
+  1589 |     const label = "Proposals menu count badge on Hana Dashboard";
+  1590 |     await this.waitForBlockUIOverlayToClear(label);
+  1591 |     await this.waitUntilStableAndVisible(this.proposalmenucountbadge, label);
+  1592 | 
+  1593 |     const parse = (text: string): number => {
+  1594 |       const match = text.match(/\((\d[\d,]*)\)/) ?? text.match(/(\d[\d,]*)/);
+  1595 |       if (!match) {
+  1596 |         throw new Error(
+  1597 |           `❌ Could not parse the Proposals menu count from "${text}" on Hana Dashboard.`
+  1598 |         );
+  1599 |       }
+  1600 |       return parseInt(match[1].replace(/,/g, ""), 10);
+  1601 |     };
+  1602 | 
+  1603 |     let last = parse(await this.extractLabelText(this.proposalmenucountbadge, label));
+  1604 |     let stable = last;
+  1605 |     for (let i = 0; i < 5; i++) {
+  1606 |       await this.page.waitForTimeout(700);
+  1607 |       const current = parse(
+  1608 |         await this.extractLabelText(this.proposalmenucountbadge, label)
+  1609 |       );
+  1610 |       if (current === last) {
+  1611 |         stable = current;
+  1612 |         break;
+  1613 |       }
+  1614 |       last = current;
+  1615 |       stable = current;
+  1616 |     }
+  1617 |     await this.highlightAndCaptureCount(
+  1618 |       this.proposalmenucountbadge,
+  1619 |       `Proposals menu count = ${stable}`
+  1620 |     );
+  1621 |     return stable;
+  1622 |   }
+  1623 | 
+  1624 |   // ════════════════ Dashboard data-API verification (no UI) ═════════════════
+  1625 |   // After an API login (see loginPage.loginViaApi) the SAME authenticated
+  1626 |   // APIRequestContext can re-issue the dashboard's data endpoints and assert
+  1627 |   // each one is "triggered right" — HTTP 200, authenticated (not bounced to the
+  1628 |   // login page), and the documented response shape/invariants. Contracts +
+  1629 |   // encodings captured live 2026-12-21; full catalog in docs/dashboard-api-reference.md.
+  1630 |   //
+  1631 |   // Zero-hardcode: the shop scope (ShopID CSV + Base64) and the shop-local date
+  1632 |   // are DISCOVERED from getAllShopDetails via discoverDashboardApiScope(), so the
+  1633 |   // same methods work on live/qa/dev without per-env shop ids or a literal tz.
+  1634 |   //
+  1635 |   // Reusable pieces:
+  1636 |   //   • discoverDashboardApiScope()        — shop CSV/Base64 + shop date
+  1637 |   //   • verifyPendingDeliveriesCountApi()  — GetOrdersCountByStatus (Pending
+  1638 |   //     Deliveries/Confirmations/Pickup/Proposals tiles)
+  1639 |   //   • verifyOrdersAndSalesSummaryApi()   — GetOrdersAndSalesDashboard (+ TOTAL
+  1640 |   //     invariant)
+  1641 |   //   • verifySalesPersonApi()             — GetOrderEmployeeSales (top employee)
+  1642 |   //   • verifySalesByMopApi() / verifyPaymentByMopApi() — MOP charts ("E"-aware)
+  1643 | 
+  1644 |   /** JSON POST headers (several endpoints want an XHR marker). */
+  1645 |   private static readonly API_JSON_HEADERS = {
+  1646 |     "Content-Type": "application/json",
+  1647 |     "X-Requested-With": "XMLHttpRequest",
+  1648 |   };
+  1649 |   /** form-urlencoded POST headers (employee-sales family). */
+  1650 |   private static readonly API_FORM_HEADERS = {
+  1651 |     "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+  1652 |     "X-Requested-With": "XMLHttpRequest",
+  1653 |   };
+  1654 | 
+  1655 |   /**
+  1656 |    * Reads a dashboard API response as text and guards that the call was
+  1657 |    * authenticated + served JSON — NOT a 302-to-login page (an unauthenticated
+  1658 |    * session returns the login HTML). Throws a plain-English error otherwise.
+  1659 |    */
+  1660 |   private async readAuthedApiBody(
+  1661 |     resp: import("@playwright/test").APIResponse,
+  1662 |     endpointLabel: string,
+  1663 |   ): Promise<string> {
+  1664 |     const body = await resp.text();
+  1665 |     if (resp.status() !== 200) {
+  1666 |       throw new Error(
+  1667 |         `The dashboard "${endpointLabel}" endpoint did not respond correctly — ` +
+  1668 |           `expected HTTP 200 but got ${resp.status()}. ` +
+  1669 |           `(Technical detail — ${resp.url()})`,
+  1670 |       );
+  1671 |     }
+  1672 |     if (/name="Username"/i.test(body) || /\/Account\/Login/i.test(resp.url())) {
+  1673 |       throw new Error(
+  1674 |         `The dashboard "${endpointLabel}" endpoint was not authenticated — the ` +
+  1675 |           `request was redirected to the login page, so the API session is not ` +
+  1676 |           `logged in. (Technical detail — ${resp.url()})`,
+  1677 |       );
+  1678 |     }
+  1679 |     return body;
+  1680 |   }
+  1681 | 
+  1682 |   /**
+  1683 |    * Some dashboard responses are double-encoded (top-level JSON whose property is
+  1684 |    * itself a JSON string; a few return a bare JSON string). Returns the parsed
+  1685 |    * value. When `prop` is given, parses `parsed[prop]` (the inner JSON string).
+  1686 |    */
+  1687 |   private parseMaybeDoubleEncoded(body: string, prop?: string): any {
+  1688 |     let parsed = JSON.parse(body);
+> 1689 |     if (typeof parsed === "string") parsed = JSON.parse(parsed);
+       |                                                   ^ SyntaxError: Unexpected token 'E', "Error: No Data found" is not valid JSON
+  1690 |     if (prop && parsed && typeof parsed[prop] === "string") {
+  1691 |       return JSON.parse(parsed[prop]);
+  1692 |     }
+  1693 |     return prop ? parsed?.[prop] : parsed;
+  1694 |   }
+  1695 | 
+  1696 |   /**
+  1697 |    * Discovers the dashboard API scope from `getAllShopDetails` on the
+  1698 |    * authenticated `apiRequest` — the accessible shop codes (CSV + Base64) and the
+  1699 |    * shop's own current date (MM/DD/YYYY). Reads ONLY safe identity fields; never
+  1700 |    * logs the secret-bearing body.
+  1701 |    *
+  1702 |    * @param apiRequest The authenticated `request` fixture (post API login).
+  1703 |    * @param appUrl     App URL (e.g. `config.appUrl`); only its origin is used.
+  1704 |    */
+  1705 |   async discoverDashboardApiScope(
+  1706 |     apiRequest: APIRequestContext,
+  1707 |     appUrl: string,
+  1708 |   ): Promise<DashboardApiScope> {
+  1709 |     const origin = new URL(appUrl).origin;
+  1710 |     const resp = await apiRequest.post(`${origin}/Common/getAllShopDetails`, {
+  1711 |       headers: HanaDashboardPage.API_JSON_HEADERS,
+  1712 |     });
+  1713 |     const body = await this.readAuthedApiBody(resp, "getAllShopDetails");
+  1714 |     const shops = JSON.parse(body);
+  1715 |     if (!Array.isArray(shops) || shops.length === 0) {
+  1716 |       throw new Error(
+  1717 |         `Could not discover the shop scope — getAllShopDetails returned no ` +
+  1718 |           `accessible shops. (Technical detail — ${resp.url()})`,
+  1719 |       );
+  1720 |     }
+  1721 |     const shopCsv = shops.map((s: any) => s.SHOP_CODE).join(",");
+  1722 |     const shopBase64 = Buffer.from(shopCsv).toString("base64");
+  1723 |     // Shop's own current date → MM/DD/YYYY (shop timezone, no literal tz).
+  1724 |     const raw = String(shops[0].ShopSpecificCurrentDatetime ?? "");
+  1725 |     const d = new Date(raw);
+  1726 |     const dashboardDate = Number.isNaN(d.getTime())
+  1727 |       ? raw.split(" ")[0]
+  1728 |       : `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+  1729 |     console.log(
+  1730 |       `✅ Dashboard API scope discovered: shops=${shopCsv} date=${dashboardDate} ` +
+  1731 |         `(shop "${shops[0].SHOP_NAME}").`,
+  1732 |     );
+  1733 |     return { shopCsv, shopBase64, dashboardDate };
+  1734 |   }
+  1735 | 
+  1736 |   /**
+  1737 |    * Lists the shops the authenticated user can access (code + display name) and
+  1738 |    * the shop-local current date — the API-level equivalent of reading the
+  1739 |    * dashboard shop dropdown. Reuses the same `getAllShopDetails` endpoint as
+  1740 |    * `discoverDashboardApiScope`; reads ONLY safe identity fields. Lets a spec
+  1741 |    * run the per-shop dashboard-count checks over HTTP (no UI re-navigation per
+  1742 |    * shop), keeping shop NAMES for reporting.
+  1743 |    */
+  1744 |   async getAccessibleShopsViaApi(
+  1745 |     apiRequest: APIRequestContext,
+  1746 |     appUrl: string,
+  1747 |   ): Promise<{ dashboardDate: string; shops: { code: string; name: string }[] }> {
+  1748 |     const origin = new URL(appUrl).origin;
+  1749 |     const resp = await apiRequest.post(`${origin}/Common/getAllShopDetails`, {
+  1750 |       headers: HanaDashboardPage.API_JSON_HEADERS,
+  1751 |     });
+  1752 |     const body = await this.readAuthedApiBody(resp, "getAllShopDetails");
+  1753 |     const rows = JSON.parse(body);
+  1754 |     if (!Array.isArray(rows) || rows.length === 0) {
+  1755 |       throw new Error(
+  1756 |         `Could not list the accessible shops — getAllShopDetails returned no ` +
+  1757 |           `shops. (Technical detail — ${resp.url()})`,
+  1758 |       );
+  1759 |     }
+  1760 |     const raw = String(rows[0].ShopSpecificCurrentDatetime ?? "");
+  1761 |     const d = new Date(raw);
+  1762 |     const dashboardDate = Number.isNaN(d.getTime())
+  1763 |       ? raw.split(" ")[0]
+  1764 |       : `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+  1765 |     const shops = rows.map((s: any) => ({
+  1766 |       code: String(s.SHOP_CODE),
+  1767 |       name: String(s.SHOP_NAME ?? s.SHOP_CODE),
+  1768 |     }));
+  1769 |     return { dashboardDate, shops };
+  1770 |   }
+  1771 | 
+  1772 |   /**
+  1773 |    * Verifies the `GetOrdersCountByStatus` endpoint (the top count tiles) is
+  1774 |    * triggered right: HTTP 200, authenticated, and returns numeric counts for
+  1775 |    * Pending Deliveries (`Awaiting`), Pending Confirmations (`Unconfirm`), Pickup,
+  1776 |    * Proposals (`NEWLEADPROPOSAL`) and Drafts. Returns the parsed counts object.
+  1777 |    * `ShopID` is Base64 for this endpoint.
+  1778 |    */
+  1779 |   async verifyPendingDeliveriesCountApi(
+  1780 |     apiRequest: APIRequestContext,
+  1781 |     appUrl: string,
+  1782 |     scope: DashboardApiScope,
+  1783 |   ): Promise<Record<string, string>> {
+  1784 |     const origin = new URL(appUrl).origin;
+  1785 |     const resp = await apiRequest.post(
+  1786 |       `${origin}/Dashboard/GetOrdersCountByStatus`,
+  1787 |       {
+  1788 |         headers: HanaDashboardPage.API_JSON_HEADERS,
+  1789 |         data: { Dlvdate: scope.dashboardDate, ShopID: scope.shopBase64 },
+```

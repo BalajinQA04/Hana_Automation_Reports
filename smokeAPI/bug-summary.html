@@ -6,38 +6,74 @@
 <meta name="generator" content="Hana POS Bug Summary Report" />
 <title>Hana Floral POS — Bug Summary</title>
 <style>
-  :root{--ink:#1f2430;--mut:#6b7280;--line:#e6e8ec;--bg:#f6f7f9;--card:#fff;
-        --brand1:#4f46e5;--brand2:#7c3aed;--good:#0a7d33;--bad:#b3261e;}
+  :root{--ink:#1f2430;--mut:#6b7280;--line:#e6e8ec;--bg:#f4f5f8;--card:#fff;
+        --brand1:#4f46e5;--brand2:#7c3aed;--good:#0a7d33;--bad:#b3261e;
+        --new:#d97706;--new-bg:#fff7ec;--known:#1b4ea0;--known-bg:#eef3fc;
+        --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);}
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink);
-    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .wrap{max-width:1120px;margin:0 auto;padding:24px 20px 72px}
-  header.top{background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;
-    border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(79,70,229,.25)}
-  header.top h1{margin:0 0 6px;font-size:24px;letter-spacing:.2px}
-  header.top .sub{opacity:.92;font-size:14px}
-  .kpis{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 10px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px;flex:1}
-  .kpi .n{font-size:28px;font-weight:700}
-  .kpi .l{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
-  .kpi.defect .n{color:var(--bad)}
-  .toolbar{display:flex;gap:10px;margin:14px 0 6px}
+  html,body{margin:0;background:
+      radial-gradient(1200px 400px at 100% -5%,rgba(124,58,237,.07),transparent 60%),
+      radial-gradient(1000px 360px at -10% 0,rgba(79,70,229,.07),transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:28px 20px 72px}
+  header.top{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--brand1),var(--brand2));
+    color:#fff;border-radius:18px;padding:28px 30px;box-shadow:0 14px 36px rgba(79,70,229,.28)}
+  header.top::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+  header.top h1{margin:0 0 7px;font-size:25px;font-weight:700;letter-spacing:.2px}
+  header.top .sub{opacity:.94;font-size:13.5px;line-height:1.7}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 14px}
+  .kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:15px 18px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease}
+  .kpi:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(16,24,40,.1)}
+  .kpi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;
+    background:var(--brand1)}
+  .kpi.new::before{background:var(--new)} .kpi.known::before{background:var(--known)}
+  .kpi.defect::before{background:var(--bad)}
+  .kpi .n{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+  .kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:2px}
+  .kpi.defect .n{color:var(--bad)} .kpi.new .n{color:var(--new)} .kpi.known .n{color:var(--known)}
+  .tabs{display:flex;gap:6px;margin:22px 0 4px;border-bottom:2px solid var(--line);padding-bottom:0}
+  .tab{position:relative;display:inline-flex;align-items:center;gap:9px;border:0;background:none;cursor:pointer;
+    padding:11px 18px 13px;font-size:14.5px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;
+    margin-bottom:-2px;border-radius:9px 9px 0 0;transition:color .15s ease,background .15s ease}
+  .tab:hover{color:var(--ink);background:rgba(79,70,229,.05)}
+  .tab.active{color:var(--ink)}
+  .tab[data-tab="new"].active{border-bottom-color:var(--new)}
+  .tab[data-tab="known"].active{border-bottom-color:var(--known)}
+  .tab-dot{width:9px;height:9px;border-radius:50%}
+  .dot-new{background:var(--new);box-shadow:0 0 0 3px var(--new-bg)}
+  .dot-known{background:var(--known);box-shadow:0 0 0 3px var(--known-bg)}
+  .tab-badge{font-size:12px;font-weight:700;border-radius:20px;padding:1px 9px;color:#fff}
+  .badge-new{background:var(--new)} .badge-known{background:var(--known)}
+  .tab.active .tab-badge{filter:none} .tab:not(.active) .tab-badge{opacity:.55}
+  .tabpanel[hidden]{display:none}
+  .tabpanel{animation:fade .22s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .toolbar{display:flex;gap:10px;margin:16px 0 6px}
   .toolbar button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;
-    font-size:13px;cursor:pointer;color:var(--ink)}
-  .toolbar button:hover{border-color:var(--brand1);color:var(--brand1)}
-  .mod{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+    font-size:13px;font-weight:600;cursor:pointer;color:var(--mut);transition:all .15s ease}
+  .toolbar button:hover{border-color:var(--brand1);color:var(--brand1);background:#faf9ff}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden;
+    box-shadow:var(--shadow)}
   .mod-h{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;
     padding:16px 18px;font-size:16px;font-weight:600;color:var(--ink);text-align:left}
   .mod-h:hover{background:#faf9ff}
   .mod-h .chev{display:inline-block;transition:transform .18s ease;color:var(--brand1);font-size:13px}
   .mod-h[aria-expanded="true"] .chev{transform:rotate(90deg)}
   .mod-name{flex:1}
-  .mod-count{font-size:12.5px;font-weight:600;color:#fff;background:var(--bad);border-radius:20px;padding:3px 11px}
-  .mod-body{padding:4px 18px 18px;border-top:1px solid var(--line)}
-  .bug{border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:10px;
-    padding:16px 18px;margin:14px 0;background:#fff}
+  .mod-count{font-size:12.5px;font-weight:700;color:#fff;background:var(--bad);border-radius:20px;padding:3px 11px}
+  .mod-body{padding:4px 18px 18px;border-top:1px solid var(--line);background:#fcfcfe}
+  .bug{border:1px solid var(--line);border-left:4px solid var(--brand2);border-radius:12px;
+    padding:16px 18px;margin:14px 0;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .bug-defect{border-left-color:var(--bad)}
+  .bug-known{border-left-color:var(--known)}
+  .bug-new{border-left-color:var(--new);background:var(--new-bg)}
   .bug-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-  .bugid{font-weight:700;font-size:15px;color:var(--brand1);letter-spacing:.3px}
+  .bugid{font-weight:800;font-size:15px;color:var(--brand1);letter-spacing:.3px}
   .affn{font-size:12px;color:var(--mut);margin-left:auto}
   .tag{font-size:11.5px;font-weight:600;border-radius:20px;padding:3px 10px}
   .tag-defect{background:#fde8e6;color:#b3261e}
@@ -45,15 +81,25 @@
   .tag-data{background:#fff4e0;color:#8a5a00}
   .tag-auto{background:#eee9ff;color:#5b3fc4}
   .tag-triage{background:#eef1f4;color:#5a6472}
+  .tag-new{background:var(--new);color:#fff}
   .row{display:grid;grid-template-columns:180px 1fr;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
   .row:first-of-type{border-top:0}
   .row .k{font-weight:600;color:var(--mut);font-size:13px}
   .row .v{font-size:14.5px}
   .row .v.good{color:var(--good)}
   .row .v.bad{color:var(--bad)}
+  .row .v.desc{line-height:1.6;color:#2a2f3a}
+  .modpill{display:inline-block;background:var(--known-bg);color:var(--known);border:1px solid #cfe0f7;
+    border-radius:7px;padding:2px 10px;font-weight:700;font-size:13px}
   .chip{display:inline-block;background:#f1f0fb;color:#4b4b63;border-radius:7px;padding:2px 9px;
     font-size:12px;margin:0 6px 6px 0;font-weight:600}
   .urlnote{font-size:12px;color:var(--mut);margin-top:6px}
+  .repro{margin:2px 0;padding-left:20px;counter-reset:repro}
+  .repro li{margin:4px 0;font-size:14px;line-height:1.5;color:#2a2f3a}
+  .repro li.repro-fail{color:var(--bad);font-weight:600}
+  .repro .repro-flag{display:inline-block;font-size:10.5px;font-weight:700;background:#fde8e6;color:#b3261e;
+    border-radius:10px;padding:1px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.3px}
+  .repro .repro-exp{font-weight:500;color:var(--good);font-size:12.5px;margin-top:3px}
   .shot img{max-width:420px;width:100%;border:1px solid var(--line);border-radius:8px;cursor:zoom-in;display:block}
   .shot .cap{font-size:11.5px;color:var(--mut);margin-top:5px;max-width:420px}
   .muted{color:var(--mut);font-size:13px;font-style:italic}
@@ -77,17 +123,105 @@
 <div class="wrap">
   <header class="top">
     <h1>🐞 Hana Floral POS — Bug Summary Report</h1>
-    <div class="sub">Environment: live &nbsp;·&nbsp; 89 &nbsp;·&nbsp; Executed By: Balaji N &nbsp;·&nbsp; Executed: Dec 24, 2026, 05:13 PM &nbsp;·&nbsp; Generated: Dec 24, 2026, 05:20 PM</div>
+    <div class="sub">Environment: live &nbsp;·&nbsp; 97 &nbsp;·&nbsp; Executed By: Balaji N &nbsp;·&nbsp; Executed: Dec 30, 2026, 10:26 AM &nbsp;·&nbsp; Generated: Dec 30, 2026, 10:36 AM</div>
   </header>
 
   <div class="kpis">
-    <div class="kpi"><div class="n">0</div><div class="l">Unique Bugs</div></div>
-    <div class="kpi"><div class="n">0</div><div class="l">Failed Scenarios</div></div>
-    <div class="kpi"><div class="n">0</div><div class="l">Modules Affected</div></div>
+    <div class="kpi"><div class="n">2</div><div class="l">Unique Bugs</div></div>
+    <div class="kpi new"><div class="n">2</div><div class="l">Newly Observed</div></div>
+    <div class="kpi known"><div class="n">0</div><div class="l">Known (Classified)</div></div>
     <div class="kpi defect"><div class="n">0</div><div class="l">Confirmed Defects</div></div>
+    <div class="kpi"><div class="n">2</div><div class="l">Modules Affected</div></div>
   </div>
 
-  <div class="empty">🎉 No failed or broken scenarios were found in this run — no bugs to report.</div>
+  <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" data-tab="new" onclick="showTab('new')">
+            <span class="tab-dot dot-new"></span> Newly Observed
+            <span class="tab-badge badge-new">2</span>
+          </button>
+          <button class="tab" role="tab" data-tab="known" onclick="showTab('known')">
+            <span class="tab-dot dot-known"></span> Known Bugs
+            <span class="tab-badge badge-known">0</span>
+          </button>
+        </div>
+        <div class="tabpanel" id="panel-new" data-panel="new"><div class="toolbar">
+         <button onclick="setAll(true,'new')">Expand all</button>
+         <button onclick="setAll(false,'new')">Collapse all</button>
+       </div>
+       
+  <section class="mod" data-mod="0">
+    <button class="mod-h" aria-expanded="false" onclick="toggleMod(0)">
+      <span class="chev">▶</span>
+      <span class="mod-name">Cash &amp; Carry - View Payouts Shop Name filter (API) Module</span>
+      <span class="mod-count">1 bug</span>
+    </button>
+    <div class="mod-body" id="mb-0" hidden>
+  <div class="bug bug-new">
+    <div class="bug-top">
+      <span class="bugid">BUG_ID_001</span>
+      <span class="tag tag-triage">Needs Triage</span>
+      <span class="tag tag-new" title="First seen this run — not yet triaged by QA">✦ Newly observed</span>
+      <span class="affn">1 affected test case</span>
+    </div>
+    <div class="row"><span class="k">Bug Test Scenario</span><span class="v">Verify the florist can filter the shop name on the View Payout page.</span></div>
+    <div class="row"><span class="k">Bug Summary</span><span class="v desc">The Web Application Firewall flags the Kendo Filters=[{...}] JSON payload as an attack signature and returns 403 before the request reaches the server, so the server never applies the filter. POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set. Instead, the &quot;Is equal to Automation Shop&quot; filter request was blocked with HTTP 403 (&quot;The request is blocked&quot; — Azure Front Door WAF) before it reached the application. Users cannot narrow the View Payouts list by any column — every column filter is silently defeated.</span></div>
+    <div class="row"><span class="k">Module</span><span class="v"><span class="modpill">Cash &amp; Carry</span></span></div>
+    <div class="row"><span class="k">Feature / Field</span><span class="v">View Payouts column-filter request</span></div>
+    <div class="row"><span class="k">Steps to Reproduce</span><span class="v"><ol class="repro"><li class="repro-li">Log in to over the API and verify the dashboard is reached</li><li class="repro-li">Discover the shop scope and shop-local date</li><li class="repro-li">CONTROL — empty Filters=[] returns HTTP 200 with the payout list</li><li class="repro-li">Test Step: Apply ShopName &quot;Is equal to&quot; value=&quot;Automation Shop&quot; via /Order/GetPayoutsData</li><li class="repro-li">Test Step: Apply ShopName &quot;Is not equal to&quot; value=&quot;Automation Shop&quot; via /Order/GetPayoutsData</li><li class="repro-li">Test Step: Apply ShopName &quot;Starts with&quot; value=&quot;Automation Shop&quot; via /Order/GetPayoutsData</li><li class="repro-li">Test Step: Apply ShopName &quot;Ends with&quot; value=&quot;Automation Shop&quot; via /Order/GetPayoutsData</li><li class="repro-li">Test Step: Apply ShopName &quot;Contains&quot; value=&quot;Automation Shop&quot; via /Order/GetPayoutsData</li><li class="repro-li repro-fail">Test Step: Apply ShopName &quot;Does not contain&quot; value=&quot;Automation Shop&quot; via /Order/GetPayoutsData <span class="repro-flag">✖ fails here</span><div class="repro-exp">Expected at this step: HTTP 200 (filtered)</div></li></ol></span></div>
+    <div class="row"><span class="k">Expected Behaviour</span><span class="v good">POST /Order/GetPayoutsData with a column filter should return HTTP 200 with the filtered result set.</span></div>
+    <div class="row"><span class="k">Actual Behaviour</span><span class="v bad">The &quot;Is equal to Automation Shop&quot; filter request was blocked with HTTP 403 (&quot;The request is blocked&quot; — Azure Front Door WAF) before it reached the application.</span></div>
+    <div class="row"><span class="k">Affected test case(s)</span><span class="v"><span class="chip" title="Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_apiTest | HANA-TC-1758 (API) | View Payouts Shop Name filter — /Order/GetPayoutsData">Hana_T1758_CashAndCarry_ViewPayout_ShopNameFilter_apiTest</span></span></div>
+    <div class="row"><span class="k">Screenshot</span><span class="v"><div class="shot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAALuCAIAAACy76saAAAOwUlEQVR4nOzWAQkAIBAAMRH7V35r/MGWYm9mDgAAsNs9AADAeuIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAABHwAA///iAAzuAAAABklEQVQDAAeUCNyWE1cMAAAAAElFTkSuQmCC" alt="failure screenshot" loading="lazy" onclick="zoom(this.src)"/><div class="cap">screenshot</div></div></span></div>
+    <div class="row"><span class="k">Console &amp; API error log</span><span class="v">
+      <details><summary>Show console / API log</summary><div class="logblk logblk-out"><div class="logblk-h">Console — stdout</div><pre>↻ API login not established yet (attempt 1/8, last POST HTTP 200) — shared-account login throttle; retrying in 2291 ms.
+✅ API login established after 2 attempt(s) — shared-account throttle cleared.
+✅ API login reached the Hana Dashboard (https://hanafloralpos3.com/Dashboard/Hana).
+✅ Dashboard API scope discovered: shops=2061,2069,2068,2066 date=12/30/2026 (shop &quot;Automation Shop&quot;).
+✅ Equality verified: GetPayoutsData (no filter) HTTP status = 200</pre></div></details>
+    </span></div>
+  </div></div>
+  </section>
+  <section class="mod" data-mod="1">
+    <button class="mod-h" aria-expanded="false" onclick="toggleMod(1)">
+      <span class="chev">▶</span>
+      <span class="mod-name">Hana Dashboard - Florist morning counts (API) Module</span>
+      <span class="mod-count">1 bug</span>
+    </button>
+    <div class="mod-body" id="mb-1" hidden>
+  <div class="bug bug-new">
+    <div class="bug-top">
+      <span class="bugid">BUG_ID_002</span>
+      <span class="tag tag-triage">Needs Triage</span>
+      <span class="tag tag-new" title="First seen this run — not yet triaged by QA">✦ Newly observed</span>
+      <span class="affn">1 affected test case</span>
+    </div>
+    <div class="row"><span class="k">Bug Test Scenario</span><span class="v">Florist can verify the EVERY dashboard chart count is displayed properly and reconciles for all-shops vs each particular shop (API) on the Hana Dashboard - Florist morning counts (API) screen.</span></div>
+    <div class="row"><span class="k">Bug Summary</span><span class="v desc">SyntaxError: Unexpected token 'E', &quot;Error: No Data found&quot; is not valid JSON.</span></div>
+    <div class="row"><span class="k">Module</span><span class="v"><span class="modpill">Hana Dashboard - Florist morning counts (API)</span></span></div>
+    
+    <div class="row"><span class="k">Steps to Reproduce</span><span class="v"><ol class="repro"><li class="repro-li">Log in to to Hana POS over the API and verify the dashboard is reached</li><li class="repro-li">Discover the florist's accessible shops and the shop-local (today) date</li><li class="repro-li">Verify every morning order-status tile is DISPLAYED PROPERLY (present + numeric) for ALL-SHOPS and each particular shop</li><li class="repro-li repro-fail">Read a QUIESCENT snapshot of EVERY widget for all-shops + each shop (consistency gate input) <span class="repro-flag">✖ fails here</span></li></ol></span></div>
+    <div class="row"><span class="k">Expected Behaviour</span><span class="v good">The action should complete successfully for this scenario.</span></div>
+    <div class="row"><span class="k">Actual Behaviour</span><span class="v bad">SyntaxError: Unexpected token 'E', &quot;Error: No Data found&quot; is not valid JSON.</span></div>
+    <div class="row"><span class="k">Affected test case(s)</span><span class="v"><span class="chip" title="Hana_T_Dashboard - EVERY dashboard chart count is displayed properly and reconciles for all-shops vs each particular shop (API)">Hana_T_Dashboard</span></span></div>
+    <div class="row"><span class="k">Screenshot</span><span class="v"><div class="shot"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA+gAAALuCAIAAACy76saAAAOwUlEQVR4nOzWAQkAIBAAMRH7V35r/MGWYm9mDgAAsNs9AADAeuIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAAB4g4AAAHiDgAAAeIOAAABHwAA///iAAzuAAAABklEQVQDAAeUCNyWE1cMAAAAAElFTkSuQmCC" alt="failure screenshot" loading="lazy" onclick="zoom(this.src)"/><div class="cap">screenshot</div></div></span></div>
+    <div class="row"><span class="k">Console &amp; API error log</span><span class="v">
+      <details><summary>Show console / API log</summary><div class="logblk logblk-out"><div class="logblk-h">Console — stdout</div><pre>↻ API login not established yet (attempt 1/8, last POST HTTP 200) — shared-account login throttle; retrying in 2481 ms.
+↻ API login not established yet (attempt 2/8, last POST HTTP 200) — shared-account login throttle; retrying in 3069 ms.
+✅ API login established after 3 attempt(s) — shared-account throttle cleared.
+✅ API login reached the Hana Dashboard (https://hanafloralpos3.com/Dashboard/Hana).
+✅ All 8 order-status tiles displayed properly for ALL-SHOPS and 4 shop(s).
+✅ GetOrdersAndSalesDashboard OK — 7 order type(s), TOTAL count=108, TOTAL amount=30179.74 (sum invariant holds).
+✅ GetDashBoardSalesByMopChart OK — &quot;E&quot; empty sentinel (no MOP data for the date; valid).
+✅ GetDashBoardPaymentByMOPChart OK — &quot;E&quot; empty sentinel (no MOP data for the date; valid).
+✅ GetOrderEmployeeSales OK — top sales person=&quot;Stuart Markwood&quot;, 1 employee row(s), avg=12449.635.
+✅ GetOrdersAndSalesDashboard OK — 7 order type(s), TOTAL count=95, TOTAL amount=27860.38 (sum invariant holds).
+✅ GetDashBoardSalesByMopChart OK — &quot;E&quot; empty sentinel (no MOP data for the date; valid).
+✅ GetDashBoardPaymentByMOPChart OK — &quot;E&quot; empty sentinel (no MOP data for the date; valid).
+✅ GetOrderEmployeeSales OK — top sales person=&quot;Stuart Markwood&quot;, 1 employee row(s), avg=24580.05.</pre></div></details>
+    </span></div>
+  </div></div>
+  </section></div>
+        <div class="tabpanel" id="panel-known" data-panel="known" hidden><div class="empty">No previously-classified (known) failures appeared in this run.</div></div>
 
   <footer>Technical Allure report: <a href="https://balajinqa04.github.io/Hana_Automation_Reports/smokeAPI/" target="_blank" rel="noopener">https://balajinqa04.github.io/Hana_Automation_Reports/smokeAPI/</a></footer>
 </div>
@@ -103,14 +237,25 @@
     btn.setAttribute('aria-expanded', open?'false':'true');
     body.hidden=open;
   }
-  function setAll(open){
-    document.querySelectorAll('.mod').forEach(function(sec){
+  function setAll(open, tab){
+    var scope = tab ? document.getElementById('panel-'+tab) : document;
+    if(!scope) return;
+    scope.querySelectorAll('.mod').forEach(function(sec){
       var i=sec.getAttribute('data-mod');
       sec.querySelector('.mod-h').setAttribute('aria-expanded', open?'true':'false');
       document.getElementById('mb-'+i).hidden=!open;
     });
   }
+  function showTab(tab){
+    document.querySelectorAll('.tab').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-tab')===tab);
+    });
+    document.querySelectorAll('.tabpanel').forEach(function(p){
+      p.hidden = p.getAttribute('data-panel')!==tab;
+    });
+  }
   function zoom(src){ var lb=document.getElementById('lb'); document.getElementById('lbimg').src=src; lb.style.display='flex'; }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') document.getElementById('lb').style.display='none'; });
 </script>
 </body>
 </html>
