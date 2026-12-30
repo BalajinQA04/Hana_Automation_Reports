@@ -1,0 +1,462 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminCategoryTestcases\Hana_T_WebAdmin_Category_CrossScreen_Propagation_E2E.spec.ts >> Web Admin - Categories - Cross-screen propagation of a new category >> Hana_T_WebAdmin_Category_CrossScreen_Propagation_E2E | A new web category appears in the Product, Merchandise and Add-Ons category dropdowns, is mapped to a product, and is live on the website
+- Location: tests\webadmin\webadminCategoryTestcases\Hana_T_WebAdmin_Category_CrossScreen_Propagation_E2E.spec.ts:158:3
+
+# Error details
+
+```
+Error: Newly created category 'Spring Tulip Selection Dec 30 0652' should appear in the Categories grid (got 'Anniversary').
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: "Spring Tulip Selection Dec 30 0652"
+Received: "Anniversary"
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f70e1]:
+  - generic [ref=f70e2]:
+    - generic [ref=f70e3]:
+      - generic [ref=f70e4] [cursor=pointer]:
+        - generic [ref=f70e5]: 
+        - generic [ref=f70e6]: hana
+      - list [ref=f70e8]:
+        - listitem [ref=f70e9] [cursor=pointer]:
+          - link "Orders" [ref=f70e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f70e13] [cursor=pointer]:
+          - link "Customers" [ref=f70e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f70e17] [cursor=pointer]:
+          - link "Marketing" [ref=f70e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f70e21] [cursor=pointer]:
+          - link "Configuration" [ref=f70e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f70e25] [cursor=pointer]:
+          - link "Proposals (8)" [ref=f70e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f70e28]: Proposals
+            - generic [ref=f70e29]: (8)
+        - listitem [ref=f70e30] [cursor=pointer]:
+          - link "Procurement" [ref=f70e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f70e34] [cursor=pointer]:
+          - generic [ref=f70e35]: Reports
+        - listitem [ref=f70e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f70e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f70e43]:
+        - listitem [ref=f70e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f70e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f70e46]: 
+            - generic [ref=f70e47]: Punch Clock
+    - generic [ref=f70e48]:
+      - navigation [ref=f70e50]:
+        - generic [ref=f70e51]:
+          - generic [ref=f70e52]:
+            - text:   
+            - link " 20" [ref=f70e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f70e54]: 
+              - generic [ref=f70e55]: "20"
+            - link " 68" [ref=f70e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f70e58]: 
+              - generic [ref=f70e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f70e61]:
+          - list [ref=f70e62]:
+            - listitem [ref=f70e63]:
+              - button "New Order" [expanded] [ref=f70e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f70e67]: 
+                - text: New Order
+            - listitem [ref=f70e69]:
+              - button "Dispatch" [expanded] [ref=f70e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f70e73]: 
+                - text: Dispatch
+            - listitem [ref=f70e75]:
+              - button [expanded] [ref=f70e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f70e77]: 
+          - list [ref=f70e78]:
+            - listitem
+            - listitem [ref=f70e79]:
+              - generic [ref=f70e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f70e81]
+            - listitem [ref=f70e82]:
+              - link "" [ref=f70e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f70e85]:
+              - generic [ref=f70e87]:
+                - button "Notifications" [ref=f70e89] [cursor=pointer]:
+                  - generic [ref=f70e94]: "30"
+                - text:                                 
+            - listitem [ref=f70e95]:
+              - button [ref=f70e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f70e97]: 
+              - text:    
+            - listitem [ref=f70e98]:
+              - button [expanded] [ref=f70e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f70e100]: 
+            - listitem [ref=f70e101]:
+              - button [expanded] [ref=f70e102] [cursor=pointer]
+            - listitem [ref=f70e104]:
+              - button "" [ref=f70e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f70e107]:
+        - generic [ref=f70e110]:
+          - heading "Web Categories" [level=2] [ref=f70e113]
+          - list [ref=f70e114]:
+            - listitem [ref=f70e115]:
+              - link "Home" [ref=f70e116] [cursor=pointer]:
+                - /url: /Admin/OrderDashBoard
+            - listitem [ref=f70e117]:
+              - link "Categories" [ref=f70e118] [cursor=pointer]:
+                - /url: /Admin/categorymanagement
+            - listitem [ref=f70e119]:
+              - link "Products" [ref=f70e120] [cursor=pointer]:
+                - /url: /Admin/ItemManagement
+            - listitem [ref=f70e121]:
+              - link "Merchandise" [ref=f70e122] [cursor=pointer]:
+                - /url: /Admin/AssignProduct
+            - listitem [ref=f70e123]:
+              - link "Add-Ons" [ref=f70e124] [cursor=pointer]:
+                - /url: /Admin/AddOnsManagement
+            - listitem [ref=f70e125]:
+              - link "Settings" [ref=f70e126] [cursor=pointer]:
+                - /url: /Admin/Settings
+        - generic [ref=f70e128]:
+          - button "Select Shop" [ref=f70e129] [cursor=pointer]
+          - button "Automation Shop" [ref=f70e130] [cursor=pointer]:
+            - combobox [ref=f70e131]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+        - generic [ref=f70e134]:
+          - generic [ref=f70e135]:
+            - button "Add New" [ref=f70e137] [cursor=pointer]
+            - generic [ref=f70e141]:
+              - generic: 
+              - textbox "Search Web Category" [active] [ref=f70e142]: Spring Tulip Selection Dec 30 0652
+            - generic [ref=f70e143]:
+              - button [ref=f70e146] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f70e147]: 
+              - generic [ref=f70e148]:
+                - button [ref=f70e149] [cursor=pointer]
+                - text: Filters |
+              - generic [ref=f70e151]:
+                - generic [aria-hidden] [ref=f70e153] [cursor=pointer]
+                - text: "Sort by :"
+                - combobox [ref=f70e155]:
+                  - option "Select Sort Order" [selected]
+                  - option "Category Name"
+          - text:     
+          - generic [ref=f70e156]:
+            - grid [ref=f70e159]:
+              - rowgroup [ref=f70e165]:
+                - row [ref=f70e166]:
+                  - columnheader "Action" [ref=f70e167]
+                  - columnheader "Name" [ref=f70e168]
+                  - columnheader "Active" [ref=f70e169]
+                  - columnheader "Sort" [ref=f70e170]
+            - grid [ref=f70e172]:
+              - rowgroup [ref=f70e178]:
+                - row [ref=f70e179]:
+                  - gridcell [ref=f70e180]:
+                    - button " Edit" [ref=f70e181] [cursor=pointer]:
+                      - generic [ref=f70e182]: 
+                      - text: Edit
+                    - button " Delete" [ref=f70e183] [cursor=pointer]:
+                      - generic [ref=f70e184]: 
+                      - text: Delete
+                  - gridcell "Spring Tulip Selection Dec 30 0652 Empty Category " [ref=f70e185]:
+                    - generic [ref=f70e186]:
+                      - text: Spring Tulip Selection Dec 30 0652
+                      - generic [ref=f70e187]:
+                        - text: Empty Category
+                        - generic "This category WILL NOT display on the website as it is empty with no products and also without any sub-categories." [ref=f70e188]: 
+                  - gridcell "Active" [ref=f70e190]:
+                    - generic [ref=f70e191]:
+                      - text: 
+                      - generic [ref=f70e192] [cursor=pointer]: Active
+                  - gridcell " Up  Down  Move To Top " [ref=f70e193]:
+                    - button " Up" [ref=f70e194] [cursor=pointer]:
+                      - generic [ref=f70e195]: 
+                      - text: Up
+                    - button " Down" [ref=f70e196] [cursor=pointer]:
+                      - generic [ref=f70e197]: 
+                      - text: Down
+                    - button " Move To Top" [ref=f70e198] [cursor=pointer]:
+                      - generic [ref=f70e199]: 
+                      - text: Move To Top
+                    - generic [ref=f70e200] [cursor=pointer]: 
+            - generic [ref=f70e201]:
+              - link "Go to the first page" [ref=f70e202]:
+                - /url: https://hanafloralpos3-pre-production.azurewebsites.net/Admin/categorymanagement#
+                - generic [ref=f70e203]: 
+              - link "Go to the previous page" [ref=f70e204]:
+                - /url: https://hanafloralpos3-pre-production.azurewebsites.net/Admin/categorymanagement#
+                - generic [ref=f70e205]: 
+              - list [ref=f70e206]:
+                - listitem [ref=f70e207]:
+                  - generic [ref=f70e208] [cursor=pointer]: "1"
+              - link "Go to the next page" [ref=f70e209]:
+                - /url: https://hanafloralpos3-pre-production.azurewebsites.net/Admin/categorymanagement#
+                - generic [ref=f70e210]: 
+              - link "Go to the last page" [ref=f70e211]:
+                - /url: https://hanafloralpos3-pre-production.azurewebsites.net/Admin/categorymanagement#
+                - generic [ref=f70e212]: 
+              - listbox [ref=f70e214] [cursor=pointer]:
+                - generic [ref=f70e215]:
+                  - generic [ref=f70e216]: "100"
+                  - generic "select" [ref=f70e217]: 
+              - generic [ref=f70e219]: 1 - 1 of 1 items
+        - text:    OFF OFF OFF OFF OFF     ON OFF OFF OFF OFF    
+  - generic [ref=f70e222]:
+    - generic [ref=f70e223]:
+      - strong [ref=f70e224]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f70e225]:
+      - list
+    - text: 
+  - text:       ;
+  - status [ref=f70e226]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [ref=f70e227]:
+    - /baseURI: https://hanafloralpos3-pre-production.azurewebsites.net/Admin/categorymanagement
+    - generic [ref=f81e1] [cursor=pointer]:
+      - img "Help" [ref=f81e2]
+      - generic [ref=f81e4]: Help
+  - iframe [aria-hidden] [ref=f70e228]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3-pre-production.azurewebsites.net&stripe_xdm_c=default37220&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f70e230]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f86e1] [cursor=pointer]
+  - generic [ref=f70e232]:
+    - heading "Confirmation" [level=2] [ref=f70e234]
+    - paragraph [ref=f70e235]: Are you sure, you want to delete this record?
+    - group
+    - generic:
+      - generic [ref=f70e237]: "!"
+      - paragraph [ref=f70e238]: Not valid!
+    - generic [ref=f70e239]:
+      - button "No" [ref=f70e240] [cursor=pointer]
+      - button "Yes" [ref=f70e241] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  118 |     // baseline even if an assertion threw mid-flow. Best-effort throughout.
+  119 |     try {
+  120 |       const origin = new URL(config.dashboardUrl).origin;
+  121 |       if (createdProduct) {
+  122 |         await posPage
+  123 |           .goto(`${origin}/admin/ItemManagement`, {
+  124 |             waitUntil: "domcontentloaded",
+  125 |             timeout: 60000,
+  126 |           })
+  127 |           .catch(() => undefined);
+  128 |         await webAdminProducts.waitForPageToBeStableReadyState().catch(() => undefined);
+  129 |         await deleteWebProduct(webAdminProducts, createdProduct).catch((e) =>
+  130 |           console.log(`ℹ️ Cleanup: could not delete product '${createdProduct?.productName}': ${e}`),
+  131 |         );
+  132 |       }
+  133 |       if (createdCategoryName) {
+  134 |         await posPage
+  135 |           .goto(`${origin}/admin/OrderDashBoard`, {
+  136 |             waitUntil: "domcontentloaded",
+  137 |             timeout: 60000,
+  138 |           })
+  139 |           .catch(() => undefined);
+  140 |         await webAdminHome.clickCategoriesTab().catch(() => undefined);
+  141 |         await webAdminCategories.waitForPageToBeStableReadyState().catch(() => undefined);
+  142 |         await webAdminCategories.searchWebCategory(createdCategoryName).catch(() => undefined);
+  143 |         await webAdminCategories.waitForPageToBeStableReadyState().catch(() => undefined);
+  144 |         await webAdminCategories.clickDeleteIconOnGrid().catch((e) =>
+  145 |           console.log(`ℹ️ Cleanup: could not delete category '${createdCategoryName}': ${e}`),
+  146 |         );
+  147 |       }
+  148 |     } catch (e) {
+  149 |       console.log(`ℹ️ Cleanup warning: ${e}`);
+  150 |     } finally {
+  151 |       if (posContext) {
+  152 |         await posContext.close();
+  153 |         posContext = undefined as any;
+  154 |       }
+  155 |     }
+  156 |   });
+  157 | 
+  158 |   test(
+  159 |     "Hana_T_WebAdmin_Category_CrossScreen_Propagation_E2E | A new web category appears in the Product, Merchandise and Add-Ons category dropdowns, is mapped to a product, and is live on the website",
+  160 |     { tag: SHARED_TAGS },
+  161 |     async () => {
+  162 |       test.setTimeout(600000);
+  163 |       test.info().annotations.push(
+  164 |         { type: "suite", description: "Web Admin - Categories cross-screen propagation" },
+  165 |         {
+  166 |           type: "coverage",
+  167 |           description:
+  168 |             "Create category → Product Basic-Details dropdown → Merchandise dropdown → Add-Ons Include-Category dropdown → product mapping → storefront category page",
+  169 |         },
+  170 |         {
+  171 |           type: "data-safety",
+  172 |           description:
+  173 |             "Self-created category + self-created web product only; both deleted at cleanup (afterEach).",
+  174 |         },
+  175 |       );
+  176 | 
+  177 |       const shopName = config.shopname;
+  178 |       const storefrontBase = config.automationshop_website_url;
+  179 |       const origin = new URL(config.dashboardUrl).origin;
+  180 |       const productsUrl = `${origin}/admin/ItemManagement`;
+  181 |       const assignProductUrl = `${origin}/Admin/AssignProduct`;
+  182 |       const webAdminHomeUrl = `${origin}/admin/OrderDashBoard`;
+  183 |       let categoryId = "";
+  184 | 
+  185 |       await test.step("Step 1: Launch Hana POS, log in, select the Automation Shop and open Web Admin → Expected: the Web Admin home page is displayed", async () => {
+  186 |         await launchApplicationResiliently(posPage, config.appUrl);
+  187 |         await loginPage.loginToHanaDashboard(
+  188 |           config.username,
+  189 |           config.password,
+  190 |           config.environment,
+  191 |           config.dashboardUrl,
+  192 |         );
+  193 |         await hanaDashboardPage.verifyHomeIconIsDisplayed();
+  194 |         await hanaDashboardPage.selectShopOnHanaDashboard(shopName);
+  195 |         await hanaDashboardPage.verifySelectedShop(shopName);
+  196 |         await hanaDashboardPage.hoverOnConfigurationMenuAndClicksWebAdmin();
+  197 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  198 |       });
+  199 | 
+  200 |       await test.step("Step 2: Create a brand-new web category with a unique florist name → Expected: the category is saved and appears in the Categories grid", async () => {
+  201 |         createdCategoryName = webadminCategoriesPage.generateFloristCategoryName();
+  202 |         await webAdminHome.clickCategoriesTab();
+  203 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  204 |         await webAdminCategories.verifyWebAdminCategoriesPageTitle("Web Categories");
+  205 |         await webAdminCategories.clickAddNewCategoryButton();
+  206 |         await webAdminCategories.enterCategoryName(createdCategoryName);
+  207 |         await webAdminCategories.clickCreateWebCategoryButton();
+  208 |         await webAdminCategories.verifyToastMessage(
+  209 |           "Category Details Saved.",
+  210 |           `Create category '${createdCategoryName}'`,
+  211 |         );
+  212 |         await webAdminCategories.searchWebCategory(createdCategoryName);
+  213 |         await webAdminCategories.waitForPageToBeStableReadyState();
+  214 |         const gridName = await webAdminCategories.getCategoryNameOnTableGrid();
+  215 |         expect(
+  216 |           gridName,
+  217 |           `Newly created category '${createdCategoryName}' should appear in the Categories grid (got '${gridName}').`,
+> 218 |         ).toBe(createdCategoryName);
+      |           ^ Error: Newly created category 'Spring Tulip Selection Dec 30 0652' should appear in the Categories grid (got 'Anniversary').
+  219 |         console.log(`ℹ️ Created category: ${createdCategoryName}`);
+  220 |       });
+  221 | 
+  222 |       await test.step(`Step 3: Create a web product and assign the new category '${createdCategoryName}' on the Product Basic-Details tab → Expected: the new category is present/selectable in the Web-Category dropdown and the assignment persists`, async () => {
+  223 |         await posPage.goto(productsUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  224 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  225 |         await webAdminProducts.verifyProductGridHasMultipleRows();
+  226 |         // createWebProduct selects + verifies the new category in the
+  227 |         // Basic-Details Web-Category multiselect — i.e. it PROVES the category
+  228 |         // is present and selectable in that dropdown (a missing/disabled
+  229 |         // category would fail the select here).
+  230 |         createdProduct = await createWebProduct(webAdminProducts, {
+  231 |           baseName: testData.product.baseName,
+  232 |           variantName: testData.product.variantName,
+  233 |           variantCost: testData.product.variantCost,
+  234 |           variantPrice: testData.product.variantPrice,
+  235 |           image: testData.product.image,
+  236 |           webCategory: createdCategoryName,
+  237 |           store: true,
+  238 |           label: "Category propagation E2E product",
+  239 |         });
+  240 |         console.log(`ℹ️ Created product: ${createdProduct.productName} (code ${createdProduct.productCode})`);
+  241 |         // Re-open the saved product and re-read the selected Web-Category chips
+  242 |         // to PROVE the new category is present in the Basic-Details dropdown and
+  243 |         // the assignment persisted (not just accepted in-session).
+  244 |         await posPage.goto(productsUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  245 |         await webAdminProducts.waitForPageToBeStableReadyState();
+  246 |         await webAdminProducts.searchWebProduct(createdProduct.productCode);
+  247 |         await webAdminProducts.openProductForEditFromGrid(createdProduct.productName);
+  248 |         await webAdminProducts.clickOnBasicDetailsTabOnProductEditPage();
+  249 |         const selectedCats =
+  250 |           await webAdminProducts.getSelectedWebCategoriesOnBasicDetailsTab();
+  251 |         expect(
+  252 |           selectedCats.some((c) => c.includes(createdCategoryName)),
+  253 |           `New category '${createdCategoryName}' should be present/selected in the Product Basic-Details Web-Category dropdown (got ${JSON.stringify(selectedCats)}).`,
+  254 |         ).toBe(true);
+  255 |       });
+  256 | 
+  257 |       await test.step(`Step 4: Open Web Admin → Merchandise and select shop '${shopName}' + the new category '${createdCategoryName}' → Expected: the new category is present/selectable in the Merchandise category dropdown and resolves to a storefront id`, async () => {
+  258 |         await posPage.goto(assignProductUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  259 |         await webAdminMerchandise.verifyMerchandiseTopBarSelectorsVisible();
+  260 |         await webAdminMerchandise.selectShopOnMerchandisePage(shopName);
+  261 |         // selectCategory picks the new category from the Merchandise #categoryList
+  262 |         // dropdown — proving it is present/selectable there.
+  263 |         await webAdminMerchandise.selectCategory(createdCategoryName);
+  264 |         await webAdminMerchandise.verifyGridsAreLoaded();
+  265 |         categoryId = await webAdminMerchandise.getSelectedMerchandiseCategoryId();
+  266 |         expect(
+  267 |           categoryId,
+  268 |           "Selected category should resolve to a numeric id for the storefront URL.",
+  269 |         ).toMatch(/^\d+$/);
+  270 |         console.log(`ℹ️ Category '${createdCategoryName}' resolved to id ${categoryId}`);
+  271 |       });
+  272 | 
+  273 |       await test.step(`Step 5: Confirm the created product is MAPPED to the category, then Organize to publish → Expected: the product is in the category's Selected Products panel`, async () => {
+  274 |         const selected = await webAdminMerchandise.getSelectedProductsInOrder();
+  275 |         const alreadyUnder = selected.some((n) => n.includes(createdProduct!.productName));
+  276 |         if (!alreadyUnder) {
+  277 |           await webAdminMerchandise.searchAllProducts(createdProduct!.productName);
+  278 |           await webAdminMerchandise.clickAddRowButtonForProduct(createdProduct!.productName);
+  279 |         }
+  280 |         await webAdminMerchandise.verifyProductInSelectedList(createdProduct!.productName);
+  281 |         // Organize persists the category↔product mapping to the storefront.
+  282 |         await webAdminMerchandise.clickOrganizeProductsButton();
+  283 |         await webAdminMerchandise.verifyOrganizeProductsSubPageLoaded();
+  284 |       });
+  285 | 
+  286 |       await test.step(`Step 6: Open Web Admin → Add-Ons → Add New Add-On and open the Include-Category dropdown → Expected: the new category '${createdCategoryName}' is present/selectable`, async () => {
+  287 |         await posPage.goto(webAdminHomeUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  288 |         await webAdminHome.verifyWebAdminHomePageIsDisplayed();
+  289 |         await webAdminHome.clickAddonsTab();
+  290 |         await webAdminAddons.verifyAddonsListingPageReady();
+  291 |         await webAdminAddons.clickAddNewAddonButton();
+  292 |         await webAdminAddons.verifyAddNewAddonPageDisplayed();
+  293 |         // Selecting + verifying proves the new category is present in the Add-Ons
+  294 |         // Include-Category dropdown. The add-on form is abandoned (never saved),
+  295 |         // so no add-on is created.
+  296 |         await webAdminAddons.selectFormIncludeCategory(createdCategoryName);
+  297 |         await webAdminAddons.verifyFormIncludeCategorySelected(createdCategoryName);
+  298 |       });
+  299 | 
+  300 |       await test.step(`Step 7: Open the storefront category page (/categories/.../${categoryId || "<id>"}) → Expected: the category is live on the website and lists the mapped product '${createdProduct?.productName ?? ""}'`, async () => {
+  301 |         await categoryStorefront.verifyProductInCategory(
+  302 |           storefrontBase,
+  303 |           categoryId,
+  304 |           createdProduct!.productName,
+  305 |           true,
+  306 |           slugify(createdCategoryName),
+  307 |         );
+  308 |       });
+  309 |     },
+  310 |   );
+  311 | });
+  312 | 
+```

@@ -1,0 +1,255 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2373_Footer_Areas_EditRow_Persist_Functionality_Test.spec.ts >> Hana_T2373 | HANA-TC-2373 | Editing an Area persists the change across reload
+- Location: tests\webadmin\webadminSettingsTestcases\FooterTestcases\Hana_T2373_Footer_Areas_EditRow_Persist_Functionality_Test.spec.ts:54:1
+
+# Error details
+
+```
+Test timeout of 600000ms exceeded.
+```
+
+```
+Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://hanafloralpos3-pre-production.azurewebsites.net/Admin/FooterConfiguration
+Call log:
+  - navigating to "https://hanafloralpos3-pre-production.azurewebsites.net/Admin/FooterConfiguration", waiting until "domcontentloaded"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f38e3]:
+  - generic [ref=f38e6]:
+    - heading "This site can’t be reached" [level=1] [ref=f38e7]
+    - paragraph [ref=f38e8]:
+      - strong [ref=f38e9]: hanafloralpos3-pre-production.azurewebsites.net
+      - text: ’s server IP address could not be found.
+    - generic [ref=f38e10]:
+      - paragraph [ref=f38e11]: "Try:"
+      - list [ref=f38e12]:
+        - listitem [ref=f38e13]: Checking the connection
+        - listitem [ref=f38e14]:
+          - link "Checking the proxy, firewall, and DNS configuration" [ref=f38e15] [cursor=pointer]:
+            - /url: "#buttons"
+        - listitem [ref=f38e16]:
+          - link "Running Windows Network Diagnostics" [ref=f38e17] [cursor=pointer]:
+            - /url: javascript:diagnoseErrors()
+    - generic [ref=f38e18]: ERR_NAME_NOT_RESOLVED
+  - generic [ref=f38e19]:
+    - button "Reload" [ref=f38e21] [cursor=pointer]
+    - button "Details" [ref=f38e22] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  17288 |     ).toEqual(expectedOptions);
+  17289 |     if (absentValue !== undefined) {
+  17290 |       expect(
+  17291 |         options,
+  17292 |         `Page-size dropdown should NOT offer "${absentValue}".`,
+  17293 |       ).not.toContain(absentValue);
+  17294 |     }
+  17295 |     console.log(`✅ Close Store page-size options: ${JSON.stringify(options)}`);
+  17296 |   }
+  17297 | 
+  17298 |   /** Returns the current Close Store pager page-size value. */
+  17299 |   async getCloseStorePageSizeValue(): Promise<string> {
+  17300 |     return this.page.evaluate(
+  17301 |       () =>
+  17302 |         (
+  17303 |           document.querySelector(
+  17304 |             "#CloseStoreGrid .k-pager-wrap .k-pager-sizes select",
+  17305 |           ) as HTMLSelectElement | null
+  17306 |         )?.value || "",
+  17307 |     );
+  17308 |   }
+  17309 | 
+  17310 |   /**
+  17311 |    * Sets the Close Store pager page size to `size` via the native select
+  17312 |    * (Kendo honors the change event) and waits for the grid to re-bind.
+  17313 |    */
+  17314 |   async setCloseStorePageSize(size: string): Promise<void> {
+  17315 |     await this.page.evaluate((value) => {
+  17316 |       const sel = document.querySelector(
+  17317 |         "#CloseStoreGrid .k-pager-wrap .k-pager-sizes select",
+  17318 |       ) as HTMLSelectElement | null;
+  17319 |       if (sel) {
+  17320 |         sel.value = value;
+  17321 |         sel.dispatchEvent(new Event("change", { bubbles: true }));
+  17322 |       }
+  17323 |     }, size);
+  17324 |     await this.page.waitForTimeout(800);
+  17325 |   }
+  17326 | 
+  17327 |   /**
+  17328 |    * Verifies the selected page size is honored: the dropdown shows `size`, the
+  17329 |    * visible page renders at most `size` rows, and the item-count label is
+  17330 |    * consistent ("1 - N of M items" with N <= size).
+  17331 |    */
+  17332 |   async verifyCloseStorePageSizeHonored(size: string): Promise<void> {
+  17333 |     const state = await this.page.evaluate(() => {
+  17334 |       const pager = document.querySelector("#CloseStoreGrid .k-pager-wrap");
+  17335 |       const sel = pager?.querySelector(
+  17336 |         ".k-pager-sizes select",
+  17337 |       ) as HTMLSelectElement | null;
+  17338 |       const info =
+  17339 |         (pager?.querySelector(".k-pager-info")?.textContent || "").trim();
+  17340 |       const rows = document.querySelectorAll("#CloseStoreGrid tbody tr").length;
+  17341 |       return { selValue: sel ? sel.value : null, info, rows };
+  17342 |     });
+  17343 |     const sizeNum = Number(size);
+  17344 |     expect(
+  17345 |       state.selValue,
+  17346 |       `Page-size dropdown should show "${size}". Actual: "${state.selValue}".`,
+  17347 |     ).toBe(size);
+  17348 |     expect(
+  17349 |       state.rows,
+  17350 |       `Visible page should render at most ${size} rows. Actual: ${state.rows}.`,
+  17351 |     ).toBeLessThanOrEqual(sizeNum);
+  17352 |     const m = state.info.match(/^1 - (\d+) of (\d+) items$/);
+  17353 |     expect(
+  17354 |       m,
+  17355 |       `Pager item-count label should read "1 - N of M items". Actual: "${state.info}".`,
+  17356 |     ).not.toBeNull();
+  17357 |     expect(
+  17358 |       Number(m![1]),
+  17359 |       `Pager first-page count (${m![1]}) should be <= page size ${size}.`,
+  17360 |     ).toBeLessThanOrEqual(sizeNum);
+  17361 |     console.log(
+  17362 |       `✅ Close Store page size honored: ${state.selValue} (label "${state.info}", ${state.rows} rows).`,
+  17363 |     );
+  17364 |   }
+  17365 | 
+  17366 |   // ===========================================================================
+  17367 |   // Footer Configuration — Page Context + Footer HTML Text (HANA-TC-2351..2355)
+  17368 |   // ===========================================================================
+  17369 | 
+  17370 |   /**
+  17371 |    * Opens /Admin/FooterConfiguration directly (deep-link) and waits for the
+  17372 |    * Footer HTML Text editor to render. Relies on the shop already being selected
+  17373 |    * on the Hana dashboard (selectShopOnHanaDashboard) so the footer sections
+  17374 |    * load for that shop — a fresh load with no shop context shows only the
+  17375 |    * "Select Shop" prompt.
+  17376 |    * @param posBaseUrl - A POS-origin URL (e.g. config.dashboardUrl) used to build
+  17377 |    *   the footer URL when the current page is off-origin (e.g. storefront).
+  17378 |    * @param shopName - Optional shop to select on the footer page if the sections
+  17379 |    *   do not render immediately (a footer visit with no shop context shows only
+  17380 |    *   the "Select Shop" prompt).
+  17381 |    */
+  17382 |   async openFooterConfigurationPage(
+  17383 |     posBaseUrl?: string,
+  17384 |     shopName?: string,
+  17385 |   ): Promise<void> {
+  17386 |     const origin = new URL(posBaseUrl ?? this.page.url()).origin;
+  17387 |     const url = `${origin}/Admin/FooterConfiguration`;
+> 17388 |     await this.page.goto(url, { waitUntil: "domcontentloaded" });
+        |                     ^ Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://hanafloralpos3-pre-production.azurewebsites.net/Admin/FooterConfiguration
+  17389 |     try {
+  17390 |       await this.footerHtmlEditor.waitFor({ state: "visible", timeout: 12000 });
+  17391 |     } catch {
+  17392 |       if (shopName) {
+  17393 |         // No shop context yet — select the shop on the footer page to render it.
+  17394 |         await this.selectDropdownByText(
+  17395 |           this.footerShopSelector,
+  17396 |           shopName,
+  17397 |           "Footer page shop selector",
+  17398 |         );
+  17399 |       }
+  17400 |       await this.waitForFooterHtmlEditorToLoad();
+  17401 |     }
+  17402 |   }
+  17403 | 
+  17404 |   /**
+  17405 |    * Waits until the Footer HTML Text editor is visible (proxy for the footer
+  17406 |    * sections having rendered for the selected shop).
+  17407 |    */
+  17408 |   async waitForFooterHtmlEditorToLoad(): Promise<void> {
+  17409 |     await this.footerHtmlEditor.waitFor({ state: "visible", timeout: 45000 });
+  17410 |   }
+  17411 | 
+  17412 |   /**
+  17413 |    * Verifies the Footer Configuration page is displayed (editor + breadcrumb).
+  17414 |    */
+  17415 |   async verifyFooterConfigurationPageDisplayed(): Promise<void> {
+  17416 |     await this.verifyVisibility(this.footerHtmlEditor, "Footer HTML Text editor");
+  17417 |     await this.verifyVisibility(this.footerBreadcrumb, "Footer page breadcrumb");
+  17418 |   }
+  17419 | 
+  17420 |   /**
+  17421 |    * Verifies the current URL is the Footer Configuration deep-link (2353). Uses a
+  17422 |    * substring check (the base verifyCurrentURL does an exact full-URL match, which
+  17423 |    * a path-only expectation would never satisfy).
+  17424 |    */
+  17425 |   async verifyFooterConfigurationUrl(): Promise<void> {
+  17426 |     const url = this.page.url();
+  17427 |     if (!/\/Admin\/FooterConfiguration/i.test(url)) {
+  17428 |       throw new Error(
+  17429 |         `❌ Expected the Footer Configuration deep-link URL to contain "/Admin/FooterConfiguration" but was "${url}".`,
+  17430 |       );
+  17431 |     }
+  17432 |     console.log(`✔ Footer Configuration deep-link URL verified: ${url}`);
+  17433 |   }
+  17434 | 
+  17435 |   /**
+  17436 |    * Returns the browser tab title (2351 expects "Hana | Admin").
+  17437 |    */
+  17438 |   async getFooterPageTitle(): Promise<string> {
+  17439 |     return (await this.page.title()).trim();
+  17440 |   }
+  17441 | 
+  17442 |   /**
+  17443 |    * Verifies the footer breadcrumb reads the expected trail. The DOM renders the
+  17444 |    * crumbs as separate nodes, so this asserts each crumb text is present in order.
+  17445 |    * @param crumbs - Ordered crumb labels, e.g. ["Website Admin Home","Settings","Footer","Footer"].
+  17446 |    */
+  17447 |   async verifyFooterBreadcrumb(crumbs: string[]): Promise<void> {
+  17448 |     await this.verifyVisibility(this.footerBreadcrumb, "Footer page breadcrumb");
+  17449 |     const actual = ((await this.footerBreadcrumb.innerText()) || "")
+  17450 |       .replace(/\s+/g, " ")
+  17451 |       .trim();
+  17452 |     const expected = crumbs.join(" ");
+  17453 |     if (actual !== expected) {
+  17454 |       throw new Error(
+  17455 |         `❌ Footer breadcrumb mismatch. Expected "${expected}" but found "${actual}".`,
+  17456 |       );
+  17457 |     }
+  17458 |     console.log(`✔ Footer breadcrumb verified: "${actual}".`);
+  17459 |   }
+  17460 | 
+  17461 |   /**
+  17462 |    * Verifies the six Footer sections are visible in the expected top-to-bottom
+  17463 |    * order. Only VISIBLE headings are considered (the hidden "Footer Script Tags"
+  17464 |    * heading is excluded), so an exact ordered match confirms the 6-section
+  17465 |    * contract from HANA-TC-2351.
+  17466 |    * @param sections - Ordered visible section headings.
+  17467 |    */
+  17468 |   async verifySixFooterSectionsInOrder(sections: string[]): Promise<void> {
+  17469 |     const count = await this.footerSectionHeadings.count();
+  17470 |     const visible: string[] = [];
+  17471 |     for (let i = 0; i < count; i++) {
+  17472 |       const heading = this.footerSectionHeadings.nth(i);
+  17473 |       if (await heading.isVisible()) {
+  17474 |         visible.push(((await heading.innerText()) || "").replace(/\s+/g, " ").trim());
+  17475 |       }
+  17476 |     }
+  17477 |     for (const section of sections) {
+  17478 |       if (!visible.includes(section)) {
+  17479 |         throw new Error(
+  17480 |           `❌ Footer section "${section}" not visible. Visible sections: [${visible.join(" | ")}].`,
+  17481 |         );
+  17482 |       }
+  17483 |     }
+  17484 |     // Verify relative order of the expected sections within the visible list.
+  17485 |     const indices = sections.map((s) => visible.indexOf(s));
+  17486 |     for (let i = 1; i < indices.length; i++) {
+  17487 |       if (indices[i] < indices[i - 1]) {
+  17488 |         throw new Error(
+```

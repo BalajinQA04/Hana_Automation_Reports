@@ -1,0 +1,483 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3147_WebAdmin_Products_EditProduct_VendorNameAssignment_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Vendor Name Assignment - Functionality >> Hana_T3147 | HANA-TC-3147 | Assigning a Vendor Name auto-saves, persists after re-opening the product, and restores to the original value
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3147_WebAdmin_Products_EditProduct_VendorNameAssignment_Functionality_Test.spec.ts:40:3
+
+# Error details
+
+```
+Error: ❌ Dropdown Verification Failed
+Field Name : Vendor Name dropdown on Inventory Settings tab
+Expected   : Automation Vendor
+Actual     : All Vendor
+Reason     : expect(locator).toHaveText(expected) failed
+
+Locator:  locator('#tab-InventorySetting select#ddlVenderName').locator('option:checked')
+Expected: "Automation Vendor"
+Received: "All Vendor"
+Timeout:  15000ms
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f74e1]:
+  - generic [ref=f74e2]:
+    - generic [ref=f74e3]:
+      - generic [ref=f74e4] [cursor=pointer]:
+        - generic [ref=f74e5]: 
+        - generic [ref=f74e6]: hana
+      - list [ref=f74e8]:
+        - listitem [ref=f74e9] [cursor=pointer]:
+          - link "Orders" [ref=f74e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f74e13] [cursor=pointer]:
+          - link "Customers" [ref=f74e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f74e17] [cursor=pointer]:
+          - link "Marketing" [ref=f74e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f74e21] [cursor=pointer]:
+          - link "Configuration" [ref=f74e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f74e25] [cursor=pointer]:
+          - link "Proposals (9)" [ref=f74e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f74e28]: Proposals
+            - generic [ref=f74e29]: (9)
+        - listitem [ref=f74e30] [cursor=pointer]:
+          - link "Procurement" [ref=f74e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f74e34] [cursor=pointer]:
+          - generic [ref=f74e35]: Reports
+        - listitem [ref=f74e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f74e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f74e43]:
+        - listitem [ref=f74e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f74e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f74e46]: 
+            - generic [ref=f74e47]: Punch Clock
+    - generic [ref=f74e48]:
+      - navigation [ref=f74e50]:
+        - generic [ref=f74e51]:
+          - generic [ref=f74e52]:
+            - text:   
+            - link " 6" [ref=f74e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f74e54]: 
+              - generic [ref=f74e55]: "6"
+            - link " 68" [ref=f74e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f74e58]: 
+              - generic [ref=f74e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f74e61]:
+          - list [ref=f74e62]:
+            - listitem [ref=f74e63]:
+              - button "New Order" [expanded] [ref=f74e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e67]: 
+                - text: New Order
+            - listitem [ref=f74e69]:
+              - button "Dispatch" [expanded] [ref=f74e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e73]: 
+                - text: Dispatch
+            - listitem [ref=f74e75]:
+              - button [expanded] [ref=f74e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e77]: 
+          - list [ref=f74e78]:
+            - listitem
+            - listitem [ref=f74e79]:
+              - generic [ref=f74e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f74e81]
+            - listitem [ref=f74e82]:
+              - link "" [ref=f74e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f74e85]:
+              - generic [ref=f74e87]:
+                - button "Notifications" [ref=f74e89] [cursor=pointer]:
+                  - generic [ref=f74e94]: "30"
+                - text:                                 
+            - listitem [ref=f74e95]:
+              - button [ref=f74e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e97]: 
+              - text:    
+            - listitem [ref=f74e98]:
+              - button [expanded] [ref=f74e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f74e100]: 
+            - listitem [ref=f74e101]:
+              - button [expanded] [ref=f74e102] [cursor=pointer]
+            - listitem [ref=f74e104]:
+              - button "" [ref=f74e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f74e107]:
+        - generic [ref=f74e110]:
+          - heading "Products" [level=2] [ref=f74e113]
+          - list [ref=f74e114]:
+            - listitem [ref=f74e115]:
+              - link "Home" [ref=f74e116] [cursor=pointer]:
+                - /url: /Admin/OrderDashBoard
+            - listitem [ref=f74e117]:
+              - link "Categories" [ref=f74e118] [cursor=pointer]:
+                - /url: /Admin/categorymanagement
+            - listitem [ref=f74e119]:
+              - link "Products" [ref=f74e120] [cursor=pointer]:
+                - /url: ""
+            - listitem [ref=f74e121]:
+              - link "Merchandise" [ref=f74e122] [cursor=pointer]:
+                - /url: /Admin/AssignProduct
+            - listitem [ref=f74e123]:
+              - link "Add-Ons" [ref=f74e124] [cursor=pointer]:
+                - /url: /Admin/AddOnsManagement
+            - listitem [ref=f74e125]:
+              - link "Settings" [ref=f74e126] [cursor=pointer]:
+                - /url: /Admin/Settings
+        - generic [ref=f74e128]:
+          - button "Select Shop" [ref=f74e129] [cursor=pointer]
+          - button "Automation Shop" [ref=f74e130] [cursor=pointer]:
+            - combobox [ref=f74e131]:
+              - option "--Select Shop--"
+              - option "Automation Shop" [selected]
+              - option "Canada Shop Automation"
+              - option "Manual hanapos Canada"
+              - option "sisterchicks flowers and gifts"
+        - generic [ref=f74e134]:
+          - generic [ref=f74e135]:
+            - button "Mass Update" [disabled] [ref=f74e136]
+            - button "Global Price Change" [ref=f74e137] [cursor=pointer]
+            - button "Inventory Update" [disabled] [ref=f74e138]
+            - button "Add New Product" [ref=f74e139] [cursor=pointer]
+          - generic [ref=f74e143]:
+            - generic: 
+            - textbox "Type at least 3 characters to search" [ref=f74e144]
+          - generic [ref=f74e145]:
+            - button [ref=f74e148] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f74e149]: 
+            - generic [ref=f74e150]:
+              - button [ref=f74e152] [cursor=pointer]
+              - text: Filters |
+            - generic [ref=f74e154]:
+              - generic [aria-hidden] [ref=f74e156] [cursor=pointer]
+              - generic [ref=f74e158]: "Sort by :"
+              - combobox [ref=f74e159]:
+                - option "Updated Date" [selected]
+                - option "Price"
+                - option "Product Source"
+                - option "Item Code"
+                - option "Item Description"
+        - text:     
+        - generic [ref=f74e162]:
+          - grid [ref=f74e165]:
+            - rowgroup [ref=f74e174]:
+              - row [ref=f74e175]:
+                - columnheader [ref=f74e176]:
+                  - checkbox [ref=f74e177]
+                - columnheader "Action" [ref=f74e178]
+                - columnheader "Image" [ref=f74e179]
+                - columnheader "Description" [ref=f74e180]:
+                  - link "Description" [ref=f74e181] [cursor=pointer]:
+                    - /url: "#"
+                - columnheader "Created On" [ref=f74e182]:
+                  - link "Created On" [ref=f74e183] [cursor=pointer]:
+                    - /url: "#"
+                - columnheader "Updated On" [ref=f74e184]:
+                  - link "Updated On" [ref=f74e185] [cursor=pointer]:
+                    - /url: "#"
+                - columnheader "Active" [ref=f74e186]
+          - grid [ref=f74e188]:
+            - rowgroup [ref=f74e197]:
+              - row [ref=f74e198]:
+                - gridcell [ref=f74e199]:
+                  - checkbox
+                - gridcell [ref=f74e200]:
+                  - button "" [ref=f74e201] [cursor=pointer]
+                  - button "" [ref=f74e203] [cursor=pointer]
+                  - button "" [ref=f74e205] [cursor=pointer]
+                - gridcell [ref=f74e207]:
+                  - img "image" [ref=f74e208]
+                - gridcell "SalviaOlivehana3266 Salvia Olive $112.99  Web  Shop  Delivery" [ref=f74e209]:
+                  - text: SalviaOlivehana3266 Salvia Olive $112.99
+                  - generic [ref=f74e210]:
+                    - generic [ref=f74e211]: 
+                    - text: Web
+                  - generic [ref=f74e212]:
+                    - generic [ref=f74e213]: 
+                    - text: Shop
+                  - generic [ref=f74e214]:
+                    - generic [ref=f74e215]: 
+                    - text: Delivery
+                - gridcell "12/29/2026" [ref=f74e216]
+                - gridcell "12/29/2026" [ref=f74e217]
+                - gridcell "Active" [ref=f74e218]:
+                  - generic [ref=f74e219]:
+                    - text: 
+                    - generic [ref=f74e220] [cursor=pointer]: Active
+          - generic [ref=f74e221]:
+            - link "Go to the first page" [ref=f74e222]:
+              - /url: "#"
+              - generic [ref=f74e223]: 
+            - link "Go to the previous page" [ref=f74e224]:
+              - /url: "#"
+              - generic [ref=f74e225]: 
+            - list [ref=f74e226]:
+              - listitem [ref=f74e227]:
+                - generic [ref=f74e228] [cursor=pointer]: "1"
+            - link "Go to the next page" [ref=f74e229]:
+              - /url: "#"
+              - generic [ref=f74e230]: 
+            - link "Go to the last page" [ref=f74e231]:
+              - /url: "#"
+              - generic [ref=f74e232]: 
+            - listbox [ref=f74e234] [cursor=pointer]:
+              - generic [ref=f74e235]:
+                - generic [ref=f74e236]: "25"
+                - generic "select" [ref=f74e237]: 
+            - generic [ref=f74e239]: 1 - 1 of 1 items
+        - text:      OFF         write some tags        OFF OFF OFF OFF  OFF  OFF         OFF  OFF  OFF  OFF  OFF  OFF   OFF  OFF  OFF                ON  OFF  OFF         
+        - generic:  OFF
+        - generic: 
+        - generic:   
+        - text: OFF OFF OFF   ON     OFF     OFF     write some tags    OFF  OFF  OFF        OFF  OFF  OFF 
+        - generic:    OFF OFF OFF OFF   OFF
+        - text:  
+  - generic [ref=f74e240]:
+    - generic [ref=f74e241]:
+      - strong [ref=f74e242]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f74e243]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f74e244]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f74e245]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3-pre-production.azurewebsites.net&stripe_xdm_c=default786811&stripe_xdm_p=1#__stripe_transport__
+  - status [ref=f74e246]
+  - status [ref=f74e247]
+  - iframe [ref=f74e249]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f91e1] [cursor=pointer]
+  - alert [ref=f74e250]:
+    - generic [ref=f74e251]:
+      - button "×" [ref=f74e253] [cursor=pointer]
+      - generic [ref=f74e254]: Product Management
+      - generic [ref=f74e255]: Product Details Saved.
+```
+
+# Test source
+
+```ts
+  3514 |   /**
+  3515 |    * Verifies that an input/textarea value contains the given substring using a
+  3516 |    * LITERAL (non-regex) match. Prefer this over {@link verifyValueContains}
+  3517 |    * whenever the expected text may include regex metacharacters such as
+  3518 |    * `?`, `.`, `(`, `)`, `[`, `]`, `+`, `*`, `|`, `\`, `^`, `$`.
+  3519 |    *
+  3520 |    * Internally polls `inputValue()` up to the configured timeout to accommodate
+  3521 |    * async UI updates where the field is populated after a click or server response.
+  3522 |    *
+  3523 |    * @param locator - Playwright Locator for the input or textarea being verified.
+  3524 |    * @param expectedSubstring - Literal text that must appear in the field value.
+  3525 |    * @param fieldName - Business-friendly field name used in logs and error output.
+  3526 |    * @param timeoutMs - Optional timeout in milliseconds (default 10000).
+  3527 |    */
+  3528 |   async verifyValueContainsLiteral(
+  3529 |     locator: Locator,
+  3530 |     expectedSubstring: string,
+  3531 |     fieldName: string,
+  3532 |     timeoutMs: number = 10000,
+  3533 |   ) {
+  3534 |     try {
+  3535 |       await expect
+  3536 |         .poll(async () => await locator.inputValue(), {
+  3537 |           timeout: timeoutMs,
+  3538 |           message: `Expected value of '${fieldName}' to contain '${expectedSubstring}'`,
+  3539 |         })
+  3540 |         .toContain(expectedSubstring);
+  3541 | 
+  3542 |       console.log(
+  3543 |         `✅ Verified '${fieldName}' contains literal value '${expectedSubstring}'`,
+  3544 |       );
+  3545 |     } catch (error) {
+  3546 |       const actual = await locator.inputValue().catch(() => "");
+  3547 |       throw new Error(
+  3548 |         this.buildFailureReport({
+  3549 |           fieldName,
+  3550 |           expected: `The '${fieldName}' should contain "${expectedSubstring}".`,
+  3551 |           actual: `The '${fieldName}' showed "${actual || "nothing"}" instead.`,
+  3552 |           description: `The field value did not contain the expected text. ${humanizeError(error)}`,
+  3553 |           impact: "The user may see or submit incorrect information for this field.",
+  3554 |         }),
+  3555 |       );
+  3556 |     }
+  3557 |   }
+  3558 | 
+  3559 |   async verifyValueWithoutWait(
+  3560 |     locator: Locator,
+  3561 |     expected: string,
+  3562 |     fieldName: string,
+  3563 |   ) {
+  3564 |     // await this.highlight(locator);
+  3565 |     const actual = await locator.inputValue(); // Fetch value instantly
+  3566 |     try {
+  3567 |       expect(
+  3568 |         actual,
+  3569 |         `Expected Value should be matched with actual value for the field ${fieldName}`,
+  3570 |       ).toBe(expected);
+  3571 |     } catch (error) {
+  3572 |       throw new Error(
+  3573 |         `❌ Value Verification Failed\n` +
+  3574 |           `Field Name : ${fieldName}\n` +
+  3575 |           `Expected   : ${expected}\n` +
+  3576 |           `Actual     : ${actual}\n` +
+  3577 |           `Reason     : ${humanizeError(error)}`,
+  3578 |       );
+  3579 |     }
+  3580 |   }
+  3581 | 
+  3582 |   async verifyDropdownValue(
+  3583 |     dropdownLocator: Locator,
+  3584 |     expected: string,
+  3585 |     fieldName: string,
+  3586 |   ) {
+  3587 |     const selectedOption = dropdownLocator.locator("option:checked");
+  3588 | 
+  3589 |     try {
+  3590 |       // Single expect handles wait + validation
+  3591 |       await expect(selectedOption).toHaveText(expected, {
+  3592 |         timeout: 15000,
+  3593 |       });
+  3594 | 
+  3595 |       // Fetch actual only once (after expect passes)
+  3596 |       const actual = (await selectedOption.textContent())?.trim() || "";
+  3597 | 
+  3598 |       // console.log(
+  3599 |       //   `✅ Dropdown Verification Passed | Field: ${fieldName} \n Value: ${actual}`
+  3600 |       // );
+  3601 |     } catch (error: any) {
+  3602 |       const actual =
+  3603 |         (await selectedOption.textContent())?.trim() || "No option selected";
+  3604 | 
+  3605 |       const structuredError =
+  3606 |         `❌ Dropdown Verification Failed\n` +
+  3607 |         `Field Name : ${fieldName}\n` +
+  3608 |         `Expected   : ${expected}\n` +
+  3609 |         `Actual     : ${actual}\n` +
+  3610 |         `Reason     : ${humanizeError(error)}`;
+  3611 | 
+  3612 |       console.error(structuredError);
+  3613 | 
+> 3614 |       throw new Error(structuredError);
+       |             ^ Error: ❌ Dropdown Verification Failed
+  3615 |     }
+  3616 |   }
+  3617 | 
+  3618 |   /**
+  3619 |    * Verifies a native `<select>` lists an `<option>` for every visible-text in
+  3620 |    * `expectedOptions`. Native `<option>` elements have no layout box, so a
+  3621 |    * visibility check does not apply — this reads the full option-label list and
+  3622 |    * asserts each expected label is present, throwing a structured diff naming
+  3623 |    * any missing entries.
+  3624 |    * @param dropdownLocator - The `<select>` locator.
+  3625 |    * @param expectedOptions - Visible-text labels that must all be present.
+  3626 |    * @param fieldName - Human-readable field name for diagnostics.
+  3627 |    */
+  3628 |   async verifyDropdownContainsOptions(
+  3629 |     dropdownLocator: Locator,
+  3630 |     expectedOptions: string[],
+  3631 |     fieldName: string,
+  3632 |   ) {
+  3633 |     const optionLocator = dropdownLocator.locator("option");
+  3634 | 
+  3635 |     try {
+  3636 |       await expect(optionLocator.first()).toBeAttached({ timeout: 15000 });
+  3637 |     } catch (error: any) {
+  3638 |       throw new Error(
+  3639 |         `❌ Dropdown Options Verification Failed\n` +
+  3640 |           `Field Name : ${fieldName}\n` +
+  3641 |           `Reason     : dropdown rendered no <option> elements within 15s\n` +
+  3642 |           `Details    : ${humanizeError(error)}`,
+  3643 |       );
+  3644 |     }
+  3645 | 
+  3646 |     const actual = (await optionLocator.allTextContents()).map((t) => t.trim());
+  3647 |     const missing = expectedOptions.filter((e) => !actual.includes(e));
+  3648 | 
+  3649 |     if (missing.length > 0) {
+  3650 |       throw new Error(
+  3651 |         `❌ Dropdown Options Verification Failed\n` +
+  3652 |           `Field Name : ${fieldName}\n` +
+  3653 |           `Expected   : ${expectedOptions.join(", ")}\n` +
+  3654 |           `Actual     : ${actual.join(", ")}\n` +
+  3655 |           `Missing    : ${missing.join(", ")}`,
+  3656 |       );
+  3657 |     }
+  3658 |   }
+  3659 | 
+  3660 |   /**
+  3661 |    * Verifies a native `<select>` lists EXACTLY the expected option labels, in
+  3662 |    * order, with no extra or missing entries. Stricter than
+  3663 |    * `verifyDropdownContainsOptions` — use when a testcase says "exactly these
+  3664 |    * options are present". Throws a structured diff naming the missing and the
+  3665 |    * unexpected labels.
+  3666 |    * @param dropdownLocator - The `<select>` locator.
+  3667 |    * @param expectedOptions - The complete, ordered list of visible-text labels.
+  3668 |    * @param fieldName - Human-readable field name for diagnostics.
+  3669 |    */
+  3670 |   async verifyDropdownExactOptions(
+  3671 |     dropdownLocator: Locator,
+  3672 |     expectedOptions: string[],
+  3673 |     fieldName: string,
+  3674 |   ) {
+  3675 |     const optionLocator = dropdownLocator.locator("option");
+  3676 | 
+  3677 |     try {
+  3678 |       await expect(optionLocator.first()).toBeAttached({ timeout: 15000 });
+  3679 |     } catch (error: any) {
+  3680 |       throw new Error(
+  3681 |         `❌ Dropdown Exact-Options Verification Failed\n` +
+  3682 |           `Field Name : ${fieldName}\n` +
+  3683 |           `Reason     : dropdown rendered no <option> elements within 15s\n` +
+  3684 |           `Details    : ${humanizeError(error)}`,
+  3685 |       );
+  3686 |     }
+  3687 | 
+  3688 |     const actual = (await optionLocator.allTextContents()).map((t) => t.trim());
+  3689 |     const missing = expectedOptions.filter((e) => !actual.includes(e));
+  3690 |     const unexpected = actual.filter((a) => !expectedOptions.includes(a));
+  3691 | 
+  3692 |     if (missing.length > 0 || unexpected.length > 0) {
+  3693 |       throw new Error(
+  3694 |         `❌ Dropdown Exact-Options Verification Failed\n` +
+  3695 |           `Field Name : ${fieldName}\n` +
+  3696 |           `Expected   : ${expectedOptions.join(", ")}\n` +
+  3697 |           `Actual     : ${actual.join(", ")}\n` +
+  3698 |           `Missing    : ${missing.join(", ") || "(none)"}\n` +
+  3699 |           `Unexpected : ${unexpected.join(", ") || "(none)"}`,
+  3700 |       );
+  3701 |     }
+  3702 |   }
+  3703 | 
+  3704 |   /**
+  3705 |    * Verifies the FIRST `<option>` of a native `<select>` has the expected
+  3706 |    * visible-text — used to assert a dropdown's default/placeholder option
+  3707 |    * (independent of which option is currently selected).
+  3708 |    * @param dropdownLocator - The `<select>` locator.
+  3709 |    * @param expected - Expected visible-text of the first option.
+  3710 |    * @param fieldName - Human-readable field name for diagnostics.
+  3711 |    */
+  3712 |   async verifyDropdownFirstOptionText(
+  3713 |     dropdownLocator: Locator,
+  3714 |     expected: string,
+```

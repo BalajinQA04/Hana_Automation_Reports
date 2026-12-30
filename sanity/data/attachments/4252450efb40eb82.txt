@@ -1,0 +1,39 @@
+✅ Dashboard API scope discovered: shops=2061,2069,2068,2066 date=12/29/2026 (shop "Automation Shop").
+✅ Existing customer found via API: "Dahlia Pemberton" (id 18147231).
+✅ Product variant found via API: "Red Rose Deluxe" (id 4046631, variant 2384600, price 299).
+✅ Delivery order placed via API (attempt 1) — invoice 2061033501, recipient "Cydney Skiles", grand total $289.10.
+✅ Pattern verified: Seeded order invoice number = "2061033501"
+🧭 Recent Orders grid capped to the latest 50 orders for this test.
+✅ Clicked on 'Orders Menu on Left Side' successfully
+🕓 Checking page or section stability...
+✅ UI stabilized after 0.67s
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ 'Total Due on the Make Payment window' is visible after stabilization.
+✅ Numeric check verified: Total Due (outstanding balance) = 289.1 > 0
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ 'Make Payment Payment Type dropdown' is visible after stabilization.
+🕓 Checking page or section stability...
+✅ Page already stable — proceeding immediately.
+✅ 'Net invoice amount (#totalInvoiceAmt) on the Make Payment window' is visible after stabilization.
+Payment date already set to '12/29/2026' (target '12/29/2026') — no calendar interaction needed.
+✅ Clicked on 'Make Payment Submit button' successfully
+
+📡 Network trace for action: Make Payment (Submit)
+============================================================
+#1  [200]  GET  https://hanafloralpos3-pre-production.azurewebsites.net/Order/GetUpdatedIDFromInvoice?invoice=2061033501&IsMultiInvoice=true
+#2  [200]  POST  https://hanafloralpos3-pre-production.azurewebsites.net/Dashboard/UpdateInvoicePaymentnew
+#3  [200]  GET  https://hanafloralpos3-pre-production.azurewebsites.net/Common/GetServerTime
+#4  [200]  POST  https://hanafloralpos3-pre-production.azurewebsites.net/Common/GetTimeZoneBaseOnShopId
+#5  [200]  GET  https://hanafloralpos3-pre-production.azurewebsites.net/Dashboard/GetPaymentConfirmation?PaymentID=2277644232-,0&Type=CK&CustID=18147231&shop_num=2061
+#6  [200]  GET  https://hanafloralpos3-pre-production.azurewebsites.net/Order/GetOrdersNew_V3?ShopID=2061&PendingInvoice=false&CODInvoice=false&Page=1&PageSize=25&SortOn=ORDER_ENTRY_DATETIME&SortType=desc&Filters=W3siZmllbGQiOiJPUkRFUl9FTlRSWV9EQVRFVElNRU5FVyIsIm9wZXJhdG9yIjoiSXNHcmVhdGVyVGhhbk9yRXF1YWxUbyIsInZhbHVlIjoiMTIvMjIvMjAyNiJ9LHsiZmllbGQiOiJPUkRFUl9FTlRSWV9EQVRFVElNRU5FVyIsIm9wZXJhdG9yIjoiSXNMZXNzVGhhbk9yRXF1YWxUbyIsInZhbHVlIjoiMTIvMjkvMjAyNiJ9XQ==
+============================================================
+
+✅ Pattern verified: Invoice number after payment = "2061033501"

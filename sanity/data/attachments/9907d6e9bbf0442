@@ -1,0 +1,1110 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: hanaDashboardTestcase\Hana_T_Dashboard_Order_Lifecycle_End_To_End_Test.spec.ts >> Hana_T_Dashboard - Order lifecycle E2E: Pending Deliveries/Pickup/Confirmation, Dispatch, Delivered, Not Delivered, Update & Cancel (tiles/API + grid)
+- Location: tests\hanaDashboardTestcase\Hana_T_Dashboard_Order_Lifecycle_End_To_End_Test.spec.ts:261:1
+
+# Error details
+
+```
+Error: ### Automation Test Failure Report
+
+**Module Name:** Advance Dispatch
+**Field / Feature Name:** Delivery Date
+**Expected Behavior:** The Delivery Date '12/29/2026' should be selectable on the Advance Dispatch date picker.
+**Actual Behavior:** The Delivery Date '12/29/2026' could not be selected.
+**Test Failure Description:** Unable to select the delivery date '12/29/2026' on the Advance Dispatch page.
+**Impact:** The order cannot be dispatched for the intended delivery date.
+**Status:** Failed
+
+(Technical detail — selectDeliveryDate failed — ❌ Error: ELEMENT NOT INTERACTABLE (OVERLAP/INTERCEPT) · 📍 Field Name: Delivery Date Field on Advanced Dispatch Page (retry) · ⏱ Max Wait: 60s | Elapsed: 61s · 🌐 URL: https://hanafloralpos3-pre-production.azurewebsites.net/AdvancedDispatch/AdvanceDispatch · 🧭 Document Ready State: complete · 🔎 Locator: Locator object · 🔢 Locator Matches: 1 · 👀 Visible: true | Enabled: true · 📝 Reason: Element is present but another UI layer or viewport condition blocked the click. · 📄 Raw Details: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.)
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f135e1]:
+  - generic [ref=f135e2]:
+    - generic [ref=f135e3]:
+      - generic [ref=f135e4] [cursor=pointer]:
+        - generic [ref=f135e5]: 
+        - generic [ref=f135e6]: hana
+      - list [ref=f135e8]:
+        - listitem [ref=f135e9] [cursor=pointer]:
+          - link "Orders" [ref=f135e10]:
+            - /url: javascript:void(0)
+        - listitem [ref=f135e13] [cursor=pointer]:
+          - link "Customers" [ref=f135e14]:
+            - /url: /Dashboard/CustomerNew
+        - listitem [ref=f135e17] [cursor=pointer]:
+          - link "Marketing" [ref=f135e18]:
+            - /url: javascript:void(0);
+        - listitem [ref=f135e21] [cursor=pointer]:
+          - link "Configuration" [ref=f135e22]:
+            - /url: javascript:void(0);
+        - listitem [ref=f135e25] [cursor=pointer]:
+          - link "Proposals (8)" [ref=f135e26]:
+            - /url: /Proposal/Index
+            - generic [ref=f135e28]: Proposals
+            - generic [ref=f135e29]: (8)
+        - listitem [ref=f135e30] [cursor=pointer]:
+          - link "Procurement" [ref=f135e31]:
+            - /url: javascript:void(0);
+        - listitem [ref=f135e34] [cursor=pointer]:
+          - generic [ref=f135e35]: Reports
+        - listitem [ref=f135e38] [cursor=pointer]:
+          - link "Hana Users" [ref=f135e39]:
+            - /url: https://www.facebook.com/groups/845049833221837/
+      - list [ref=f135e43]:
+        - listitem [ref=f135e44] [cursor=pointer]:
+          - link " Punch Clock" [ref=f135e45]:
+            - /url: /Dashboard/punch_clock
+            - generic [ref=f135e46]: 
+            - generic [ref=f135e47]: Punch Clock
+    - generic [ref=f135e48]:
+      - navigation [ref=f135e50]:
+        - generic [ref=f135e51]:
+          - generic [ref=f135e52]:
+            - text:   
+            - link " 12" [ref=f135e53] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f135e54]: 
+              - generic [ref=f135e55]: "12"
+            - link " 68" [ref=f135e57] [cursor=pointer]:
+              - /url: javascript:void(0);
+              - generic [ref=f135e58]: 
+              - generic [ref=f135e59]: "68"
+            - text: 
+          - text: 
+        - generic [ref=f135e61]:
+          - list [ref=f135e62]:
+            - listitem [ref=f135e63]:
+              - button "New Order" [expanded] [ref=f135e66] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f135e67]: 
+                - text: New Order
+            - listitem [ref=f135e69]:
+              - button "Dispatch" [expanded] [ref=f135e72] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f135e73]: 
+                - text: Dispatch
+            - listitem [ref=f135e75]:
+              - button [expanded] [ref=f135e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f135e77]: 
+          - list [ref=f135e78]:
+            - listitem
+            - listitem [ref=f135e79]:
+              - generic [ref=f135e80]:
+                - generic: 
+                - textbox "Search for any order..." [ref=f135e81]
+            - listitem [ref=f135e82]:
+              - link "" [ref=f135e83] [cursor=pointer]:
+                - /url: javascript:void(0);
+            - listitem [ref=f135e85]:
+              - generic [ref=f135e87]:
+                - button "Notifications" [ref=f135e89] [cursor=pointer]:
+                  - generic [ref=f135e94]: "30"
+                - text:                                 
+            - listitem [ref=f135e95]:
+              - button [ref=f135e96] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f135e97]: 
+              - text:    
+            - listitem [ref=f135e98]:
+              - button [expanded] [ref=f135e99] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f135e100]: 
+            - listitem [ref=f135e101]:
+              - button [expanded] [ref=f135e102] [cursor=pointer]
+            - listitem [ref=f135e104]:
+              - button "" [ref=f135e105] [cursor=pointer]
+              - text:      
+      - generic [ref=f135e107]:
+        - generic [ref=f135e109]:
+          - generic [ref=f135e111]:
+            - generic [ref=f135e112]:
+              - button [ref=f135e113] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f135e114]: 
+              - text: 
+            - generic [ref=f135e116]:
+              - heading "Dispatch" [level=2] [ref=f135e117]
+              - combobox [ref=f135e118]:
+                - option "--Select Shop--"
+                - option "Automation Shop" [selected]
+                - option "Canada Shop Automation"
+                - option "Manual hanapos Canada"
+                - option "sisterchicks flowers and gifts"
+            - generic [ref=f135e119]:
+              - generic [ref=f135e120]:
+                - text: All Shop
+                - generic [ref=f135e121]: 
+              - generic [ref=f135e122]: "OFF"
+            - generic [ref=f135e126]:
+              - generic [ref=f135e127]: "Delivery :"
+              - generic [ref=f135e129]:
+                - generic [ref=f135e130]: 
+                - textbox [ref=f135e132] [cursor=pointer]: 12/29/2026
+              - button "Verify Address" [ref=f135e133] [cursor=pointer]
+            - generic [ref=f135e134]:
+              - generic [ref=f135e135]:
+                - generic [ref=f135e136]: "Map View :"
+                - combobox [ref=f135e137]:
+                  - option "Current Trip"
+                  - option "All Deliveries"
+                  - option "Current Trip w/ Pending Deliveries"
+                  - option "Only Pending Deliveries" [selected]
+                  - option "Driver Tracking"
+              - text: 
+          - generic [ref=f135e138]:
+            - generic [ref=f135e139]:
+              - text: "-Timed - Designed - Wait Queue"
+              - generic [ref=f135e143]: 
+              - text: "- Priority"
+            - generic [ref=f135e144]: Pending
+            - generic [ref=f135e146]: Dispatched
+            - generic [ref=f135e148]: Delivered
+            - generic [ref=f135e150]: Not Delivered
+          - generic [ref=f135e152]:
+            - generic [ref=f135e154]:
+              - generic [aria-hidden] [ref=f135e155] [cursor=pointer]: 
+              - generic [ref=f135e156]:
+                - generic [ref=f135e157]:
+                  - generic [ref=f135e158] [cursor=pointer]:
+                    - generic [ref=f135e159]: "Total Deliveries: 91"
+                    - generic [ref=f135e160]: Pending Deliveries
+                    - generic [ref=f135e161]:
+                      - combobox [ref=f135e162]:
+                        - option "-- Sort By --" [selected]
+                        - option "Timed deliveries"
+                        - option "Designed"
+                        - option "Created Datetime"
+                        - option "Payment Status"
+                      - generic [aria-hidden] [ref=f135e164]: 
+                  - generic [ref=f135e167]:
+                    - grid [ref=f135e170]:
+                      - rowgroup [ref=f135e174]:
+                        - row [ref=f135e175]:
+                          - columnheader "Invoice" [ref=f135e176]:
+                            - link "Invoice" [ref=f135e177] [cursor=pointer]:
+                              - /url: "#"
+                          - columnheader "Address" [ref=f135e178]
+                    - grid [ref=f135e180]:
+                      - rowgroup [ref=f135e184]:
+                        - row [ref=f135e185]:
+                          - gridcell "2061033003" [ref=f135e186]:
+                            - generic "2061033003" [ref=f135e188] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e190] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e192]: 
+                          - gridcell "Abish David" [ref=f135e193]
+                          - text: 
+                        - row [ref=f135e195]:
+                          - gridcell "2061033175" [ref=f135e196]:
+                            - generic "2061033175" [ref=f135e198] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e200] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e202]: 
+                          - gridcell "Abish David" [ref=f135e203]
+                          - text: 
+                        - row [ref=f135e205]:
+                          - gridcell "2061033013" [ref=f135e206]:
+                            - generic "2061033013" [ref=f135e208] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e210] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e212]: 
+                          - gridcell "Abish David" [ref=f135e213]
+                          - text: 
+                        - row [ref=f135e215]:
+                          - gridcell "2061033055" [ref=f135e216]:
+                            - generic "2061033055" [ref=f135e218] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e220] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e222]: 
+                          - gridcell "Abish David" [ref=f135e223]
+                          - text: 
+                        - row [ref=f135e225]:
+                          - gridcell "2061033066" [ref=f135e226]:
+                            - generic "2061033066" [ref=f135e228] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e230] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e232]: 
+                          - gridcell "Abish David" [ref=f135e233]
+                          - text: 
+                        - row [ref=f135e235]:
+                          - gridcell "2061033108" [ref=f135e236]:
+                            - generic "2061033108" [ref=f135e238] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e240] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e242]: 
+                          - gridcell "Abish David" [ref=f135e243]
+                          - text: 
+                        - row [ref=f135e245]:
+                          - gridcell "2061033118" [ref=f135e246]:
+                            - generic "2061033118" [ref=f135e248] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e250] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e252]: 
+                          - gridcell "Abish David" [ref=f135e253]
+                          - text: 
+                        - row [ref=f135e255]:
+                          - gridcell "2061033165" [ref=f135e256]:
+                            - generic "2061033165" [ref=f135e258] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e260] [cursor=pointer]: 
+                            - generic [aria-hidden] [ref=f135e262]: 
+                          - gridcell "Abish David" [ref=f135e263]
+                          - text: 
+                        - row [ref=f135e265]:
+                          - gridcell "2061033206" [ref=f135e266]:
+                            - generic "2061033206" [ref=f135e268] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e270] [cursor=pointer]: 
+                          - gridcell "Malika Gislason 118 W Union St 8710 Perry Junction Pacific MO 63069" [ref=f135e271]
+                        - row [ref=f135e273]:
+                          - gridcell "2061033198 Exactly At 5:30 PMDesigned" [ref=f135e274]:
+                            - generic "2061033198" [ref=f135e276] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e278] [cursor=pointer]: 
+                            - generic [ref=f135e279]:
+                              - img "Exactly At 5:30 PM" [ref=f135e280]
+                              - img "Designed" [ref=f135e281]
+                          - gridcell "Paris McLaughlin 1217 W Main St 91779 Bay Street Union MO 63084" [ref=f135e282]
+                        - row [ref=f135e284]:
+                          - gridcell "2061033201" [ref=f135e285]:
+                            - generic "2061033201" [ref=f135e287] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e289] [cursor=pointer]: 
+                          - gridcell "Eugenia Towne 15 E Main St 2666 Brielle Falls Union MO 63084" [ref=f135e290]
+                        - row [ref=f135e292]:
+                          - gridcell "2061033202  Exactly At 5:30 PM" [ref=f135e293]:
+                            - generic "2061033202" [ref=f135e295] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e297] [cursor=pointer]: 
+                            - generic [ref=f135e298]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e300]
+                          - gridcell "Nya Wolf 1555 Denmark Rd 9775 Isaiah Burgs Union MO 63084" [ref=f135e301]
+                        - row [ref=f135e303]:
+                          - gridcell "2061033199 Exactly At 5:30 PM" [ref=f135e304]:
+                            - generic "2061033199" [ref=f135e306] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e308] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e310]
+                          - gridcell "Samir Schmeler 1650 Denmark Rd 91707 Cleo Villages Union MO 63084" [ref=f135e311]
+                        - row [ref=f135e313]:
+                          - gridcell "2061033203 Exactly At 5:30 PM" [ref=f135e314]:
+                            - generic "2061033203" [ref=f135e316] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e318] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e320]
+                          - gridcell "Thelma Effertz 201 S Oak St 935 Wellington Street Union MO 63084" [ref=f135e321]
+                        - row [ref=f135e323]:
+                          - gridcell "2061028932 5:30 PM" [ref=f135e324]:
+                            - generic "2061028932" [ref=f135e326] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e328] [cursor=pointer]: 
+                            - generic [ref=f135e329]:
+                              - img "5:30 PM" [ref=f135e330]
+                              - generic [aria-hidden] [ref=f135e331]: 
+                          - gridcell "Abish David 25378 N Division Street Quinnworth CA 16664" [ref=f135e332]
+                          - text: 
+                        - row [ref=f135e334]:
+                          - gridcell "2061028931 4:30 PM" [ref=f135e335]:
+                            - generic "2061028931" [ref=f135e337] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e339] [cursor=pointer]: 
+                            - generic [ref=f135e340]:
+                              - img "4:30 PM" [ref=f135e341]
+                              - generic [aria-hidden] [ref=f135e342]: 
+                          - gridcell "Emerald Spinka 27631 Lockman Point Stammton IDAHO 738077" [ref=f135e343]
+                          - text: 
+                        - row [ref=f135e345]:
+                          - gridcell "2061033205 Exactly At 5:30 PM" [ref=f135e346]:
+                            - generic "2061033205" [ref=f135e348] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e350] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e352]
+                          - gridcell "Deon Graham 3324 MO-100 3462 George Street Villa Ridge MO 63089" [ref=f135e353]
+                        - row [ref=f135e355]:
+                          - gridcell "2061033204 Exactly At 5:30 PM" [ref=f135e356]:
+                            - generic "2061033204" [ref=f135e358] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e360] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e362]
+                          - gridcell "Stefan Abbott 3333 MO-100 56349 The Orchard Villa Ridge MO 63089" [ref=f135e363]
+                        - row [ref=f135e365]:
+                          - gridcell "2061033207 Exactly At 5:30 PM" [ref=f135e366]:
+                            - generic "2061033207" [ref=f135e368] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e370] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e372]
+                          - gridcell "Tyrel Kiehn 405 Jefferson St 135 Hermiston Bypass Washington MO 63090" [ref=f135e373]
+                        - row [ref=f135e375]:
+                          - gridcell "2061033200 Exactly At 5:30 PM" [ref=f135e376]:
+                            - generic "2061033200" [ref=f135e378] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e380] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e382]
+                          - gridcell "Marina Murray 501 E Main St 436 Romaguera Lodge Union MO 63084" [ref=f135e383]
+                        - row [ref=f135e385]:
+                          - gridcell "2061033293 Exactly At 5:30 PM" [ref=f135e386]:
+                            - generic "2061033293" [ref=f135e388] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e390] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e392]
+                          - gridcell "Logan Tillman 600 Blue Jay Dr 960 Carey Walk Washington MO 63090" [ref=f135e393]
+                        - row [ref=f135e395]:
+                          - gridcell "2061033294 Exactly At 5:30 PM" [ref=f135e396]:
+                            - generic "2061033294" [ref=f135e398] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e400] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e402]
+                          - gridcell "Meaghan Bernier 600 Blue Jay Dr 276 Heller Greens Washington MO 63090" [ref=f135e403]
+                        - row [ref=f135e405]:
+                          - gridcell "2061033296 Exactly At 5:30 PM" [ref=f135e406]:
+                            - generic "2061033296" [ref=f135e408] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e410] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e412]
+                          - gridcell "Alena Towne 600 Blue Jay Dr 44869 Jaskolski Junctions Washington MO 63090" [ref=f135e413]
+                        - row [ref=f135e415]:
+                          - gridcell "2061033298 Exactly At 5:30 PM" [ref=f135e416]:
+                            - generic "2061033298" [ref=f135e418] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e420] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e422]
+                          - gridcell "Carlie Dooley 600 Blue Jay Dr 113 Jalen Unions Washington MO 63090" [ref=f135e423]
+                        - row [ref=f135e425]:
+                          - gridcell "2061033006 Exactly At 5:30 PM" [ref=f135e426]:
+                            - generic "2061033006" [ref=f135e428] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e430] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e432]
+                          - gridcell "Abel Moore 600 Blue Jay Dr 82276 E State Street Washington MO 63090" [ref=f135e433]
+                        - row [ref=f135e435]:
+                          - gridcell "2061032784 Exactly At 5:30 PM" [ref=f135e436]:
+                            - generic "2061032784" [ref=f135e438] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e440] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e442]
+                          - gridcell "Amelie Willms 600 Blue Jay Dr 44329 Quigley Points Washington MO 63090" [ref=f135e443]
+                        - row [ref=f135e445]:
+                          - gridcell "2061032785 Exactly At 5:30 PM" [ref=f135e446]:
+                            - generic "2061032785" [ref=f135e448] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e450] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e452]
+                          - gridcell "Eliseo Von 600 Blue Jay Dr 402 Emard Course Washington MO 63090" [ref=f135e453]
+                        - row [ref=f135e455]:
+                          - gridcell "2061032819 Exactly At 5:30 PM" [ref=f135e456]:
+                            - generic "2061032819" [ref=f135e458] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e460] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e462]
+                          - gridcell "Ethyl Farrell 600 Blue Jay Dr 170 Waters Divide Washington MO 63090" [ref=f135e463]
+                        - row [ref=f135e465]:
+                          - gridcell "2061032820 Exactly At 5:30 PM" [ref=f135e466]:
+                            - generic "2061032820" [ref=f135e468] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e470] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e472]
+                          - gridcell "Liana Carroll 600 Blue Jay Dr 2085 Schuster Common Washington MO 63090" [ref=f135e473]
+                        - row [ref=f135e475]:
+                          - gridcell "2061033193 Exactly At 5:30 PM" [ref=f135e476]:
+                            - generic "2061033193" [ref=f135e478] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e480] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e482]
+                          - gridcell "Phoebe Skiles 600 Blue Jay Dr 2377 Lonny Pine Washington MO 63090" [ref=f135e483]
+                        - row [ref=f135e485]:
+                          - gridcell "2061033194 Exactly At 5:30 PM" [ref=f135e486]:
+                            - generic "2061033194" [ref=f135e488] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e490] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e492]
+                          - gridcell "Rita Zboncak 600 Blue Jay Dr 1675 Krystal Via Washington MO 63090" [ref=f135e493]
+                        - row [ref=f135e495]:
+                          - gridcell "2061033195 Exactly At 5:30 PM" [ref=f135e496]:
+                            - generic "2061033195" [ref=f135e498] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e500] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e502]
+                          - gridcell "Penelope Jaskolski 600 Blue Jay Dr 93366 Spinka Rapid Washington MO 63090" [ref=f135e503]
+                        - row [ref=f135e505]:
+                          - gridcell "2061033196 Exactly At 5:30 PM" [ref=f135e506]:
+                            - generic "2061033196" [ref=f135e508] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e510] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e512]
+                          - gridcell "Noe Barrows 600 Blue Jay Dr 860 Low Road Washington MO 63090" [ref=f135e513]
+                        - row [ref=f135e515]:
+                          - gridcell "2061033197 Exactly At 5:30 PM" [ref=f135e516]:
+                            - generic "2061033197" [ref=f135e518] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e520] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e522]
+                          - gridcell "Felicity Von 600 Blue Jay Dr 497 S Broadway Street Washington MO 63090" [ref=f135e523]
+                        - row [ref=f135e525]:
+                          - gridcell "2061033221 Exactly At 5:30 PM" [ref=f135e526]:
+                            - generic "2061033221" [ref=f135e528] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e530] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e532]
+                          - gridcell "Vickie Olson 600 Blue Jay Dr Washington MO 63090" [ref=f135e533]
+                        - row [ref=f135e535]:
+                          - gridcell "2061033222 Exactly At 5:30 PM" [ref=f135e536]:
+                            - generic "2061033222" [ref=f135e538] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e540] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e542]
+                          - gridcell "Flo Green 600 Blue Jay Dr Washington MO 63090" [ref=f135e543]
+                        - row [ref=f135e545]:
+                          - gridcell "2061033223 Exactly At 5:30 PM" [ref=f135e546]:
+                            - generic "2061033223" [ref=f135e548] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e550] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e552]
+                          - gridcell "Christy Lindgren 600 Blue Jay Dr Washington MO 63090" [ref=f135e553]
+                        - row [ref=f135e555]:
+                          - gridcell "2061033224 Exactly At 5:30 PM" [ref=f135e556]:
+                            - generic "2061033224" [ref=f135e558] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e560] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e562]
+                          - gridcell "Harold Schulist 600 Blue Jay Dr Washington MO 63090" [ref=f135e563]
+                        - row [ref=f135e565]:
+                          - gridcell "2061033288 Exactly At 5:30 PM" [ref=f135e566]:
+                            - generic "2061033288" [ref=f135e568] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e570] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e572]
+                          - gridcell "Cierra Konopelski 600 Blue Jay Dr 29321 Clarendon Road Washington MO 63090" [ref=f135e573]
+                        - row [ref=f135e575]:
+                          - gridcell "2061033289 Exactly At 5:30 PM" [ref=f135e576]:
+                            - generic "2061033289" [ref=f135e578] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e580] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e582]
+                          - gridcell "Kiarra Ondricka 600 Blue Jay Dr 945 Highfield Avenue Washington MO 63090" [ref=f135e583]
+                        - row [ref=f135e585]:
+                          - gridcell "2061033009 Exactly At 5:30 PM" [ref=f135e586]:
+                            - generic "2061033009" [ref=f135e588] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e590] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e592]
+                          - gridcell "Kareem Romaguera 600 Blue Jay Dr 887 Blind Lane Washington MO 63090" [ref=f135e593]
+                        - row [ref=f135e595]:
+                          - gridcell "2061033061 Exactly At 5:30 PM" [ref=f135e596]:
+                            - generic "2061033061" [ref=f135e598] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e600] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e602]
+                          - gridcell "Deja Kulas 600 Blue Jay Dr 566 Monahan Shore Washington MO 63090" [ref=f135e603]
+                        - row [ref=f135e605]:
+                          - gridcell "2061033117 Exactly At 5:30 PM" [ref=f135e606]:
+                            - generic "2061033117" [ref=f135e608] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e610] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e612]
+                          - gridcell "Robbie Koch 600 Blue Jay Dr 34844 Natalie Mission Washington MO 63090" [ref=f135e613]
+                        - row [ref=f135e615]:
+                          - gridcell "2061033172 Exactly At 5:30 PM" [ref=f135e616]:
+                            - generic "2061033172" [ref=f135e618] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e620] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e622]
+                          - gridcell "Douglas Donnelly 600 Blue Jay Dr 665 Cletus Circles Washington MO 63090" [ref=f135e623]
+                        - row [ref=f135e625]:
+                          - gridcell "2061033004 Exactly At 5:30 PM" [ref=f135e626]:
+                            - generic "2061033004" [ref=f135e628] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e630] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e632]
+                          - gridcell "Myah Stamm 600 Blue Jay Dr 9742 Willard Roads Washington MO 63090" [ref=f135e633]
+                        - row [ref=f135e635]:
+                          - gridcell "2061033005 Exactly At 5:30 PM" [ref=f135e636]:
+                            - generic "2061033005" [ref=f135e638] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e640] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e642]
+                          - gridcell "Kathleen Wilkinson 600 Blue Jay Dr 2113 Kristopher Hollow Washington MO 63090" [ref=f135e643]
+                        - row [ref=f135e645]:
+                          - gridcell "2061033017 Exactly At 5:30 PM" [ref=f135e646]:
+                            - generic "2061033017" [ref=f135e648] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e650] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e652]
+                          - gridcell "Donavon Heathcote 600 Blue Jay Dr 8782 N Lincoln Street Washington MO 63090" [ref=f135e653]
+                        - row [ref=f135e655]:
+                          - gridcell "2061033018 Exactly At 5:30 PM" [ref=f135e656]:
+                            - generic "2061033018" [ref=f135e658] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e660] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e662]
+                          - gridcell "Gene Emmerich-Marvin 600 Blue Jay Dr 863 Hansen Curve Washington MO 63090" [ref=f135e663]
+                        - row [ref=f135e665]:
+                          - gridcell "2061033019 Exactly At 5:30 PM" [ref=f135e666]:
+                            - generic "2061033019" [ref=f135e668] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e670] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e672]
+                          - gridcell "Stephanie Rempel 600 Blue Jay Dr 671 S Lincoln Street Washington MO 63090" [ref=f135e673]
+                        - row [ref=f135e675]:
+                          - gridcell "2061033028 Exactly At 5:30 PM" [ref=f135e676]:
+                            - generic "2061033028" [ref=f135e678] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e680] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e682]
+                          - gridcell "Khalil Kovacek 600 Blue Jay Dr 197 Malcolm Stream Washington MO 63090" [ref=f135e683]
+                        - row [ref=f135e685]:
+                          - gridcell "2061033056 Exactly At 5:30 PM" [ref=f135e686]:
+                            - generic "2061033056" [ref=f135e688] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e690] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e692]
+                          - gridcell "Manuel Grimes 600 Blue Jay Dr 740 Lime Grove Washington MO 63090" [ref=f135e693]
+                        - row [ref=f135e695]:
+                          - gridcell "2061033063 Exactly At 5:30 PM" [ref=f135e696]:
+                            - generic "2061033063" [ref=f135e698] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e700] [cursor=pointer]: 
+                            - generic [ref=f135e701]:
+                              - img "Exactly At 5:30 PM" [ref=f135e702]
+                              - generic [aria-hidden] [ref=f135e703]: 
+                          - gridcell "Amani Nitzsche 600 Blue Jay Dr 7804 Ryan Park Washington MO 63090" [ref=f135e704]
+                          - text: 
+                        - row [ref=f135e706]:
+                          - gridcell "2061033068 Exactly At 5:30 PM" [ref=f135e707]:
+                            - generic "2061033068" [ref=f135e709] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e711] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e713]
+                          - gridcell "Oren Gorczany 600 Blue Jay Dr 6406 Zita Forks Washington MO 63090" [ref=f135e714]
+                        - row [ref=f135e716]:
+                          - gridcell "2061033069 Exactly At 5:30 PM" [ref=f135e717]:
+                            - generic "2061033069" [ref=f135e719] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e721] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e723]
+                          - gridcell "Jared Treutel 600 Blue Jay Dr 1219 S Union Street Washington MO 63090" [ref=f135e724]
+                        - row [ref=f135e726]:
+                          - gridcell "2061033072 Exactly At 5:30 PM" [ref=f135e727]:
+                            - generic "2061033072" [ref=f135e729] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e731] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e733]
+                          - gridcell "Kayleigh Sawayn 600 Blue Jay Dr 622 Cedrick Camp Washington MO 63090" [ref=f135e734]
+                        - row [ref=f135e736]:
+                          - gridcell "2061033078 Exactly At 5:30 PM" [ref=f135e737]:
+                            - generic "2061033078" [ref=f135e739] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e741] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e743]
+                          - gridcell "Delilah Graham-Lubowitz 600 Blue Jay Dr 31736 Hansen Trace Washington MO 63090" [ref=f135e744]
+                        - row [ref=f135e746]:
+                          - gridcell "2061033107 Exactly At 5:30 PM" [ref=f135e747]:
+                            - generic "2061033107" [ref=f135e749] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e751] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e753]
+                          - gridcell "Pedro Volkman 600 Blue Jay Dr 280 8th Avenue Washington MO 63090" [ref=f135e754]
+                        - row [ref=f135e756]:
+                          - gridcell "2061032996 Exactly At 5:30 PM" [ref=f135e757]:
+                            - generic "2061032996" [ref=f135e759] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e761] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e763]
+                          - gridcell "Anastacio Stoltenberg 600 Blue Jay Dr 7888 Kaleigh Brooks Washington MO 63090" [ref=f135e764]
+                        - row [ref=f135e766]:
+                          - gridcell "2061033012 Exactly At 5:30 PM" [ref=f135e767]:
+                            - generic "2061033012" [ref=f135e769] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e771] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e773]
+                          - gridcell "Yesenia Friesen 600 Blue Jay Dr 530 Chloe Camp Washington MO 63090" [ref=f135e774]
+                        - row [ref=f135e776]:
+                          - gridcell "2061033021 Exactly At 5:30 PM" [ref=f135e777]:
+                            - generic "2061033021" [ref=f135e779] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e781] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e783]
+                          - gridcell "Norma Batz 600 Blue Jay Dr 7457 Third Street Washington MO 63090" [ref=f135e784]
+                        - row [ref=f135e786]:
+                          - gridcell "2061033032 Exactly At 5:30 PM" [ref=f135e787]:
+                            - generic "2061033032" [ref=f135e789] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e791] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e793]
+                          - gridcell "Berniece Hilll 600 Blue Jay Dr Washington MO 63090" [ref=f135e794]
+                        - row [ref=f135e796]:
+                          - gridcell "2061033048 Exactly At 5:30 PM" [ref=f135e797]:
+                            - generic "2061033048" [ref=f135e799] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e801] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e803]
+                          - gridcell "Kaleigh Kertzmann 600 Blue Jay Dr 903 Atlantic Avenue Washington MO 63090" [ref=f135e804]
+                        - row [ref=f135e806]:
+                          - gridcell "2061033057 Exactly At 5:30 PM" [ref=f135e807]:
+                            - generic "2061033057" [ref=f135e809] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e811] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e813]
+                          - gridcell "Alexandrea Kshlerin 600 Blue Jay Dr 98414 Lehner Hollow Washington MO 63090" [ref=f135e814]
+                        - row [ref=f135e816]:
+                          - gridcell "2061033073 Exactly At 5:30 PM" [ref=f135e817]:
+                            - generic "2061033073" [ref=f135e819] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e821] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e823]
+                          - gridcell "Ottis Sauer 600 Blue Jay Dr 64431 Retta Views Washington MO 63090" [ref=f135e824]
+                        - row [ref=f135e826]:
+                          - gridcell "2061033084 Exactly At 5:30 PM" [ref=f135e827]:
+                            - generic "2061033084" [ref=f135e829] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e831] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e833]
+                          - gridcell "Triston Johnston 600 Blue Jay Dr Washington MO 63090" [ref=f135e834]
+                        - row [ref=f135e836]:
+                          - gridcell "2061033101 Exactly At 5:30 PM" [ref=f135e837]:
+                            - generic "2061033101" [ref=f135e839] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e841] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e843]
+                          - gridcell "Ewell Cormier 600 Blue Jay Dr 812 Berge Port Washington MO 63090" [ref=f135e844]
+                        - row [ref=f135e846]:
+                          - gridcell "2061033109 Exactly At 5:30 PM" [ref=f135e847]:
+                            - generic "2061033109" [ref=f135e849] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e851] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e853]
+                          - gridcell "Nicholaus Weber 600 Blue Jay Dr 7909 Wiza Extensions Washington MO 63090" [ref=f135e854]
+                        - row [ref=f135e856]:
+                          - gridcell "2061033110 Exactly At 5:30 PM" [ref=f135e857]:
+                            - generic "2061033110" [ref=f135e859] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e861] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e863]
+                          - gridcell "Aurore Mitchell 600 Blue Jay Dr 411 Dickinson Brooks Washington MO 63090" [ref=f135e864]
+                        - row [ref=f135e866]:
+                          - gridcell "2061033119 Exactly At 5:30 PM" [ref=f135e867]:
+                            - generic "2061033119" [ref=f135e869] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e871] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e873]
+                          - gridcell "Clyde Pollich 600 Blue Jay Dr 74920 Finn Fort Washington MO 63090" [ref=f135e874]
+                        - row [ref=f135e876]:
+                          - gridcell "2061033121 Exactly At 5:30 PM" [ref=f135e877]:
+                            - generic "2061033121" [ref=f135e879] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e881] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e883]
+                          - gridcell "Jamaal Bednar 600 Blue Jay Dr 9959 Mitchell Course Washington MO 63090" [ref=f135e884]
+                        - row [ref=f135e886]:
+                          - gridcell "2061033125 Exactly At 5:30 PM" [ref=f135e887]:
+                            - generic "2061033125" [ref=f135e889] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e891] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e893]
+                          - gridcell "Newell Denesik 600 Blue Jay Dr 224 Heathcote Green Washington MO 63090" [ref=f135e894]
+                        - row [ref=f135e896]:
+                          - gridcell "2061033126 Exactly At 5:30 PM" [ref=f135e897]:
+                            - generic "2061033126" [ref=f135e899] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e901] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e903]
+                          - gridcell "Gregoria Brekke 600 Blue Jay Dr 54810 Helmer View Washington MO 63090" [ref=f135e904]
+                        - row [ref=f135e906]:
+                          - gridcell "2061033131 Exactly At 5:30 PM" [ref=f135e907]:
+                            - generic "2061033131" [ref=f135e909] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e911] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e913]
+                          - gridcell "Leola Tillman 600 Blue Jay Dr 34050 N Center Street Washington MO 63090" [ref=f135e914]
+                        - row [ref=f135e916]:
+                          - gridcell "2061033144 Exactly At 5:30 PM" [ref=f135e917]:
+                            - generic "2061033144" [ref=f135e919] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e921] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e923]
+                          - gridcell "Eileen Roberts 600 Blue Jay Dr Washington MO 63090" [ref=f135e924]
+                        - row [ref=f135e926]:
+                          - gridcell "2061033158 Exactly At 5:30 PM" [ref=f135e927]:
+                            - generic "2061033158" [ref=f135e929] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e931] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e933]
+                          - gridcell "Vivian Marquardt 600 Blue Jay Dr 4356 Linwood Shores Washington MO 63090" [ref=f135e934]
+                        - row [ref=f135e936]:
+                          - gridcell "2061033166 Exactly At 5:30 PM" [ref=f135e937]:
+                            - generic "2061033166" [ref=f135e939] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e941] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e943]
+                          - gridcell "Sibyl Beier 600 Blue Jay Dr 1262 Heller Islands Washington MO 63090" [ref=f135e944]
+                        - row [ref=f135e946]:
+                          - gridcell "2061033167 Exactly At 5:30 PM" [ref=f135e947]:
+                            - generic "2061033167" [ref=f135e949] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e951] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e953]
+                          - gridcell "Helmer Wyman 600 Blue Jay Dr 22361 E 7th Street Washington MO 63090" [ref=f135e954]
+                        - row [ref=f135e956]:
+                          - gridcell "2061033168 Exactly At 5:30 PM" [ref=f135e957]:
+                            - generic "2061033168" [ref=f135e959] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e961] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e963]
+                          - gridcell [ref=f135e964]:
+                            - generic "Etha O" [ref=f135e965]: Etha O'Conner 600 Blue Jay Dr 3703 Brook Lane Washington MO 63090
+                        - row [ref=f135e966]:
+                          - gridcell "2061033179 Exactly At 5:30 PM" [ref=f135e967]:
+                            - generic "2061033179" [ref=f135e969] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e971] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e973]
+                          - gridcell "Jeff Lemke 600 Blue Jay Dr 113 Gleason Forges Washington MO 63090" [ref=f135e974]
+                        - row [ref=f135e976]:
+                          - gridcell "2061033180 Exactly At 5:30 PM" [ref=f135e977]:
+                            - generic "2061033180" [ref=f135e979] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e981] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e983]
+                          - gridcell "Miracle Parisian 600 Blue Jay Dr 637 Wolf Throughway Washington MO 63090" [ref=f135e984]
+                        - row [ref=f135e986]:
+                          - gridcell "2061033183 Exactly At 5:30 PM" [ref=f135e987]:
+                            - generic "2061033183" [ref=f135e989] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e991] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e993]
+                          - gridcell [ref=f135e994]:
+                            - generic "Shanna Boyer 600 Blue Jay Dr 684 St George" [ref=f135e995]: Shanna Boyer 600 Blue Jay Dr 684 St George's Road Washington MO 63090
+                        - row [ref=f135e996]:
+                          - gridcell "2061033184 Exactly At 5:30 PM" [ref=f135e997]:
+                            - generic "2061033184" [ref=f135e999] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1001] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e1003]
+                          - gridcell "Earnestine Swaniawski 600 Blue Jay Dr 760 Maci Drive Washington MO 63090" [ref=f135e1004]
+                        - row [ref=f135e1006]:
+                          - gridcell "2061033189 Exactly At 5:30 PM" [ref=f135e1007]:
+                            - generic "2061033189" [ref=f135e1009] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1011] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e1013]
+                          - gridcell "Kaden Bode 600 Blue Jay Dr 792 Adelia Circles Washington MO 63090" [ref=f135e1014]
+                        - row [ref=f135e1016]:
+                          - gridcell "2061033169 Exactly At 5:30 PM" [ref=f135e1017]:
+                            - generic "2061033169" [ref=f135e1019] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1021] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e1023]
+                          - gridcell "Tad Pouros 600 Blue Jay Dr 925 Vidal Hills Washington MO 63090" [ref=f135e1024]
+                        - row [ref=f135e1026]:
+                          - gridcell "2061033113 Exactly At 5:30 PM" [ref=f135e1027]:
+                            - generic "2061033113" [ref=f135e1029] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1031] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e1033]
+                          - gridcell "Alysa Windler 600 Blue Jay Dr 94945 Chanelle Ferry Washington MO 63090" [ref=f135e1034]
+                        - row [ref=f135e1036]:
+                          - gridcell "2061033058 Exactly At 5:30 PM" [ref=f135e1037]:
+                            - generic "2061033058" [ref=f135e1039] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1041] [cursor=pointer]: 
+                            - img "Exactly At 5:30 PM" [ref=f135e1043]
+                          - gridcell "Brice Schoen 600 Blue Jay Dr 80076 Arjun Ferry Washington MO 63090" [ref=f135e1044]
+                        - row [ref=f135e1046]:
+                          - gridcell "2061028928 4:30 PM" [ref=f135e1047]:
+                            - generic "2061028928" [ref=f135e1049] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1051] [cursor=pointer]: 
+                            - generic [ref=f135e1052]:
+                              - img "4:30 PM" [ref=f135e1053]
+                              - generic [aria-hidden] [ref=f135e1054]: 
+                          - gridcell "Abish David 6142 Jones Centers Topeka NORTH CAROLINA 405595" [ref=f135e1055]
+                          - text: 
+                        - row [ref=f135e1057]:
+                          - gridcell "2061028934 5:30 PM" [ref=f135e1058]:
+                            - generic "2061028934" [ref=f135e1060] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1062] [cursor=pointer]: 
+                            - img "5:30 PM" [ref=f135e1064]
+                          - gridcell "Alva Cole 85277 Airport Road South Retta CA 08101" [ref=f135e1065]
+                        - row [ref=f135e1067]:
+                          - gridcell "2061028930 4:30 PM" [ref=f135e1068]:
+                            - generic "2061028930" [ref=f135e1070] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1072] [cursor=pointer]: 
+                            - generic [ref=f135e1073]:
+                              - img "4:30 PM" [ref=f135e1074]
+                              - generic [aria-hidden] [ref=f135e1075]: 
+                          - gridcell "Abish David 9176 Ratke Field North Dallas IDAHO 184415" [ref=f135e1076]
+                          - text: 
+                        - row [ref=f135e1078]:
+                          - gridcell "2061028929 4:30 PM" [ref=f135e1079]:
+                            - generic "2061028929" [ref=f135e1081] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1083] [cursor=pointer]: 
+                            - img "4:30 PM" [ref=f135e1085]
+                          - gridcell "Abish David 947 Kings Highway Handside MICHIGAN 341162" [ref=f135e1086]
+                        - row [ref=f135e1088]:
+                          - gridcell "2061028927 5:30 PM" [ref=f135e1089]:
+                            - generic "2061028927" [ref=f135e1091] [cursor=pointer]
+                            - generic [aria-hidden] [ref=f135e1093] [cursor=pointer]: 
+                            - generic [ref=f135e1094]:
+                              - img "5:30 PM" [ref=f135e1095]
+                              - generic [aria-hidden] [ref=f135e1096]: 
+                          - gridcell "Abish David 97085 Joesph Cliffs West Monserratefort CA 38000" [ref=f135e1097]
+                          - text: 
+                - generic [ref=f135e1099]:
+                  - heading "Summary" [level=5] [ref=f135e1102] [cursor=pointer]
+                  - generic [ref=f135e1105]:
+                    - grid [ref=f135e1108]:
+                      - rowgroup [ref=f135e1113]:
+                        - row [ref=f135e1114]:
+                          - columnheader "No" [ref=f135e1115]
+                          - columnheader "Summarized By" [ref=f135e1116]:
+                            - link "Summarized By" [ref=f135e1117] [cursor=pointer]:
+                              - /url: "#"
+                          - columnheader "Count" [ref=f135e1118]:
+                            - link "Count" [ref=f135e1119] [cursor=pointer]:
+                              - /url: "#"
+                    - grid [ref=f135e1121]:
+                      - rowgroup [ref=f135e1126]:
+                        - row [ref=f135e1127]:
+                          - gridcell "1" [ref=f135e1128]
+                          - gridcell "08101" [ref=f135e1129]
+                          - gridcell "1" [ref=f135e1130]
+                        - row [ref=f135e1131]:
+                          - gridcell "2" [ref=f135e1132]
+                          - gridcell "16664" [ref=f135e1133]
+                          - gridcell "1" [ref=f135e1134]
+                        - row [ref=f135e1135]:
+                          - gridcell "3" [ref=f135e1136]
+                          - gridcell "184415" [ref=f135e1137]
+                          - gridcell "1" [ref=f135e1138]
+                        - row [ref=f135e1139]:
+                          - gridcell "4" [ref=f135e1140]
+                          - gridcell "341162" [ref=f135e1141]
+                          - gridcell "1" [ref=f135e1142]
+                        - row [ref=f135e1143]:
+                          - gridcell "5" [ref=f135e1144]
+                          - gridcell "38000" [ref=f135e1145]
+                          - gridcell "1" [ref=f135e1146]
+                        - row [ref=f135e1147]:
+                          - gridcell "6" [ref=f135e1148]
+                          - gridcell "405595" [ref=f135e1149]
+                          - gridcell "1" [ref=f135e1150]
+                        - row [ref=f135e1151]:
+                          - gridcell "7" [ref=f135e1152]
+                          - gridcell "63069" [ref=f135e1153]
+                          - gridcell "1" [ref=f135e1154]
+                        - row [ref=f135e1155]:
+                          - gridcell "8" [ref=f135e1156]
+                          - gridcell "63084" [ref=f135e1157]
+                          - gridcell "6" [ref=f135e1158]
+                        - row [ref=f135e1159]:
+                          - gridcell "9" [ref=f135e1160]
+                          - gridcell "63089" [ref=f135e1161]
+                          - gridcell "2" [ref=f135e1162]
+                        - row [ref=f135e1163]:
+                          - gridcell "10" [ref=f135e1164]
+                          - gridcell "63090" [ref=f135e1165]
+                          - gridcell "67" [ref=f135e1166]
+                        - row [ref=f135e1167]:
+                          - gridcell "11" [ref=f135e1168]
+                          - gridcell "738077" [ref=f135e1169]
+                          - gridcell "1" [ref=f135e1170]
+                        - row [ref=f135e1171]:
+                          - gridcell "12" [ref=f135e1172]
+                          - gridcell "UNKNOWN" [ref=f135e1173]
+                          - gridcell "8" [ref=f135e1174]
+            - generic [ref=f135e1177]:
+              - generic:
+                - paragraph
+            - generic [ref=f135e1186]:
+              - generic [aria-hidden] [ref=f135e1187] [cursor=pointer]: 
+              - generic [ref=f135e1188]:
+                - button "New Trip" [ref=f135e1193] [cursor=pointer]
+                - generic [ref=f135e1201]:
+                  - generic [ref=f135e1202]:
+                    - generic [ref=f135e1203]:
+                      - combobox [ref=f135e1205]:
+                        - option "--Select Driver--" [selected]
+                        - option "16Y Maybell Armstrong"
+                        - option "AD Abish David"
+                        - option "ADC Aravind driver"
+                        - option "AV7 Filiberto Runolfsson"
+                        - option "DDD dtest test"
+                        - option "E3T Shayne Kohler"
+                        - option "G1P Georgiana Mann"
+                        - option "IPA Wallace Hauck"
+                        - option "LBJ Liam Jack Benjamin"
+                        - option "LJB Liam Jack Benjamin"
+                        - option "MH1 Marigold Hartwell"
+                        - option "N19 QA1 LiveTest"
+                        - option "N20 QA2 Nov20"
+                        - option "ND New driver"
+                        - option "PDS Bo Schamberge"
+                        - option "PE5 Anthony Weissnat"
+                        - option "PIK Matteo Smitham"
+                        - option "QA Test Automation"
+                        - option "QFQ Karina Trantow"
+                        - option "RVJ Verda Kemmer"
+                        - option "SM Stuart Markwood"
+                        - option "SR Sakrateesh R"
+                        - option "SS sep23 smoketst"
+                        - option "TH swathi th"
+                        - option "YRR Thalia Collier"
+                      - generic [ref=f135e1206]: "Trip No:"
+                    - text: 
+                    - generic [ref=f135e1209]:
+                      - generic [ref=f135e1210]: 
+                      - strong [ref=f135e1212]: "Total : 0"
+                  - generic [ref=f135e1213]:
+                    - textbox "Scan Invoice No" [ref=f135e1215]
+                    - generic [ref=f135e1217]:
+                      - generic [ref=f135e1218]:
+                        - generic [ref=f135e1219]:
+                          - text: Round Trip 
+                          - generic [ref=f135e1220] [cursor=pointer]: "ON"
+                        - generic [ref=f135e1222]:
+                          - text: Optimize Route 
+                          - generic [ref=f135e1223] [cursor=pointer]: "ON"
+                      - generic "View Route Settings" [ref=f135e1226] [cursor=pointer]: 
+        - text:  OFF OFF OFF OFF      
+  - generic [ref=f135e1229]:
+    - generic [ref=f135e1230]:
+      - strong [ref=f135e1231]: Copyright
+      - text: Hana © 2026
+    - generic [ref=f135e1232]:
+      - list
+    - text: 
+  - text:      
+  - status [ref=f135e1233]
+  - text:                 OFF               OFF           
+  - generic: 
+  - text:                               
+  - iframe [aria-hidden] [ref=f135e1234]:
+    - /baseURI: https://js.stripe.com/v2/channel.html?stripe_xdm_e=https%3A%2F%2Fhanafloralpos3-pre-production.azurewebsites.net&stripe_xdm_c=default259640&stripe_xdm_p=1#__stripe_transport__
+  - iframe [ref=f135e1236]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f154e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  635 |       try {
+  636 |         await this.clickElement(
+  637 |           this.page,
+  638 |           this.advancedispatchdeliverydatefield,
+  639 |           "Delivery Date Field on Advanced Dispatch Page"
+  640 |         );
+  641 |       } catch (firstAttemptError) {
+  642 |         // Modal may have raced in mid-click — dismiss and retry once (only
+  643 |         // when the caller allows dismissing the invalid-address popup).
+  644 |         if (dismissInvalidAddressPopup) {
+  645 |           await this._dismissVerifyAddressModalIfVisible();
+  646 |         }
+  647 |         await this.clickElement(
+  648 |           this.page,
+  649 |           this.advancedispatchdeliverydatefield,
+  650 |           "Delivery Date Field on Advanced Dispatch Page (retry)"
+  651 |         );
+  652 |       }
+  653 |       await this.page.waitForTimeout(2000);
+  654 |       await this.verifyVisibility(
+  655 |         this.deliverydatepicker,
+  656 |         "Delivery Date picker popup on Advanced Dispatch Page"
+  657 |       );
+  658 | 
+  659 |       // Step 2: Navigate month/year until it matches target
+  660 |       let monthMovesRemaining = 24; // safety cap
+  661 |       while (monthMovesRemaining-- > 0) {
+  662 |         let displayedMonthYear =
+  663 |           (await this.deliverymonthyearheader.textContent())?.trim() || "";
+  664 | 
+  665 |         // ✅ Normalize UI text: extract only "Month Year"
+  666 |         // Works for cases like "a October 2025" → "October 2025"
+  667 |         const match = displayedMonthYear.match(/[A-Za-z]+\s+\d{4}/);
+  668 |         if (match) {
+  669 |           displayedMonthYear = match[0];
+  670 |         }
+  671 | 
+  672 |         if (
+  673 |           displayedMonthYear.toLowerCase() === targetMonthYear.toLowerCase()
+  674 |         ) {
+  675 |           break;
+  676 |         }
+  677 | 
+  678 |         await this.safeClick(
+  679 |           this.deliverynextbutton,
+  680 |           "Delivery Datepicker Next button on Advanced Dispatch Page",
+  681 |         );
+  682 |         await this.page.waitForTimeout(200);
+  683 |       }
+  684 | 
+  685 |       if (monthMovesRemaining < 0) {
+  686 |         throw new Error(
+  687 |           this.buildFailureReport({
+  688 |             moduleName: "Advance Dispatch",
+  689 |             fieldName: "Delivery Date picker",
+  690 |             expected: `The date picker should navigate to '${targetMonthYear}'.`,
+  691 |             actual: `The date picker could not reach '${targetMonthYear}' within the allowed navigation steps.`,
+  692 |             description: `Unable to navigate the Advance Dispatch date picker forward to '${targetMonthYear}'.`,
+  693 |             impact: "The requested delivery month/year cannot be selected for dispatch.",
+  694 |             technical: `Datepicker forward navigation exhausted — target '${targetMonthYear}'.`,
+  695 |           })
+  696 |         );
+  697 |       }
+  698 | 
+  699 |       // Step 3: Pick the target day
+  700 |       const totalDays = await this.deliverydates.count();
+  701 |       let clicked = false;
+  702 | 
+  703 |       for (let i = 0; i < totalDays; i++) {
+  704 |         const dayElement = this.deliverydates.nth(i);
+  705 |         const dayText = (await dayElement.textContent())?.trim();
+  706 |         if (dayText === targetDay) {
+  707 |           // await dayElement.dblclick();
+  708 |           await this.clickElement(
+  709 |             this.page,
+  710 |             dayElement,
+  711 |             `Select delivery date: ${deliveryDate} on Phone order page`
+  712 |           );
+  713 |           clicked = true;
+  714 |           break;
+  715 |         }
+  716 |       }
+  717 | 
+  718 |       if (!clicked) {
+  719 |         throw new Error(
+  720 |           this.buildFailureReport({
+  721 |             moduleName: "Advance Dispatch",
+  722 |             fieldName: "Delivery Date",
+  723 |             expected: `The day '${targetDay}' should be available for '${deliveryDate}'.`,
+  724 |             actual: `The day '${targetDay}' was not found in the displayed month.`,
+  725 |             description: `Could not find day '${targetDay}' for delivery date '${deliveryDate}' on the Advance Dispatch date picker.`,
+  726 |             impact: "The intended delivery date cannot be selected for dispatch.",
+  727 |             technical: `Day cell '${targetDay}' not present for '${deliveryDate}'.`,
+  728 |           })
+  729 |         );
+  730 |       }
+  731 |     } catch (error) {
+  732 |       const message = error instanceof Error ? error.message : String(error);
+  733 |       // Re-throw an already-structured report unchanged (avoid double-wrapping).
+  734 |       if (message.includes("### Automation Test Failure Report")) throw error;
+> 735 |       throw new Error(
+      |             ^ Error: ### Automation Test Failure Report
+  736 |         this.buildFailureReport({
+  737 |           moduleName: "Advance Dispatch",
+  738 |           fieldName: "Delivery Date",
+  739 |           expected: `The Delivery Date '${deliveryDate}' should be selectable on the Advance Dispatch date picker.`,
+  740 |           actual: `The Delivery Date '${deliveryDate}' could not be selected.`,
+  741 |           description: `Unable to select the delivery date '${deliveryDate}' on the Advance Dispatch page.`,
+  742 |           impact: "The order cannot be dispatched for the intended delivery date.",
+  743 |           technical: `selectDeliveryDate failed — ${message}`,
+  744 |         })
+  745 |       );
+  746 |     }
+  747 | 
+  748 | 
+  749 |   }
+  750 | 
+  751 |   /**
+  752 |    * Verifies Invoice Number Displayed On Pending Deliveries on the page.
+  753 |    * @param invoicenumber - Input value used by this operation.
+  754 |    */
+  755 |   async verifyInvoiceNumberDisplayedOnPendingDeliveries(
+  756 |     invoicenumber: string
+  757 |   ): Promise<void> {
+  758 |     try {
+  759 |       const pendingdeliveriesinvoice = this.page.locator(
+  760 |         "//div[@id='kendoAdvanceUndispatchOrders']//div[2]//td//span//a[contains(text(),'" +
+  761 |           invoicenumber +
+  762 |           "')]"
+  763 |       );
+  764 |       await this.verifyVisibility(
+  765 |         pendingdeliveriesinvoice,
+  766 |         "Invoice Number on Pending Deliveries Grid"
+  767 |       );
+  768 |     } catch (error) {
+  769 |       const reason = error instanceof Error ? error.message : String(error);
+  770 |       if (reason.includes("### Automation Test Failure Report")) throw error;
+  771 |       throw new Error(
+  772 |         this.buildFailureReport({
+  773 |           moduleName: "Advance Dispatch",
+  774 |           fieldName: "Invoice Number in Pending Deliveries",
+  775 |           expected: `Invoice '${invoicenumber}' should be listed in the Pending Deliveries grid.`,
+  776 |           actual: `Invoice '${invoicenumber}' was not found in Pending Deliveries.`,
+  777 |           description: `Invoice '${invoicenumber}' was not found in Pending Deliveries — the grid may not have loaded yet, filters may be applied, or the invoice was not created.`,
+  778 |           impact: "The order cannot be located for dispatch from the Pending Deliveries list.",
+  779 |           technical: `verifyInvoiceNumberDisplayedOnPendingDeliveries failed — ${reason}`,
+  780 |         })
+  781 |       );
+  782 |     }
+  783 |   }
+  784 | 
+  785 |   /**
+  786 |    * Clicks Pending Deliveries Invoice Number on the page.
+  787 |    * @param invoicenumber - Input value used by this operation.
+  788 |    */
+  789 |   async clickPendingDeliveriesInvoiceNumber(
+  790 |     invoicenumber: string
+  791 |   ): Promise<void> {
+  792 |     try {
+  793 |       // Clear the dynamically-rendered Invalid Addresses modal first — it overlaps and
+  794 |       // intercepts the pending-grid rows ("cell not clickable"). Single quick probe
+  795 |       // (already cleared on page open / date select); no-op when absent.
+  796 |       await this.dismissInvalidAddressPopupRobustly(1);
+  797 |       const pendingdeliveriesinvoice = this.page.locator(
+  798 |         "//div[@id='kendoAdvanceUndispatchOrders']//td//a[text()='" +
+  799 |           invoicenumber +
+  800 |           "']/following::td[1]"
+  801 |       );
+  802 |       await this.clickElement(
+  803 |         this.page,
+  804 |         pendingdeliveriesinvoice,
+  805 |         "Invoice Number on Pending Deliveries Grid"
+  806 |       );
+  807 |     } catch (error) {
+  808 |       const reason = error instanceof Error ? error.message : String(error);
+  809 |       if (reason.includes("### Automation Test Failure Report")) throw error;
+  810 |       throw new Error(
+  811 |         this.buildFailureReport({
+  812 |           moduleName: "Advance Dispatch",
+  813 |           fieldName: "Invoice Number in Pending Deliveries",
+  814 |           expected: `Invoice '${invoicenumber}' should open when clicked in the Pending Deliveries grid.`,
+  815 |           actual: `Invoice '${invoicenumber}' could not be opened from the Pending Deliveries grid.`,
+  816 |           description: `Unable to open invoice '${invoicenumber}' from the Pending Deliveries grid — it may not be present yet or the cell was not clickable.`,
+  817 |           impact: "The order cannot be opened for dispatch from the Pending Deliveries list.",
+  818 |           technical: `clickPendingDeliveriesInvoiceNumber failed — ${reason}`,
+  819 |         })
+  820 |       );
+  821 |     }
+  822 |   }
+  823 | 
+  824 |   /**
+  825 |    * Verifies Multiple Orders With Same Address Popup Is Displayed on the page.
+  826 |    * @returns Returns true when the target condition is satisfied; otherwise false.
+  827 |    */
+  828 |   async verifyMultipleOrdersWithSameAddressPopupIsDisplayed(): Promise<boolean> {
+  829 |     try {
+  830 |       // Wait up to 7 seconds for the popup to appear
+  831 |       await this.multipleordersswithsameaddresspopup.waitFor({
+  832 |         state: "visible",
+  833 |         timeout: 7000,
+  834 |       });
+  835 |       return true;
+```

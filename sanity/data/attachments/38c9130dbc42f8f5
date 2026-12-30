@@ -1,0 +1,272 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3160_WebAdmin_Products_EditProduct_PricingTab_DeleteLastVariantGuard_Validation_Test.spec.ts >> Web Admin - Products - Edit Product - Pricing Tab - Delete Last Variant Guard - Validation >> Hana_T3160 | HANA-TC-3160 | No per-variant delete control exists; a variant is inactivated instead and its Inactive state verified
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3160_WebAdmin_Products_EditProduct_PricingTab_DeleteLastVariantGuard_Validation_Test.spec.ts:53:3
+
+# Error details
+
+```
+Error: Hana Dashboard did not load — The page returned a server error (Server Error) — the server could not process the request, so the expected page never loaded. The server responded with: "Shop at Marketplace Welcome to HANA Florist POS Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard. By clicking Login, you agree to our Terms And Conditions of Service and Privacy Policy Login Forgot UserName? Forgot password? Not signed up yet? Join Hana Florist …". This is an application / server-side problem, not a test or data issue. (Technical detail — URL: https://hanafloralpos3-pre-production.azurewebsites.net/Account/Login)
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e3]:
+    - generic [ref=f21e4]:
+      - link [ref=f21e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f21e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f21e10]:
+      - generic [ref=f21e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f21e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f21e16]
+        - generic [ref=f21e18]:
+          - textbox "Username" [ref=f21e20]
+          - textbox "Password" [ref=f21e22]
+          - generic [ref=f21e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f21e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f21e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f21e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f21e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f21e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f21e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f21e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f21e32]:
+        - img "Hana Software" [ref=f21e33]
+        - generic [ref=f21e34]:
+          - text: Need Help?
+          - paragraph [ref=f21e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f21e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f21e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+  - iframe [ref=f21e39]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f23e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  280 |         );
+  281 |       }
+  282 |     } catch (error: any) {
+  283 |       throw new Error(
+  284 |         `Unable to click '${submenuItem}' under Marketing menu on Hana Dashboard. Details: ${error.message}`,
+  285 |       );
+  286 |     }
+  287 |   }
+  288 | 
+  289 |   /**
+  290 |    * Clicks Email Sms Marketing on the page.
+  291 |    */
+  292 |   async clickEmailSmsMarketing(): Promise<void> {
+  293 |     try {
+  294 |       await this.clickElement(
+  295 |         this.page,
+  296 |         this.emailSmsMarketingLink,
+  297 |         "Email / SMS Marketing link"
+  298 |       );
+  299 |     } catch (error: any) {
+  300 |       throw new Error(
+  301 |         `Unable to open Email / SMS Marketing from Hana Dashboard. Please verify the link is visible and enabled. Details: ${error.message}`
+  302 |       );
+  303 |     }
+  304 |   }
+  305 | 
+  306 |   /**
+  307 |    * Verifies Home Icon Is Displayed on the page.
+  308 |    */
+  309 |   async verifyHomeIconIsDisplayed() {
+  310 |     const MAX_ATTEMPTS = 3;
+  311 |     const PER_ATTEMPT_TIMEOUT = 45000;
+  312 |     let lastError: any;
+  313 | 
+  314 |     const fallbackLogo = this.page
+  315 |       .locator(
+  316 |         "a.li_Hana.navbar-brand, a.li_Hana span"
+  317 |       )
+  318 |       .first();
+  319 | 
+  320 |     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  321 |       try {
+  322 |         await this.page
+  323 |           .waitForLoadState("domcontentloaded", { timeout: PER_ATTEMPT_TIMEOUT })
+  324 |           .catch(() => {});
+  325 |         await this.page
+  326 |           .waitForLoadState("load", { timeout: PER_ATTEMPT_TIMEOUT })
+  327 |           .catch(() => {});
+  328 |         // NOTE: intentionally NOT waiting for "networkidle" here. The dashboard
+  329 |         // polls KPI/open-orders AJAX continuously, so network rarely goes idle
+  330 |         // and this wait routinely burned its full 15s budget every run. The
+  331 |         // real readiness signals — BlockUI overlay hidden + logo visible — are
+  332 |         // asserted just below, so the icon is confirmed without the dead wait.
+  333 | 
+  334 |         // Dashboard masks the UI with a jQuery BlockUI overlay while it
+  335 |         // fires KPI/open-orders AJAX. The logo can render under it and
+  336 |         // visibility checks intermittently race the overlay teardown.
+  337 |         await this.page
+  338 |           .locator("div.blockUI.blockOverlay")
+  339 |           .first()
+  340 |           .waitFor({ state: "hidden", timeout: 20000 })
+  341 |           .catch(() => {});
+  342 | 
+  343 |         const primaryVisible = await this.hanaLogo
+  344 |           .first()
+  345 |           .waitFor({ state: "visible", timeout: PER_ATTEMPT_TIMEOUT })
+  346 |           .then(() => true)
+  347 |           .catch(() => false);
+  348 | 
+  349 |         const targetLogo = primaryVisible ? this.hanaLogo : fallbackLogo;
+  350 | 
+  351 |         if (!primaryVisible) {
+  352 |           await fallbackLogo.waitFor({
+  353 |             state: "visible",
+  354 |             timeout: PER_ATTEMPT_TIMEOUT,
+  355 |           });
+  356 |         }
+  357 | 
+  358 |         await this.verifyVisibility(
+  359 |           targetLogo,
+  360 |           "Home icon on hana dashboard page"
+  361 |         );
+  362 | 
+  363 |         if (attempt > 1) {
+  364 |           console.log(
+  365 |             `✅ Home icon became visible on attempt ${attempt}/${MAX_ATTEMPTS}.`
+  366 |           );
+  367 |         }
+  368 |         return;
+  369 |       } catch (error: any) {
+  370 |         lastError = error;
+  371 |         // The home icon can be "missing" for a very different reason than a slow
+  372 |         // render: the dashboard navigation may have returned a 500 / server-error
+  373 |         // interstitial, in which case there is NO icon to ever wait for and the
+  374 |         // generic timeout below would hide the real cause. Detect that FIRST and
+  375 |         // surface the true, plain-English reason immediately.
+  376 |         const serverError = await this.detectServerErrorOnPage();
+  377 |         if (serverError) {
+  378 |           const message = `Hana Dashboard did not load — ${serverError}`;
+  379 |           await this.attachServerErrorEvidence(message);
+> 380 |           throw new Error(message);
+      |                 ^ Error: Hana Dashboard did not load — The page returned a server error (Server Error) — the server could not process the request, so the expected page never loaded. The server responded with: "Shop at Marketplace Welcome to HANA Florist POS Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard. By clicking Login, you agree to our Terms And Conditions of Service and Privacy Policy Login Forgot UserName? Forgot password? Not signed up yet? Join Hana Florist …". This is an application / server-side problem, not a test or data issue. (Technical detail — URL: https://hanafloralpos3-pre-production.azurewebsites.net/Account/Login)
+  381 |         }
+  382 |         console.warn(
+  383 |           `⚠️ Attempt ${attempt}/${MAX_ATTEMPTS} to verify home icon failed: ${error?.message}`
+  384 |         );
+  385 |         if (attempt < MAX_ATTEMPTS) {
+  386 |           await this.page.waitForTimeout(1500);
+  387 |         }
+  388 |       }
+  389 |     }
+  390 | 
+  391 |     // Final guard before the generic message: if the page is a server-error
+  392 |     // interstitial, report THAT (the icon was never going to appear).
+  393 |     const serverError = await this.detectServerErrorOnPage();
+  394 |     if (serverError) {
+  395 |       const message = `Hana Dashboard did not load — ${serverError}`;
+  396 |       await this.attachServerErrorEvidence(message);
+  397 |       throw new Error(message);
+  398 |     }
+  399 | 
+  400 |     const currentUrl = this.page.url();
+  401 |     throw new Error(
+  402 |       `Page failed to display home icon on Hana Dashboard page after ${MAX_ATTEMPTS} attempts. Current URL: ${currentUrl}. Error: ${
+  403 |         lastError?.message ?? lastError
+  404 |       }`
+  405 |     );
+  406 |   }
+  407 | 
+  408 |   /**
+  409 |    * Clicks On Home Icon on the page.
+  410 |    */
+  411 |   async clickOnHomeIcon() {
+  412 |     try {
+  413 |       await this.clickElement(
+  414 |         this.page,
+  415 |         this.hanaLogo,
+  416 |         "Hana Logo on Hana Dashboard Page"
+  417 |       );
+  418 |     } catch (error: any) {
+  419 |       throw new Error(
+  420 |         `Failed to click on Hana Logo on Hana Dashboard Page. Error: ${error.message}`
+  421 |       );
+  422 |     }
+  423 |   }
+  424 | 
+  425 |   /**
+  426 |    * Verifies Order Entry Option Is Displayed on the page.
+  427 |    */
+  428 |   async verifyOrderEntryOptionIsDisplayed(): Promise<void> {
+  429 |     try {
+  430 |       await this.verifyVisibility(
+  431 |         this.orderentry,
+  432 |         "Order entry option on new order button"
+  433 |       );
+  434 |     } catch (error: any) {
+  435 |       throw new Error(
+  436 |         `Unable to verify the 'Order entry' option on the New Order button. Please ensure it is visible on Hana Dashboard. Details: ${error.message}`
+  437 |       );
+  438 |     }
+  439 |   }
+  440 | 
+  441 |   /**
+  442 |    * Verifies Cashandcarry Option Is Displayed on the page.
+  443 |    */
+  444 |   async verify_Cashandcarry_OptionIsDisplayed(): Promise<void> {
+  445 |     try {
+  446 |       await this.verifyVisibility(
+  447 |         this.cashandcarrybutton,
+  448 |         "Cash and carry option on new order button"
+  449 |       );
+  450 |     } catch (error: any) {
+  451 |       throw new Error(
+  452 |         `Unable to verify the 'Cash and carry' option on the New Order button. Please ensure it is visible on Hana Dashboard. Details: ${error.message}`
+  453 |       );
+  454 |     }
+  455 |   }
+  456 | 
+  457 |   /**
+  458 |    * Verifies Hana Dashboard Page Home Icon on the page.
+  459 |    */
+  460 |   async verifyHanaDashboardPageHomeIcon(): Promise<void> {
+  461 |     try {
+  462 |       await this.page.waitForLoadState("networkidle", { timeout: 120000 });
+  463 |       await this.verifyVisibility(
+  464 |         this.hanaLogo,
+  465 |         "Home Icon on Hana Dashboard Page Section"
+  466 |       );
+  467 |     } catch (error: any) {
+  468 |       throw new Error(
+  469 |         `Failed to verify home icon on Hana Dashboard page. Error: ${error.message}`
+  470 |       );
+  471 |     }
+  472 |   }
+  473 | 
+  474 |   /**
+  475 |    * Selects Shop On Hana Dashboard on the page.
+  476 |    * @param shopName - Name value used for this action.
+  477 |    */
+  478 |   async selectShopOnHanaDashboard(shopName: string): Promise<void> {
+  479 |     const MAX_ATTEMPTS = 3;
+  480 |     let lastError: any;
+```

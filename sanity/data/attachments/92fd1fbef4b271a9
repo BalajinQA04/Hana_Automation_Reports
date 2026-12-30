@@ -1,0 +1,272 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: webadmin\webadminProductTestcases\Hana_T3159_WebAdmin_Products_EditProduct_PricingTab_SaveVariantsButton_Functionality_Test.spec.ts >> Web Admin - Products - Edit Product - Pricing Tab - Save Variants Button - Functionality >> Hana_T3159 | HANA-TC-3159 | Change a variant's price on the Pricing tab and verify the variant-save API success response persists it
+- Location: tests\webadmin\webadminProductTestcases\Hana_T3159_WebAdmin_Products_EditProduct_PricingTab_SaveVariantsButton_Functionality_Test.spec.ts:54:3
+
+# Error details
+
+```
+Error: Unable to open Web Admin from the Configuration menu on Hana Dashboard after 3 attempts. Please verify that the Configuration menu and Web Admin option are available. Details: ❌ Failed to hover on 'Mouse Hover on Configuration menu'. Reason: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e3]:
+    - generic [ref=f21e4]:
+      - link [ref=f21e6] [cursor=pointer]:
+        - /url: https://www.hanafloristpos.com/
+      - link "Shop at Marketplace" [ref=f21e9] [cursor=pointer]:
+        - /url: https://www.snapblooms.com/
+    - generic [ref=f21e10]:
+      - generic [ref=f21e13]:
+        - heading "Welcome to HANA Florist POS" [level=3] [ref=f21e15]
+        - heading "Welcome Back! Please enter your credentials below to log in to your Hana POS dashboard." [level=4] [ref=f21e16]
+        - generic [ref=f21e18]:
+          - textbox "Username" [ref=f21e20]
+          - textbox "Password" [ref=f21e22]
+          - generic [ref=f21e24]:
+            - text: By clicking Login, you agree to our
+            - link "Terms And Conditions" [ref=f21e25] [cursor=pointer]:
+              - /url: https://www.hanafloristpos.com/terms-of-use/
+            - text: of Service and Privacy Policy
+          - button "Login" [ref=f21e26] [cursor=pointer]
+          - link "Forgot UserName?" [ref=f21e27] [cursor=pointer]:
+            - /url: /Account/ForgotUserName
+          - link "Forgot password?" [ref=f21e28] [cursor=pointer]:
+            - /url: /Account/ForgotPassword
+          - paragraph [ref=f21e29]: Not signed up yet? Join Hana Florist POS
+          - link "Learn More" [ref=f21e30] [cursor=pointer]:
+            - /url: https://www.hanafloristpos.com/
+        - paragraph [ref=f21e31]: Copyright © 2026 Hana Software Inc. All rights reserved.
+      - generic [ref=f21e32]:
+        - img "Hana Software" [ref=f21e33]
+        - generic [ref=f21e34]:
+          - text: Need Help?
+          - paragraph [ref=f21e35]:
+            - text: For assistance with activation, setup, or login issues, call us at
+            - link "503-445-3059" [ref=f21e36] [cursor=pointer]:
+              - /url: tel:503-445-3059
+            - text: or email
+            - link "support@hanasoftware.com" [ref=f21e37] [cursor=pointer]:
+              - /url: mailto:support@hanasoftware.com
+            - text: .
+  - text: ;   
+  - iframe [ref=f21e39]:
+    - /baseURI: https://wchat.freshchat.com/
+    - button "Open chat" [ref=f23e1] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  966  |       );
+  967  |     } catch (error: any) {
+  968  |       throw new Error(
+  969  |         `Unable to hover over the Orders menu on the left side of Hana Dashboard. Please ensure the menu is displayed. Details: ${error.message}`
+  970  |       );
+  971  |     }
+  972  |   }
+  973  | 
+  974  |   /**
+  975  |    * Opens the "Assign Designers" modal (`#AssignDesignerModal`) from the Orders
+  976  |    * left-menu flyout. Hovers the Orders menu to reveal the flyout, then clicks
+  977  |    * the "Assign Designers" item (`a.li_AssignDesignersPopUp`, which fires
+  978  |    * `ShowAssignDesignersModal()`). The modal itself is driven by
+  979  |    * `assignDesignerPage`.
+  980  |    */
+  981  |   async openAssignDesignersModal(): Promise<void> {
+  982  |     await this.hoverOnOrdersMenu();
+  983  |     await this.clickElement(
+  984  |       this.page,
+  985  |       this.assigndesignersmenuitem,
+  986  |       "Assign Designers item in the Orders left menu"
+  987  |     );
+  988  |   }
+  989  | 
+  990  |   /**
+  991  |    * Clicks On Delivery Confirmation Popup on the page.
+  992  |    */
+  993  |   async clickOnDeliveryConfirmationPopup() {
+  994  |     try {
+  995  |       await this.clickElement(
+  996  |         this.page,
+  997  |         this.deliveryconfirmationpopup,
+  998  |         "Delivery Confirmation Popup on Hana Dashboard Page"
+  999  |       );
+  1000 |     } catch (error: any) {
+  1001 |       throw new Error(
+  1002 |         `Unable to click the Delivery Confirmation popup on Hana Dashboard. Please check that the popup is visible and clickable. Details: ${error.message}`
+  1003 |       );
+  1004 |     }
+  1005 |   }
+  1006 | 
+  1007 |   /**
+  1008 |    * Performs Hover On Configuration Menu And Clicks Web Admin on the page.
+  1009 |    *
+  1010 |    * After the dashboard loads it issues a chain of AJAX calls (open
+  1011 |    * orders, deliveries, KPIs) wrapped in a jQuery BlockUI mask
+  1012 |    * `<div class="blockUI blockOverlay"></div>`. The overlay sits on
+  1013 |    * top of the menu strip and intercepts pointer events; clicking
+  1014 |    * before it fades silently retargets the overlay and the test times
+  1015 |    * out with `subtree intercepts pointer events`. Worse, the overlay
+  1016 |    * can re-appear *between* the dismiss-wait and the click (e.g. when
+  1017 |    * the dashboard re-fetches KPIs), so a single one-shot wait isn't
+  1018 |    * enough on slow/parallel runs.
+  1019 |    *
+  1020 |    * Retry strategy: up to 3 attempts. Each attempt re-waits for any
+  1021 |    * BlockUI overlay to clear, re-hovers Configuration, then clicks
+  1022 |    * Web Admin. Catch the overlay-intercept error specifically and
+  1023 |    * retry; surface other errors immediately.
+  1024 |    */
+  1025 |   async hoverOnConfigurationMenuAndClicksWebAdmin() {
+  1026 |     const MAX_ATTEMPTS = 3;
+  1027 |     let lastError: any;
+  1028 | 
+  1029 |     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  1030 |       try {
+  1031 |         await this.page
+  1032 |           .locator("div.blockUI.blockOverlay")
+  1033 |           .first()
+  1034 |           .waitFor({ state: "hidden", timeout: 20000 })
+  1035 |           .catch(() => {
+  1036 |             // Overlay may not appear at all on cached page loads.
+  1037 |           });
+  1038 | 
+  1039 |         await this.hoverOnElement(
+  1040 |           this.configurationmenu,
+  1041 |           "Mouse Hover on Configuration menu"
+  1042 |         );
+  1043 |         await this.clickElement(
+  1044 |           this.page,
+  1045 |           this.webadminoption,
+  1046 |           "Web Admin option on configuration menu"
+  1047 |         );
+  1048 |         return; // success
+  1049 |       } catch (error: any) {
+  1050 |         lastError = error;
+  1051 |         const interceptedByOverlay = /intercept|blockUI|blockOverlay|not visible|not interactable/i.test(
+  1052 |           error?.message || ""
+  1053 |         );
+  1054 | 
+  1055 |         if (attempt < MAX_ATTEMPTS && interceptedByOverlay) {
+  1056 |           console.warn(
+  1057 |             `⚠️ Web Admin click attempt ${attempt}/${MAX_ATTEMPTS} blocked by BlockUI overlay — retrying after 1s.`
+  1058 |           );
+  1059 |           await this.page.waitForTimeout(1000);
+  1060 |           continue;
+  1061 |         }
+  1062 |         break;
+  1063 |       }
+  1064 |     }
+  1065 | 
+> 1066 |     throw new Error(
+       |           ^ Error: Unable to open Web Admin from the Configuration menu on Hana Dashboard after 3 attempts. Please verify that the Configuration menu and Web Admin option are available. Details: ❌ Failed to hover on 'Mouse Hover on Configuration menu'. Reason: The element was not ready in time — it may be missing, still hidden, or the page has not finished loading.
+  1067 |       `Unable to open Web Admin from the Configuration menu on Hana Dashboard after ${MAX_ATTEMPTS} attempts. Please verify that the Configuration menu and Web Admin option are available. Details: ${lastError?.message ?? lastError}`
+  1068 |     );
+  1069 |   }
+  1070 | 
+  1071 |   /**
+  1072 |    * Hover over the Configuration menu and click the Settings option.
+  1073 |    */
+  1074 |   /**
+  1075 |    * Performs Hover On Configuration Menu And Clicks On Settings on the page.
+  1076 |    * @returns Returns Promise<Page>.
+  1077 |    */
+  1078 |   async hoverOnConfigurationMenuAndClicksOnSettings(): Promise<Page> {
+  1079 |     try {
+  1080 |       const context = this.page.context();
+  1081 |       const pagesBefore = context.pages();
+  1082 | 
+  1083 |       await this.hoverOnElement(
+  1084 |         this.configurationmenu,
+  1085 |         "Mouse Hover on Configuration menu"
+  1086 |       );
+  1087 | 
+  1088 |       const visibleSettingsOption = this.page
+  1089 |         .locator("li#ConfigurationMenu a.li_Configuration")
+  1090 |         .filter({ hasText: "Settings" })
+  1091 |         .first();
+  1092 | 
+  1093 |       await expect(visibleSettingsOption).toBeVisible({ timeout: 10000 });
+  1094 | 
+  1095 |       const newPagePromise = context.waitForEvent("page", { timeout: 15000 }).catch(() => undefined);
+  1096 | 
+  1097 |       await this.clickElement(this.page, visibleSettingsOption, "Configuration Settings option on configuration menu");
+  1098 | 
+  1099 |       const createdPage = await newPagePromise;
+  1100 |       const pagesAfter = context.pages();
+  1101 | 
+  1102 |       const settingsPage: Page =
+  1103 |         createdPage ??
+  1104 |         (pagesAfter.length > pagesBefore.length
+  1105 |           ? pagesAfter[pagesAfter.length - 1]
+  1106 |           : this.page);
+  1107 | 
+  1108 |       await settingsPage.waitForLoadState("domcontentloaded", { timeout: 30000 }).catch(() => {});
+  1109 |       await settingsPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+  1110 |       await settingsPage
+  1111 |         .waitForURL(/\/ShopDetailsPage\/(Configuration|index\/\d+)/, {
+  1112 |           timeout: 15000,
+  1113 |         })
+  1114 |         .catch(() => {});
+  1115 |       await settingsPage.bringToFront().catch(() => {});
+  1116 | 
+  1117 |       console.log("✅ Configuration Settings page opened in new tab");
+  1118 | 
+  1119 |       return settingsPage;
+  1120 |     } catch (error: any) {
+  1121 |       throw new Error(
+  1122 |         `❌ Unable to open Configuration Settings page.
+  1123 | 
+  1124 | Expected:
+  1125 |   Settings page should open in a new tab.
+  1126 | 
+  1127 | Technical Details:
+  1128 |   ${error?.message || error}`
+  1129 |       );
+  1130 |     }
+  1131 |   }
+  1132 | 
+  1133 |   /**
+  1134 |    * Clicks On Customer Menu On Left Side on the page.
+  1135 |    */
+  1136 |   async clicksOnCustomerMenuOnLeftSide() {
+  1137 |     try {
+  1138 |       await this.clickElement(
+  1139 |         this.page,
+  1140 |         this.customermenu,
+  1141 |         "Customer Menu on left side"
+  1142 |       );
+  1143 |     } catch (error: any) {
+  1144 |       throw new Error(
+  1145 |         `Unable to click the Customer menu on the left side of Hana Dashboard. Please ensure the menu is visible and enabled. Details: ${error.message}`
+  1146 |       );
+  1147 |     }
+  1148 |   }
+  1149 | 
+  1150 |   /**
+  1151 |    * Clicks On Proposal Menu on the page.
+  1152 |    */
+  1153 |   async clickOnProposalMenu(): Promise<void> {
+  1154 |     try {
+  1155 |       await this.clickElement(
+  1156 |         this.page,
+  1157 |         this.proposalmenu,
+  1158 |         "Proposal Menu on Hana Dashboard Page"
+  1159 |       );
+  1160 |     } catch (error: any) {
+  1161 |       throw new Error(
+  1162 |         `Failed to click on Proposal Menu on Hana Dashboard. Error: ${error.message}`
+  1163 |       );
+  1164 |     }
+  1165 |   }
+  1166 | 
+```
